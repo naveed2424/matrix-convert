@@ -832,21 +832,29 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
               <div className="space-y-4 text-xs">
-                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5">
-                  <div className="text-slate-500 uppercase font-mono">Founder Direct</div>
-                  <div className="text-slate-900 dark:text-white font-bold text-sm">Naveed Afzal</div>
-                  <a href="mailto:Afzal460@gmail.com" className="text-blue-600 dark:text-sky-400 font-mono font-bold hover:underline block">
-                    Afzal460@gmail.com
-                  </a>
-                  {onNavigateCompanyPage && (
-                    <button
-                      onClick={() => onNavigateCompanyPage('portfolio')}
-                      className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px] hover:underline inline-flex items-center gap-1 pt-1 cursor-pointer"
-                    >
-                      <User className="w-3 h-3" />
-                      <span>Open Founder Portfolio</span>
-                    </button>
-                  )}
+                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-start gap-3.5">
+                  <img
+                    src="/assets/aistudio/naveed_office_7ddf5c42.png"
+                    alt="Naveed Afzal — Founder & Lead Engineer, Mimage"
+                    referrerPolicy="no-referrer"
+                    className="w-14 h-14 rounded-xl object-cover object-top border border-slate-300 dark:border-slate-700 shrink-0"
+                  />
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="text-slate-500 uppercase font-mono">Founder Direct</div>
+                    <div className="text-slate-900 dark:text-white font-bold text-sm">Naveed Afzal</div>
+                    <a href="mailto:Afzal460@gmail.com" className="text-blue-600 dark:text-sky-400 font-mono font-bold hover:underline block truncate">
+                      Afzal460@gmail.com
+                    </a>
+                    {onNavigateCompanyPage && (
+                      <button
+                        onClick={() => onNavigateCompanyPage('portfolio')}
+                        className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px] hover:underline inline-flex items-center gap-1 pt-1 cursor-pointer"
+                      >
+                        <User className="w-3 h-3" />
+                        <span>Open Founder Portfolio</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5">
