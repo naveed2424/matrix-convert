@@ -116,7 +116,7 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     const adScript = document.querySelector<HTMLScriptElement>(
       'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
     );
-    const scriptTagPresent = Boolean(adScript);
+    const scriptTagPresent = Boolean(adScript && adScript.src.includes(`client=${publisherId}`));
     const adsByGoogleObj = (window as unknown as { adsbygoogle?: unknown }).adsbygoogle;
     const scriptInitialized = Array.isArray(adsByGoogleObj) || Boolean(adsByGoogleObj && typeof adsByGoogleObj === 'object');
 
