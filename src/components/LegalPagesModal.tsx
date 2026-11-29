@@ -37,12 +37,12 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
               <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
                 {pageType === 'privacy' && 'Privacy Policy'}
                 {pageType === 'terms' && 'Terms of Service'}
-                {pageType === 'about' && 'About Mimage'}
+                {pageType === 'about' && 'About fixpdf1'}
                 {pageType === 'contact' && 'Contact & Support'}
                 {pageType === 'sitemap' && 'HTML Website Sitemap'}
               </h2>
               <span className="text-xs font-mono text-blue-600 dark:text-sky-400">
-                Mimage Online File &amp; Image Workspace
+                fixpdf1 Online File &amp; Image Workspace
               </span>
             </div>
           </div>
@@ -64,7 +64,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
                   1. Local-First Processing &amp; Transparent Exceptions
                 </h3>
                 <p>
-                  All image, PDF, EXIF, color, SVG, and QR utilities on Mimage process files locally inside your browser using HTML5 Canvas and WebAssembly with zero document storage on our servers. When you use OCR Text Extraction, your browser downloads Tesseract traineddata dictionaries from CDN on demand; when you use Website Image Audit, Mimage fetches public HTTPS URLs via public CORS mirrors if needed and never accesses private IP addresses.
+                  All image, PDF, EXIF, color, SVG, and QR utilities on fixpdf1 process files locally inside your browser using HTML5 Canvas and WebAssembly with zero document storage on our servers. When you use OCR Text Extraction, your browser downloads Tesseract traineddata dictionaries from CDN on demand; when you use Website Image Audit, fixpdf1 fetches public HTTPS URLs via public CORS mirrors if needed and never accesses private IP addresses.
                 </p>
               </div>
               <div>
@@ -84,7 +84,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">1. Permitted Use</h3>
                 <p>
-                  Mimage utilities are free for personal, educational, and commercial workflows. You retain full ownership of all input and output files.
+                  fixpdf1 utilities are free for personal, educational, and commercial workflows. You retain full ownership of all input and output files.
                 </p>
               </div>
               <div>
@@ -101,7 +101,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Our Mission</h3>
                 <p>
-                  Mimage gives everyday users, bloggers, designers, and developers fast, honest, sign-up-free file utilities directly inside modern browsers.
+                  fixpdf1 gives everyday users, bloggers, designers, and developers fast, honest, sign-up-free file utilities directly inside modern browsers.
                 </p>
               </div>
 
@@ -124,7 +124,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
                   </div>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Administrator, creator, and lead writer of Mimage (fixpdf.org). Built around client-side WebAssembly, transparent limitations, and fast access.
+                  Administrator, creator, and lead writer of fixpdf1 (fixpdf.org). Built around client-side WebAssembly, transparent limitations, and fast access.
                 </p>
               </div>
             </>
@@ -151,7 +151,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
               {quickSent ? (
                 <div className="p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200 text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Email client opened. Thank you for reaching out to Mimage!</span>
+                  <span>Email client opened. Thank you for reaching out to fixpdf1!</span>
                 </div>
               ) : (
                 <form

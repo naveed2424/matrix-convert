@@ -106,7 +106,7 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['png to jpg', 'convert png to jpg', 'png to jpeg online', 'transparent png to jpg'],
     longTail: ['convert png to jpg without losing quality free browser', 'batch convert transparent png to white background jpg'],
     faq: [
-      { question: 'What happens to transparent areas when converting PNG to JPG?', answer: 'Because JPEG does not support alpha transparency, Mimage automatically paints a clean white (or selectable dark) canvas underneath before encoding so dark lines remain legible.' },
+      { question: 'What happens to transparent areas when converting PNG to JPG?', answer: 'Because JPEG does not support alpha transparency, fixpdf1 automatically paints a clean white (or selectable dark) canvas underneath before encoding so dark lines remain legible.' },
       { question: 'Does my PNG leave my computer?', answer: 'Never. Decoding and JPEG re-encoding happen strictly inside your browser Canvas memory.' }
     ],
     limitations: ['JPEG is a flat raster format and permanently drops alpha transparency channels.'],
@@ -147,7 +147,7 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['webp to avif', 'convert webp to avif', 'avif encoder online'],
     longTail: ['convert webp images to avif for faster core web vitals'],
     faq: [
-      { question: 'Which browsers support client-side AVIF encoding?', answer: 'Chrome, Edge, Opera, and modern desktop Firefox support native `canvas.toBlob("image/avif")`. Older Safari versions can decode AVIF but may not encode it natively; Mimage alerts you clearly if your browser lacks the encoder.' }
+      { question: 'Which browsers support client-side AVIF encoding?', answer: 'Chrome, Edge, Opera, and modern desktop Firefox support native `canvas.toBlob("image/avif")`. Older Safari versions can decode AVIF but may not encode it natively; fixpdf1 alerts you clearly if your browser lacks the encoder.' }
     ],
     limitations: ['Client-side AVIF encoding relies on the host browser Canvas AVIF codec (supported in modern Chrome/Edge/Firefox).'],
     troubleshooting: [
@@ -226,7 +226,7 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['jpg to svg', 'convert jpg to svg', 'jpg vectorizer free', 'image to vector'],
     longTail: ['convert jpg logo to svg vector paths free online no sign up'],
     faq: [
-      { question: 'Does this emit real vector paths instead of wrapping a JPG inside SVG?', answer: 'Yes! Mimage quantizes your image palette and merges adjacent pixels into genuine run-length `<path>` XML instructions.' }
+      { question: 'Does this emit real vector paths instead of wrapping a JPG inside SVG?', answer: 'Yes! fixpdf1 quantizes your image palette and merges adjacent pixels into genuine run-length `<path>` XML instructions.' }
     ],
     limitations: ['Detailed photographs produce mosaic-style quantized SVG geometry; crisp logos and illustrations yield the cleanest vector results.'],
     troubleshooting: [
@@ -269,7 +269,7 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     ],
     limitations: ['Extracts the primary rendered frame as a static PNG rather than multi-frame ZIP layers.'],
     troubleshooting: [
-      { issue: 'Need multi-frame animation editing', fix: 'Use Mimage GIF Maker & Compressor tools for frame-sequence workflows.' }
+      { issue: 'Need multi-frame animation editing', fix: 'Use fixpdf1 GIF Maker & Compressor tools for frame-sequence workflows.' }
     ],
     options: { supportsBackground: true }
   }),
@@ -365,7 +365,7 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     isPopular: true,
     isRecommended: true,
     shortDescription: 'Automatically scan every PDF page in your browser, detect empty white duplex scanner pages, and strip them out.',
-    longDescription: 'Eliminate accidental blank back-side scanner sheets and empty spacer pages inside multi-page contracts or books automatically. Mimage renders each page locally, measures non-white ink density pixel-by-pixel, and rebuilds a clean, contiguous PDF without empty gaps.',
+    longDescription: 'Eliminate accidental blank back-side scanner sheets and empty spacer pages inside multi-page contracts or books automatically. fixpdf1 renders each page locally, measures non-white ink density pixel-by-pixel, and rebuilds a clean, contiguous PDF without empty gaps.',
     acceptedFileTypes: ['.pdf', 'application/pdf'],
     whoCanUse: [
       { persona: 'Office & Legal Teams', useCase: 'Clean duplex-scanned binders full of alternating blank verso sheets before filing or e-signing.' },
@@ -376,7 +376,7 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     ],
     steps: [
       { title: 'Upload Multi-Page PDF', description: 'Drop your scanned or exported PDF file locally.' },
-      { title: 'Pixel-Level Blank Analysis', description: 'Mimage inspects every page bitmap for visible text, lines, or graphics.' },
+      { title: 'Pixel-Level Blank Analysis', description: 'fixpdf1 inspects every page bitmap for visible text, lines, or graphics.' },
       { title: 'Download Clean PDF', description: 'Receive a trim PDF plus a clear summary listing which blank pages were removed.' }
     ],
     formatComparison: [
@@ -386,12 +386,12 @@ export const BATCH12_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['remove blank pages from pdf', 'delete empty pages pdf auto', 'pdf blank page remover'],
     longTail: ['automatically remove blank scanned pages from pdf online free private'],
     faq: [
-      { question: 'What if every page in a PDF is blank?', answer: 'Mimage never produces an invalid zero-page document; if zero non-blank pages are found, it preserves page 1 and displays a clear notice.' },
+      { question: 'What if every page in a PDF is blank?', answer: 'fixpdf1 never produces an invalid zero-page document; if zero non-blank pages are found, it preserves page 1 and displays a clear notice.' },
       { question: 'Are light gray punch-hole specks ignored?', answer: 'Pages with tiny sub-0.2% speckles are treated as blank, while pages containing real text or signatures are safely preserved.' }
     ],
     limitations: ['Cannot read password-locked encrypted PDFs without unlocking first.'],
     troubleshooting: [
-      { issue: 'Faint pencil scan was removed', fix: 'Use Mimage PDF Organizer to review thumbnails manually if your scan uses extremely light contrast.' }
+      { issue: 'Faint pencil scan was removed', fix: 'Use fixpdf1 PDF Organizer to review thumbnails manually if your scan uses extremely light contrast.' }
     ],
     options: {}
   }),

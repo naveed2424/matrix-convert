@@ -1,5 +1,5 @@
 /**
- * Mimage Hybrid Automatic Translation Service
+ * fixpdf1 Hybrid Automatic Translation Service
  * Synchronizes React i18n dictionaries + React-safe client-side DOM Text/Attribute Translator
  * across 30 international languages (all Home, Tool, Blog, Legal, and Studio pages).
  */

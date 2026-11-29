@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, frame-level Canvas parsing, and zero-upload media pipelines on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, frame-level Canvas parsing, and zero-upload media pipelines on fixpdf.org.'
     },
     primaryKeyword: 'extract individual frames from animated gif to png free online',
     secondaryKeywords: [
@@ -47,7 +47,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     keyTakeaways: [
       'Graphics Interchange Format (GIF) caps each frame at 256 indexed colors using LZW encoding and binary 1-bit transparency.',
       'Decoding into 32-bit RGBA PNG restores clean per-pixel compositing so single UI bugs, product gestures, or video thumbnails never suffer dithering artifacts on re-save.',
-      'Mimage composites incremental GIF disposal frames sequentially inside browser memory so partial delta frames render completely rather than leaving ghosted holes.',
+      'fixpdf1 composites incremental GIF disposal frames sequentially inside browser memory so partial delta frames render completely rather than leaving ghosted holes.',
       'All frame splitting and ZIP packaging execute strictly offline inside browser RAM on fixpdf.org with zero remote retention.'
     ],
     inContentImages: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     content: `
       <h2>1. Why Developers &amp; Designers Extract Static PNG Frames From Animated GIFs</h2>
       <p>Animated GIF recordings remain universal across GitHub pull requests, Slack engineering threads, and knowledge bases—yet static documentation, CMS featured thumbnails, print PDFs, and App Store review screenshots demand crisp still <strong>PNG</strong> files rather than looping motion streams. Opening an animated GIF inside a generic image viewer often exports only Frame 0—frequently an empty splash screen or a half-faded tooltip—or corrupts incremental frames that rely on previous canvas deltas.</p>
-      <p>Using Mimage’s <a href="/tool/gif-to-png">GIF to PNG Frame Extractor</a> on <a href="https://fixpdf.org/tool/gif-to-png">fixpdf.org/tool/gif-to-png</a> decodes the entire binary stream locally in browser memory, reconstructs every disposal buffer sequentially, and lets you export the exact crisp poster frame or download an organized PNG archive in seconds.</p>
+      <p>Using fixpdf1’s <a href="/tool/gif-to-png">GIF to PNG Frame Extractor</a> on <a href="https://fixpdf.org/tool/gif-to-png">fixpdf.org/tool/gif-to-png</a> decodes the entire binary stream locally in browser memory, reconstructs every disposal buffer sequentially, and lets you export the exact crisp poster frame or download an organized PNG archive in seconds.</p>
 
       <h2>2. Understanding GIF Disposal Methods vs. Full-Canvas PNG Output</h2>
       <p>Not every frame inside an optimized GIF contains a full rectangular picture. Compression tools store delta updates that modify only changed pixel bounding boxes. Understanding how your decoder handles those instructions prevents broken extractions:</p>
@@ -72,7 +72,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
               <th class="p-3 border-b border-slate-700">GIF Disposal Code</th>
               <th class="p-3 border-b border-slate-700">Internal Buffer Behavior</th>
               <th class="p-3 border-b border-slate-700">Naive Extractor Failure</th>
-              <th class="p-3 border-b border-slate-700">Mimage Browser Pipeline</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 Browser Pipeline</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -156,7 +156,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     faq: [
       {
         question: 'Can I extract a specific middle frame from an animated GIF instead of only frame 1?',
-        answer: 'Yes. Mimage decodes every sequential disposal frame inside your browser so you avoid getting stuck with a blank intro frame or incomplete delta patch.'
+        answer: 'Yes. fixpdf1 decodes every sequential disposal frame inside your browser so you avoid getting stuck with a blank intro frame or incomplete delta patch.'
       },
       {
         question: 'Does converting GIF to PNG improve image quality?',
@@ -164,7 +164,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       },
       {
         question: 'Why do naive GIF-to-PNG converters output broken partial rectangles?',
-        answer: 'Optimized GIFs only store pixel changes between frames using disposal flags. A proper decoder must composite each frame over the accumulated canvas buffer, which Mimage handles automatically.'
+        answer: 'Optimized GIFs only store pixel changes between frames using disposal flags. A proper decoder must composite each frame over the accumulated canvas buffer, which fixpdf1 handles automatically.'
       },
       {
         question: 'Are screen-recorded product GIFs uploaded to fixpdf.org servers?',
@@ -190,9 +190,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side serialization engines, strict XML schema escaping, and zero-trust developer tooling on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side serialization engines, strict XML schema escaping, and zero-trust developer tooling on fixpdf.org.'
     },
     primaryKeyword: 'convert json to valid xml online without uploading data',
     secondaryKeywords: [
@@ -210,7 +210,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     keyTakeaways: [
       'Financial clearinghouses, healthcare HL7 bridges, SAP connectors, and RSS syndication engines still mandate strict hierarchical XML.',
       'Naive string concatenation fails instantly on unescaped ampersands, numeric JSON keys, and nested object arrays that violate XML 1.0 naming rules.',
-      'Mimage’s client-side serializer automatically sanitizes tag identifiers, preserves array item repetition, and escapes reserved XML entities cleanly.',
+      'fixpdf1’s client-side serializer automatically sanitizes tag identifiers, preserves array item repetition, and escapes reserved XML entities cleanly.',
       'Zero bearer tokens, customer PII records, or proprietary schemas ever leave your browser tab when formatting on fixpdf.org.'
     ],
     inContentImages: [
@@ -224,7 +224,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     content: `
       <h2>1. Why Modern REST Teams Still Convert JSON Into Strict XML Documents</h2>
       <p>Although modern web APIs standardize around lightweight JSON payloads, mission-critical enterprise systems—including banking SWIFT gateways, insurance claims feeds, SAP IDoc pipelines, tax authority e-invoicing portals, and Google Shopping product XML feeds—continue to require strictly validated <strong>XML (Extensible Markup Language)</strong>. Pasting production customer objects, PII records, or API responses into arbitrary server-backed converter websites exposes regulated data to unknown server access logs.</p>
-      <p>Mimage’s <a href="/tool/json-to-xml">JSON to XML Serializer</a> at <a href="https://fixpdf.org/tool/json-to-xml">fixpdf.org/tool/json-to-xml</a> executes deterministic recursive tree traversal inside your own JavaScript runtime—converting deeply nested JSON structures into clean, UTF-8 indented XML files with zero external network calls.</p>
+      <p>fixpdf1’s <a href="/tool/json-to-xml">JSON to XML Serializer</a> at <a href="https://fixpdf.org/tool/json-to-xml">fixpdf.org/tool/json-to-xml</a> executes deterministic recursive tree traversal inside your own JavaScript runtime—converting deeply nested JSON structures into clean, UTF-8 indented XML files with zero external network calls.</p>
 
       <h2>2. Structural Mapping: Handling Arrays, Numeric Keys &amp; XML Entities</h2>
       <p>JSON allows keys beginning with digits (like <code>"2026_revenue"</code>), spaces in key names, and heterogeneous arrays—all of which trigger fatal parser errors in naive converters. Clean serialization enforces deterministic normalization:</p>
@@ -234,7 +234,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">JSON Construct</th>
               <th class="p-3 border-b border-slate-700">XML 1.0 Constraint</th>
-              <th class="p-3 border-b border-slate-700">Mimage Serialization Strategy</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 Serialization Strategy</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -281,7 +281,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <p>If a strict XSD validator rejects converted XML downstream, check two recurring edge cases: first, verify your JSON input does not contain unquoted trailing commas before conversion; second, confirm whether your target SOAP endpoint expects a specific top-level wrapper name such as <code>&lt;Envelope&gt;</code> or <code>&lt;Orders&gt;</code> rather than generic <code>&lt;root&gt;</code>. Adjusting the root node parameter solves 95% of schema rejections immediately.</p>
 
       <h2>6. Zero-Trust Architecture &amp; Developer Attribution</h2>
-      <p>Under GDPR, SOC 2, and PCI compliance, third-party SaaS data converters remain a primary vector for accidental credential leaks. Audit Mimage’s client-only guarantees in our <a href="/privacy-center">Zero-Upload Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/json-to-xml">https://fixpdf.org/tool/json-to-xml</a> in your engineering runbooks using the backlink cards below.</p>
+      <p>Under GDPR, SOC 2, and PCI compliance, third-party SaaS data converters remain a primary vector for accidental credential leaks. Audit fixpdf1’s client-only guarantees in our <a href="/privacy-center">Zero-Upload Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/json-to-xml">https://fixpdf.org/tool/json-to-xml</a> in your engineering runbooks using the backlink cards below.</p>
     `,
     internalLinks: [
       {
@@ -354,9 +354,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side PDF imposition geometry, vector scaling via pdf-lib, and private document workflows on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side PDF imposition geometry, vector scaling via pdf-lib, and private document workflows on fixpdf.org.'
     },
     primaryKeyword: 'combine two pdf pages onto one landscape page online free',
     secondaryKeywords: [
@@ -375,7 +375,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       'Standard 2-up imposition pairs consecutive PDF pages side-by-side onto single landscape sheets, immediately slashing office paper usage and binder bulk in half.',
       'Unlike printer-driver scaling that often shrinks fonts unpredictably or crops slide headers, vector PDF embedding keeps every chart and typeface razor sharp.',
       'Ideal for university slide decks, conference seminar handouts, architectural side-by-side reviews, and bilingual parallel reading packets.',
-      'Mimage calculates exact MediaBox ratios and vector transforms locally in browser memory on fixpdf.org.'
+      'fixpdf1 calculates exact MediaBox ratios and vector transforms locally in browser memory on fixpdf.org.'
     ],
     inContentImages: [
       {
@@ -388,7 +388,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     content: `
       <h2>1. Why Educators, Attorneys &amp; Print Coordinators Prefer True Vector 2-Up PDFs</h2>
       <p>Printing a 60-page slide deck or discovery exhibit one page per sheet wastes reams of paper, swells seminar binders, and inflates copy-center invoices. While desktop printer dialogs occasionally bury a basic "Pages per Sheet" dropdown inside system drivers, that setting only affects a single local print job—making it impossible to email an already formatted 2-up handout packet to students, remote workshop attendees, or commercial print vendors.</p>
-      <p>Mimage’s <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout Maker</a> at <a href="https://fixpdf.org/tool/pdf-2-up-handout">fixpdf.org/tool/pdf-2-up-handout</a> generates a clean, self-contained landscape PDF file right inside browser memory, embedding original vector fonts and crisp line art two-up side-by-side without raster blur.</p>
+      <p>fixpdf1’s <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout Maker</a> at <a href="https://fixpdf.org/tool/pdf-2-up-handout">fixpdf.org/tool/pdf-2-up-handout</a> generates a clean, self-contained landscape PDF file right inside browser memory, embedding original vector fonts and crisp line art two-up side-by-side without raster blur.</p>
 
       <h2>2. Vector PDF Imposition vs. Driver Screenshot Printing</h2>
       <p>Converting pages into flat JPEG images before arranging them two-up ruins small footnotes and doubles file size. Vector XObject imposition keeps every glyph crisp at any zoom level:</p>
@@ -398,7 +398,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Attribute</th>
               <th class="p-3 border-b border-slate-700">Printer Driver "Print to PDF"</th>
-              <th class="p-3 border-b border-slate-700">Mimage Vector 2-Up Imposition</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 Vector 2-Up Imposition</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -445,7 +445,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <p>When a source PDF contains an odd number of pages—such as a 15-slide presentation—the final landscape sheet displays Page 15 cleanly positioned in the left slot with a balanced clean white right panel rather than stretching the final slide unnaturally across both columns. If your packet mixes landscape and portrait slides, split or reorder problem pages first inside <a href="/tool/pdf-page-organizer">PDF Page Organizer</a> before running 2-up imposition.</p>
 
       <h2>6. Confidential Campus &amp; Corporate Compliance</h2>
-      <p>Exam booklets, HR onboarding packets, and attorney work-product binders must never touch untrusted third-party servers. Verify Mimage’s strict offline architecture on the <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a> pages, and bookmark <a href="https://fixpdf.org/tool/pdf-2-up-handout">https://fixpdf.org/tool/pdf-2-up-handout</a> via the shareable backlink card below.</p>
+      <p>Exam booklets, HR onboarding packets, and attorney work-product binders must never touch untrusted third-party servers. Verify fixpdf1’s strict offline architecture on the <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a> pages, and bookmark <a href="https://fixpdf.org/tool/pdf-2-up-handout">https://fixpdf.org/tool/pdf-2-up-handout</a> via the shareable backlink card below.</p>
     `,
     internalLinks: [
       {
@@ -479,7 +479,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     faq: [
       {
         question: 'Does PDF 2-up imposition blur small text in lecture slides?',
-        answer: 'No. Mimage embeds each PDF page as a clean vector XObject inside browser memory, keeping fonts, equations, and vector diagrams razor sharp when printed or zoomed.'
+        answer: 'No. fixpdf1 embeds each PDF page as a clean vector XObject inside browser memory, keeping fonts, equations, and vector diagrams razor sharp when printed or zoomed.'
       },
       {
         question: 'What happens if my document has an odd number of pages?',
@@ -513,9 +513,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage focusing on client-side PDF.js text parsing, privacy-safe LLM RAG data preparation, and zero-upload developer pipelines on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 focusing on client-side PDF.js text parsing, privacy-safe LLM RAG data preparation, and zero-upload developer pipelines on fixpdf.org.'
     },
     primaryKeyword: 'convert pdf to structured json for llm rag offline free',
     secondaryKeywords: [
@@ -547,7 +547,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     content: `
       <h2>1. Why AI Engineers &amp; Data Teams Need Structured JSON Instead of Plain PDF Text</h2>
       <p>Copying and pasting out of a PDF viewer strips away page boundaries, scrambles column order, and collapses valuable metadata needed for reliable search and <strong>Retrieval-Augmented Generation (RAG)</strong>. When an enterprise AI assistant hallucinates citations or loses track of which contract appendix stated a liability cap, the culprit is almost always sloppy unindexed text extraction.</p>
-      <p>Mimage’s <a href="/tool/pdf-to-json">PDF to JSON Structured Parser</a> at <a href="https://fixpdf.org/tool/pdf-to-json">fixpdf.org/tool/pdf-to-json</a> runs PDF.js locally inside browser memory to emit a crisp, deterministic JSON document mapping every page index, text payload, and summary metadata—with zero external server ingestion.</p>
+      <p>fixpdf1’s <a href="/tool/pdf-to-json">PDF to JSON Structured Parser</a> at <a href="https://fixpdf.org/tool/pdf-to-json">fixpdf.org/tool/pdf-to-json</a> runs PDF.js locally inside browser memory to emit a crisp, deterministic JSON document mapping every page index, text payload, and summary metadata—with zero external server ingestion.</p>
 
       <h2>2. Comparing PDF Extraction Formats for Downstream Automation</h2>
       <p>Choosing the right serialization target determines whether your automation script breaks on multi-page compliance PDFs:</p>
@@ -604,7 +604,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <p>If your parsed JSON returns empty strings on every page, inspect whether the document is a vector text PDF or a flat camera/flatbed scan containing embedded raster JPEG images rather than selectable text streams. You can verify embedded text selectability in seconds or export high-resolution pages via <a href="/tool/pdf-to-png">PDF to PNG</a> for optical inspection before indexing.</p>
 
       <h2>6. Enterprise NDA &amp; HIPAA Zero-Upload Proof</h2>
-      <p>Uploading proprietary RFP specifications or medical policy PDFs to unverified "AI PDF parser" websites violates strict confidentiality agreements. Verify Mimage’s client-only execution at <a href="/privacy-center">Zero-Upload Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/pdf-to-json">https://fixpdf.org/tool/pdf-to-json</a> in your AI engineering playbooks using the backlinks below.</p>
+      <p>Uploading proprietary RFP specifications or medical policy PDFs to unverified "AI PDF parser" websites violates strict confidentiality agreements. Verify fixpdf1’s client-only execution at <a href="/privacy-center">Zero-Upload Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/pdf-to-json">https://fixpdf.org/tool/pdf-to-json</a> in your AI engineering playbooks using the backlinks below.</p>
     `,
     internalLinks: [
       {
@@ -672,9 +672,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage focusing on client-side semantic HTML publishing, WCAG mobile accessibility, and zero-upload document pipelines on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 focusing on client-side semantic HTML publishing, WCAG mobile accessibility, and zero-upload document pipelines on fixpdf.org.'
     },
     primaryKeyword: 'convert pdf document to clean responsive html5 webpage free',
     secondaryKeywords: [
@@ -706,7 +706,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
     content: `
       <h2>1. Why Publishing Static PDFs Hurts Mobile UX &amp; Organic Search Visibility</h2>
       <p>Although Google indexes basic text inside PDFs, static A4 or US Letter layouts remain a frustrating obstacle on 6-inch smartphone screens. Visitors forced to pinch-zoom across two-column print margins frequently abandon documentation pages within seconds, while screen readers struggle with rigid column reading order.</p>
-      <p>Converting reports, policy manuals, and product guides via Mimage’s <a href="/tool/pdf-to-html">PDF to HTML5 Webpage Converter</a> at <a href="https://fixpdf.org/tool/pdf-to-html">fixpdf.org/tool/pdf-to-html</a> extracts clean structured HTML sections inside browser memory—ready to drop into WordPress, Ghost, Notion, or static documentation repos without messy proprietary inline coordinate spaghetti.</p>
+      <p>Converting reports, policy manuals, and product guides via fixpdf1’s <a href="/tool/pdf-to-html">PDF to HTML5 Webpage Converter</a> at <a href="https://fixpdf.org/tool/pdf-to-html">fixpdf.org/tool/pdf-to-html</a> extracts clean structured HTML sections inside browser memory—ready to drop into WordPress, Ghost, Notion, or static documentation repos without messy proprietary inline coordinate spaghetti.</p>
 
       <h2>2. Comparing PDF Downloads vs. Semantic HTML5 Web Pages</h2>
       <p>Measuring usability, accessibility, and SEO performance highlights why content teams convert static brochures into native HTML pages:</p>
@@ -747,7 +747,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <h2>3. Three-Step Browser PDF-to-HTML Publishing Workflow</h2>
       <ol>
         <li><strong>Drop Your PDF Report or Guide:</strong> Load press releases, compliance policies, or whitepapers into <a href="/tool/pdf-to-html">fixpdf.org/tool/pdf-to-html</a>.</li>
-        <li><strong>Generate Clean Reflowable Markup:</strong> Mimage extracts readable text lines and page sections inside a standards-compliant HTML5 wrapper complete with clean typography CSS.</li>
+        <li><strong>Generate Clean Reflowable Markup:</strong> fixpdf1 extracts readable text lines and page sections inside a standards-compliant HTML5 wrapper complete with clean typography CSS.</li>
         <li><strong>Download <code>.html</code> or Paste Into Your CMS:</strong> Publish directly to static hosting or paste body sections inside your blog editor with zero tracking tags or hidden script bloat.</li>
       </ol>
 
@@ -800,7 +800,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       },
       {
         question: 'Does the converted HTML include messy absolute pixel coordinates?',
-        answer: 'No. Mimage focuses on clean semantic text flow and lightweight readable markup so you can easily paste sections into WordPress, CMS editors, or static sites.'
+        answer: 'No. fixpdf1 focuses on clean semantic text flow and lightweight readable markup so you can easily paste sections into WordPress, CMS editors, or static sites.'
       },
       {
         question: 'Can I convert sensitive company policy PDFs privately?',
@@ -808,7 +808,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       },
       {
         question: 'How do I turn the edited HTML back into a printable PDF later?',
-        answer: 'Open Mimage’s HTML to PDF Clean Printer on fixpdf.org, paste or drop your updated HTML code, and export a fresh A4 or US Letter PDF.'
+        answer: 'Open fixpdf1’s HTML to PDF Clean Printer on fixpdf.org, paste or drop your updated HTML code, and export a fresh A4 or US Letter PDF.'
       }
     ],
     ctaText: 'Convert Static PDFs to Clean HTML5 Web Pages on fixpdf.org',

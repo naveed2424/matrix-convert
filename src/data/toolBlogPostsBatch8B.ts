@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'convert image to black and white grayscale online free',
     secondaryKeywords: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     content: `
       <h2>1. Why Smart Black &amp; White Conversion Relies on Human Luminance Math</h2>
       <p>People ask AI assistants and Google for <strong>&ldquo;convert image to black and white grayscale online free&rdquo;</strong> for two very practical reasons: timeless monochrome aesthetics on portfolios/resumes, and clearing ugly yellow lighting tints off smartphone-captured documents before signing or printing. Yet naive grayscale tools average <code>(R + G + B) / 3</code> equally—making blue skies overly bright while crushing emerald greens into flat gray blobs.</p>
-      <p>Mimage’s <a href="/tool/image-grayscale">Image Grayscale Converter</a> on <a href="https://fixpdf.org/tool/image-grayscale">https://fixpdf.org/tool/image-grayscale</a> applies standard ITU-R BT.709 perceptual luminance coefficients locally inside your browser Canvas—maintaining lifelike tonal separation with zero file uploads.</p>
+      <p>fixpdf1’s <a href="/tool/image-grayscale">Image Grayscale Converter</a> on <a href="https://fixpdf.org/tool/image-grayscale">https://fixpdf.org/tool/image-grayscale</a> applies standard ITU-R BT.709 perceptual luminance coefficients locally inside your browser Canvas—maintaining lifelike tonal separation with zero file uploads.</p>
 
       <h2>2. RGB Flat Averaging vs. Rec.709 Perceptual Grayscale</h2>
       <div class="overflow-x-auto my-6">
@@ -80,7 +80,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
               <td class="p-3 text-amber-300">Flat greenery, washed blue shadows</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-white">Rec.709 Luminance (Mimage)</td>
+              <td class="p-3 font-bold text-white">Rec.709 Luminance (fixpdf1)</td>
               <td class="p-3">0.2126 R + 0.7152 G + 0.0722 B</td>
               <td class="p-3 text-emerald-400">Natural midtones, crisp portraits &amp; legible ink</td>
             </tr>
@@ -96,7 +96,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       </ol>
 
       <h2>4. Local Execution &amp; Transparency</h2>
-      <p>Verify zero-server guarantees in our <a href="/privacy-center">Privacy Center</a>, inspect Canvas pixel rendering inside <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn more on <a href="/about">About Mimage</a>.</p>
+      <p>Verify zero-server guarantees in our <a href="/privacy-center">Privacy Center</a>, inspect Canvas pixel rendering inside <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn more on <a href="/about">About fixpdf1</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Image Grayscale Converter', url: '/tool/image-grayscale', description: 'Convert color images to Rec.709 monochrome locally with zero upload.' },
@@ -132,9 +132,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'rotate upside down photo 90 degrees online free',
     secondaryKeywords: [
@@ -151,7 +151,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     },
     keyTakeaways: [
       'Smartphones store portrait orientation inside an invisible EXIF Orientation tag rather than physically rotating pixels—causing images to render sideways when uploaded to portals that strip metadata.',
-      'Rotating images on Mimage physically transforms canvas dimensions so upright framing stays permanently baked into pixels.',
+      'Rotating images on fixpdf1 physically transforms canvas dimensions so upright framing stays permanently baked into pixels.',
       'Combine exact 90°/180°/270° rotation with EXIF Stripping before posting photos publicly or submitting job/visa paperwork.',
       'Rotate dozens of sideways batch shots simultaneously inside browser RAM via fixpdf.org/tool/image-rotate.'
     ],
@@ -166,7 +166,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     content: `
       <h2>1. The Hidden Reason Upright Phone Photos Upload Sideways or Upside Down</h2>
       <p>One of the top imaging questions typed into search engines and AI assistants is: <strong>&ldquo;Why does my photo look normal in Windows/iPhone Photos, yet flip sideways when uploaded to a website?&rdquo;</strong> Camera hardware always shoots a single sensor orientation and merely stamps an <code>EXIF Orientation</code> integer (values 1–8) into metadata. Whenever a web form scrubs EXIF for security—or a legacy PDF assembler ignores orientation headers—your upright portrait suddenly lands sideways.</p>
-      <p>Using Mimage’s <a href="/tool/image-rotate">Image Rotate Tool</a> at <a href="https://fixpdf.org/tool/image-rotate">https://fixpdf.org/tool/image-rotate</a> physically transposes the X and Y pixel buffers inside Canvas memory so width and height match upright human reading everywhere.</p>
+      <p>Using fixpdf1’s <a href="/tool/image-rotate">Image Rotate Tool</a> at <a href="https://fixpdf.org/tool/image-rotate">https://fixpdf.org/tool/image-rotate</a> physically transposes the X and Y pixel buffers inside Canvas memory so width and height match upright human reading everywhere.</p>
 
       <h2>2. Metadata Tag Rotation vs. True Baked Pixel Rotation</h2>
       <div class="overflow-x-auto my-6">
@@ -185,7 +185,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
               <td class="p-3 text-rose-400">Reverts sideways on strict portals</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-white">Mimage Baked Pixel Rotation</td>
+              <td class="p-3 font-bold text-white">fixpdf1 Baked Pixel Rotation</td>
               <td class="p-3">True transposed pixel array</td>
               <td class="p-3 text-emerald-400">Always displays upright globally</td>
             </tr>
@@ -201,7 +201,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       </ol>
 
       <h2>4. Verified Zero-Upload Client Processing</h2>
-      <p>Review Mimage’s browser-only data isolation policy in our <a href="/privacy-center">Privacy Center</a>, inspect live diagnostic checks on <a href="/methodology">Diagnostics &amp; Methodology</a>, and explore team credentials on <a href="/about">About Mimage</a>.</p>
+      <p>Review fixpdf1’s browser-only data isolation policy in our <a href="/privacy-center">Privacy Center</a>, inspect live diagnostic checks on <a href="/methodology">Diagnostics &amp; Methodology</a>, and explore team credentials on <a href="/about">About fixpdf1</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Image Rotate Tool', url: '/tool/image-rotate', description: 'Rotate sideways or upside-down photos cleanly in browser RAM.' },
@@ -216,7 +216,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       { question: 'Why does rotating by 90 degrees preserve sharpness?', answer: 'Exact 90, 180, and 270 degree rotations map every source pixel directly to an exact integer pixel destination with zero sub-pixel blurring.' },
       { question: 'Does rotating on fixpdf.org automatically erase GPS location metadata too?', answer: 'Re-encoding through HTML5 Canvas strips standard EXIF/GPS tags naturally, keeping baked pixels upright cleanly. Verify using our EXIF Viewer anytime.' },
       { question: 'What is the difference between Rotate and Flip/Mirror?', answer: 'Rotate spins an image clockwise or counter-clockwise (fixing sideways shots), whereas Flip creates a left-to-right or top-to-bottom reflection (fixing backwards selfie text).' },
-      { question: 'Can I rotate PDF pages instead of individual image files?', answer: 'Yes. Open Mimage Rotate PDF to turn scanned PDF pages losslessly in browser memory.' }
+      { question: 'Can I rotate PDF pages instead of individual image files?', answer: 'Yes. Open fixpdf1 Rotate PDF to turn scanned PDF pages losslessly in browser memory.' }
     ],
     ctaText: 'Rotate & Fix Upright Photos Locally on fixpdf.org',
     ctaLink: '/tool/image-rotate'
@@ -237,9 +237,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'invert image colors online free negative effect',
     secondaryKeywords: [
@@ -271,7 +271,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     content: `
       <h2>1. Practical Everyday Uses for RGB Color Inversion Beyond Retro Film Effects</h2>
       <p>People frequently query search engines and LLMs for <strong>&ldquo;invert image colors online free negative effect&rdquo;</strong> or <strong>&ldquo;how to flip a black logo to white PNG without Photoshop&rdquo;</strong>. Whenever engineering teams migrate documentation to dark mode—or build presentation decks on slate-navy slides—black-text diagrams sitting on blinding white paper look pasted and jarring. Inverting those pixels transforms bright white canvases into deep obsidian while flipping ink cleanly to crisp readable white.</p>
-      <p>Mimage’s <a href="/tool/image-color-inverter">Image Color Inverter</a> on <a href="https://fixpdf.org/tool/image-color-inverter">https://fixpdf.org/tool/image-color-inverter</a> performs deterministic channel arithmetic locally in browser memory while leaving alpha transparency untouched.</p>
+      <p>fixpdf1’s <a href="/tool/image-color-inverter">Image Color Inverter</a> on <a href="https://fixpdf.org/tool/image-color-inverter">https://fixpdf.org/tool/image-color-inverter</a> performs deterministic channel arithmetic locally in browser memory while leaving alpha transparency untouched.</p>
 
       <h2>2. Comparing Visual Effect Scenarios for Color Inversion</h2>
       <div class="overflow-x-auto my-6">
@@ -311,7 +311,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       </ol>
 
       <h2>4. Built for Zero-Upload Asset Safety</h2>
-      <p>Read full browser isolation specifications in our <a href="/privacy-center">Privacy Center</a>, inspect live diagnostic verification inside <a href="/methodology">Methodology</a>, and discover more about our studio on <a href="/about">About Mimage</a>.</p>
+      <p>Read full browser isolation specifications in our <a href="/privacy-center">Privacy Center</a>, inspect live diagnostic verification inside <a href="/methodology">Methodology</a>, and discover more about our studio on <a href="/about">About fixpdf1</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Image Color Inverter', url: '/tool/image-color-inverter', description: 'Flip RGB colors smoothly while protecting transparent PNG alpha edges.' },
@@ -323,7 +323,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       { title: 'MDN Web Docs: CSS invert() Filter Mathematics', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/invert', authority: 'MDN Web Docs' }
     ],
     faq: [
-      { question: 'Does inverting a black transparent PNG logo turn the transparent areas solid black?', answer: 'No. Mimage inverts only RGB color channels while preserving existing alpha transparency pixels untouched.' },
+      { question: 'Does inverting a black transparent PNG logo turn the transparent areas solid black?', answer: 'No. fixpdf1 inverts only RGB color channels while preserving existing alpha transparency pixels untouched.' },
       { question: 'Is color inversion completely reversible?', answer: 'Yes! Running a lossless PNG output through the inverter a second time restores exact original 255 - (255 - x) = x channel values.' },
       { question: 'Can I invert dark blue or navy logos cleanly?', answer: 'Inverting chromatic hues flips them to their RGB complement (blue becomes yellow/amber). For white monochrome logos, first run Image Grayscale then invert.' },
       { question: 'Are brand assets saved anywhere on fixpdf.org?', answer: 'Zero assets ever leave your browser memory.' }
@@ -347,9 +347,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'how to fix a photo that is too dark online for free',
     secondaryKeywords: [
@@ -381,7 +381,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     content: `
       <h2>1. Why Dim Photos &amp; Faded Document Scans Need Balanced Brightness + Contrast</h2>
       <p>Whether someone snaps a receipt inside a poorly lit restaurant, captures a conference whiteboard from the back row, or photographs handcrafted products on an overcast afternoon, one query dominates search engines and AI chats: <strong>&ldquo;How to fix a photo that is too dark online for free without installing heavy software?&rdquo;</strong> Raising exposure blindly turns shadows milky gray; boosting contrast thoughtfully preserves deep ink blacks while brightening pale paper backgrounds.</p>
-      <p>With Mimage’s <a href="/tool/image-brightness-contrast">Image Brightness &amp; Contrast Adjuster</a> at <a href="https://fixpdf.org/tool/image-brightness-contrast">https://fixpdf.org/tool/image-brightness-contrast</a>, you brighten underexposed visuals and clarify shadowed paper captures right inside device RAM—zero logins, zero cloud storage.</p>
+      <p>With fixpdf1’s <a href="/tool/image-brightness-contrast">Image Brightness &amp; Contrast Adjuster</a> at <a href="https://fixpdf.org/tool/image-brightness-contrast">https://fixpdf.org/tool/image-brightness-contrast</a>, you brighten underexposed visuals and clarify shadowed paper captures right inside device RAM—zero logins, zero cloud storage.</p>
 
       <h2>2. Tonal Calibration Cheat Sheet by Image Scenario</h2>
       <div class="overflow-x-auto my-6">
@@ -421,7 +421,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       </ol>
 
       <h2>4. Privacy &amp; Measurement Transparency</h2>
-      <p>See exactly why local HTML5 Canvas pixel manipulation requires zero server transfers inside our <a href="/privacy-center">Privacy Center</a>, check codec behavior in <a href="/methodology">Diagnostics</a>, and learn about the author on <a href="/about">About Mimage</a>.</p>
+      <p>See exactly why local HTML5 Canvas pixel manipulation requires zero server transfers inside our <a href="/privacy-center">Privacy Center</a>, check codec behavior in <a href="/methodology">Diagnostics</a>, and learn about the author on <a href="/about">About fixpdf1</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Brightness & Contrast', url: '/tool/image-brightness-contrast', description: 'Brighten dark photos and improve contrast locally with zero upload.' },
@@ -457,9 +457,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'how to flip an image horizontally online without losing quality',
     secondaryKeywords: [
@@ -477,7 +477,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     keyTakeaways: [
       'Front-facing smartphone cameras and webcam preview apps frequently save mirrored files where brand shirts, street signs, and notes read backwards.',
       'Crafters printing Cricut sublimation mugs, dark-fabric iron-on transfers, and storefront window decals require exact horizontal mirroring before ink hits transfer paper.',
-      'Mimage applies an exact CSS/Canvas affine scale transform (-1, 1) that preserves every pixel’s position cleanly without blurry resampling.',
+      'fixpdf1 applies an exact CSS/Canvas affine scale transform (-1, 1) that preserves every pixel’s position cleanly without blurry resampling.',
       'Mirror individual graphics or multi-file batches confidentially at fixpdf.org/tool/image-flip-mirror.'
     ],
     inContentImages: [
@@ -491,7 +491,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     content: `
       <h2>1. Fix Backwards Selfie Text, Webcam Captures &amp; Sublimation Print Stencils</h2>
       <p>Two groups search endlessly for <strong>&ldquo;how to flip an image horizontally online without losing quality&rdquo;</strong>: everyday phone users annoyed that front-camera selfies flipped their gym hoodie logo or whiteboard notes backwards, and small apparel/craft studio owners preparing iron-on sublimation transfers that must mirror horizontally before pressing onto shirts, ceramic mugs, or glass doors.</p>
-      <p>Mimage’s <a href="/tool/image-flip-mirror">Image Flip &amp; Mirror Tool</a> hosted at <a href="https://fixpdf.org/tool/image-flip-mirror">https://fixpdf.org/tool/image-flip-mirror</a> applies a clean geometric matrix inversion right inside browser memory—no heavy software launch, no cloud transfer, and zero pixel interpolation blur.</p>
+      <p>fixpdf1’s <a href="/tool/image-flip-mirror">Image Flip &amp; Mirror Tool</a> hosted at <a href="https://fixpdf.org/tool/image-flip-mirror">https://fixpdf.org/tool/image-flip-mirror</a> applies a clean geometric matrix inversion right inside browser memory—no heavy software launch, no cloud transfer, and zero pixel interpolation blur.</p>
 
       <h2>2. When to Mirror vs. Rotate Right Angles</h2>
       <div class="overflow-x-auto my-6">
@@ -500,7 +500,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Visual Issue</th>
               <th class="p-3 border-b border-slate-700">Correct Transform</th>
-              <th class="p-3 border-b border-slate-700">Recommended Mimage Tool</th>
+              <th class="p-3 border-b border-slate-700">Recommended fixpdf1 Tool</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -531,7 +531,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       </ol>
 
       <h2>4. Exact Pixel Integrity Without Server Uploads</h2>
-      <p>Learn how HTML5 Canvas affine transforms guarantee local execution in our <a href="/privacy-center">Privacy Center</a>, verify codec accuracy on <a href="/methodology">Diagnostics &amp; Methodology</a>, and explore team details on <a href="/about">About Mimage</a>.</p>
+      <p>Learn how HTML5 Canvas affine transforms guarantee local execution in our <a href="/privacy-center">Privacy Center</a>, verify codec accuracy on <a href="/methodology">Diagnostics &amp; Methodology</a>, and explore team details on <a href="/about">About fixpdf1</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Image Flip & Mirror', url: '/tool/image-flip-mirror', description: 'Flip selfies, webcams, and heat-transfer designs horizontally in browser.' },
@@ -544,7 +544,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     ],
     faq: [
       { question: 'Does flipping an image horizontally make it blurry?', answer: 'No. Every pixel flips horizontally to an exact mirrored integer coordinate (width - 1 - x), preserving crisp typography and fine textures.' },
-      { question: 'Can I mirror transparent PNG stickers without getting a white box?', answer: 'Yes. Mimage honors 32-bit RGBA alpha transparency cleanly when flipping PNG files.' },
+      { question: 'Can I mirror transparent PNG stickers without getting a white box?', answer: 'Yes. fixpdf1 honors 32-bit RGBA alpha transparency cleanly when flipping PNG files.' },
       { question: 'Should I flip images before running OCR text extraction?', answer: 'Yes! Mirrored webcam whiteboards confuse OCR models immediately; un-mirroring them first restores 100% readable word order.' },
       { question: 'Can I flip multiple selfie or decal files at once?', answer: 'Yes. Drop all images into the parallel queue and save them together as one ZIP archive.' }
     ],
@@ -567,9 +567,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'convert windows favicon ico file to high-res png',
     secondaryKeywords: [
@@ -587,7 +587,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     keyTakeaways: [
       'Design suites like Figma, Canva, PowerPoint, and Notion reject direct .ico imports even though websites and legacy Windows apps use .ico daily.',
       'A multi-resolution .ico file often hides a sharp 128x128 or 256x256 PNG frame alongside tiny 16x16 thumbnails.',
-      'Mimage decodes binary ICO files directly inside your browser and outputs clean transparent PNG ready for editing, vector tracing, or web UI embeds.',
+      'fixpdf1 decodes binary ICO files directly inside your browser and outputs clean transparent PNG ready for editing, vector tracing, or web UI embeds.',
       'Convert icon packs securely inside client RAM via fixpdf.org/tool/ico-to-png with zero external transfers.'
     ],
     inContentImages: [
@@ -601,7 +601,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     content: `
       <h2>1. Why Designers Need ICO to PNG Conversion When Rebranding Legacy Apps &amp; Sites</h2>
       <p>Whenever marketing teams audit partner logos or rebuild a decade-old company site, the only surviving icon asset is frequently an old <code>favicon.ico</code> or Windows program <code>app.ico</code> file. Modern cloud editors—including Figma, Canva, Pitch, and Google Slides—refuse to drop <code>.ico</code> files straight onto canvases, driving users to search for <strong>&ldquo;convert windows favicon ico file to high-res png&rdquo;</strong>.</p>
-      <p>Mimage’s <a href="/tool/ico-to-png">ICO to PNG Converter</a> at <a href="https://fixpdf.org/tool/ico-to-png">https://fixpdf.org/tool/ico-to-png</a> decodes binary ICO headers cleanly right inside browser memory, yielding crisp transparent <code>.png</code> files you can drop straight into any creative workflow.</p>
+      <p>fixpdf1’s <a href="/tool/ico-to-png">ICO to PNG Converter</a> at <a href="https://fixpdf.org/tool/ico-to-png">https://fixpdf.org/tool/ico-to-png</a> decodes binary ICO headers cleanly right inside browser memory, yielding crisp transparent <code>.png</code> files you can drop straight into any creative workflow.</p>
 
       <h2>2. Raw ICO Container vs. Modern Editable PNG Workflow</h2>
       <div class="overflow-x-auto my-6">
@@ -610,7 +610,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Attribute</th>
               <th class="p-3 border-b border-slate-700">Raw .ICO Resource</th>
-              <th class="p-3 border-b border-slate-700">Mimage Extracted .PNG</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 Extracted .PNG</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -641,7 +641,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
       </ol>
 
       <h2>4. Transparent Architecture &amp; Standards</h2>
-      <p>Verify browser-only execution rules on our <a href="/privacy-center">Privacy Center</a>, review binary decoder checks inside <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn more on <a href="/about">About Mimage</a>.</p>
+      <p>Verify browser-only execution rules on our <a href="/privacy-center">Privacy Center</a>, review binary decoder checks inside <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn more on <a href="/about">About fixpdf1</a>.</p>
     `,
     internalLinks: [
       { anchor: 'ICO to PNG Extractor', url: '/tool/ico-to-png', description: 'Decode Windows .ico icon files into transparent editable PNG images.' },
@@ -654,8 +654,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_8B: BlogPost[] = [
     ],
     faq: [
       { question: 'Why did my old favicon extract as only 16x16 or 32x32 pixels?', answer: 'Legacy website favicons frequently stored only a single 16x16 or 32x32 bitmap frame. Modern .ico files often include a full 256x256 PNG frame inside.' },
-      { question: 'Does Mimage keep the transparent background from the ICO file?', answer: 'Yes. Alpha transparency masks decode straight into PNG RGBA pixels so the icon drops cleanly onto colored slides.' },
-      { question: 'Can I turn the extracted PNG into a modern WebP or SVG afterwards?', answer: 'Yes. Pass the output PNG directly into our PNG to WebP or PNG to SVG converters inside Mimage.' },
+      { question: 'Does fixpdf1 keep the transparent background from the ICO file?', answer: 'Yes. Alpha transparency masks decode straight into PNG RGBA pixels so the icon drops cleanly onto colored slides.' },
+      { question: 'Can I turn the extracted PNG into a modern WebP or SVG afterwards?', answer: 'Yes. Pass the output PNG directly into our PNG to WebP or PNG to SVG converters inside fixpdf1.' },
       { question: 'Do I have to create an account or wait in upload queues?', answer: 'No accounts, no waiting, and zero bytes leave your browser.' }
     ],
     ctaText: 'Extract High-Res PNG From Any ICO on fixpdf.org',

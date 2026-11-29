@@ -1,8 +1,8 @@
 /**
- * Mimage Search Engine & LLM Traffic Referral Routing Agent (https://fixpdf.org/)
+ * fixpdf1 Search Engine & LLM Traffic Referral Routing Agent (https://fixpdf.org/)
  *
  * Resolves incoming organic search, OpenSearch (?q=...), and AI answer-engine
- * referral intents directly to matching Mimage tool workspaces or engineering guides
+ * referral intents directly to matching fixpdf1 tool workspaces or engineering guides
  * while maintaining structured ItemList discovery signals on https://fixpdf.org/.
  */
 
@@ -87,7 +87,7 @@ function scoreBlogMatch(query: string, post: BlogPost): number {
 
 /**
  * Inspect URL search params (?q=, ?query=, ?intent=, ?search=, ?s=, ?utm_term=)
- * and resolve the highest-confidence Mimage tool or guide destination.
+ * and resolve the highest-confidence fixpdf1 tool or guide destination.
  */
 export function resolveReferralIntentRoute(
   tools: ToolDefinition[],
@@ -215,7 +215,7 @@ export function syncDiscoveryItemListSchema(tools: ToolDefinition[], posts: Blog
   scriptEl.textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Mimage Verified Browser Utilities & Technical Guides',
+    name: 'fixpdf1 Verified Browser Utilities & Technical Guides',
     url: 'https://fixpdf.org/',
     numberOfItems: tools.length + posts.length,
     itemListElement: [...featuredTools, ...latestGuides]

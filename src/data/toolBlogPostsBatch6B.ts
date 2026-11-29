@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side document rendering, CSS print pagination, and zero-upload PDF generators on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side document rendering, CSS print pagination, and zero-upload PDF generators on fixpdf.org.'
     },
     primaryKeyword: 'convert raw html code to clean pdf invoice without headers footers',
     secondaryKeywords: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     content: `
       <h2>1. Why Developers &amp; Ops Teams Struggle With Browser Print-to-PDF Quirks</h2>
       <p>Rendering clean HTML templates into sharable <strong>PDF documents</strong> is one of the most common needs across freelance billing, SaaS invoicing, compliance reporting, and educational publishing. Spinning up heavy cloud Puppeteer containers introduces security headaches and hosting bills—yet using standard browser print dialogs often dumps embarrassing date stamps, raw localhost URLs, and split table borders across page boundaries.</p>
-      <p>Mimage’s <a href="/tool/html-to-pdf">HTML to PDF Clean Printer</a> at <a href="https://fixpdf.org/tool/html-to-pdf">fixpdf.org/tool/html-to-pdf</a> renders standalone HTML markup cleanly inside browser memory, eliminating browser header/footer clutter and saving crisp multi-page PDF files privately in seconds.</p>
+      <p>fixpdf1’s <a href="/tool/html-to-pdf">HTML to PDF Clean Printer</a> at <a href="https://fixpdf.org/tool/html-to-pdf">fixpdf.org/tool/html-to-pdf</a> renders standalone HTML markup cleanly inside browser memory, eliminating browser header/footer clutter and saving crisp multi-page PDF files privately in seconds.</p>
 
       <h2>2. Comparing Headless Cloud APIs vs. Client-Side HTML Rendering</h2>
       <p>Evaluate privacy, setup cost, and styling control across modern HTML-to-PDF conversion methods:</p>
@@ -77,7 +77,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
             <tr>
-              <td class="p-3 font-bold text-white">Mimage Client-Side Printer</td>
+              <td class="p-3 font-bold text-white">fixpdf1 Client-Side Printer</td>
               <td class="p-3 text-emerald-400">Zero (100% browser RAM)</td>
               <td class="p-3 text-emerald-400">Removed cleanly</td>
               <td class="p-3 text-emerald-400">Free, zero config</td>
@@ -106,7 +106,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       </ol>
 
       <h2>4. Connecting Related Document Pipelines on FixPDF.org</h2>
-      <p>Combine HTML rendering seamlessly with Mimage’s surrounding document toolkit across <strong>fixpdf.org</strong>:</p>
+      <p>Combine HTML rendering seamlessly with fixpdf1’s surrounding document toolkit across <strong>fixpdf.org</strong>:</p>
       <ul>
         <li><strong>Authoring Docs in Markdown?</strong> Skip HTML boilerplate and convert technical documentation straight via <a href="/tool/markdown-to-pdf">Markdown to PDF</a> (see our <a href="/blog/markdown-to-pdf-converter-technical-documentation-guide">Markdown to PDF technical guide</a>) or generate portable markup with <a href="/tool/markdown-to-html">Markdown to HTML5</a>.</li>
         <li><strong>Extracting &amp; Merging Packets:</strong> Combine generated HTML invoice PDFs with scanned receipts using <a href="/tool/merge-pdf">Merge PDF</a> or flatten annotations cleanly using <a href="/tool/pdf-flatten">Flatten PDF Forms</a>.</li>
@@ -151,7 +151,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     faq: [
       {
         question: 'How does HTML to PDF prevent ugly browser URL headers from printing?',
-        answer: 'Unlike generic Ctrl+P browser dialogs that stamp file paths and dates in corners, Mimage constructs clean paginated PDF canvases directly without browser chrome headers.'
+        answer: 'Unlike generic Ctrl+P browser dialogs that stamp file paths and dates in corners, fixpdf1 constructs clean paginated PDF canvases directly without browser chrome headers.'
       },
       {
         question: 'Can I convert sensitive client HTML invoices privately?',
@@ -163,7 +163,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'What if I have Markdown notes instead of raw HTML?',
-        answer: 'Use Mimage’s Markdown to PDF tool on fixpdf.org to skip manual HTML tags and export clean typography directly from Markdown syntax.'
+        answer: 'Use fixpdf1’s Markdown to PDF tool on fixpdf.org to skip manual HTML tags and export clean typography directly from Markdown syntax.'
       }
     ],
     ctaText: 'Convert HTML Templates to Clean PDFs on fixpdf.org',
@@ -185,9 +185,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side RFC-4180 CSV parsing, tabular PDF formatting, and zero-upload financial tools on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side RFC-4180 CSV parsing, tabular PDF formatting, and zero-upload financial tools on fixpdf.org.'
     },
     primaryKeyword: 'convert csv spreadsheet to formatted pdf table without excel',
     secondaryKeywords: [
@@ -205,7 +205,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     keyTakeaways: [
       'Sending raw `.csv` exports to clients, banks, or compliance reviewers forces recipients to fight Excel scientific notation quirks and broken UTF-8 accents.',
       'Generating a clean tabular PDF locks numeric precision, formats clear header shading, and guarantees identical column rendering across phones and desktops.',
-      'RFC-4180 aware parsing inside Mimage accurately respects quoted fields containing embedded commas (e.g., `"Acme Corp, Inc."`).',
+      'RFC-4180 aware parsing inside fixpdf1 accurately respects quoted fields containing embedded commas (e.g., `"Acme Corp, Inc."`).',
       'All CSV parsing and PDF grid rendering occur locally inside browser RAM on fixpdf.org with zero third-party cloud exposure.'
     ],
     inContentImages: [
@@ -219,7 +219,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     content: `
       <h2>1. Why Sending Raw CSV Files Causes Accounting &amp; Client Friction</h2>
       <p>Every banking dashboard, Shopify store, Stripe payout ledger, and SQL export ships raw comma-separated values (<strong>CSV</strong>). While phenomenal for scripts, raw CSV breaks effortlessly the moment a non-technical stakeholder double-clicks it: Excel quietly truncates leading postal zeroes, converts long invoice IDs into scientific notation like <code>1.23E+15</code>, and drops international UTF-8 symbols.</p>
-      <p>Mimage’s <a href="/tool/csv-to-pdf">CSV to PDF Table Generator</a> at <a href="https://fixpdf.org/tool/csv-to-pdf">fixpdf.org/tool/csv-to-pdf</a> parses RFC-4180 CSV data cleanly in browser memory and renders crisp, bordered, easy-to-scan tabular PDF reports—ready for executive sign-off or client distribution without Excel licensing.</p>
+      <p>fixpdf1’s <a href="/tool/csv-to-pdf">CSV to PDF Table Generator</a> at <a href="https://fixpdf.org/tool/csv-to-pdf">fixpdf.org/tool/csv-to-pdf</a> parses RFC-4180 CSV data cleanly in browser memory and renders crisp, bordered, easy-to-scan tabular PDF reports—ready for executive sign-off or client distribution without Excel licensing.</p>
 
       <h2>2. Raw CSV Sharing vs. Formatted Tabular PDF Archiving</h2>
       <p>Before emailing quarterly transaction summaries or warehouse stock counts, compare raw spreadsheet attachments against formatted PDF ledgers:</p>
@@ -229,7 +229,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Reporting Requirement</th>
               <th class="p-3 border-b border-slate-700">Raw .CSV Attachment</th>
-              <th class="p-3 border-b border-slate-700">Mimage Tabular .PDF Report</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 Tabular .PDF Report</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -260,7 +260,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <h2>3. Three-Step Browser Workflow: Turn CSV Data Into Crisp PDFs</h2>
       <ol>
         <li><strong>Drop or Paste Your CSV File:</strong> Load payroll sheets, product catalogs, or analytics exports directly into <a href="/tool/csv-to-pdf">fixpdf.org/tool/csv-to-pdf</a>.</li>
-        <li><strong>Inspect Header Row &amp; Quoted Fields:</strong> Mimage handles double-quoted company names containing internal commas seamlessly and highlights Row 1 as a clean column header.</li>
+        <li><strong>Inspect Header Row &amp; Quoted Fields:</strong> fixpdf1 handles double-quoted company names containing internal commas seamlessly and highlights Row 1 as a clean column header.</li>
         <li><strong>Download Brand-Clean Tabular PDF:</strong> Export crisp, lightweight PDF pages immediately—ready to attach to tax filings, client invoices, or board decks.</li>
       </ol>
 
@@ -276,7 +276,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <p>Regional European Excel installations occasionally export semicolons (<code>;</code>) instead of standard commas when regional locale settings use commas as decimal points. Verify standard comma separation before uploading, and trim unnecessary empty debug columns from database dumps beforehand so readable financial columns gain maximum horizontal breathing room inside the rendered PDF table.</p>
 
       <h2>6. Strict Financial &amp; Payroll Zero-Upload Privacy</h2>
-      <p>Employee salary tables, tax returns, and customer purchase ledgers should never touch unverified cloud conversion queues. Verify Mimage’s client-only guarantees via our <a href="/privacy-center">Zero-Upload Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/csv-to-pdf">https://fixpdf.org/tool/csv-to-pdf</a> using the clean backlinks below.</p>
+      <p>Employee salary tables, tax returns, and customer purchase ledgers should never touch unverified cloud conversion queues. Verify fixpdf1’s client-only guarantees via our <a href="/privacy-center">Zero-Upload Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/csv-to-pdf">https://fixpdf.org/tool/csv-to-pdf</a> using the clean backlinks below.</p>
     `,
     internalLinks: [
       {
@@ -310,7 +310,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     faq: [
       {
         question: 'Does CSV to PDF break columns if a cell contains a comma inside quotes?',
-        answer: 'No. Mimage parses CSVs cleanly following RFC-4180 quoting rules, keeping strings like "San Francisco, CA" intact inside a single table cell.'
+        answer: 'No. fixpdf1 parses CSVs cleanly following RFC-4180 quoting rules, keeping strings like "San Francisco, CA" intact inside a single table cell.'
       },
       {
         question: 'Why export CSV ledgers to PDF instead of attaching the raw .csv file?',
@@ -322,7 +322,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'Can I also convert an existing PDF invoice table back into CSV?',
-        answer: 'Yes—use Mimage’s PDF to CSV tool on fixpdf.org to recover clean spreadsheet rows from multi-page PDF tables.'
+        answer: 'Yes—use fixpdf1’s PDF to CSV tool on fixpdf.org to recover clean spreadsheet rows from multi-page PDF tables.'
       }
     ],
     ctaText: 'Format Raw CSV Spreadsheets Into Clean PDF Reports on fixpdf.org',
@@ -344,9 +344,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side developer documentation tooling, SOC 2 audit archiving, and offline PDF encoders on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side developer documentation tooling, SOC 2 audit archiving, and offline PDF encoders on fixpdf.org.'
     },
     primaryKeyword: 'convert json file to formatted monospace pdf for audit logs',
     secondaryKeywords: [
@@ -364,7 +364,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     keyTakeaways: [
       'SOC 2 auditors, legal discovery teams, and client sign-off boards often reject raw `.json` attachments and require immutable, page-numbered PDF evidence.',
       'Pasting minified single-line JSON into word processors breaks indentation, wraps tokens unpredictably, and turns audit exhibits illegible.',
-      'Mimage automatically pretty-prints valid JSON with crisp fixed-width monospace alignment and clean pagination right inside browser RAM.',
+      'fixpdf1 automatically pretty-prints valid JSON with crisp fixed-width monospace alignment and clean pagination right inside browser RAM.',
       'Zero API secrets, webhook customer IDs, or cloud IAM policies ever leave your device on fixpdf.org.'
     ],
     inContentImages: [
@@ -378,7 +378,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     content: `
       <h2>1. Why Security Auditors &amp; Legal Discovery Teams Reject Raw .JSON Attachments</h2>
       <p>Engineering teams generate vast evidence logs in <strong>JSON</strong>—cloud IAM permission dumps, webhook delivery payloads, GDPR data-export bundles, and API schema snapshots. Yet when external auditors, legal counsel, or non-technical compliance officers request evidence exhibits, raw <code>.json</code> files frequently trigger upload rejections or open in Notepad as unreadable walls of single-line text.</p>
-      <p>Mimage’s <a href="/tool/json-to-pdf">JSON to PDF Monospace Exporter</a> at <a href="https://fixpdf.org/tool/json-to-pdf">fixpdf.org/tool/json-to-pdf</a> automatically validates and pretty-prints minified or nested JSON into clean, paginated fixed-width monospace PDF documents inside browser memory—preserving visual hierarchy with zero server leakage.</p>
+      <p>fixpdf1’s <a href="/tool/json-to-pdf">JSON to PDF Monospace Exporter</a> at <a href="https://fixpdf.org/tool/json-to-pdf">fixpdf.org/tool/json-to-pdf</a> automatically validates and pretty-prints minified or nested JSON into clean, paginated fixed-width monospace PDF documents inside browser memory—preserving visual hierarchy with zero server leakage.</p>
 
       <h2>2. Comparing Raw Text Dumps vs. Pretty-Printed Monospace PDF Exports</h2>
       <p>Readable structural alignment turns opaque configuration dumps into inspectable audit artifacts:</p>
@@ -393,7 +393,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
             <tr>
-              <td class="p-3 font-bold text-white">Mimage Monospace JSON PDF</td>
+              <td class="p-3 font-bold text-white">fixpdf1 Monospace JSON PDF</td>
               <td class="p-3 text-emerald-400">2-space aligned Courier monospace</td>
               <td class="p-3 text-emerald-400">Accepted across legal &amp; SOC 2 portals</td>
             </tr>
@@ -427,10 +427,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       </ul>
 
       <h2>5. Troubleshooting Very Long Unbroken Strings (JWTs &amp; Base64)</h2>
-      <p>API webhook payloads occasionally contain 800-character continuous tokens without spaces (such as OAuth JWTs or Base64 signatures). Standard PDF renderers respect word-wrap at clean breakpoints; if your payload includes ultra-long unbreakable strings, Mimage wraps long lines cleanly within printable page margins rather than clipping characters off the right edge of the paper.</p>
+      <p>API webhook payloads occasionally contain 800-character continuous tokens without spaces (such as OAuth JWTs or Base64 signatures). Standard PDF renderers respect word-wrap at clean breakpoints; if your payload includes ultra-long unbreakable strings, fixpdf1 wraps long lines cleanly within printable page margins rather than clipping characters off the right edge of the paper.</p>
 
       <h2>6. Zero-Trust Guarantees for Sensitive Cloud Logs</h2>
-      <p>Never paste production AWS IAM policies, webhook customer PII, or internal API payloads onto server-backed PDF generators. Verify Mimage’s local execution model via our <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and save <a href="https://fixpdf.org/tool/json-to-pdf">https://fixpdf.org/tool/json-to-pdf</a> using the clean attribution snippets below.</p>
+      <p>Never paste production AWS IAM policies, webhook customer PII, or internal API payloads onto server-backed PDF generators. Verify fixpdf1’s local execution model via our <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and save <a href="https://fixpdf.org/tool/json-to-pdf">https://fixpdf.org/tool/json-to-pdf</a> using the clean attribution snippets below.</p>
     `,
     internalLinks: [
       {
@@ -468,7 +468,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'Can auditors search and copy text inside the exported JSON PDF?',
-        answer: 'Yes. Mimage renders genuine selectable vector text rather than flat bitmap images, preserving full Ctrl+F search and copy support.'
+        answer: 'Yes. fixpdf1 renders genuine selectable vector text rather than flat bitmap images, preserving full Ctrl+F search and copy support.'
       },
       {
         question: 'Is it safe to export private SOC 2 logs or GDPR user payloads here?',
@@ -476,7 +476,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'Can I convert JSON into valid XML instead of PDF?',
-        answer: 'Yes—use Mimage’s JSON to XML Serializer on fixpdf.org for enterprise SOAP and ERP schema transformations.'
+        answer: 'Yes—use fixpdf1’s JSON to XML Serializer on fixpdf.org for enterprise SOAP and ERP schema transformations.'
       }
     ],
     ctaText: 'Export Formatted JSON Audit Logs to PDF on fixpdf.org',
@@ -498,9 +498,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage focusing on client-side color quantization, GIF LZW frame optimization, and private creator pipelines on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 focusing on client-side color quantization, GIF LZW frame optimization, and private creator pipelines on fixpdf.org.'
     },
     primaryKeyword: 'compress animated gif under 2mb for slack discord free',
     secondaryKeywords: [
@@ -532,7 +532,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     content: `
       <h2>1. Why Screen-Recorded Product GIFs Balloon Past 20 MB Instantly</h2>
       <p>Unlike modern H.264 or AV1 video codecs that exploit sophisticated temporal motion vectors, the 1987 <strong>GIF89a</strong> specification compresses every single frame independently using basic LZW dictionary runs across up to 256 indexed colors. When a developer records a 12-second cursor walkthrough on a 2x Retina monitor at 30 FPS, the resulting GIF contains 360 high-pixel matrices—routinely hitting 18–45 MB and bouncing immediately off GitHub comment limits, Discord free-tier 8/10 MB caps, or Substack email thresholds.</p>
-      <p>Mimage’s <a href="/tool/gif-compressor">GIF Compressor</a> at <a href="https://fixpdf.org/tool/gif-compressor">fixpdf.org/tool/gif-compressor</a> trims frame density, scales dimensions cleanly, and re-quantizes color tables inside local browser memory—slashing bloated motion files without cloud uploads or watermarks.</p>
+      <p>fixpdf1’s <a href="/tool/gif-compressor">GIF Compressor</a> at <a href="https://fixpdf.org/tool/gif-compressor">fixpdf.org/tool/gif-compressor</a> trims frame density, scales dimensions cleanly, and re-quantizes color tables inside local browser memory—slashing bloated motion files without cloud uploads or watermarks.</p>
 
       <h2>2. The Three Technical Levers That Cut GIF Size by 80%</h2>
       <p>Knowing which slider impacts perceptual smoothness versus byte weight prevents muddy, choppy animations:</p>
@@ -587,7 +587,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <p>Aggressive Floyd-Steinberg error-diffusion dithering improves natural video skin tones inside 256 colors, yet introduces annoying "grainy sand" pixels across flat white or dark-slate SaaS backgrounds—hurting LZW dictionary compression at the exact same time. Reducing pixel width first (to match actual display layout width, e.g., 720px) achieves far cleaner UI typography while slashing megabytes faster than destructive color crushing.</p>
 
       <h2>6. Confidential Product Beta &amp; Pre-Release Security</h2>
-      <p>Embargoed feature walkthroughs, internal incident screen recordings, and private customer bug videos should never land on third-party video transcoding farms. Verify Mimage’s strict zero-upload architecture via our <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and bookmark <a href="https://fixpdf.org/tool/gif-compressor">https://fixpdf.org/tool/gif-compressor</a> using the backlinks below.</p>
+      <p>Embargoed feature walkthroughs, internal incident screen recordings, and private customer bug videos should never land on third-party video transcoding farms. Verify fixpdf1’s strict zero-upload architecture via our <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and bookmark <a href="https://fixpdf.org/tool/gif-compressor">https://fixpdf.org/tool/gif-compressor</a> using the backlinks below.</p>
     `,
     internalLinks: [
       {
@@ -625,7 +625,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'Will compressing my GIF remove its loop behavior?',
-        answer: 'No. Mimage preserves infinite looping and timing delays so compressed animations play continuously across Slack, Discord, browsers, and email clients.'
+        answer: 'No. fixpdf1 preserves infinite looping and timing delays so compressed animations play continuously across Slack, Discord, browsers, and email clients.'
       },
       {
         question: 'Are unreleased product demo GIFs uploaded to external servers?',
@@ -633,7 +633,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'Can I also pull individual still PNG pictures out of the same GIF?',
-        answer: 'Yes—open Mimage’s GIF to PNG tool on fixpdf.org to extract crisp keyframe stills locally.'
+        answer: 'Yes—open fixpdf1’s GIF to PNG tool on fixpdf.org to extract crisp keyframe stills locally.'
       }
     ],
     ctaText: 'Shrink Animated GIFs Locally Without Watermarks on fixpdf.org',
@@ -655,9 +655,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side PDF luminance conversion, print-production ink economy, and zero-upload legal tools on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side PDF luminance conversion, print-production ink economy, and zero-upload legal tools on fixpdf.org.'
     },
     primaryKeyword: 'convert color pdf to true black and white grayscale online free',
     secondaryKeywords: [
@@ -689,7 +689,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
     content: `
       <h2>1. Why One Faint Blue Hyperlink Triggers 5x Copy-Shop Color Charges</h2>
       <p>Enterprise print management systems and commercial print vendors charge dramatically higher per-page click fees whenever even a single tiny RGB color pixel appears on a page—such as a blue email hyperlink, a subtle warm-gray table tint encoded as RGB, or a light pastel logo corner. Worse yet, standard office inkjet printers synthesize "rich black" using expensive Cyan, Magenta, and Yellow inks unless the underlying PDF contains pure monochrome luminance data.</p>
-      <p>Mimage’s <a href="/tool/pdf-grayscale">PDF Grayscale Ink-Saver</a> at <a href="https://fixpdf.org/tool/pdf-grayscale">fixpdf.org/tool/pdf-grayscale</a> converts multi-page full-color PDF documents into crisp, uniform monochrome grayscale files locally inside browser memory—protecting print budgets, shrinking oversized color scan weights, and preserving sharp contrast without server uploads.</p>
+      <p>fixpdf1’s <a href="/tool/pdf-grayscale">PDF Grayscale Ink-Saver</a> at <a href="https://fixpdf.org/tool/pdf-grayscale">fixpdf.org/tool/pdf-grayscale</a> converts multi-page full-color PDF documents into crisp, uniform monochrome grayscale files locally inside browser memory—protecting print budgets, shrinking oversized color scan weights, and preserving sharp contrast without server uploads.</p>
 
       <h2>2. Comparing "Grayscale Printer Toggle" vs. True Monochrome PDF Conversion</h2>
       <p>Sending an RGB color PDF to a remote copy shop or court portal hoping their print queue selects "black only" causes costly surprises. Converting the file upfront locks every page consistently:</p>
@@ -725,7 +725,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <h2>3. Three-Step Browser Workflow to Convert Color PDFs to Grayscale</h2>
       <ol>
         <li><strong>Drop Your Color PDF Deck or Scan:</strong> Upload financial booklets, architectural floor plans, lecture slides, or court filings into <a href="/tool/pdf-grayscale">fixpdf.org/tool/pdf-grayscale</a>.</li>
-        <li><strong>Inspect Perceptual Monochrome Contrast:</strong> Mimage weights green, red, and blue channels accurately using human-eye luminance curves (Rec. 709) so yellow highlights and green chart bars maintain clean tonal separation rather than collapsing to muddy dark gray.</li>
+        <li><strong>Inspect Perceptual Monochrome Contrast:</strong> fixpdf1 weights green, red, and blue channels accurately using human-eye luminance curves (Rec. 709) so yellow highlights and green chart bars maintain clean tonal separation rather than collapsing to muddy dark gray.</li>
         <li><strong>Download Crisp Monochrome PDF:</strong> Save directly to disk ready for high-volume laser printing, court e-filing portals, or compact archival storage.</li>
       </ol>
 
@@ -741,7 +741,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <p>Infographics designed with pale yellow text over mint green backgrounds sometimes appear nearly identical in brightness once stripped of hue. Before distributing critical financial graphs in monochrome printouts, inspect the converted grayscale PDF at 100% zoom—and if two adjacent bar colors share identical tonal brightness, swap one bar pattern or bold border upstream before printing thousands of copies.</p>
 
       <h2>6. Confidential Legal &amp; Financial Document Security</h2>
-      <p>Appellate court exhibits, blueprints, and sealed audit manuals require uncompromising privacy. Verify Mimage’s zero-upload browser execution at <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/pdf-grayscale">https://fixpdf.org/tool/pdf-grayscale</a> in your print-shop checklist via the backlink box below.</p>
+      <p>Appellate court exhibits, blueprints, and sealed audit manuals require uncompromising privacy. Verify fixpdf1’s zero-upload browser execution at <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a>, and share <a href="https://fixpdf.org/tool/pdf-grayscale">https://fixpdf.org/tool/pdf-grayscale</a> in your print-shop checklist via the backlink box below.</p>
     `,
     internalLinks: [
       {
@@ -787,7 +787,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         question: 'How do I save both ink and physical paper on large slide decks?',
-        answer: 'Convert the deck using PDF Grayscale first, then pair two slides onto every landscape page using Mimage’s PDF 2-Up Handout Maker.'
+        answer: 'Convert the deck using PDF Grayscale first, then pair two slides onto every landscape page using fixpdf1’s PDF 2-Up Handout Maker.'
       }
     ],
     ctaText: 'Convert Color PDFs to Monochrome Grayscale on fixpdf.org',

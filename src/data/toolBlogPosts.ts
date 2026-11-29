@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * 8 Dedicated Per-Tool Editorial Guides
- * Authored by Naveed Afzal under the Mimage E-E-A-T, Technical SEO & LLM/GEO framework:
+ * Authored by Naveed Afzal under the fixpdf1 E-E-A-T, Technical SEO & LLM/GEO framework:
  * - Verifiable browser-local engineering details
  * - Semantic H2/H3 structure & comparison matrices
  * - Grounded external specifications (W3C, IETF, WHATWG, ECMA, MDN)
@@ -21,7 +21,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-svg-to-png-email-opengraph',
     slug: 'svg-to-png-converter-email-signatures-opengraph-guide',
     title: 'SVG to PNG Conversion Guide: Exporting Anti-Aliased Logos for Email Signatures, OpenGraph Cards & Dark Mode',
-    metaTitle: 'SVG to PNG Converter Guide: Email, OpenGraph & Retina Scaling | Mimage',
+    metaTitle: 'SVG to PNG Converter Guide: Email, OpenGraph & Retina Scaling | fixpdf1',
     metaDescription:
       'Learn why email clients and social crawlers block SVG files, how to rasterize clean transparent PNGs at 2x Retina width, and how outlining fonts prevents fallback bugs.',
     category: 'graphic-design',
@@ -29,9 +29,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '9 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'svg to png converter guide',
     secondaryKeywords: [
@@ -128,7 +128,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>4. Browser-Local Processing Protects Unreleased Brand Assets</h2>
-      <p>Rebrand logos, confidential product packaging diagrams, and unreleased UI icon packs should never sit on public web converter queues. Mimage rasterizes your SVG locally inside your browser using sandboxed image decoding and HTML5 Canvas serialization. Not a single path byte is transmitted to external servers, making batch conversion of multi-icon folders fast, unlimited, and private. Once your PNG assets are exported, you can also optimize web hero variants directly into <a href="/tool/svg-to-webp">SVG to WebP</a>, build multi-platform icon bundles with our <a href="/tool/favicon-generator">Favicon Generator</a>, or strip unneeded metadata bloat using our <a href="/tool/svg-optimizer">SVG Sanitizer &amp; Optimizer</a>.</p>
+      <p>Rebrand logos, confidential product packaging diagrams, and unreleased UI icon packs should never sit on public web converter queues. fixpdf1 rasterizes your SVG locally inside your browser using sandboxed image decoding and HTML5 Canvas serialization. Not a single path byte is transmitted to external servers, making batch conversion of multi-icon folders fast, unlimited, and private. Once your PNG assets are exported, you can also optimize web hero variants directly into <a href="/tool/svg-to-webp">SVG to WebP</a>, build multi-platform icon bundles with our <a href="/tool/favicon-generator">Favicon Generator</a>, or strip unneeded metadata bloat using our <a href="/tool/svg-optimizer">SVG Sanitizer &amp; Optimizer</a>.</p>
     `,
     internalLinks: [
       {
@@ -166,7 +166,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Does converting SVG to PNG preserve transparent backgrounds?',
-        answer: 'Yes. Select the Transparent background mode before clicking Convert, and Mimage preserves full 8-bit alpha transparency around all vector curves and cutouts.'
+        answer: 'Yes. Select the Transparent background mode before clicking Convert, and fixpdf1 preserves full 8-bit alpha transparency around all vector curves and cutouts.'
       },
       {
         question: 'Why did text inside my converted SVG switch to Arial?',
@@ -174,7 +174,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Can I convert multiple SVG icons to PNG at once?',
-        answer: 'Yes. Drop multiple SVG files into Mimage’s SVG to PNG Converter queue, convert them locally in one pass, and download every PNG together as a clean ZIP bundle.'
+        answer: 'Yes. Drop multiple SVG files into fixpdf1’s SVG to PNG Converter queue, convert them locally in one pass, and download every PNG together as a clean ZIP bundle.'
       }
     ],
     ctaText: 'Open Free SVG to PNG Converter',
@@ -188,7 +188,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-jpg-to-png-stop-generation-loss-editing-guide',
     slug: 'jpg-to-png-stop-generation-loss-editing-guide',
     title: 'JPG to PNG Conversion Explained: Stopping JPEG Generation Loss During Editing & Scrubbing EXIF Metadata',
-    metaTitle: 'JPG to PNG Converter Guide: Prevent Quality Decay & Strip EXIF | Mimage',
+    metaTitle: 'JPG to PNG Converter Guide: Prevent Quality Decay & Strip EXIF | fixpdf1',
     metaDescription:
       'Discover when converting JPG to PNG prevents cumulative compression decay during iterative design edits, why file sizes increase, and how local canvas export strips GPS EXIF data.',
     category: 'format-guides',
@@ -196,9 +196,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '9 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'jpg to png converter guide',
     secondaryKeywords: [
@@ -285,7 +285,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p>Users frequently ask why a 320 KB smartphone JPG balloons into a 1.8 MB PNG after conversion. Digital camera sensors record tiny organic variations between adjacent sky, skin, and carpet pixels. While JPEG rounds away subtle color deltas across 8x8 blocks, PNG faithfully compresses every distinct RGB value without approximation. That extra file weight reflects preserved fidelity—so avoid publishing uncropped camera PNGs directly on public blog headers! Instead, keep PNG for active design masters, handwritten signature cutouts, and annotated manuals, then convert finished web photography back into modern formats via <a href="/tool/png-to-webp">PNG to WebP</a> or <a href="/tool/compress-image-to-100kb">Smart Image Compressor</a>.</p>
 
       <h2>4. Built-In GPS &amp; Camera EXIF Scrubbing Inside Browser Memory</h2>
-      <p>Every iPhone and Android JPEG embeds APP1 metadata headers holding latitude/longitude GPS pins, lens models, camera firmware strings, and shutter timestamps. Because Mimage decodes pixels inside your tab's sandboxed HTML5 Canvas and outputs a clean PNG stream, personal location markers do not tag along silently into downloaded assets. Whenever you need to keep the JPEG format itself while verifying or stripping metadata tags directly, pair with Mimage's dedicated <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a>.</p>
+      <p>Every iPhone and Android JPEG embeds APP1 metadata headers holding latitude/longitude GPS pins, lens models, camera firmware strings, and shutter timestamps. Because fixpdf1 decodes pixels inside your tab's sandboxed HTML5 Canvas and outputs a clean PNG stream, personal location markers do not tag along silently into downloaded assets. Whenever you need to keep the JPEG format itself while verifying or stripping metadata tags directly, pair with fixpdf1's dedicated <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a>.</p>
 
       <h2>5. Practical Companion Workflow for Paper Signatures &amp; Receipts</h2>
       <p>Photographing an ink signature on white paper with a phone yields a warm gray JPEG background. Convert that photo with <a href="/tool/jpg-to-png">JPG to PNG</a> first, lift paper whites subtly if needed, then strip the solid background into clean transparency using our <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a> so signatures float cleanly over contracts or slide headers.</p>
@@ -329,7 +329,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
         answer: 'JPG uses lossy compression that discards subtle color variation across blocks, whereas PNG stores every decoded RGB value losslessly without discarding pixel detail.'
       },
       {
-        question: 'Are GPS location tags kept when I convert JPG to PNG on Mimage?',
+        question: 'Are GPS location tags kept when I convert JPG to PNG on fixpdf1?',
         answer: 'No. Drawing decoded pixels onto a fresh HTML5 Canvas omits embedded camera EXIF/GPS headers, leaving your exported PNG scrubbed clean.'
       },
       {
@@ -348,7 +348,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-pdf-to-markdown-rag-llm-local-document-prep-guide',
     slug: 'pdf-to-markdown-rag-llm-local-document-prep-guide',
     title: 'PDF to Markdown for LLM & RAG Pipelines: Structured Local Document Extraction Without Cloud Uploads',
-    metaTitle: 'PDF to Markdown Guide for RAG, LLMs & Obsidian | Mimage',
+    metaTitle: 'PDF to Markdown Guide for RAG, LLMs & Obsidian | fixpdf1',
     metaDescription:
       'Convert complex PDFs into structured Markdown (.md) locally in your browser for AI RAG chunking, Notion, GitHub documentation, and Obsidian without uploading confidential files.',
     category: 'pdf-workflows',
@@ -356,9 +356,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'pdf to markdown converter for llm',
     secondaryKeywords: [
@@ -399,7 +399,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p><strong>Markdown (RFC 7763 / CommonMark)</strong> solves both human readability and machine parsing cleanly. Rather than wrapping every phrase in heavy <code>&lt;div&gt;</code> tags like HTML or stripping structural cues like <code>.txt</code>, lightweight markers (<code>#</code>, <code>##</code>, lists, horizontal rules) communicate section hierarchy unambiguously using minimal characters. In LLM retrieval pipelines (RAG), Markdown-structured chunks consistently improve semantic retrieval precision compared with unformatted wall-of-text extracts.</p>
 
       <h2>2. How Browser-Local PDF to Markdown Parsing Works</h2>
-      <p>Unlike HTML documents, a PDF does not store an explicit semantic outline tag by default—instead it positions glyph runs at exact X/Y page coordinates along with font sizes. Mimage inspects each page inside local browser WebAssembly via <code>pdfjs-dist</code>, measures median baseline body font sizes relative to larger titles, groups glyphs belonging to identical horizontal Y baselines, merges wrapped prose lines cleanly, and formats clean CommonMark sections.</p>
+      <p>Unlike HTML documents, a PDF does not store an explicit semantic outline tag by default—instead it positions glyph runs at exact X/Y page coordinates along with font sizes. fixpdf1 inspects each page inside local browser WebAssembly via <code>pdfjs-dist</code>, measures median baseline body font sizes relative to larger titles, groups glyphs belonging to identical horizontal Y baselines, merges wrapped prose lines cleanly, and formats clean CommonMark sections.</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
@@ -441,10 +441,10 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       </div>
 
       <h2>3. Digital Vector PDFs vs. Scanned Image PDFs (Honest Limitation Check)</h2>
-      <p>Understanding your source PDF prevents surprise empty results. If you can highlight and copy words inside Chrome or macOS Preview, your file contains a digital text layer—meaning <a href="/tool/pdf-to-markdown">PDF to Markdown</a> converts it instantaneously in milliseconds. Conversely, if a flatbed office scanner saved pages strictly as flat JPEG/TIFF bitmaps with zero underlying text glyphs, standard text extractors will detect empty text streams. When handling scanned paper documents, extract searchable prose first using Mimage's dedicated browser-local <a href="/tool/ocr-extract-text">OCR Text Extractor</a> (Tesseract.js), or export clean structured JSON records using <a href="/tool/pdf-to-json">PDF to JSON</a>.</p>
+      <p>Understanding your source PDF prevents surprise empty results. If you can highlight and copy words inside Chrome or macOS Preview, your file contains a digital text layer—meaning <a href="/tool/pdf-to-markdown">PDF to Markdown</a> converts it instantaneously in milliseconds. Conversely, if a flatbed office scanner saved pages strictly as flat JPEG/TIFF bitmaps with zero underlying text glyphs, standard text extractors will detect empty text streams. When handling scanned paper documents, extract searchable prose first using fixpdf1's dedicated browser-local <a href="/tool/ocr-extract-text">OCR Text Extractor</a> (Tesseract.js), or export clean structured JSON records using <a href="/tool/pdf-to-json">PDF to JSON</a>.</p>
 
       <h2>4. Keeping Sensitive Contracts &amp; Proprietary Research Off Public Servers</h2>
-      <p>Uploading unpublished financial audits, client architecture blueprints, or legal discovery binders to random cloud converters creates irreversible data custody risks—even when SaaS vendors promise eventual deletion. Mimage compiles and executes the PDF parser wholly within your browser's JavaScript/WASM sandbox. You can inspect the rendered Markdown right inside the live copyable output panel, tweak formatting immediately in Obsidian or VS Code, or batch-process multiple PDFs into a clean ZIP archive without external network transmission.</p>
+      <p>Uploading unpublished financial audits, client architecture blueprints, or legal discovery binders to random cloud converters creates irreversible data custody risks—even when SaaS vendors promise eventual deletion. fixpdf1 compiles and executes the PDF parser wholly within your browser's JavaScript/WASM sandbox. You can inspect the rendered Markdown right inside the live copyable output panel, tweak formatting immediately in Obsidian or VS Code, or batch-process multiple PDFs into a clean ZIP archive without external network transmission.</p>
     `,
     internalLinks: [
       {
@@ -482,15 +482,15 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'What happens if my PDF is a scanned paper document with no selectable text?',
-        answer: 'Scanned image PDFs lack embedded text streams, so a pure text/font parser finds zero characters. Run scanned pages through Mimage’s OCR Text Extractor tool to recognize printed words from pixels.'
+        answer: 'Scanned image PDFs lack embedded text streams, so a pure text/font parser finds zero characters. Run scanned pages through fixpdf1’s OCR Text Extractor tool to recognize printed words from pixels.'
       },
       {
-        question: 'Does Mimage upload my confidential PDFs to extract Markdown?',
+        question: 'Does fixpdf1 upload my confidential PDFs to extract Markdown?',
         answer: 'No. Parsing runs exclusively inside your local browser tab memory using pdfjs-dist WebAssembly, ensuring zero server uploads.'
       },
       {
         question: 'Can I copy the extracted Markdown immediately without downloading a file?',
-        answer: 'Yes. Mimage displays an instant scrollable preview with a one-click Copy Output button alongside the standard .md and .ZIP file downloads.'
+        answer: 'Yes. fixpdf1 displays an instant scrollable preview with a one-click Copy Output button alongside the standard .md and .ZIP file downloads.'
       }
     ],
     ctaText: 'Convert PDF to Markdown Locally',
@@ -504,7 +504,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-pdf-to-word-editable-rtf-privacy-local-guide',
     slug: 'pdf-to-word-editable-rtf-privacy-local-guide',
     title: 'How to Turn a Confidential PDF into an Editable Word Document (.RTF) Without Uploading Sensitive Files',
-    metaTitle: 'PDF to Editable Word (.RTF) Privacy Guide | Mimage',
+    metaTitle: 'PDF to Editable Word (.RTF) Privacy Guide | fixpdf1',
     metaDescription:
       'Discover why Rich Text Format (.rtf) opens natively in Microsoft Word, LibreOffice Writer, and Google Docs—and how local browser parsing safeguards resumes, NDAs, and contracts.',
     category: 'privacy-security',
@@ -512,9 +512,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '8 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'pdf to word editable rtf locally',
     secondaryKeywords: [
@@ -532,7 +532,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'Rich Text Format (.rtf) is an open, macro-free word processing standard supported natively by Microsoft Word, Apple Pages, LibreOffice Writer, and Google Docs.',
       'Unlike binary .doc files or complex .docx ZIP containers, clean .rtf documents never carry executable VBA macros—making them safer across strict corporate security filters.',
-      'Mimage’s PDF to Word (.RTF) converter reconstructs readable paragraphs, headings, and Unicode character escapes entirely inside your browser with zero server uploads.',
+      'fixpdf1’s PDF to Word (.RTF) converter reconstructs readable paragraphs, headings, and Unicode character escapes entirely inside your browser with zero server uploads.',
       'Honest limitation: RTF prioritizes clean, editable flowing prose over locked multi-column brochure layout frames.'
     ],
     inContentImages: [
@@ -591,16 +591,16 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
         </table>
       </div>
 
-      <h2>3. What Mimage Extracts (and Honest Layout Expectations)</h2>
-      <p>Transparency matters. PDFs were designed around fixed coordinates—not semantic reflowing columns—so converting complex multi-column magazine flyers into any word processor involves tradeoffs. Mimage prioritizes <strong>clean, legible, editable prose</strong> rather than brittle floating text boxes that break the instant you insert a single sentence inside Word:</p>
+      <h2>3. What fixpdf1 Extracts (and Honest Layout Expectations)</h2>
+      <p>Transparency matters. PDFs were designed around fixed coordinates—not semantic reflowing columns—so converting complex multi-column magazine flyers into any word processor involves tradeoffs. fixpdf1 prioritizes <strong>clean, legible, editable prose</strong> rather than brittle floating text boxes that break the instant you insert a single sentence inside Word:</p>
       <ul>
         <li><strong>Headings &amp; Section Flows:</strong> Larger display text runs map cleanly into bold Word headings with clear spacing.</li>
         <li><strong>International Unicode Characters:</strong> Non-ASCII accented text and symbols encode accurately via standard <code>&#92;uN?</code> RTF escape sequences so names and technical terms never corrupt into question marks.</li>
-        <li><strong>No Floating Box Nightmares:</strong> Clean paragraph blocks edit naturally when adding clauses or updating job bullets. If you need structured tables extracted directly to Excel instead of flowing Word prose, use Mimage’s <a href="/tool/pdf-to-csv">PDF to CSV</a> converter—or extract raw searchable text cleanly via <a href="/tool/pdf-to-text">PDF to Text</a>.</li>
+        <li><strong>No Floating Box Nightmares:</strong> Clean paragraph blocks edit naturally when adding clauses or updating job bullets. If you need structured tables extracted directly to Excel instead of flowing Word prose, use fixpdf1’s <a href="/tool/pdf-to-csv">PDF to CSV</a> converter—or extract raw searchable text cleanly via <a href="/tool/pdf-to-text">PDF to Text</a>.</li>
       </ul>
 
       <h2>4. Preparing Final Documents After Editing</h2>
-      <p>Once you finish editing your converted <code>.rtf</code> file inside Microsoft Word or Google Docs and save a fresh PDF copy, Mimage lets you finish document hygiene privately as well—strip hidden author metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, add numbered footers via <a href="/tool/pdf-page-numbers">PDF Page Numbers</a>, or consolidate multi-part attachments with <a href="/tool/merge-pdf">Merge PDF</a>.</p>
+      <p>Once you finish editing your converted <code>.rtf</code> file inside Microsoft Word or Google Docs and save a fresh PDF copy, fixpdf1 lets you finish document hygiene privately as well—strip hidden author metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, add numbered footers via <a href="/tool/pdf-page-numbers">PDF Page Numbers</a>, or consolidate multi-part attachments with <a href="/tool/merge-pdf">Merge PDF</a>.</p>
     `,
     internalLinks: [
       {
@@ -637,7 +637,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
         answer: 'Yes. Microsoft Word, Apple Pages, LibreOffice Writer, and Google Docs all support opening Rich Text Format (.rtf) natively as an editable document.'
       },
       {
-        question: 'Why does Mimage generate .rtf instead of requiring a server for .docx?',
+        question: 'Why does fixpdf1 generate .rtf instead of requiring a server for .docx?',
         answer: 'RTF produces universally editable text, bold headings, and Unicode paragraphs reliably inside browser memory with zero remote servers and zero macro security risk.'
       },
       {
@@ -660,7 +660,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-webp-to-jpg-compatibility-transparency-flattening-guide',
     slug: 'webp-to-jpg-compatibility-transparency-flattening-guide',
     title: 'WebP to JPG Guide: Fixing Upload Rejections, Transparency Flattening & Choosing Safe JPEG Quality',
-    metaTitle: 'WebP to JPG Converter Guide: Compatibility & Alpha Flattening | Mimage',
+    metaTitle: 'WebP to JPG Converter Guide: Compatibility & Alpha Flattening | fixpdf1',
     metaDescription:
       'Learn why legacy CMS portals, print kiosks, and office suites still reject .webp downloads, how white-canvas alpha flattening prevents black fringes, and what JPEG quality prevents bloat.',
     category: 'format-guides',
@@ -668,9 +668,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '8 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'webp to jpg converter guide',
     secondaryKeywords: [
@@ -695,7 +695,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       {
         url: EDITORIAL_IMAGES.compression,
         alt: 'Visual comparison of WebP alpha flattened cleanly onto white JPG vs black artifacts',
-        caption: 'Figure 2: Mimage composites transparent WebP layers onto #FFFFFF before serializing clean JPEG.',
+        caption: 'Figure 2: fixpdf1 composites transparent WebP layers onto #FFFFFF before serializing clean JPEG.',
         placement: 'After Section 2'
       }
     ],
@@ -706,7 +706,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
 
       <h2>2. Avoiding the Dreaded "Black Box" Alpha Transparency Trap</h2>
       <p>Unlike standard JPEGs, WebP supports full 8-bit transparency just like PNG—commonly used on ecommerce product cutouts and brand stickers. Because JPEG supports zero transparency, naive converters simply drop the alpha channel byte, leaving underlying uninitialized black RGB values (<code>rgb(0,0,0)</code>) behind shadows and dark lettering.</p>
-      <p>Mimage automatically flood-fills a crisp <strong>#FFFFFF white canvas</strong> underneath every pixel prior to JPEG serialization. Product cutouts retain natural soft shadows against clean studio white paper—never ugly dark halos.</p>
+      <p>fixpdf1 automatically flood-fills a crisp <strong>#FFFFFF white canvas</strong> underneath every pixel prior to JPEG serialization. Product cutouts retain natural soft shadows against clean studio white paper—never ugly dark halos.</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
@@ -745,7 +745,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p>Setting JPEG export quality to <code>100%</code> when transcoding from an already-compressed WebP file does not improve image clarity—it simply forces larger Huffman tables and bloats bytes unnecessarily. Setting quality between <strong>88% and 92%</strong> strikes the engineering sweet spot: visually indistinguishable from the decoded WebP source while keeping output file sizes compact for fast attachments.</p>
 
       <h2>4. Local Batch Processing &amp; Zero Upload Latency</h2>
-      <p>Waiting for remote server queues just to fix ten product images wastes minutes of work. Mimage decodes every dropped <code>.webp</code> image natively via your browser's own WebP codec, composites clean white backgrounds, encodes JPEG downloads instantaneously inside RAM, and packages bulk batches into a neat <code>.ZIP</code> folder without uploading private assets.</p>
+      <p>Waiting for remote server queues just to fix ten product images wastes minutes of work. fixpdf1 decodes every dropped <code>.webp</code> image natively via your browser's own WebP codec, composites clean white backgrounds, encodes JPEG downloads instantaneously inside RAM, and packages bulk batches into a neat <code>.ZIP</code> folder without uploading private assets.</p>
     `,
     internalLinks: [
       {
@@ -779,11 +779,11 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Why did my transparent WebP sticker turn black in another converter?',
-        answer: 'JPEG does not support alpha transparency. Converters that drop the alpha byte without pre-filling white paint render transparent areas as black RGB(0,0,0). Mimage automatically fills #FFFFFF underneath first.'
+        answer: 'JPEG does not support alpha transparency. Converters that drop the alpha byte without pre-filling white paint render transparent areas as black RGB(0,0,0). fixpdf1 automatically fills #FFFFFF underneath first.'
       },
       {
         question: 'If I need to keep the background transparent, what should I convert WebP to?',
-        answer: 'Use Mimage’s WebP to PNG Converter instead so the 8-bit alpha cutout remains 100% intact.'
+        answer: 'Use fixpdf1’s WebP to PNG Converter instead so the 8-bit alpha cutout remains 100% intact.'
       },
       {
         question: 'Can I batch convert dozens of downloaded .webp product photos at once?',
@@ -805,7 +805,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-html-to-markdown-clean-llm-ingestion-documentation-guide',
     slug: 'html-to-markdown-clean-llm-ingestion-documentation-guide',
     title: 'HTML to Markdown Conversion: Sanitizing Web Markup for Clean Documentation & Token-Efficient LLM Contexts',
-    metaTitle: 'HTML to Markdown Converter Guide: Clean Docs & LLM Contexts | Mimage',
+    metaTitle: 'HTML to Markdown Converter Guide: Clean Docs & LLM Contexts | fixpdf1',
     metaDescription:
       'Turn bloated HTML web pages and CMS exports into clean Markdown locally in your browser—stripping scripts, tracking tags, and inline styles for Notion, GitHub, and AI prompts.',
     category: 'seo-performance',
@@ -813,9 +813,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '8 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'html to markdown converter',
     secondaryKeywords: [
@@ -833,7 +833,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'Raw HTML pages inflate AI context windows with repetitive <div> wrappers, inline class attributes, navigation menus, and <script> blocks that carry zero editorial meaning.',
       'Converting HTML to Markdown with native browser DOMParser preserves semantic <h1>–<h6> headings, bold/italic text, ordered/unordered lists, code fences, blockquotes, and hyperlinks.',
-      'Before walking the DOM, Mimage strips executable <script>, <style>, and <noscript> nodes cleanly inside browser memory.',
+      'Before walking the DOM, fixpdf1 strips executable <script>, <style>, and <noscript> nodes cleanly inside browser memory.',
       'Useful both for migrating legacy WordPress/CMS exports into Astro/Next.js/GitHub repositories and preparing crisp knowledge inputs.'
     ],
     inContentImages: [
@@ -850,7 +850,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p>Converting <strong>HTML to Markdown</strong> strips away presentation clutter while keeping every structural relationship intact: headings remain hierarchical, hyperlinked citations retain anchor URLs, lists stay indented cleanly, and fenced code blocks keep technical indentation preserved.</p>
 
       <h2>2. How Deterministic DOM-Based HTML-to-Markdown Conversion Works</h2>
-      <p>Brittle regex converters fail the instant HTML contains nested lists, multi-attribute anchors, or malformed unclosed tags. Mimage uses your browser’s built-in <strong>HTML DOMParser</strong> engine inside local tab memory:</p>
+      <p>Brittle regex converters fail the instant HTML contains nested lists, multi-attribute anchors, or malformed unclosed tags. fixpdf1 uses your browser’s built-in <strong>HTML DOMParser</strong> engine inside local tab memory:</p>
       <ul>
         <li><strong>Security Scrubbing First:</strong> Executable <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, and <code>&lt;noscript&gt;</code> subtrees are discarded before traversing content nodes, preventing tracking JS or inline CSS from leaking into documentation.</li>
         <li><strong>Semantic Tag Mapping:</strong> <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> map cleanly to ATX headings (<code>#</code> through <code>######</code>); <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> translate cleanly; <code>&lt;pre&gt;&lt;code&gt;</code> wraps inside triple-backtick fences.</li>
@@ -921,7 +921,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Are embedded JavaScript and CSS blocks stripped during HTML to Markdown conversion?',
-        answer: 'Yes. Mimage removes script, style, and noscript nodes inside the parsed DOM before converting visible headings, lists, links, and code blocks to Markdown.'
+        answer: 'Yes. fixpdf1 removes script, style, and noscript nodes inside the parsed DOM before converting visible headings, lists, links, and code blocks to Markdown.'
       },
       {
         question: 'Can I paste or copy the converted Markdown immediately without downloading?',
@@ -943,7 +943,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-json-to-csv-excel-data-flattening-privacy-guide',
     slug: 'json-to-csv-excel-data-flattening-privacy-guide',
     title: 'JSON to CSV Data Flattening Guide: Handling Nested API Objects, RFC 4180 Quoting & Private Data Exports',
-    metaTitle: 'JSON to CSV Converter Guide: Nested Flattening & Privacy | Mimage',
+    metaTitle: 'JSON to CSV Converter Guide: Nested Flattening & Privacy | fixpdf1',
     metaDescription:
       'Convert complex nested JSON API payloads into clean Excel-ready CSV spreadsheets locally in your browser without leaking customer records or API keys to online servers.',
     category: 'pdf-workflows',
@@ -951,9 +951,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '8 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'json to csv converter locally',
     secondaryKeywords: [
@@ -972,7 +972,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       'Customer orders, webhook logs, and Stripe/CRM API responses almost always contain sensitive PII that should never be pasted into third-party web JSON formatters.',
       'Real-world JSON responses rarely arrive flat—nested objects (user.address.city) require deterministic dot-notation flattening before spreadsheet import.',
       'Compliant RFC 4180 CSV serialization properly quotes fields containing commas, embedded newlines, or double quotes ("") so Excel columns never shift unexpectedly.',
-      'Going back the other way (spreadsheet -> API fixture) takes seconds using Mimage’s companion CSV to JSON converter.'
+      'Going back the other way (spreadsheet -> API fixture) takes seconds using fixpdf1’s companion CSV to JSON converter.'
     ],
     inContentImages: [
       {
@@ -988,7 +988,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p>Executing <strong>JSON to CSV</strong> conversion locally inside your browser tab memory guarantees customer data stays strictly on your own device.</p>
 
       <h2>2. Handling Nested Objects, Heterogeneous Rows &amp; RFC 4180 Edge Cases</h2>
-      <p>Naive scripts simply read <code>Object.keys(data[0])</code> and collapse whenever row 5 introduces an optional property or nested structure. Mimage implements three engineering safeguards locally:</p>
+      <p>Naive scripts simply read <code>Object.keys(data[0])</code> and collapse whenever row 5 introduces an optional property or nested structure. fixpdf1 implements three engineering safeguards locally:</p>
       <ul>
         <li><strong>Deterministic Dot-Notation Flattening:</strong> Nested dictionaries expand cleanly into readable column headers (e.g., <code>customer.address.postalCode</code>) instead of printing unhelpful <code>[object Object]</code> text inside Excel cells.</li>
         <li><strong>Full Union Header Discovery:</strong> Every record across the entire JSON array is scanned to collect all possible keys, preventing silent truncation of optional late-row attributes.</li>
@@ -1055,7 +1055,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'How does JSON to CSV handle nested objects like customer.address.city?',
-        answer: 'Mimage flattens nested dictionaries deterministically using dot-notation header keys so every nested value lands cleanly inside its own Excel column rather than printing [object Object].'
+        answer: 'fixpdf1 flattens nested dictionaries deterministically using dot-notation header keys so every nested value lands cleanly inside its own Excel column rather than printing [object Object].'
       },
       {
         question: 'What if descriptions in my JSON contain commas or quotation marks?',
@@ -1077,7 +1077,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     id: 'post-compress-image-to-exact-100kb-200kb-500kb-guide',
     slug: 'compress-image-to-exact-100kb-200kb-500kb-guide',
     title: 'How to Compress an Image Under Exact 100 KB, 200 KB, or 500 KB Limits Without Ruining Clarity',
-    metaTitle: 'Compress Image to 100 KB, 200 KB & 500 KB Guide | Mimage',
+    metaTitle: 'Compress Image to 100 KB, 200 KB & 500 KB Guide | fixpdf1',
     metaDescription:
       'Learn how binary-search quality compression + gentle dimension scaling reliably meets strict 100 KB visa, job application, and marketplace upload caps locally in your browser.',
     category: 'seo-performance',
@@ -1085,9 +1085,9 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     readTime: '9 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'compress image to 100kb',
     secondaryKeywords: [
@@ -1128,7 +1128,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       <p>Most free compressors only expose an arbitrary <em>Low / Medium / High</em> toggle—forcing users into frustrating trial-and-error cycles that either still fail the portal ceiling at 104 KB or crush visual text into unreadable mud at 28 KB.</p>
 
       <h2>2. How Binary-Search Target-KB Compression Solves Guessing</h2>
-      <p>Rather than encoding once blindly, Mimage runs a fast <strong>quality binary search</strong> inside your browser’s HTML5 Canvas pipeline:</p>
+      <p>Rather than encoding once blindly, fixpdf1 runs a fast <strong>quality binary search</strong> inside your browser’s HTML5 Canvas pipeline:</p>
       <ul>
         <li><strong>Step 1 — Binary Quality Sweep:</strong> It encodes test frames across candidate lossy quality levels (JPEG or WebP) and inspects exact output Blob byte lengths in milliseconds until it locates the highest quality tier that sits safely under your selected 100 KB, 200 KB, 500 KB, or custom KB ceiling.</li>
         <li><strong>Step 2 — Smart Proportional Downscaling Fallback:</strong> If full 4000-pixel resolution still exceeds your target even at reasonable compression quality, gently reducing pixel dimensions preserves vastly clearer facial features and text than forcing quality down to 10%.</li>
@@ -1164,10 +1164,10 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       </div>
 
       <h2>3. Honest Physical Limits of Compression</h2>
-      <p>Information theory sets real boundaries. If someone uploads a high-resolution 5000 x 3500 photograph covered in complex leaves or fine printed newspaper lines and enters a custom target of <code>15 KB</code>, no lossless or lossy codec can preserve crisp fine text inside 15,000 bytes. Whenever a requested target size requires heavy quality tradeoffs or optional pixel resizing, Mimage reports the real achieved byte count transparently—never silently claiming lossless magic.</p>
+      <p>Information theory sets real boundaries. If someone uploads a high-resolution 5000 x 3500 photograph covered in complex leaves or fine printed newspaper lines and enters a custom target of <code>15 KB</code>, no lossless or lossy codec can preserve crisp fine text inside 15,000 bytes. Whenever a requested target size requires heavy quality tradeoffs or optional pixel resizing, fixpdf1 reports the real achieved byte count transparently—never silently claiming lossless magic.</p>
 
       <h2>4. Essential Privacy for Passport Scans, Driver’s Licenses &amp; IDs</h2>
-      <p>Because strict 100 KB limits occur most frequently on passport applications, tax forms, and identity verification screens, uploading sensitive ID photos to public cloud servers poses major identity theft exposure. Mimage performs target-KB compression 100% locally in your browser—and strips GPS/EXIF headers automatically during canvas re-encoding. For full storefront optimization across multiple formats with bulk ZIP export, also explore our multi-step <a href="/tool/optimization-studio">Image Optimization Studio</a>.</p>
+      <p>Because strict 100 KB limits occur most frequently on passport applications, tax forms, and identity verification screens, uploading sensitive ID photos to public cloud servers poses major identity theft exposure. fixpdf1 performs target-KB compression 100% locally in your browser—and strips GPS/EXIF headers automatically during canvas re-encoding. For full storefront optimization across multiple formats with bulk ZIP export, also explore our multi-step <a href="/tool/optimization-studio">Image Optimization Studio</a>.</p>
     `,
     internalLinks: [
       {
@@ -1201,7 +1201,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Can this tool hit an exact 100 KB or 200 KB upload limit?',
-        answer: 'Yes. Mimage binary-searches quality levels locally and applies gentle proportional scaling if needed so your final file fits cleanly beneath your chosen 100 KB, 200 KB, 500 KB, or custom KB ceiling.'
+        answer: 'Yes. fixpdf1 binary-searches quality levels locally and applies gentle proportional scaling if needed so your final file fits cleanly beneath your chosen 100 KB, 200 KB, 500 KB, or custom KB ceiling.'
       },
       {
         question: 'Why might a very tiny custom KB limit (like 15 KB) reduce image sharpness?',

@@ -18,7 +18,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     id: 'post-markdown-to-pdf-clean-typography-private-browser-guide',
     slug: 'markdown-to-pdf-converter-technical-docs-readme-resume-guide',
     title: 'Markdown to PDF Converter Guide: Publish Technical Specs, READMEs & Resumes Locally Without Pandoc Errors',
-    metaTitle: 'Markdown to PDF Converter Guide: GitHub GFM Tables & Code | Mimage',
+    metaTitle: 'Markdown to PDF Converter Guide: GitHub GFM Tables & Code | fixpdf1',
     metaDescription:
       'Convert GitHub Flavored Markdown (.md) into clean paginated PDF documents directly inside your browser. Zero LaTeX installs, clean page breaks, and zero file uploads.',
     category: 'pdf-workflows',
@@ -26,9 +26,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side document engines, Markdown publishing workflows, and zero-upload PDF pipelines.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side document engines, Markdown publishing workflows, and zero-upload PDF pipelines.'
     },
     primaryKeyword: 'markdown to pdf converter online private',
     secondaryKeywords: [
@@ -45,7 +45,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     },
     keyTakeaways: [
       'Installing TeX Live, LaTeX, and Pandoc locally requires gigabytes of dependencies and still frequently clips wide code blocks or multi-column tables.',
-      'Mimage parses CommonMark and GitHub Flavored Markdown (GFM) directly inside browser memory, keeping proprietary runbooks and RFC specs completely off cloud servers.',
+      'fixpdf1 parses CommonMark and GitHub Flavored Markdown (GFM) directly inside browser memory, keeping proprietary runbooks and RFC specs completely off cloud servers.',
       'Controlled CSS print pagination and monospace wrapping prevent code snippets from breaking mid-line across A4 or US Letter page boundaries.',
       'Pair exported PDFs immediately with PDF Page Numberer, Flatten, or PDF Compressor to produce board-ready distribution packets.'
     ],
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <h2>1. Why Converting Markdown to Shareable PDF Remains Surprisingly Painful</h2>
       <p>Software engineers, technical writers, security auditors, and AI researchers draft almost everything in plain-text <strong>Markdown (.md)</strong>. Documentation inside GitHub repositories, engineering RFCs, Obsidian vaults, Notion exports, and API changelogs live naturally as lightweight UTF-8 Markdown files because Git tracks line diffs cleanly without binary bloat. Yet the moment an engineering team needs to email a vendor contract appendix, archive an incident postmortem for compliance, or submit a developer resume to a hiring portal, stakeholders immediately demand a universal <a href="/tool/markdown-to-pdf">PDF document</a>.</p>
       <p>That simple handoff often wastes an hour. Heavy command-line toolchains like Pandoc plus TeX Live require multi-gigabyte compiler installations just to compile one three-page README. Browser <em>Print to PDF</em> shortcuts inject ugly timestamp headers, strip background shading on syntax blocks, and chop multi-line tables cleanly in half at arbitrary pixel boundaries. Meanwhile, traditional web "MD to PDF" converters force you to paste unpublished product specs, incident response playbooks, or confidential architecture drafts into external remote servers.</p>
-      <p>Mimage’s <a href="/tool/markdown-to-pdf">Markdown to PDF Converter</a> eliminates every dependency and cloud risk. Paste Markdown prose or drop local <code>.md</code> files straight from disk, inspect crisp layout margins inside your browser sandbox, and export clean paginated PDFs without transmitting a single character across the network.</p>
+      <p>fixpdf1’s <a href="/tool/markdown-to-pdf">Markdown to PDF Converter</a> eliminates every dependency and cloud risk. Paste Markdown prose or drop local <code>.md</code> files straight from disk, inspect crisp layout margins inside your browser sandbox, and export clean paginated PDFs without transmitting a single character across the network.</p>
 
       <h2>2. How CommonMark &amp; GitHub Flavored Markdown Map to Print Typography</h2>
       <p>To prevent broken tables or clipped horizontal code fences in PDF exports, it helps to understand how structured Markdown tokens translate into print layout blocks:</p>
@@ -109,7 +109,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       </ul>
 
       <h2>4. Post-Export Document Hardening &amp; Packet Assembly</h2>
-      <p>Exporting clean typography from Markdown is rarely the final step in enterprise, academic, or legal distribution. Once your PDF downloads locally, Mimage keeps the entire downstream workflow strictly inside your browser without uploading drafts to external clouds:</p>
+      <p>Exporting clean typography from Markdown is rarely the final step in enterprise, academic, or legal distribution. Once your PDF downloads locally, fixpdf1 keeps the entire downstream workflow strictly inside your browser without uploading drafts to external clouds:</p>
       <ol>
         <li><strong>Number Pages &amp; Stamps Consistently:</strong> Route exported manuals through <a href="/tool/pdf-page-numberer">PDF Page Numberer &amp; Bates Stamper</a> so multi-section packets carry sequential footer indexes.</li>
         <li><strong>Merge Cover Letters, Appendices, or Spreadsheets:</strong> Combine your Markdown specification with formatted data sheets from <a href="/tool/csv-to-pdf">CSV to PDF</a> or raw architectural notes from <a href="/tool/txt-to-pdf">TXT to PDF</a> inside <a href="/tool/merge-pdf">Merge PDF</a> or <a href="/tool/pdf-organizer">PDF Organizer</a>.</li>
@@ -124,8 +124,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
         <li><strong>Nested Lists &amp; Task Checkboxes in Meeting Notes:</strong> Converting sprint retrospectives with nested GFM checklists (<code>- [x]</code>) reads clearest when indented consistently with two or four spaces per sub-level before pressing export.</li>
       </ul>
 
-      <h2>6. Citing &amp; Linking Mimage’s Client-Side Markdown Pipeline</h2>
-      <p>Engineers and technical teams publishing internal wikis, onboarding playbooks, or open-source contributor handbooks can link directly to <a href="/tool/markdown-to-pdf">Mimage Markdown to PDF Converter</a> or cite this guide using the semantic HTML and Markdown backlink snippets right below the article references. Review our <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a> to verify how zero-knowledge local processing operates cleanly offline after initial page load.</p>
+      <h2>6. Citing &amp; Linking fixpdf1’s Client-Side Markdown Pipeline</h2>
+      <p>Engineers and technical teams publishing internal wikis, onboarding playbooks, or open-source contributor handbooks can link directly to <a href="/tool/markdown-to-pdf">fixpdf1 Markdown to PDF Converter</a> or cite this guide using the semantic HTML and Markdown backlink snippets right below the article references. Review our <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a> to verify how zero-knowledge local processing operates cleanly offline after initial page load.</p>
     `,
     internalLinks: [
       {
@@ -164,10 +164,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     faq: [
       {
         question: 'Can I convert Markdown containing tables and fenced code blocks into PDF?',
-        answer: 'Yes. Mimage parses GitHub Flavored Markdown constructs including pipe tables, fenced code blocks, headings, nested task lists, and blockquotes cleanly into crisp PDF pages.'
+        answer: 'Yes. fixpdf1 parses GitHub Flavored Markdown constructs including pipe tables, fenced code blocks, headings, nested task lists, and blockquotes cleanly into crisp PDF pages.'
       },
       {
-        question: 'Does Mimage upload my confidential Markdown specs or notes to a server?',
+        question: 'Does fixpdf1 upload my confidential Markdown specs or notes to a server?',
         answer: 'No. Parsing and PDF generation run 100% locally in browser memory via JavaScript and WebAssembly. Your text and .md files never leave your device.'
       },
       {
@@ -190,7 +190,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     id: 'post-bulk-image-converter-batch-zip-local-browser-guide',
     slug: 'bulk-image-converter-convert-hundreds-photos-webp-jpg-png-zip-guide',
     title: 'Bulk Image Converter Guide: Transcode Entire Asset Folders to WebP, AVIF, PNG or JPG in One Private ZIP',
-    metaTitle: 'Bulk Image Converter Guide: Batch Format & ZIP Export | Mimage',
+    metaTitle: 'Bulk Image Converter Guide: Batch Format & ZIP Export | fixpdf1',
     metaDescription:
       'Convert dozens or hundreds of PNG, JPG, WebP, HEIC, or BMP images into consistent web-ready formats locally inside browser memory and download a clean ZIP archive.',
     category: 'seo-performance',
@@ -198,9 +198,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage focused on high-throughput browser Canvas encoding, batch asset pipelines, and Core Web Vitals.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 focused on high-throughput browser Canvas encoding, batch asset pipelines, and Core Web Vitals.'
     },
     primaryKeyword: 'bulk image converter online batch zip',
     secondaryKeywords: [
@@ -217,7 +217,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     },
     keyTakeaways: [
       'Online cloud converters routinely cap free batch uploads at 5 to 20 files or throttle queue speeds unless you pay monthly subscriptions.',
-      'Mimage’s Bulk Image Converter processes your entire drop queue locally using HTML5 Canvas and WebAssembly codecs—never transmitting product shots or client libraries over HTTP.',
+      'fixpdf1’s Bulk Image Converter processes your entire drop queue locally using HTML5 Canvas and WebAssembly codecs—never transmitting product shots or client libraries over HTTP.',
       'Uniform format standardization cuts e-commerce payload weight dramatically while eliminating mixed-extension CMS errors.',
       'Bundling converted assets directly into an instant client-side ZIP avoids 50 messy individual browser download prompts.'
     ],
@@ -232,7 +232,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     content: `
       <h2>1. The Bottleneck of Mixed-Format Asset Folders in Production Teams</h2>
       <p>Every e-commerce manager, WordPress publisher, UI designer, and real-estate photographer knows the frustration of receiving a cluttered client deliverables folder. Inside one directory sit 42 oversized 4000-pixel PNG exports from Figma, 18 compressed JPEGs pulled from older campaigns, 12 iPhone HEIC shots straight off a smartphone, and a handful of disguised WebP images downloaded from supplier portals. Uploading files individually across single-file web utilities burns valuable hours and introduces uneven compression quality across product galleries.</p>
-      <p>Mimage’s <a href="/tool/bulk-image-converter">Bulk Image Converter</a> resolves this repetitive grind by turning your browser tab into a multi-file local transcoding queue. Drop an entire folder of heterogeneous photos at once, lock a consistent output codec and quality baseline—such as modern WebP, baseline JPG, crisp lossless PNG, or next-gen AVIF—and package every transcoded file cleanly inside a single downloadable ZIP archive.</p>
+      <p>fixpdf1’s <a href="/tool/bulk-image-converter">Bulk Image Converter</a> resolves this repetitive grind by turning your browser tab into a multi-file local transcoding queue. Drop an entire folder of heterogeneous photos at once, lock a consistent output codec and quality baseline—such as modern WebP, baseline JPG, crisp lossless PNG, or next-gen AVIF—and package every transcoded file cleanly inside a single downloadable ZIP archive.</p>
 
       <h2>2. Comparing Output Formats for Batch Standardizing</h2>
       <p>Before running a 100-image batch conversion, choose the destination format deliberately so you never trigger avoidable generation loss or broken transparency masks:</p>
@@ -272,7 +272,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
 
       <h2>3. Why Client-Side Batch Transcoding Outperforms Cloud Queues</h2>
       <p>Traditional cloud batch tools charge steep "credits" or impose strict 10-file limits because server CPU time and outbound bandwidth cost money at scale. Even worse, uploading dozens of unreleased seasonal product photos, private wedding portraits, or confidential slide decks to third-party workers exposes raw assets outside your firewall and delays progress while slow upstream uploads crawl across Wi-Fi.</p>
-      <p>With Mimage, the browser reads every dropped file straight into an isolated local buffer using zero network egress. If you want simultaneous dimension resizing, EXIF metadata removal, and next-gen encoding in a single integrated pass, jump straight to <a href="/tool/optimization-studio">Image Optimization Studio</a> (explained step by step in our <a href="/blog/image-optimization-studio-batch-resize-strip-exif-webp-avif-guide">Batch Studio Guide</a>). Or when your batch starts from mixed iPhone photos or unrecognized files, pre-check unknown files with <a href="/tool/smart-assistant">Smart File Assistant</a> and clean GPS camera tags via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>.</p>
+      <p>With fixpdf1, the browser reads every dropped file straight into an isolated local buffer using zero network egress. If you want simultaneous dimension resizing, EXIF metadata removal, and next-gen encoding in a single integrated pass, jump straight to <a href="/tool/optimization-studio">Image Optimization Studio</a> (explained step by step in our <a href="/blog/image-optimization-studio-batch-resize-strip-exif-webp-avif-guide">Batch Studio Guide</a>). Or when your batch starts from mixed iPhone photos or unrecognized files, pre-check unknown files with <a href="/tool/smart-assistant">Smart File Assistant</a> and clean GPS camera tags via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>.</p>
 
       <h2>4. Production Checklist for Clean Batch Packaging</h2>
       <ul>
@@ -292,7 +292,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <p>Need strict file-size budgets (such as 100 KB marketplace limits) alongside batch formatting? Combine outputs cleanly with <a href="/tool/compress-image-to-100kb">Exact KB Compressor</a> or check live page savings inside <a href="/tool/website-image-audit">Website Image Audit</a>.</p>
 
       <h2>6. Bookmark &amp; Reference This Batch Workflow</h2>
-      <p>Web agencies, SEO specialists, and Shopify developers can embed clean backlinks directly to <a href="/tool/bulk-image-converter">Mimage Bulk Image Converter</a> inside onboarding SOPs using the copyable citation blocks below. Explore <a href="/portfolio">Naveed Afzal’s Portfolio</a> and our <a href="/privacy-center">Zero-Upload Privacy Policy</a> to verify our strict browser-local guarantees across every batch export.</p>
+      <p>Web agencies, SEO specialists, and Shopify developers can embed clean backlinks directly to <a href="/tool/bulk-image-converter">fixpdf1 Bulk Image Converter</a> inside onboarding SOPs using the copyable citation blocks below. Explore <a href="/portfolio">Naveed Afzal’s Portfolio</a> and our <a href="/privacy-center">Zero-Upload Privacy Policy</a> to verify our strict browser-local guarantees across every batch export.</p>
     `,
     internalLinks: [
       {
@@ -330,7 +330,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'How many images can I convert at once with Mimage Bulk Image Converter?',
+        question: 'How many images can I convert at once with fixpdf1 Bulk Image Converter?',
         answer: 'There is no artificial server cap or per-hour quota. Because conversions run directly inside your browser memory, you can drop dozens or hundreds of files limited only by your device RAM.'
       },
       {
@@ -357,7 +357,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     id: 'post-image-resizer-aspect-ratio-pixel-scaling-clean-web-guide',
     slug: 'image-resizer-exact-pixel-dimensions-aspect-ratio-without-blur-guide',
     title: 'Exact Pixel Image Resizer Guide: Scale Width, Height & Aspect Ratios Without Stretching or Quality Loss',
-    metaTitle: 'Image Resizer Guide: Exact Width, Height & Aspect Ratio | Mimage',
+    metaTitle: 'Image Resizer Guide: Exact Width, Height & Aspect Ratio | fixpdf1',
     metaDescription:
       'Resize PNG, JPG, and WebP photos to exact pixel dimensions with locked aspect ratios directly in your browser. Eliminate distorted thumbnails and Core Web Vitals CLS issues.',
     category: 'graphic-design',
@@ -365,9 +365,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage covering proportional scaling mathematics, anti-aliased resampling, and responsive web asset prep.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 covering proportional scaling mathematics, anti-aliased resampling, and responsive web asset prep.'
     },
     primaryKeyword: 'resize image exact pixels without distortion',
     secondaryKeywords: [
@@ -399,7 +399,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     content: `
       <h2>1. Why Oversized Unscaled Images Silently Wreck Page Speed &amp; Visual Polish</h2>
       <p>Most smartphones and mirrorless cameras capture photographs between <strong>4000 × 3000 pixels</strong> (12 megapixels) and <strong>8000 × 6000 pixels</strong> (48 megapixels). Dropping raw camera output directly into a blog post, email newsletter, or product card forces visitors on mobile phones to download and decode tens of millions of redundant pixels simply to paint a 700-pixel card on screen. Worse yet, typing mismatched width and height attributes manually in a CMS template without proportional scaling warps faces, turns circular logos into ovals, and introduces jagged aliasing.</p>
-      <p>Mimage’s <a href="/tool/image-resize">Image Resizer &amp; Dimensions Scaler</a> handles clean pixel dimensioning directly inside your browser memory. Enter an exact target width or height—or lock proportional aspect ratios automatically—and export sharp PNG, JPG, or WebP masters ready for immediate publication without uploading client drafts anywhere.</p>
+      <p>fixpdf1’s <a href="/tool/image-resize">Image Resizer &amp; Dimensions Scaler</a> handles clean pixel dimensioning directly inside your browser memory. Enter an exact target width or height—or lock proportional aspect ratios automatically—and export sharp PNG, JPG, or WebP masters ready for immediate publication without uploading client drafts anywhere.</p>
 
       <h2>2. Downscaling vs. Cropping vs. Padding vs. Upscaling</h2>
       <p>Picking the right spatial transform before modifying an asset preserves maximum clarity and prevents awkward clipping:</p>
@@ -409,7 +409,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Scenario</th>
               <th class="p-3 border-b border-slate-700">Correct Operation</th>
-              <th class="p-3 border-b border-slate-700">Recommended Mimage Tool</th>
+              <th class="p-3 border-b border-slate-700">Recommended fixpdf1 Tool</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -459,7 +459,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <p>After verifying pixel dimensions cleanly, remember to remove stray camera GPS telemetry via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a> (<a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">privacy audit guide</a>) or bundle resized visual appendices straight into <a href="/tool/image-to-pdf">Images to PDF</a> for clean stakeholder reviews.</p>
 
       <h2>6. Direct Tool Reference &amp; Editorial Attribution</h2>
-      <p>Bookmark or link cleanly to <a href="/tool/image-resize">Mimage Exact Pixel Image Resizer</a> in agency QA checklists and client handbooks using the HTML and Markdown snippets below. All transformations execute strictly inside local browser memory with zero telemetry as documented in our <a href="/privacy-center">Privacy Center</a>.</p>
+      <p>Bookmark or link cleanly to <a href="/tool/image-resize">fixpdf1 Exact Pixel Image Resizer</a> in agency QA checklists and client handbooks using the HTML and Markdown snippets below. All transformations execute strictly inside local browser memory with zero telemetry as documented in our <a href="/privacy-center">Privacy Center</a>.</p>
     `,
     internalLinks: [
       {
@@ -506,7 +506,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       },
       {
         question: 'Can I enlarge a tiny low-res graphic safely here?',
-        answer: 'Downscaling preserves razor sharpness, whereas large upscales work best in Mimage’s dedicated Image Upscaler paired with edge sharpening.'
+        answer: 'Downscaling preserves razor sharpness, whereas large upscales work best in fixpdf1’s dedicated Image Upscaler paired with edge sharpening.'
       },
       {
         question: 'Are private product photos or portraits uploaded to a server?',
@@ -524,7 +524,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     id: 'post-pdf-flattener-lock-forms-signatures-annotations-privately',
     slug: 'flatten-pdf-lock-fillable-forms-signatures-prevent-editing-guide',
     title: 'How to Flatten PDF Forms, Signatures & Annotations Permanently Without Cloud Exposure',
-    metaTitle: 'Flatten PDF Forms & Signatures Guide: Tamper-Safe Archival | Mimage',
+    metaTitle: 'Flatten PDF Forms & Signatures Guide: Tamper-Safe Archival | fixpdf1',
     metaDescription:
       'Bake fillable AcroForm inputs, checkboxes, stamps, and handwritten signatures permanently into static PDF pages directly in your browser. Zero uploads.',
     category: 'privacy-security',
@@ -532,9 +532,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage researching PDF object graphs, AcroForm security pitfalls, and offline legal document preparation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 researching PDF object graphs, AcroForm security pitfalls, and offline legal document preparation.'
     },
     primaryKeyword: 'flatten pdf form fields and annotations free',
     secondaryKeywords: [
@@ -553,7 +553,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       'Unflattened PDF forms keep user text inside separate mutable AcroForm annotation dictionaries—meaning anyone can accidentally edit entries or lose fields in mobile viewers.',
       'Flattening bakes visual field appearances, dropdown selections, checkboxes, and placed ink signatures permanently onto the base page geometry.',
       'Government portals, court e-filing systems, and HR onboarding workflows frequently reject interactive dynamic PDFs until flattened.',
-      'Mimage’s client-side PDF Flattener executes strictly inside browser memory so signed tax returns, NDAs, and leases never touch third-party servers.'
+      'fixpdf1’s client-side PDF Flattener executes strictly inside browser memory so signed tax returns, NDAs, and leases never touch third-party servers.'
     ],
     inContentImages: [
       {
@@ -606,7 +606,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
 
       <h2>3. Privacy Imperative: Never Upload Signed Legal Packets to Cloud Flatteners</h2>
       <p>Documents that require flattening are disproportionately sensitive: signed employment offers containing salary details, W-9 tax filings holding SSN/EIN identifiers, patient medical intake forms, signed NDAs, and mortgage disclosures. Searching for an Adobe Acrobat alternative and dropping those files onto a cloud web utility transmits legally binding PII onto external third-party disks.</p>
-      <p>Mimage’s <a href="/tool/pdf-flatten">PDF Form &amp; Annotation Flattener</a> solves this cleanly with strict local WebAssembly and <code>pdf-lib</code> processing inside your browser RAM. When finalizing contracts on Mimage, a trustworthy zero-upload sequence runs start to finish on your own CPU:</p>
+      <p>fixpdf1’s <a href="/tool/pdf-flatten">PDF Form &amp; Annotation Flattener</a> solves this cleanly with strict local WebAssembly and <code>pdf-lib</code> processing inside your browser RAM. When finalizing contracts on fixpdf1, a trustworthy zero-upload sequence runs start to finish on your own CPU:</p>
       <ol>
         <li><strong>Complete &amp; Sign Locally:</strong> Type text responses and place transparent signatures via <a href="/tool/fill-and-sign-pdf">Fill &amp; Sign PDF</a>.</li>
         <li><strong>Bake Everything Read-Only:</strong> Process the saved draft through <a href="/tool/pdf-flatten">PDF Flattener</a> to merge interactive AcroForm fields cleanly into non-editable appearance graphics.</li>
@@ -627,7 +627,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       </ul>
 
       <h2>6. Semantic Citations &amp; Legal Operations Backlinks</h2>
-      <p>Paralegals, compliance officers, and finance teams maintaining internal signing SOPs can copy ready-made HTML and Markdown backlinks pointing directly to <a href="/tool/pdf-flatten">Mimage PDF Flattener</a> from the citation block below. Verify our zero-knowledge execution guarantees inside the <a href="/privacy-center">Privacy Center</a>.</p>
+      <p>Paralegals, compliance officers, and finance teams maintaining internal signing SOPs can copy ready-made HTML and Markdown backlinks pointing directly to <a href="/tool/pdf-flatten">fixpdf1 PDF Flattener</a> from the citation block below. Verify our zero-knowledge execution guarantees inside the <a href="/privacy-center">Privacy Center</a>.</p>
     `,
     internalLinks: [
       {
@@ -677,7 +677,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
         answer: 'Many court, tax, and banking ingestion pipelines disallow mutable form objects because automated archival renderers can fail to print dynamic field values reliably.'
       },
       {
-        question: 'Is it safe to flatten signed NDAs or W-9 tax forms on Mimage?',
+        question: 'Is it safe to flatten signed NDAs or W-9 tax forms on fixpdf1?',
         answer: 'Yes. Processing runs 100% locally inside your browser RAM using client-side PDF libraries—zero bytes of your signed contracts are uploaded to any server.'
       }
     ],
@@ -692,7 +692,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     id: 'post-pdf-page-numberer-bates-stamping-legal-audit-packets-guide',
     slug: 'pdf-page-numberer-bates-stamping-discovery-exhibits-browser-guide',
     title: 'PDF Page Numbering & Bates Stamping Guide: Index Multi-Document Packets Locally for Legal & Audit Review',
-    metaTitle: 'PDF Page Numberer & Bates Stamp Guide | Offline Tool Mimage',
+    metaTitle: 'PDF Page Numberer & Bates Stamp Guide | Offline Tool fixpdf1',
     metaDescription:
       'Add sequential page numbers ("Page 1 of N") or custom Bates stamps ("EXH-0001") cleanly to PDF margins directly inside your browser. Zero cloud uploads.',
     category: 'pdf-workflows',
@@ -700,9 +700,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side PDF margin stamping, Bates indexing workflows, and privacy-first legal tooling.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side PDF margin stamping, Bates indexing workflows, and privacy-first legal tooling.'
     },
     primaryKeyword: 'pdf page numberer and bates stamp free online',
     secondaryKeywords: [
@@ -721,7 +721,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       'When combining reports from Excel, scanned receipts, and Word exports into one merged PDF, inconsistent or missing page numbers derail meetings and legal citations.',
       'Bates stamping applies immutable zero-padded prefixes (such as ACME-00001) into clean page corners so every single sheet remains uniquely traceable across exhibits.',
       'Calibrating margin offsets and subtle crisp typography ensures stamps sit cleanly in header/footer whitespace without colliding with source text.',
-      'Processing discovery packets locally via Mimage guarantees privileged legal filings and audit ledgers never leave the workstation.'
+      'Processing discovery packets locally via fixpdf1 guarantees privileged legal filings and audit ledgers never leave the workstation.'
     ],
     inContentImages: [
       {
@@ -734,7 +734,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
     content: `
       <h2>1. Why Merged Document Packets Always Break Without Unified Pagination</h2>
       <p>Anyone compiling a quarterly board binder, academic thesis appendix, construction bid package, or litigation exhibit bundle eventually runs into fragmented pagination. Page 1 through 14 came from an exported financial model, Pages 15 through 22 came from scanned vendor invoices, and Pages 23 through 40 came from an engineering specification. Once combined inside <a href="/tool/merge-pdf">Merge PDF</a>, the packet carries conflicting original page numbers—or none at all—making it nearly impossible for reviewers on a call to jump cleanly to the right sheet.</p>
-      <p>Desktop suites like Adobe Acrobat Pro lock custom Bates indexing and batch header/footer numbering behind expensive annual per-seat licenses, while public web tools expect legal assistants or corporate controllers to upload privileged contracts onto remote servers. Mimage’s <a href="/tool/pdf-page-numberer">PDF Page Numberer &amp; Bates Stamper</a> solves both problems instantaneously right inside your browser sandbox with zero file uploads.</p>
+      <p>Desktop suites like Adobe Acrobat Pro lock custom Bates indexing and batch header/footer numbering behind expensive annual per-seat licenses, while public web tools expect legal assistants or corporate controllers to upload privileged contracts onto remote servers. fixpdf1’s <a href="/tool/pdf-page-numberer">PDF Page Numberer &amp; Bates Stamper</a> solves both problems instantaneously right inside your browser sandbox with zero file uploads.</p>
 
       <h2>2. Standard Pagination vs. Zero-Padded Bates Stamping</h2>
       <p>Choosing the right numbering scheme depends on whether your audience simply needs reading orientation or formal evidentiary traceability:</p>
@@ -781,7 +781,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       </ul>
 
       <h2>4. End-to-End Local Litigation &amp; Finance Packet Pipeline</h2>
-      <p>Law firms, accountants, and procurement departments can execute an entire zero-upload production sequence using Mimage utilities without installing desktop software:</p>
+      <p>Law firms, accountants, and procurement departments can execute an entire zero-upload production sequence using fixpdf1 utilities without installing desktop software:</p>
       <ol>
         <li>Convert scattered receipts or Markdown memos via <a href="/tool/image-to-pdf">Images to PDF</a> or <a href="/tool/markdown-to-pdf">Markdown to PDF</a>.</li>
         <li>Assemble and rotate upside-down scans cleanly inside <a href="/tool/pdf-organizer">PDF Organizer</a> or <a href="/tool/merge-pdf">Merge PDF</a>.</li>
@@ -801,7 +801,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       <p>Before uploading numbered exhibit binders or vendor compliance packets, verify three final engineering checks inside your browser viewer. First, confirm sequential page labels on the opening, middle, and closing pages match any accompanying Table of Contents or Cover Index accurately without off-by-one shifts from skipped cover pages. Second, verify that embedded fonts render clearly at 100% and 200% zoom so paralegals reviewing binders on tablets see razor-sharp prefixes rather than substituted fallback characters. Third, run an interactive click check on flattened exhibits so annotations and Bates markers remain locked reliably across macOS Preview, Windows Edge, and Adobe Acrobat Reader alike.</p>
 
       <h2>7. Direct Reference &amp; Legal Tech Backlink</h2>
-      <p>Bookmark or share <a href="/tool/pdf-page-numberer">Mimage PDF Page Numberer &amp; Bates Stamper</a> directly inside firm litigation support handbooks, accounting close checklists, and compliance playbooks using the copyable HTML and Markdown backlink snippets below.</p>
+      <p>Bookmark or share <a href="/tool/pdf-page-numberer">fixpdf1 PDF Page Numberer &amp; Bates Stamper</a> directly inside firm litigation support handbooks, accounting close checklists, and compliance playbooks using the copyable HTML and Markdown backlink snippets below.</p>
     `,
     internalLinks: [
       {
@@ -848,10 +848,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_4A: BlogPost[] = [
       },
       {
         question: 'Does stamping page numbers erase hyperlinks or vector sharpness?',
-        answer: 'No. Mimage overlays crisp vector typography directly onto the existing PDF page tree without rasterizing crisp document fonts into blurry bitmaps.'
+        answer: 'No. fixpdf1 overlays crisp vector typography directly onto the existing PDF page tree without rasterizing crisp document fonts into blurry bitmaps.'
       },
       {
-        question: 'Are sensitive legal briefs uploaded to Mimage servers during Bates numbering?',
+        question: 'Are sensitive legal briefs uploaded to fixpdf1 servers during Bates numbering?',
         answer: 'Never. Every file loads strictly into local browser memory so privileged documents remain on your workstation at all times.'
       }
     ],

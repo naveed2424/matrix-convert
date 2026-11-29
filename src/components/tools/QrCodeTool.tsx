@@ -177,7 +177,7 @@ export const QrCodeTool: React.FC = () => {
                   type="text"
                   value={vOrg}
                   onChange={(e) => setVOrg(e.target.value)}
-                  placeholder="Mimage Studio"
+                  placeholder="fixpdf1 Studio"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                 />
               </div>

@@ -1,4 +1,4 @@
-# Mimage Complete Tool & Technical Guide Catalog (https://fixpdf.org/)
+# fixpdf1 Complete Tool & Technical Guide Catalog (https://fixpdf.org/)
 
 > Complete machine-readable index for search engines and AI answer engines.
 > Total Verified Tools: 108 | Total Technical Guides: 108
@@ -60,7 +60,7 @@
 - [Horizontal & Vertical Mirror Tool](https://fixpdf.org/tool/image-flip-mirror) [IMG -> PNG]: Instantly flip images horizontally (mirror selfie correction) or vertically with mathematical bitmap fidelity.
 - [Duotone & Matrix Green Tint Studio](https://fixpdf.org/tool/image-color-tint-duotone) [IMG -> PNG]: Map image luminance into iconic Matrix digital green, synthwave neon cyan/magenta, or custom duotone editorial color grades.
 - [Color Key to Transparent PNG Maker](https://fixpdf.org/tool/image-transparent-png-maker) [IMG -> PNG]: Eliminate solid white backdrops or green-screen backgrounds and convert matching pixels into true 8-bit alpha transparency.
-- [Smart File Assistant](https://fixpdf.org/smart-assistant) [ANY -> AUTO]: Inspect any file signature locally, verify true format beyond its extension, and launch only compatible Mimage actions.
+- [Smart File Assistant](https://fixpdf.org/smart-assistant) [ANY -> AUTO]: Inspect any file signature locally, verify true format beyond its extension, and launch only compatible fixpdf1 actions.
 - [Website Image Audit](https://fixpdf.org/website-image-audit) [URL / HTML -> AUDIT]: Audit public web page images for missing ALT attributes, unoptimized legacy formats, oversized dimensions, and estimated payload savings.
 - [Image Optimization Studio](https://fixpdf.org/optimization-studio) [IMG -> WEBP / AVIF / JPG]: All-in-one batch workflow: resize with aspect lock, compress, convert to WebP/AVIF/JPG, rename files, strip EXIF, inspect before/after, and download ZIP.
 - [Compress Image to Exact Target Size (100KB / 200KB / 500KB)](https://fixpdf.org/compress-image-to-100kb) [IMG -> JPG / WEBP]: Compress photos to 100 KB, 200 KB, 500 KB, or any custom KB ceiling with binary-search quality optimization and honest fit disclosure.

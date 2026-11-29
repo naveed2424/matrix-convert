@@ -76,7 +76,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
     setFormError('');
     setFormSubmitted(true);
     const mailtoUrl = `mailto:Afzal460@gmail.com,support@fixpdf.org?subject=${encodeURIComponent(
-      `[Mimage Contact] ${formData.subject}`
+      `[fixpdf1 Contact] ${formData.subject}`
     )}&body=${encodeURIComponent(`From: ${formData.name} <${formData.email}>\n\n${formData.message}`)}`;
     window.location.href = mailtoUrl;
   };
@@ -115,7 +115,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                  Mimage Privacy Center
+                  fixpdf1 Privacy Center
                 </h1>
                 <p className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
                   Honest breakdown of browser-local vs network processing
@@ -124,7 +124,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </div>
 
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              We believe users deserve exact honesty rather than sweeping marketing slogans. Here is how each group of utilities on Mimage handles your files and URLs:
+              We believe users deserve exact honesty rather than sweeping marketing slogans. Here is how each group of utilities on fixpdf1 handles your files and URLs:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -146,7 +146,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                 <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
                   <strong>1. OCR Text Extraction:</strong> Recognition runs locally in WebAssembly, but your browser fetches Tesseract traineddata language dictionaries from jsDelivr CDN on first use unless cached.
                   <br />
-                  <strong>2. Website Image Audit:</strong> When auditing a live public HTTPS URL (rather than pasting HTML locally), Mimage validates the hostname against SSRF private IP blocks and fetches public page HTML via direct browser request or public CORS proxy fallback (e.g. AllOrigins / corsproxy). No results or URLs are stored by Mimage.
+                  <strong>2. Website Image Audit:</strong> When auditing a live public HTTPS URL (rather than pasting HTML locally), fixpdf1 validates the hostname against SSRF private IP blocks and fetches public page HTML via direct browser request or public CORS proxy fallback (e.g. AllOrigins / corsproxy). No results or URLs are stored by fixpdf1.
                 </p>
               </div>
             </div>
@@ -157,7 +157,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                 <span>Retention, Storage &amp; Execution Safeguards</span>
               </div>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li><strong>No server database or user file storage:</strong> Mimage operates as a static client application with no backend file upload bucket.</li>
+                <li><strong>No server database or user file storage:</strong> fixpdf1 operates as a static client application with no backend file upload bucket.</li>
                 <li><strong>SVG &amp; XSS protection:</strong> Uploaded SVGs are inspected and sanitized against embedded <code>&lt;script&gt;</code>, event handlers, and unsafe entities.</li>
                 <li><strong>SSRF URL checks:</strong> Website Image Audit blocks <code>localhost</code>, loopback IPs, link-local metadata endpoints (<code>169.254.169.254</code>), and RFC1918 private LAN ranges.</li>
               </ul>
@@ -174,7 +174,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                  About Mimage &amp; Our Studio
+                  About fixpdf1 &amp; Our Studio
                 </h1>
                 <p className="text-xs font-mono text-blue-600 dark:text-sky-400">
                   Free Online File &amp; Image Tools on fixpdf.org — Private, Fast, No Sign-Up
@@ -187,12 +187,12 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] bg-slate-900">
                 <img
                   src={EDITORIAL_IMAGES.authorAvatar}
-                  alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in Mimage studio office"
+                  alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in fixpdf1 studio office"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-slate-950/85 backdrop-blur-sm border border-slate-800/80 text-[11px] font-mono text-slate-200">
-                  Naveed Afzal · Founder &amp; Lead Engineer, Mimage (fixpdf.org)
+                  Naveed Afzal · Founder &amp; Lead Engineer, fixpdf1 (fixpdf.org)
                 </div>
               </div>
 
@@ -206,14 +206,14 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                     Engineering Fast, Account-Free Utilities Directly in Your Device Memory
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    <strong>Mimage (</strong>
+                    <strong>fixpdf1 (</strong>
                     <a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline font-semibold">
                       fixpdf.org
                     </a>
                     <strong>)</strong> was founded by <strong>Naveed Afzal</strong> — a software developer, technical writer (Master&apos;s in English), and digital infrastructure specialist based in France (originally from Wah Cantt) with over 20 years of hands-on web architecture and search engineering experience.
                   </p>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    We created Mimage so everyday users, students, e-commerce teams, and developers never have to trade away confidential photos or legal PDFs to cloud servers, deceptive download buttons, or paywalls just to compress an image or reorder a document.
+                    We created fixpdf1 so everyday users, students, e-commerce teams, and developers never have to trade away confidential photos or legal PDFs to cloud servers, deceptive download buttons, or paywalls just to compress an image or reorder a document.
                   </p>
                 </div>
 
@@ -319,7 +319,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                 Editorial Policy &amp; Site Sustainability
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Every technical guide published on <strong>fixpdf.org</strong> is authored and verified by <strong>Naveed Afzal</strong> against live client-side implementations in Mimage, ISO/W3C/IETF format specifications, and reproducible browser behavior. To keep all {TOOLS_DATA.length}+ utilities and {PRE_SEEDED_BLOG_POSTS.length}+ engineering guides completely free without paywalls, Mimage displays non-intrusive advertising via Google AdSense clearly separated from tool action controls.
+                Every technical guide published on <strong>fixpdf.org</strong> is authored and verified by <strong>Naveed Afzal</strong> against live client-side implementations in fixpdf1, ISO/W3C/IETF format specifications, and reproducible browser behavior. To keep all {TOOLS_DATA.length}+ utilities and {PRE_SEEDED_BLOG_POSTS.length}+ engineering guides completely free without paywalls, fixpdf1 displays non-intrusive advertising via Google AdSense clearly separated from tool action controls.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono">
                 {onNavigateCompanyPage && (
@@ -334,7 +334,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                       onClick={() => onNavigateCompanyPage('contact')}
                       className="text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
                     >
-                      Contact Mimage Support →
+                      Contact fixpdf1 Support →
                     </button>
                   </>
                 )}
@@ -367,7 +367,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                     Browser-First Software Engineering &amp; Technical Documentation
                   </h1>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Creator and maintainer of <strong>Mimage</strong> (
+                    Creator and maintainer of <strong>fixpdf1</strong> (
                     <a
                       href="https://fixpdf.org/"
                       target="_blank"
@@ -462,7 +462,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                   01. Core Engineering Domains
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Capabilities shipped directly inside the live Mimage application runtime.
+                  Capabilities shipped directly inside the live fixpdf1 application runtime.
                 </p>
               </div>
 
@@ -499,14 +499,14 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </div>
             </div>
 
-            {/* 02. Selected Live Systems Built on Mimage */}
+            {/* 02. Selected Live Systems Built on fixpdf1 */}
             <div className="space-y-5">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                   02. Selected Live Systems Built
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Interactive browser utilities available live on Mimage—click any system to launch.
+                  Interactive browser utilities available live on fixpdf1—click any system to launch.
                 </p>
               </div>
 
@@ -640,11 +640,11 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </div>
             </div>
             <p>
-              By accessing Mimage (<a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>), you agree to use our utilities lawfully and responsibly.
+              By accessing fixpdf1 (<a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>), you agree to use our utilities lawfully and responsibly.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Intellectual Property &amp; Ownership</h2>
             <p>
-              You retain 100% ownership of all input and output files processed through Mimage tools. Because local conversion runs on your own hardware, Mimage claims zero license or right over your documents or artwork.
+              You retain 100% ownership of all input and output files processed through fixpdf1 tools. Because local conversion runs on your own hardware, fixpdf1 claims zero license or right over your documents or artwork.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Tool Disclosures &amp; No Legal Guarantee on PDF Signatures</h2>
             <p>
@@ -671,7 +671,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. General Information &amp; Technical Accuracy</h2>
             <p>
-              All tools, compression benchmarks, format converters, and educational guides published on <strong>Mimage (https://fixpdf.org/)</strong> are provided in good faith for general informational and productivity purposes. While every article is technically reviewed prior to publication, browser codec behavior may vary across operating systems and device hardware.
+              All tools, compression benchmarks, format converters, and educational guides published on <strong>fixpdf1 (https://fixpdf.org/)</strong> are provided in good faith for general informational and productivity purposes. While every article is technically reviewed prior to publication, browser codec behavior may vary across operating systems and device hardware.
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Exact Measurements</h2>
             <p>
@@ -683,7 +683,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             </p>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">4. Google AdSense &amp; External Links Disclosure</h2>
             <p>
-              Mimage displays Google AdSense advertisements (Publisher ID <code>ca-pub-8358033803354457</code>) to fund free access to all utilities. External standards references (ISO, W3C, IETF, MDN) are cited strictly for educational attribution; Mimage is not responsible for external third-party website content.
+              fixpdf1 displays Google AdSense advertisements (Publisher ID <code>ca-pub-8358033803354457</code>) to fund free access to all utilities. External standards references (ISO, W3C, IETF, MDN) are cited strictly for educational attribution; fixpdf1 is not responsible for external third-party website content.
             </p>
           </div>
         )}
@@ -697,16 +697,16 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Privacy Policy</h1>
-                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Effective: November 2026 · Mimage (fixpdf.org) GDPR, CCPA &amp; Google AdSense Compliance</p>
+                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Effective: November 2026 · fixpdf1 (fixpdf.org) GDPR, CCPA &amp; Google AdSense Compliance</p>
               </div>
             </div>
             <p>
-              <strong>Mimage</strong> (accessible at <a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>, operated by Naveed Afzal) respects your privacy. This Privacy Policy documents what information is processed locally on your device versus what limited telemetry or advertising cookies are handled by third-party partners.
+              <strong>fixpdf1</strong> (accessible at <a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>, operated by Naveed Afzal) respects your privacy. This Privacy Policy documents what information is processed locally on your device versus what limited telemetry or advertising cookies are handled by third-party partners.
             </p>
 
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Zero-Upload File Processing &amp; Account-Free Architecture</h2>
             <p>
-              Mimage requires no account registration, login, or passwords. Uploaded images, PDFs, CSVs, JSON/XML documents, and SVGs are processed directly inside your browser&apos;s RAM using HTML5 Canvas, Web Workers, and WebAssembly. Your source files and converted outputs are never stored on Mimage servers. Tools explicitly labeled <strong>Local + Dict</strong> (OCR dictionary downloads from jsDelivr CDN) or <strong>Network Fetch</strong> (Website Image Audit for user-entered public HTTPS URLs) only initiate network requests when triggered by your action.
+              fixpdf1 requires no account registration, login, or passwords. Uploaded images, PDFs, CSVs, JSON/XML documents, and SVGs are processed directly inside your browser&apos;s RAM using HTML5 Canvas, Web Workers, and WebAssembly. Your source files and converted outputs are never stored on fixpdf1 servers. Tools explicitly labeled <strong>Local + Dict</strong> (OCR dictionary downloads from jsDelivr CDN) or <strong>Network Fetch</strong> (Website Image Audit for user-entered public HTTPS URLs) only initiate network requests when triggered by your action.
             </p>
 
             <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Google AdSense, DoubleClick Cookie &amp; Personalized Advertising</h2>
@@ -736,17 +736,17 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
 
             <h2 className="text-base font-bold text-slate-900 dark:text-white">3. Google Analytics 4 (Aggregate Traffic Measurement)</h2>
             <p>
-              We use Google Analytics 4 (Measurement ID <code>G-ZM8R2JF6WT</code>) to measure anonymous page views, language usage, and tool popularity so we can improve performance. Google Analytics never inspects the contents of files processed inside Mimage tools.
+              We use Google Analytics 4 (Measurement ID <code>G-ZM8R2JF6WT</code>) to measure anonymous page views, language usage, and tool popularity so we can improve performance. Google Analytics never inspects the contents of files processed inside fixpdf1 tools.
             </p>
 
             <h2 className="text-base font-bold text-slate-900 dark:text-white">4. GDPR (EEA / UK) &amp; CCPA / CPRA Rights</h2>
             <p>
-              Under the EU/UK General Data Protection Regulation (GDPR), we process non-essential analytics and personalized advertising cookies strictly on the basis of your explicit consent via our Google Consent Mode v2 banner. Under the California Consumer Privacy Act (CCPA/CPRA), Mimage does not sell personal information or uploaded document data. Residents may exercise access, deletion, or consent-withdrawal rights anytime by clearing local browser preferences or contacting us directly.
+              Under the EU/UK General Data Protection Regulation (GDPR), we process non-essential analytics and personalized advertising cookies strictly on the basis of your explicit consent via our Google Consent Mode v2 banner. Under the California Consumer Privacy Act (CCPA/CPRA), fixpdf1 does not sell personal information or uploaded document data. Residents may exercise access, deletion, or consent-withdrawal rights anytime by clearing local browser preferences or contacting us directly.
             </p>
 
             <h2 className="text-base font-bold text-slate-900 dark:text-white">5. Children&apos;s Information (COPPA)</h2>
             <p>
-              Mimage does not knowingly collect personally identifiable information from children under the age of 13. If you believe a minor has submitted personal contact correspondence, contact <a href="mailto:support@fixpdf.org" className="text-blue-600 dark:text-sky-400 underline">support@fixpdf.org</a> or <a href="mailto:Afzal460@gmail.com" className="text-blue-600 dark:text-sky-400 underline">Afzal460@gmail.com</a> for immediate removal.
+              fixpdf1 does not knowingly collect personally identifiable information from children under the age of 13. If you believe a minor has submitted personal contact correspondence, contact <a href="mailto:support@fixpdf.org" className="text-blue-600 dark:text-sky-400 underline">support@fixpdf.org</a> or <a href="mailto:Afzal460@gmail.com" className="text-blue-600 dark:text-sky-400 underline">Afzal460@gmail.com</a> for immediate removal.
             </p>
           </div>
         )}
@@ -764,7 +764,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </div>
             </div>
             <p>
-              This Cookie Policy explains how <strong>Mimage (fixpdf.org)</strong> and our advertising/analytics partners use browser storage and cookies when you visit our web tools.
+              This Cookie Policy explains how <strong>fixpdf1 (fixpdf.org)</strong> and our advertising/analytics partners use browser storage and cookies when you visit our web tools.
             </p>
 
             <div className="overflow-x-auto">
@@ -826,7 +826,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Contact &amp; Support</h1>
-                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Reach the Mimage Team</p>
+                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Reach the fixpdf1 Team</p>
               </div>
             </div>
 
@@ -835,7 +835,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-start gap-3.5">
                   <img
                     src="/assets/aistudio/naveed_office_7ddf5c42.png"
-                    alt="Naveed Afzal — Founder & Lead Engineer, Mimage"
+                    alt="Naveed Afzal — Founder & Lead Engineer, fixpdf1"
                     referrerPolicy="no-referrer"
                     className="w-14 h-14 rounded-xl object-cover object-top border border-slate-300 dark:border-slate-700 shrink-0"
                   />
@@ -948,7 +948,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                  Mimage HTML Sitemap &amp; Dynamic XML Generator
+                  fixpdf1 HTML Sitemap &amp; Dynamic XML Generator
                 </h1>
                 <p className="text-xs font-mono text-blue-600 dark:text-sky-400">
                   Index of all {TOOLS_DATA.length} tools, {PRE_SEEDED_BLOG_POSTS.length} guides &amp; site endpoints

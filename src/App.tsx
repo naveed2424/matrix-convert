@@ -505,22 +505,33 @@ export default function App() {
         <main className="flex-1">
           {activeView === 'tool' && activeTool && (
             <>
-              {activeTool.id === 'pdf-sign' ? (
-                <PdfSignTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-crop' ? (
-                <PdfCropTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-merge' ? (
-                <PdfMergeTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-split' ? (
-                <PdfSplitTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-delete-pages' ? (
-                <PdfDeletePagesTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-rotate' ? (
-                <PdfRotateTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-watermark' ? (
-                <PdfWatermarkTool onBack={handleBackToAllTools} />
-              ) : activeTool.id === 'pdf-to-text' ? (
-                <PdfToTextTool onBack={handleBackToAllTools} />
+              {activeTool.id === 'pdf-sign' ||
+              activeTool.id === 'pdf-crop' ||
+              activeTool.id === 'pdf-merge' ||
+              activeTool.id === 'pdf-split' ||
+              activeTool.id === 'pdf-delete-pages' ||
+              activeTool.id === 'pdf-rotate' ||
+              activeTool.id === 'pdf-watermark' ||
+              activeTool.id === 'pdf-to-text' ? (
+                <div data-adsense-exclude="true">
+                  {activeTool.id === 'pdf-sign' ? (
+                    <PdfSignTool onBack={handleBackToAllTools} />
+                  ) : activeTool.id === 'pdf-crop' ? (
+                    <PdfCropTool onBack={handleBackToAllTools} />
+                  ) : activeTool.id === 'pdf-merge' ? (
+                    <PdfMergeTool onBack={handleBackToAllTools} />
+                  ) : activeTool.id === 'pdf-split' ? (
+                    <PdfSplitTool onBack={handleBackToAllTools} />
+                  ) : activeTool.id === 'pdf-delete-pages' ? (
+                    <PdfDeletePagesTool onBack={handleBackToAllTools} />
+                  ) : activeTool.id === 'pdf-rotate' ? (
+                    <PdfRotateTool onBack={handleBackToAllTools} />
+                  ) : activeTool.id === 'pdf-watermark' ? (
+                    <PdfWatermarkTool onBack={handleBackToAllTools} />
+                  ) : (
+                    <PdfToTextTool onBack={handleBackToAllTools} />
+                  )}
+                </div>
               ) : (
                 <DedicatedToolPage
                   tool={activeTool}

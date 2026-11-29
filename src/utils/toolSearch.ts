@@ -26,7 +26,7 @@ export interface ToolSearchMatch {
 }
 
 /**
- * Deterministic relevance-ranked tool search across all Mimage tools.
+ * Deterministic relevance-ranked tool search across all fixpdf1 tools.
  * Handles exact format pairs ("svg to png", "svg png", "svg-to-png"),
  * localized titles, short/long-tail keywords, and natural-language intents.
  */

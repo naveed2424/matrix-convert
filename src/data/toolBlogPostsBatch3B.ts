@@ -18,7 +18,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     id: 'post-image-upscaler-2x-4x-sharpen-print-recovery-guide',
     slug: 'image-upscaler-enlarge-low-res-photos-edge-sharpen-print-guide',
     title: 'Image Upscaler 2× / 3× / 4× Guide: Enlarging Low-Res Graphics, Avoiding Halo Artifacts & Honest Limits',
-    metaTitle: 'Image Upscaler 2x/4x Guide: Enlarge Images Without Blur | Mimage',
+    metaTitle: 'Image Upscaler 2x/4x Guide: Enlarge Images Without Blur | fixpdf1',
     metaDescription:
       'Upscale small screenshots, product thumbnails, and archived photos 2x to 4x locally inside your browser using multi-step high-quality resampling and controlled unsharp edge clarity.',
     category: 'ai-tools',
@@ -26,9 +26,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, visual enhancement pipelines, and honest technical limits.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, visual enhancement pipelines, and honest technical limits.'
     },
     primaryKeyword: 'upscale image 2x 4x without blur online free',
     secondaryKeywords: [
@@ -60,7 +60,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     content: `
       <h2>1. When You Actually Need Image Upscaling (and Honest Optical Boundaries)</h2>
       <p>Few imaging workflows attract more exaggerated marketing hype than "4K AI image upscalers." Websites routinely claim a pixelated 120 × 120 thumbnail can transform magically into a crisp commercial magazine billboard. Honest engineering draws a clear line upfront: while mathematical resampling and unsharp masking recover crispness on moderately small images, <strong>no client-side upscaler invents missing fine forensic details out of thin air</strong>—and generative AI imagination tools risk altering real legal documents, product packaging labels, or human portraits inaccurately.</p>
-      <p>Mimage’s <a href="/tool/image-upscaler">Image Upscaler (2× / 3× / 4× + Edge Sharpen)</a> follows a deterministic, non-hallucinating optical approach directly inside your browser: expanding pixel dimensions cleanly via high-quality smoothing interpolation paired with selective edge contrast recovery—zero remote server queues and zero altered facts on receipts or portraits.</p>
+      <p>fixpdf1’s <a href="/tool/image-upscaler">Image Upscaler (2× / 3× / 4× + Edge Sharpen)</a> follows a deterministic, non-hallucinating optical approach directly inside your browser: expanding pixel dimensions cleanly via high-quality smoothing interpolation paired with selective edge contrast recovery—zero remote server queues and zero altered facts on receipts or portraits.</p>
 
       <h2>2. Comparing 2×, 3× &amp; 4× Enlargement Across Real Asset Types</h2>
       <p>Understanding how pixel expansion behaves across photographs versus logos prevents wasted time and blurry print proofs:</p>
@@ -95,7 +95,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       </div>
 
       <h2>3. Why Stepped Smoothing + Subtle Sharpening Beats Naive Browser Stretching</h2>
-      <p>Stretching an 800-pixel photo directly onto a 3200-pixel canvas inside naive web scripts—or worse, letting CSS <code>image-rendering: pixelated</code> stretch low-res thumbnails—either smears delicate textures into watercolor mush or creates stair-stepped sawtooth edges along diagonal rooflines and curved fonts. Pairing Mimage’s high-quality canvas smoothing interpolation inside <a href="/tool/image-upscaler">Image Upscaler</a> with controlled local edge sharpening restores crisp luminance contrast right along object boundaries, making product labels and scanned charts noticeably easier to inspect inside zoom viewers and slide decks.</p>
+      <p>Stretching an 800-pixel photo directly onto a 3200-pixel canvas inside naive web scripts—or worse, letting CSS <code>image-rendering: pixelated</code> stretch low-res thumbnails—either smears delicate textures into watercolor mush or creates stair-stepped sawtooth edges along diagonal rooflines and curved fonts. Pairing fixpdf1’s high-quality canvas smoothing interpolation inside <a href="/tool/image-upscaler">Image Upscaler</a> with controlled local edge sharpening restores crisp luminance contrast right along object boundaries, making product labels and scanned charts noticeably easier to inspect inside zoom viewers and slide decks.</p>
       <p>Be cautious around heavy sharpening sliders on already noisy JPEGs: pushing edge gain too high amplifies underlying 8×8 JPEG compression blocks and introduces bright glowing "halos" along dark hair or tree horizons. Preview crisp 1:1 edge crops closely right inside the output comparison frame—and remember that adjusting gentle overall illumination inside <a href="/tool/image-brightness-contrast">Exposure &amp; Contrast Enhancer</a> often adds perceived clarity cleanly without creating artificial edge halos. If you need clean exact aspect-ratio framing before printing or uploading thumbnails to YouTube, trim stray outer borders in <a href="/tool/image-crop">Image Crop Tool</a> before enlarging so every extra pixel goes purely toward your subject.</p>
 
       <h2>4. Hidden Workflow Boost: Pre-Upscaling Tiny Screenshots Before OCR</h2>
@@ -143,7 +143,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     faq: [
       {
         question: 'Does Image Upscaler upload photos to remote GPU servers or add AI artifacts?',
-        answer: 'No. Mimage runs smooth deterministic resampling and edge sharpening strictly inside local browser memory—never altering authentic facial traits or adding hallucinated text.'
+        answer: 'No. fixpdf1 runs smooth deterministic resampling and edge sharpening strictly inside local browser memory—never altering authentic facial traits or adding hallucinated text.'
       },
       {
         question: 'Why did 4x upscaling a tiny 100px JPEG look blocky even after sharpening?',
@@ -151,7 +151,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       },
       {
         question: 'Can upscaling help prepare images for commercial printing?',
-        answer: 'Yes—combining 2x enlargement with explicit 300 DPI print headers via Mimage’s Print DPI Density Changer helps avoid low-res printer warnings.'
+        answer: 'Yes—combining 2x enlargement with explicit 300 DPI print headers via fixpdf1’s Print DPI Density Changer helps avoid low-res printer warnings.'
       }
     ],
     ctaText: 'Upscale & Sharpen Images Locally',
@@ -165,7 +165,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     id: 'post-color-palette-generator-extract-brand-hex-wcag-guide',
     slug: 'color-palette-generator-extract-brand-hex-rgb-wcag-contrast-guide',
     title: 'Image Color Palette Extractor Guide: Sampling Dominant Brand HEX Swatches & Avoiding Unreadable WCAG Contrast',
-    metaTitle: 'Color Palette Generator Guide: HEX Swatches & WCAG Contrast | Mimage',
+    metaTitle: 'Color Palette Generator Guide: HEX Swatches & WCAG Contrast | fixpdf1',
     metaDescription:
       'Extract exact dominant HEX, RGB, and HSL design tokens straight from any brand photo or UI mockup inside your browser—plus practical tips for dark-mode accessibility and Tailwind tokens.',
     category: 'graphic-design',
@@ -173,9 +173,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, UI accessibility standards, and practical design engineering.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, UI accessibility standards, and practical design engineering.'
     },
     primaryKeyword: 'extract color palette hex codes from image browser',
     secondaryKeywords: [
@@ -194,7 +194,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       'Cohesive interfaces follow a disciplined 60-30-10 color budget: 60% neutral canvas, 30% structural borders/cards, and 10% concentrated accent actions.',
       'Random pixel eyedropping frequently lands on outlier specular glare or JPEG compression noise; quantized dominant-color clustering surfaces true structural palette tones cleanly.',
       'Always test extracted accent HEX colors against dark charcoal and crisp white backgrounds for at least 4.5:1 WCAG AA text legibility before pushing live CSS.',
-      'Mimage’s Color Picker & Image Palette Generator inspects local image buffers in Canvas RAM and copies ready CSS/HEX tokens cleanly with zero uploads.'
+      'fixpdf1’s Color Picker & Image Palette Generator inspects local image buffers in Canvas RAM and copies ready CSS/HEX tokens cleanly with zero uploads.'
     ],
     inContentImages: [
       {
@@ -207,7 +207,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     content: `
       <h2>1. Why Guessing Brand HEX Codes by Eye Breaks Visual Consistency</h2>
       <p>Designers building ecommerce storefronts, pitch decks, product landing pages, or custom QR signage constantly face a subtle mismatch problem: you have a gorgeous hero product photograph or architectural reference shot, yet manually guessing accent HEX colors inside a CSS stylesheet leaves buttons looking subtly disconnected from the featured artwork. Conversely, clicking one random pixel inside Photoshop’s eyedropper frequently grabs a tiny noisy shadow tint or blown-out highlight pixel that fails completely as a primary brand accent.</p>
-      <p>Mimage’s <a href="/tool/color-palette-generator">Color Picker &amp; Image Palette Generator</a> samples underlying image pixels inside an offline HTML5 Canvas, clusters visually dominant color families together, and surfaces crisp copyable <strong>HEX, RGB, and HSL design tokens</strong> alongside exact pixel sampling whenever you click specific areas—never uploading unreleased client mockups externally.</p>
+      <p>fixpdf1’s <a href="/tool/color-palette-generator">Color Picker &amp; Image Palette Generator</a> samples underlying image pixels inside an offline HTML5 Canvas, clusters visually dominant color families together, and surfaces crisp copyable <strong>HEX, RGB, and HSL design tokens</strong> alongside exact pixel sampling whenever you click specific areas—never uploading unreleased client mockups externally.</p>
 
       <h2>2. Translating Extracted Swatches Into a Clean 60-30-10 UI Hierarchy</h2>
       <p>Pulling five or six harmonious HEX codes from a photograph solves only half of clean design architecture. Dumping bright extracted colors equally across card backgrounds, badges, borders, and headlines overwhelms readers immediately. Map sampled tokens deliberately across roles:</p>
@@ -246,11 +246,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       <p>Using the HSL numbers reported directly alongside HEX and RGB inside <a href="/tool/color-palette-generator">Color Picker &amp; Image Palette Generator</a> makes systematic theme building predictable and fast: keep your sampled Hue angle (<code>H</code>) and Saturation (<code>S</code>) steady to preserve authentic visual alignment with hero photography while tuning Lightness (<code>L</code>) cleanly across semantic UI states—lowering <code>L</code> by 10%–14% for solid hover states on bright buttons, setting desaturated dark slate surfaces at <code>L &lt; 10%</code> for effortless dark-mode reading, or raising link Lightness above <code>65%</code> on obsidian cards so hyperlinks stay crystal legible on both mobile sunlight screens and dark OLED panels. Pairing palette selection with luminance verification by running quick UI screenshot exports through <a href="/tool/image-grayscale">Grayscale Converter</a> immediately reveals whether interactive buttons remain visually distinct from passive card backgrounds for color-blind visitors.</p>
 
       <h2>4. Building Ready Design Tokens Without Uploading Unreleased Mockups</h2>
-      <p>Client pitch branding photos, confidential sneaker prototypes, architectural elevation boards, and unreleased SaaS Figma captures carry strict embargo sensitivity. Instead of shipping proprietary photography onto ad-supported online color extractors, Mimage samples representative image color clusters exclusively inside local HTML5 Canvas <code>ImageData</code> buffers—letting designers grab clean semantic <code>--brand-primary</code>, <code>--surface-muted</code>, and <code>--accent-highlight</code> CSS variables offline in under two seconds with zero cloud footprints.</p>
+      <p>Client pitch branding photos, confidential sneaker prototypes, architectural elevation boards, and unreleased SaaS Figma captures carry strict embargo sensitivity. Instead of shipping proprietary photography onto ad-supported online color extractors, fixpdf1 samples representative image color clusters exclusively inside local HTML5 Canvas <code>ImageData</code> buffers—letting designers grab clean semantic <code>--brand-primary</code>, <code>--surface-muted</code>, and <code>--accent-highlight</code> CSS variables offline in under two seconds with zero cloud footprints.</p>
       <p>When handing extracted palettes off to frontend engineering teams, name tokens semantically by role (<code>--color-surface</code>, <code>--color-border</code>, <code>--color-accent</code>) rather than raw color words like <code>--green-1</code>. Semantic token naming ensures swapping seasonal campaign themes or supporting dark/light CSS variables cleanly never breaks component architecture across dozens of React views, Tailwind CSS config layers, or white-labeled customer portals.</p>
 
       <h2>5. Connecting Palette Extraction to QR Signage, Favicons &amp; Stylized Photos</h2>
-      <p>Once your palette tokens are locked down locally inside browser memory, carry exact HEX codes straight across your companion creative tasks inside Mimage:</p>
+      <p>Once your palette tokens are locked down locally inside browser memory, carry exact HEX codes straight across your companion creative tasks inside fixpdf1:</p>
       <ul>
         <li><strong>Branded Print &amp; Table QR Codes:</strong> Paste your deep dark brand ink hex code cleanly into <a href="/tool/qr-code-generator">QR Code Generator</a> against crisp white paper quiet zones—maintaining safe 4:1 scan contrast per our <a href="/blog/svg-vector-vs-png-qr-codes-print-contrast-guide">QR print contrast standards guide</a> so restaurant menus, conference badges, and product packaging scan instantaneously in dim indoor lighting.</li>
         <li><strong>Stylized Photography Overlays &amp; Dark Themes:</strong> Apply matching emerald, amber, or cool slate tonal washes across disparate guest portraits so a 10-person team page, investor deck, or podcast gallery feels unified using <a href="/tool/image-color-tint-duotone">Duotone &amp; Matrix Green Tint Studio</a>, <a href="/tool/image-grayscale">Grayscale Converter</a>, or <a href="/tool/image-threshold-binary">1-Bit Binary Stencil Maker</a>.</li>
@@ -294,7 +294,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     faq: [
       {
         question: 'Can I click an exact pixel inside an image as well as seeing the automatic palette?',
-        answer: 'Yes. Mimage extracts the dominant representative color swatches automatically while letting you sample precise pixel HEX, RGB, and HSL coordinates anywhere on the preview.'
+        answer: 'Yes. fixpdf1 extracts the dominant representative color swatches automatically while letting you sample precise pixel HEX, RGB, and HSL coordinates anywhere on the preview.'
       },
       {
         question: 'Are unreleased brand photos or UI mocks uploaded during palette extraction?',
@@ -316,7 +316,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     id: 'post-png-to-svg-raster-vectorization-logos-signatures-guide',
     slug: 'png-to-svg-vectorizer-trace-logos-signatures-clean-paths-guide',
     title: 'PNG to SVG Vectorization Guide: Turning Flat Logos, Rubber Stamps & Signatures Into Clean Scalable Graphics',
-    metaTitle: 'PNG to SVG Vectorizer Guide: Clean Logos & Signatures | Mimage',
+    metaTitle: 'PNG to SVG Vectorizer Guide: Clean Logos & Signatures | fixpdf1',
     metaDescription:
       'Learn which graphics convert cleanly from raster PNG pixels into lightweight SVG vector paths—and why clean monochrome logos trace sharply while complex photos bloat XML trees.',
     category: 'graphic-design',
@@ -324,9 +324,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, scalable vector engineering, and technical guides.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, scalable vector engineering, and technical guides.'
     },
     primaryKeyword: 'convert png logo to svg vector locally',
     secondaryKeywords: [
@@ -358,7 +358,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     content: `
       <h2>1. Raster PNG vs. True Vector SVG: Solving the Pixelated Logo Problem</h2>
       <p>Every small business owner, web developer, and print coordinator eventually receives the dreaded "only available file": someone exported the company’s official emblem five years ago as a tiny 320-pixel PNG or fuzzy JPEG, and the original Adobe Illustrator source file vanished long ago. Enlarging that tiny pixel bitmap onto a presentation banner, storefront window vinyl, or crisp Retina navigation header exposes ugly stair-stepped edges immediately.</p>
-      <p>Running flat high-contrast graphics through Mimage’s <a href="/tool/png-to-svg">PNG to SVG Vectorizer</a> traces bitmap pixel boundaries cleanly inside your browser into mathematical <strong>Scalable Vector Graphics (SVG)</strong>—allowing smooth resizing across React components, Figma boards, and physical signage without transmitting private brand marks externally.</p>
+      <p>Running flat high-contrast graphics through fixpdf1’s <a href="/tool/png-to-svg">PNG to SVG Vectorizer</a> traces bitmap pixel boundaries cleanly inside your browser into mathematical <strong>Scalable Vector Graphics (SVG)</strong>—allowing smooth resizing across React components, Figma boards, and physical signage without transmitting private brand marks externally.</p>
 
       <h2>2. What Converts Brilliantly vs. What Should Stay WebP/PNG</h2>
       <p>Honest vector guidance saves users hours of disappointment. Because bitmap tracing algorithms walk pixel luminance edges to reconstruct geometric polygons or curves, input artwork simplicity governs output cleanliness directly:</p>
@@ -395,17 +395,17 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       <h2>3. Three Prep Fixes Before Vectorizing Scanned Logos or Signatures</h2>
       <p>Feeding a dim smartphone snap of a blue-ink signature, wrinkled business card, or coffee-stained flyer directly into any SVG tracer captures every tiny gray paper shadow speck as hundreds of useless microscopic triangles—bloating file size while ruining crisp letterforms. Spend twenty seconds cleaning your input bitmap locally beforehand for dramatically cleaner vector geometry:</p>
       <ol>
-        <li><strong>Kill Background Paper Grain Completely:</strong> Convert yellow-gray desk lighting into razor-sharp 1-bit pure black ink over pure white paper using Mimage’s <a href="/tool/image-threshold-binary">1-Bit Binary Stencil Maker</a> or isolate transparent backgrounds cleanly inside <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a>. Adjusting mid-tone threshold eliminates 90% of jagged paper artifacts prior to vector contour tracing.</li>
+        <li><strong>Kill Background Paper Grain Completely:</strong> Convert yellow-gray desk lighting into razor-sharp 1-bit pure black ink over pure white paper using fixpdf1’s <a href="/tool/image-threshold-binary">1-Bit Binary Stencil Maker</a> or isolate transparent backgrounds cleanly inside <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a>. Adjusting mid-tone threshold eliminates 90% of jagged paper artifacts prior to vector contour tracing.</li>
         <li><strong>Crop Tightly Around the Subject:</strong> Trim empty scanner margins beforehand inside <a href="/tool/image-crop">Image Crop Tool</a> so the exported SVG’s <code>viewBox</code> fits snugly around your mark without giant invisible CSS padding pushing navigation buttons misaligned on mobile layouts.</li>
         <li><strong>Enlarge Tiny 150px Source Files 2× First:</strong> Tracing a blurry tiny favicon directly yields stepped square corners matching oversized source pixels. Passing small logos through 2× <a href="/tool/image-upscaler">Image Upscaler</a> beforehand gives path tracers smoother anti-aliased contours to reconstruct clean geometric curves.</li>
       </ol>
 
       <h2>4. Real SVG Geometry vs. Fake Wrapped Raster SVGs</h2>
       <p>Watch out for deceptive online "PNG to SVG" tools that cheat silently: instead of tracing authentic mathematical vector outlines (<code>&lt;path d="M..."&gt;</code>), some weak converters simply wrap your blurry PNG pixel data untouched inside an <code>&lt;svg&gt;&lt;image href="data:image/png;base64..."/&gt;&lt;/svg&gt;</code> container! That trick passes automated <code>.svg</code> upload extension filters while remaining 100% pixelated on large conference signage and unusable for laser cutters, CAD vinyl plotters, embroidery digitizers, or Figma vector anchor editing.</p>
-      <p>Mimage’s <a href="/tool/png-to-svg">PNG to SVG Vectorizer</a> extracts genuine resolution-independent geometric paths straight inside your active browser tab—producing real scalable SVG code whose stroke fill colors can be adapted effortlessly via CSS <code>currentColor</code> across light websites, dark Matrix themes, or printed stationery without re-exporting separate image files for every brand accent change. Because proprietary company logos, client watermarks, and personal handwritten signatures never travel to third-party servers, you retain complete intellectual property ownership from rough bitmap to finished scalable curve.</p>
+      <p>fixpdf1’s <a href="/tool/png-to-svg">PNG to SVG Vectorizer</a> extracts genuine resolution-independent geometric paths straight inside your active browser tab—producing real scalable SVG code whose stroke fill colors can be adapted effortlessly via CSS <code>currentColor</code> across light websites, dark Matrix themes, or printed stationery without re-exporting separate image files for every brand accent change. Because proprietary company logos, client watermarks, and personal handwritten signatures never travel to third-party servers, you retain complete intellectual property ownership from rough bitmap to finished scalable curve.</p>
 
       <h2>5. Post-Processing Your New SVG for Production Sites, Emails &amp; Signing</h2>
-      <p>Once <a href="/tool/png-to-svg">PNG to SVG</a> delivers your scalable XML vector, finish the publishing chain cleanly across Mimage’s local suite:</p>
+      <p>Once <a href="/tool/png-to-svg">PNG to SVG</a> delivers your scalable XML vector, finish the publishing chain cleanly across fixpdf1’s local suite:</p>
       <ul>
         <li><strong>Minify &amp; Sanitize Production Code:</strong> Prune redundant decimal precision, empty editor groups, and hidden XML comments safely via <a href="/tool/svg-optimizer">SVG Optimizer &amp; Security Sanitizer</a> (see our <a href="/blog/svg-optimizer-security-sanitizer-remove-xss-script-bloat-guide">SVG XSS sanitization guide</a>) before committing assets directly into React or documentation repositories.</li>
         <li><strong>Document Signing &amp; Inline Web Badges:</strong> Drop crisp transparent ink signatures cleanly onto contracts with <a href="/tool/fill-and-sign-pdf">Fill &amp; Sign PDF</a>, encode tiny UI symbols inline into stylesheets via <a href="/tool/image-to-base64">Image-to-Base64 Converter</a>, or package crisp site identity suites using <a href="/tool/favicon-generator">Favicon Generator</a>.</li>
@@ -472,7 +472,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     id: 'post-pdf-organizer-reorder-rotate-delete-pages-privately-guide',
     slug: 'pdf-organizer-reorder-rotate-delete-pages-privately-in-browser-guide',
     title: 'PDF Organizer Guide: Reordering, Rotating Sideways Scans & Stripping Blank Pages Without Cloud Uploads',
-    metaTitle: 'PDF Organizer Guide: Reorder, Rotate & Delete PDF Pages | Mimage',
+    metaTitle: 'PDF Organizer Guide: Reorder, Rotate & Delete PDF Pages | fixpdf1',
     metaDescription:
       'Visually inspect, drag-reorder, rotate 90°/180°, and delete unwanted pages from confidential multi-page PDFs locally in your browser using pdfjs-dist and pdf-lib.',
     category: 'pdf-workflows',
@@ -480,9 +480,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local file tools, PDF binary structure reliability, and transparent documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, PDF binary structure reliability, and transparent documentation.'
     },
     primaryKeyword: 'organize reorder rotate delete pdf pages locally',
     secondaryKeywords: [
@@ -501,7 +501,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       'Clicking "Rotate View" inside Chrome or macOS Preview only turns pages temporarily on your monitor—recipients still receive sideways pages unless you rewrite the binary /Rotate dictionary via pdf-lib.',
       'Deleting bloated appendix pages or duplex scanner blank backs shrinks final PDF file size immediately with zero typography quality loss.',
       'Reordering mixed portrait/landscape cover sheets visually catches upside-down signatures before mailing contracts to clients or courts.',
-      'Mimage renders local pdfjs-dist page thumbnails and commits changes cleanly via pdf-lib purely inside browser memory.'
+      'fixpdf1 renders local pdfjs-dist page thumbnails and commits changes cleanly via pdf-lib purely inside browser memory.'
     ],
     inContentImages: [
       {
@@ -514,10 +514,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     content: `
       <h2>1. Why "Rotate View" Never Fixes Sideways Scanned PDFs for Recipients</h2>
       <p>Have you ever scanned a signed contract through an office feeder tray, noticed Page 4 came through upside down inside Google Chrome, tapped the toolbar "Rotate Clockwise" button so it looked upright on screen, saved or attached the file—and still received an email back asking why Page 4 was upside down?</p>
-      <p>Most lightweight PDF readers adjust only your temporary display viewport rotation without modifying underlying binary PDF page dictionaries. Permanently fixing orientation, removing blank duplex-scan pages, and reshuffling cover sheets out of order requires rewriting the actual page tree structure inside the file. Mimage’s <a href="/tool/pdf-organizer">PDF Organizer (Reorder, Rotate &amp; Delete Pages)</a> lets you do all three visually in one clean workspace without Acrobat subscriptions or third-party cloud uploads.</p>
+      <p>Most lightweight PDF readers adjust only your temporary display viewport rotation without modifying underlying binary PDF page dictionaries. Permanently fixing orientation, removing blank duplex-scan pages, and reshuffling cover sheets out of order requires rewriting the actual page tree structure inside the file. fixpdf1’s <a href="/tool/pdf-organizer">PDF Organizer (Reorder, Rotate &amp; Delete Pages)</a> lets you do all three visually in one clean workspace without Acrobat subscriptions or third-party cloud uploads.</p>
 
       <h2>2. Visual Thumbnail Grid vs. Command-Line Page Number Guessing</h2>
-      <p>When a 45-page vendor packet arrives mixed with landscape spreadsheets, separator sheets, and scanned receipts, guessing zero-indexed page numbers inside plain command scripts leads to deleting the wrong signature leaf. Mimage solves layout uncertainty cleanly through a dual local engine:</p>
+      <p>When a 45-page vendor packet arrives mixed with landscape spreadsheets, separator sheets, and scanned receipts, guessing zero-indexed page numbers inside plain command scripts leads to deleting the wrong signature leaf. fixpdf1 solves layout uncertainty cleanly through a dual local engine:</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
@@ -557,8 +557,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       </ul>
 
       <h2>4. Vector Text Fidelity &amp; Keeping Sensitive Files Off Cloud Servers</h2>
-      <p>Unlike reckless PDF utilities that flatten pages into grainy JPEG pictures just to reorder or rotate them—destroying text selectability, embedded hyperlinks, screen-reader accessibility trees, and crisp vector fonts—Mimage manipulates true binary PDF object nodes directly via <code>pdf-lib</code>. Embedded TrueType fonts stay mathematically sharp at 1000% zoom, and selectable text streams keep working normally inside corporate search indexers or <a href="/tool/pdf-to-markdown">PDF to Markdown</a> extractors.</p>
-      <p>Just as critical, removing one sensitive salary schedule, passport ID page, or home-address sheet out of a multi-page financial PDF before submitting an apartment rental, scholarship dossier, or bank loan application is a classic privacy task—and precisely the moment uploading the complete untouched document onto random cloud web tools defeats confidentiality! Because Mimage renders local page thumbnails inside your own GPU/CPU via WebAssembly <code>pdfjs-dist</code> and commits your rebuilt tree inside browser RAM, deleted pages and confidential exhibits never touch external servers either before or after deletion.</p>
+      <p>Unlike reckless PDF utilities that flatten pages into grainy JPEG pictures just to reorder or rotate them—destroying text selectability, embedded hyperlinks, screen-reader accessibility trees, and crisp vector fonts—fixpdf1 manipulates true binary PDF object nodes directly via <code>pdf-lib</code>. Embedded TrueType fonts stay mathematically sharp at 1000% zoom, and selectable text streams keep working normally inside corporate search indexers or <a href="/tool/pdf-to-markdown">PDF to Markdown</a> extractors.</p>
+      <p>Just as critical, removing one sensitive salary schedule, passport ID page, or home-address sheet out of a multi-page financial PDF before submitting an apartment rental, scholarship dossier, or bank loan application is a classic privacy task—and precisely the moment uploading the complete untouched document onto random cloud web tools defeats confidentiality! Because fixpdf1 renders local page thumbnails inside your own GPU/CPU via WebAssembly <code>pdfjs-dist</code> and commits your rebuilt tree inside browser RAM, deleted pages and confidential exhibits never touch external servers either before or after deletion.</p>
 
       <h2>5. Final Portal Verification: File Size, Page Order &amp; Viewing Check</h2>
       <p>Before submitting high-stakes government visa forms, university transcripts, medical insurance reimbursements, or court filings, reopen the freshly downloaded PDF once inside a clean browser tab to confirm four quality safeguards:</p>
@@ -606,7 +606,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     faq: [
       {
         question: 'Does rotating a page in PDF Organizer stay saved when someone opens it on another computer?',
-        answer: 'Yes. Unlike viewer-only rotate buttons, Mimage writes permanent page rotation metadata straight into the exported PDF binary file.'
+        answer: 'Yes. Unlike viewer-only rotate buttons, fixpdf1 writes permanent page rotation metadata straight into the exported PDF binary file.'
       },
       {
         question: 'Can I delete just 2 confidential pages out of a 30-page PDF privately?',
@@ -628,7 +628,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     id: 'post-csv-to-json-rfc4180-data-cleanup-type-coercion-guide',
     slug: 'csv-to-json-parser-rfc4180-clean-api-fixtures-browser-guide',
     title: 'CSV to JSON Parser Guide: Handling Quoted Commas, Number/Boolean Coercion & Converting Spreadsheets Locally',
-    metaTitle: 'CSV to JSON Converter Guide: RFC 4180 Parsing & Privacy | Mimage',
+    metaTitle: 'CSV to JSON Converter Guide: RFC 4180 Parsing & Privacy | fixpdf1',
     metaDescription:
       'Convert spreadsheet CSV tables cleanly into structured JSON arrays or object trees locally inside your browser—solving broken naive split(",") commas, leading-zero ZIP codes, and privacy leaks.',
     category: 'seo-performance',
@@ -636,9 +636,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage. Focuses on deterministic browser-local developer tools, data interchange standards, and clean technical writing.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local developer tools, data interchange standards, and clean technical writing.'
     },
     primaryKeyword: 'csv to json converter without uploading data',
     secondaryKeywords: [
@@ -656,7 +656,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     keyTakeaways: [
       'Naive CSV scripts using line.split(",") shatter immediately on real business spreadsheets containing quoted city addresses ("Seattle, WA") or escaped double quotes.',
       'Auto-detecting numbers carelessly can accidentally strip leading zeros from postal codes ("02138" becoming 2138) or phone IDs unless string fidelity rules are respected.',
-      'Mimage’s CSV to JSON Parser executes full quoted-field RFC 4180 tokenization locally inside your browser—keeping payroll tables, CRM leads, and API fixtures completely private.',
+      'fixpdf1’s CSV to JSON Parser executes full quoted-field RFC 4180 tokenization locally inside your browser—keeping payroll tables, CRM leads, and API fixtures completely private.',
       'Need the reverse pipeline for Excel exports or printed executive summaries? Pair cleanly with JSON to CSV or PDF table tools.'
     ],
     inContentImages: [
@@ -670,7 +670,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     content: `
       <h2>1. Why Naive <code>line.split(",")</code> Scripts Ruin Real Business CSVs</h2>
       <p>Software engineers and data analysts constantly need to seed a PostgreSQL table, populate a mock REST endpoint, or feed structured rows from an exported Excel spreadsheet directly into a frontend React dashboard or LLM JSON tool prompt. Writing a quick three-line <code>split(",")</code> loop looks tempting—until the very first customer address contains <code>"London, United Kingdom"</code>, a product description holds embedded line breaks inside quotes, or Excel saves UTF-8 data prefixed with an invisible Byte Order Mark (BOM).</p>
-      <p>Inside Mimage’s <a href="/tool/csv-to-json">CSV to JSON Parser Converter</a>, full <strong>RFC 4180 state-machine tokenization</strong> runs locally inside your browser tab, parsing escaped double quotes, embedded commas, and semicolon/tab delimiters cleanly without corrupting column alignment.</p>
+      <p>Inside fixpdf1’s <a href="/tool/csv-to-json">CSV to JSON Parser Converter</a>, full <strong>RFC 4180 state-machine tokenization</strong> runs locally inside your browser tab, parsing escaped double quotes, embedded commas, and semicolon/tab delimiters cleanly without corrupting column alignment.</p>
 
       <h2>2. Four Classic Data Corruption Pitfalls When Converting Spreadsheets to JSON</h2>
       <p>Understanding how parsers interpret subtle spreadsheet quirks prevents nasty production bugs down the pipeline:</p>
@@ -710,7 +710,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       </div>
 
       <h2>3. Semicolons, Tabs, Header Normalization &amp; Preserving Schema Integrity</h2>
-      <p>Regional spreadsheet configurations frequently break fragile conversion pipelines. In many European Microsoft Excel locales where commas serve as decimal separators (<code>12,50</code>), CSV exports quietly use <strong>semicolons (<code>;</code>)</strong> as field delimiters instead of commas, while database dumps from PostgreSQL or scientific bioinformatics kits routinely export <strong>Tab-Separated Values (TSV)</strong>. Mimage lets you specify explicit comma, semicolon, tab, or pipe delimiters locally so European pricing columns never merge into garbled unparseable strings.</p>
+      <p>Regional spreadsheet configurations frequently break fragile conversion pipelines. In many European Microsoft Excel locales where commas serve as decimal separators (<code>12,50</code>), CSV exports quietly use <strong>semicolons (<code>;</code>)</strong> as field delimiters instead of commas, while database dumps from PostgreSQL or scientific bioinformatics kits routinely export <strong>Tab-Separated Values (TSV)</strong>. fixpdf1 lets you specify explicit comma, semicolon, tab, or pipe delimiters locally so European pricing columns never merge into garbled unparseable strings.</p>
       <p>Similarly, clean schema validation requires checking ragged edge rows and sloppy spreadsheet column headers. Exported finance sheets often include inconsistent header spacing, empty trailing summary lines, or missing trailing cells at row ends. Clean RFC 4180 parsing trims stray header BOM bytes cleanly, pads missing trailing cells reliably without throwing array out-of-bounds failures, and helps developers distinguish genuine numeric metrics (like unit quantities or prices) from numeric-looking string identifiers such as ZIP postal codes, phone numbers, or zero-padded SKUs before feeding API payloads or LLM function schemas.</p>
 
       <h2>4. Keeping Sensitive Customer Lists &amp; Payroll Exports Completely Offline</h2>
@@ -718,7 +718,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
       <p>Because <a href="/tool/csv-to-json">CSV to JSON Converter</a> runs zero backend APIs and parses every row exclusively inside local JavaScript memory, zero customer rows ever cross the network—allowing security-conscious engineers to inspect structured records, copy valid UTF-8 JSON arrays straight into VS Code, test REST schemas cleanly, and save formatted <code>.json</code> seed fixtures directly to disk even while offline or connected behind restricted corporate VPNs.</p>
 
       <h2>5. Connecting Your Full Browser-Local Data &amp; Documentation Ecosystem</h2>
-      <p>Real engineering and analyst workflows rarely end with one single data conversion step. Pair <a href="/tool/csv-to-json">CSV to JSON</a> seamlessly with the rest of Mimage’s local developer and document pipeline:</p>
+      <p>Real engineering and analyst workflows rarely end with one single data conversion step. Pair <a href="/tool/csv-to-json">CSV to JSON</a> seamlessly with the rest of fixpdf1’s local developer and document pipeline:</p>
       <ul>
         <li><strong>Flatten JSON Back Into Clean Spreadsheets:</strong> Need to send nested API responses back to finance teams in Excel or Google Sheets? Run nested objects cleanly through <a href="/tool/json-to-csv">JSON to CSV Converter</a> (read our <a href="/blog/json-to-csv-excel-data-flattening-privacy-guide">JSON to CSV flattening guide</a>).</li>
         <li><strong>Extract Source Tables Out of Digital PDFs:</strong> Pulling tabular invoices, bank ledgers, or financial summaries out of born-digital PDFs beforehand? Test <a href="/tool/pdf-to-csv">PDF to CSV Extractor</a>, <a href="/tool/pdf-to-json">PDF to JSON</a>, or convert full text hierarchy cleanly via <a href="/tool/pdf-to-markdown">PDF to Markdown</a> (see our <a href="/blog/pdf-to-markdown-rag-llm-local-document-prep-guide">PDF to Markdown guide</a>).</li>
@@ -763,7 +763,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3B: BlogPost[] = [
     faq: [
       {
         question: 'Will commas inside quoted street addresses break my JSON columns?',
-        answer: 'No. Mimage respects RFC 4180 double-quoted field boundaries so commas inside strings stay intact inside their proper property value.'
+        answer: 'No. fixpdf1 respects RFC 4180 double-quoted field boundaries so commas inside strings stay intact inside their proper property value.'
       },
       {
         question: 'Can I preserve leading zeros on ZIP codes or product SKUs?',

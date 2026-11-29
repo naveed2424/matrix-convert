@@ -31,7 +31,7 @@ export const MatrixBackground: React.FC = () => {
     let columns = Math.ceil(width / colStep);
 
     const chars = '0101101001ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜXYZ0123456789';
-    const toolKeywords = ['MIMAGE', 'WEBP', 'AVIF', 'PDF->PNG', 'EXIF_CLR', 'SVG_OPT', 'ZIP_PACK'];
+    const toolKeywords = ['FIXPDF1', 'WEBP', 'AVIF', 'PDF->PNG', 'EXIF_CLR', 'SVG_OPT', 'ZIP_PACK'];
 
     interface ColumnState {
       y: number;

@@ -1,5 +1,5 @@
 /**
- * Real Binary File Signature & EXIF Header Inspector for Mimage
+ * Real Binary File Signature & EXIF Header Inspector for fixpdf1
  * Validates magic bytes so files are never trusted by extension alone.
  */
 
@@ -440,7 +440,7 @@ export async function inspectFileSignature(file: File): Promise<FileInspectionRe
   }
 
   const unknownSummary = 'File signature does not match supported PDF, PNG, JPG, WebP, GIF, AVIF, HEIC, BMP, ICO, or SVG formats.';
-  warnings.push('Unrecognized binary header. Mimage blocks execution of unknown binary payloads.');
+  warnings.push('Unrecognized binary header. fixpdf1 blocks execution of unknown binary payloads.');
   return {
     detectedFormat: ext ? ext.toUpperCase() : 'UNKNOWN',
     formatLabel: 'Unrecognized File Format',

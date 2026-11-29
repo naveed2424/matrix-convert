@@ -115,13 +115,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section className="relative pt-10 pb-10 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto">
       {/* Main Title */}
       <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
-        Free Online File &amp; Image Tools —{' '}
-        <span className="text-blue-600 dark:text-sky-400">Private, Fast, No Sign-Up.</span>
+        Free Image &amp; PDF Tools{' '}
+        <span className="text-blue-600 dark:text-sky-400">That Run in Your Browser</span>
       </h1>
 
       {/* Subtitle */}
       <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-        <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span> Compress, resize, convert formats, strip hidden camera metadata, and organize PDFs right in your browser.
+        Compress images, convert HEIC to JPG, edit PDFs and generate QR codes. Free, private, no sign-up — <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span>
       </p>
 
       {/* Primary Dropzone */}

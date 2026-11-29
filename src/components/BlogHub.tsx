@@ -296,7 +296,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             <div className="space-y-5">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Mimage Editorial Standards · v{REGISTERED_EDITORIAL_FRAMEWORK.version}</span>
+                <span>fixpdf1 Editorial Standards · v{REGISTERED_EDITORIAL_FRAMEWORK.version}</span>
               </div>
 
               <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">

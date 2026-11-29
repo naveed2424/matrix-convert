@@ -708,8 +708,8 @@ export async function compressPdfInBrowser(
 
   if (mode === 'lossless-structure') {
     const pdfDoc = await PDFDocument.load(arrayBuffer);
-    pdfDoc.setProducer('Mimage Client PDF Optimizer');
-    pdfDoc.setCreator('Mimage (https://fixpdf.org/)');
+    pdfDoc.setProducer('fixpdf1 Client PDF Optimizer');
+    pdfDoc.setCreator('fixpdf1 (https://fixpdf.org/)');
     const saved = await pdfDoc.save({ useObjectStreams: true });
     const safeBuffer = saved.buffer.slice(saved.byteOffset, saved.byteOffset + saved.byteLength) as ArrayBuffer;
     const blob = new Blob([safeBuffer], { type: 'application/pdf' });
@@ -772,7 +772,7 @@ export async function compressPdfInBrowser(
     });
   }
 
-  outPdf.setProducer('Mimage Client PDF Compressor');
+  outPdf.setProducer('fixpdf1 Client PDF Compressor');
   const savedBytes = await outPdf.save({ useObjectStreams: true });
   const safeBuffer = savedBytes.buffer.slice(savedBytes.byteOffset, savedBytes.byteOffset + savedBytes.byteLength) as ArrayBuffer;
   const blob = new Blob([safeBuffer], { type: 'application/pdf' });

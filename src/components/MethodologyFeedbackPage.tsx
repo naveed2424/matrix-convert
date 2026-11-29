@@ -95,7 +95,7 @@ export const MethodologyFeedbackPage: React.FC<MethodologyFeedbackPageProps> = (
 
   const buildDiagnosticReport = () => {
     const capsText = capabilities.map((c) => `- ${c.name}: ${c.supported ? 'OK' : 'Limited'} (${c.detail})`).join('\n');
-    return `Mimage Bug / Feedback Report\nCategory: ${toolArea}\nSubject: ${subject}\nMessage: ${message || '(none)'}\nUser Agent: ${navigator.userAgent}\n\nBrowser Capabilities:\n${capsText}`;
+    return `fixpdf1 Bug / Feedback Report\nCategory: ${toolArea}\nSubject: ${subject}\nMessage: ${message || '(none)'}\nUser Agent: ${navigator.userAgent}\n\nBrowser Capabilities:\n${capsText}`;
   };
 
   const handleCopyReport = () => {
@@ -130,7 +130,7 @@ export const MethodologyFeedbackPage: React.FC<MethodologyFeedbackPageProps> = (
           Testing Methodology, Browser Diagnostics &amp; Feedback
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-          Mimage does not fabricate user ratings, review averages, or generic testimonial carousels. Instead, inspect live capability probes from your own browser and review how each file utility is tested and verified.
+          fixpdf1 does not fabricate user ratings, review averages, or generic testimonial carousels. Instead, inspect live capability probes from your own browser and review how each file utility is tested and verified.
         </p>
       </header>
 
@@ -168,7 +168,7 @@ export const MethodologyFeedbackPage: React.FC<MethodologyFeedbackPageProps> = (
 
       {/* Verification Standards */}
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">How Mimage Tools Are Verified</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">How fixpdf1 Tools Are Verified</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">Binary Magic-Byte Checks</h3>
@@ -207,7 +207,7 @@ export const MethodologyFeedbackPage: React.FC<MethodologyFeedbackPageProps> = (
             e.preventDefault();
             setSubmittedNote(true);
             const mailtoUrl = `mailto:support@fixpdf.org?subject=${encodeURIComponent(
-              `[Mimage Feedback] ${subject}`
+              `[fixpdf1 Feedback] ${subject}`
             )}&body=${encodeURIComponent(buildDiagnosticReport())}`;
             window.location.href = mailtoUrl;
           }}

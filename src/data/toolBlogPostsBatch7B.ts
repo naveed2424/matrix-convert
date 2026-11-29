@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in AV1 intra-frame image compression, Core Web Vitals tuning, and browser-native asset conversion on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in AV1 intra-frame image compression, Core Web Vitals tuning, and browser-native asset conversion on fixpdf.org.'
     },
     primaryKeyword: 'convert jpg to avif online free without losing detail',
     secondaryKeywords: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     content: `
       <h2>1. Why Modern Web Teams Upgrade JPEG Photography to AVIF</h2>
       <p>For three decades JPEG served as the default photograph container on the internet—yet even carefully tuned JPEGs leave enormous megabytes on the table across retina hero banners, travel galleries, and Shopify product carousels. When mobile shoppers load 15 product shots over throttled cellular networks, legacy JPEG weight directly tanks bounce rates and Chrome User Experience Report (CrUX) scores.</p>
-      <p>Converting photography through Mimage’s <a href="/tool/jpg-to-avif">JPG to AVIF Converter</a> on <a href="https://fixpdf.org/tool/jpg-to-avif">https://fixpdf.org/tool/jpg-to-avif</a> leverages AV1 intra-frame compression to compress DSLR and stock photography dramatically smaller than both JPEG and WebP—right inside local browser memory.</p>
+      <p>Converting photography through fixpdf1’s <a href="/tool/jpg-to-avif">JPG to AVIF Converter</a> on <a href="https://fixpdf.org/tool/jpg-to-avif">https://fixpdf.org/tool/jpg-to-avif</a> leverages AV1 intra-frame compression to compress DSLR and stock photography dramatically smaller than both JPEG and WebP—right inside local browser memory.</p>
 
       <h2>2. JPEG vs. WebP vs. AVIF Real-World Compression Breakdown</h2>
       <p>Evaluate how next-generation AVIF compares against older delivery formats on photographic masters:</p>
@@ -193,9 +193,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in raster container interoperability, local browser decoding, and privacy-first graphics workflows on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in raster container interoperability, local browser decoding, and privacy-first graphics workflows on fixpdf.org.'
     },
     primaryKeyword: 'convert avif image to jpg free online without watermark',
     secondaryKeywords: [
@@ -214,7 +214,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       'While modern browsers embrace AVIF for speed, email marketing builders, older Photoshop releases, accounting portals, and retail photo kiosks still routinely reject .avif uploads.',
       'Re-encoding opaque photography from AVIF directly into high-quality JPEG (90%–95%) preserves photographic tone while restoring 100% compatibility across decades-old software.',
       'Transparent AVIF graphics should instead go through AVIF to PNG so alpha cut-outs stay intact rather than getting flattened onto a solid backdrop.',
-      'Mimage decodes AVIF frames locally via browser Canvas pipelines at fixpdf.org/tool/avif-to-jpg with zero file uploads.'
+      'fixpdf1 decodes AVIF frames locally via browser Canvas pipelines at fixpdf.org/tool/avif-to-jpg with zero file uploads.'
     ],
     inContentImages: [
       {
@@ -227,7 +227,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     content: `
       <h2>1. Why Modern Websites Give You .AVIF Files—and Why Older Apps Reject Them</h2>
       <p>Saving reference product imagery, stock photography, or news graphics from modern websites increasingly yields an unexpected <code>.avif</code> file extension. While great for CDN bandwidth, trying to attach that file inside Microsoft Word, Mailchimp newsletters, older CRM uploads, government portals, or local photo-printing kiosks frequently triggers an immediate "Unsupported file format" error.</p>
-      <p>Mimage’s <a href="/tool/avif-to-jpg">AVIF to JPG Converter</a> at <a href="https://fixpdf.org/tool/avif-to-jpg">https://fixpdf.org/tool/avif-to-jpg</a> decodes modern AV1 pixel buffers inside your browser and exports clean, high-compatibility baseline JPEGs instantly—without uploading anything to external cloud servers.</p>
+      <p>fixpdf1’s <a href="/tool/avif-to-jpg">AVIF to JPG Converter</a> at <a href="https://fixpdf.org/tool/avif-to-jpg">https://fixpdf.org/tool/avif-to-jpg</a> decodes modern AV1 pixel buffers inside your browser and exports clean, high-compatibility baseline JPEGs instantly—without uploading anything to external cloud servers.</p>
 
       <h2>2. When to Convert AVIF to JPG vs. AVIF to PNG or WebP</h2>
       <p>Pick the exact output format suited to how your asset will be edited or distributed downstream:</p>
@@ -319,7 +319,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     faq: [
       {
         question: 'Will converting AVIF to JPG erase transparent backgrounds?',
-        answer: 'Yes, because JPEG does not support alpha transparency and fills transparent pixels with a solid backdrop. For transparent AVIF graphics, use Mimage AVIF to PNG instead.'
+        answer: 'Yes, because JPEG does not support alpha transparency and fills transparent pixels with a solid backdrop. For transparent AVIF graphics, use fixpdf1 AVIF to PNG instead.'
       },
       {
         question: 'Why does the converted JPEG weigh more than the original AVIF file?',
@@ -327,7 +327,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         question: 'Can I batch convert dozens of AVIF files at once?',
-        answer: 'Yes. Drag multiple AVIF assets into the Mimage batch queue to decode and download all JPEGs locally.'
+        answer: 'Yes. Drag multiple AVIF assets into the fixpdf1 batch queue to decode and download all JPEGs locally.'
       },
       {
         question: 'Does fixpdf.org upload my AVIF images to convert them?',
@@ -353,9 +353,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in HEVC/HEIF client-side image decoding, zero-upload family photo privacy, and lossless desktop interoperability on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in HEVC/HEIF client-side image decoding, zero-upload family photo privacy, and lossless desktop interoperability on fixpdf.org.'
     },
     primaryKeyword: 'convert iphone heic to lossless png on windows without uploading photos',
     secondaryKeywords: [
@@ -387,7 +387,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     content: `
       <h2>1. Why Lossless PNG Beats JPEG When Archiving iPhone HEIC Captures</h2>
       <p>Transferring photos from an iPhone or iPad to a Windows workstation—or uploading document snapshots straight from iOS—frequently hits an immediate wall: <code>.heic</code> files fail inside older desktop editors, CMS dashboards, expense software, and Windows Photos installations lacking paid HEVC extensions. The reflex fix is converting to JPEG, yet re-compressing an already compressed HEVC frame into lossy JPEG smudges fine receipt digits, architectural lines, and digital art layers.</p>
-      <p>Mimage’s <a href="/tool/heic-to-png">HEIC to PNG Converter</a> at <a href="https://fixpdf.org/tool/heic-to-png">https://fixpdf.org/tool/heic-to-png</a> decodes Apple HEIF payloads directly in browser memory into crisp lossless PNG masters—keeping every detail clean for design retouching, OCR parsing, and legal documentation without uploading private camera rolls.</p>
+      <p>fixpdf1’s <a href="/tool/heic-to-png">HEIC to PNG Converter</a> at <a href="https://fixpdf.org/tool/heic-to-png">https://fixpdf.org/tool/heic-to-png</a> decodes Apple HEIF payloads directly in browser memory into crisp lossless PNG masters—keeping every detail clean for design retouching, OCR parsing, and legal documentation without uploading private camera rolls.</p>
 
       <h2>2. HEIC to PNG vs. HEIC to JPG: Choosing the Right Output</h2>
       <p>Pick your conversion format based on whether the image contains crisp text/graphics or casual photography:</p>
@@ -398,7 +398,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
               <th class="p-3 border-b border-slate-700">Attribute</th>
               <th class="p-3 border-b border-slate-700">Source Apple HEIC</th>
               <th class="p-3 border-b border-slate-700">HEIC to JPG Export</th>
-              <th class="p-3 border-b border-slate-700">Mimage HEIC to PNG Export</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 HEIC to PNG Export</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -433,7 +433,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       <h2>3. Three-Step Browser-Local HEIC to PNG Workflow</h2>
       <ol>
         <li><strong>Drop iPhone Photos Safely:</strong> Select one or multiple <code>.heic</code> / <code>.heif</code> captures into <a href="/tool/heic-to-png">fixpdf.org/tool/heic-to-png</a>.</li>
-        <li><strong>Client-Side WebAssembly Decoding:</strong> Mimage unpacks the HEIF pixel matrix natively in RAM—stripping GPS location tags naturally during PNG serialization unless preserved elsewhere.</li>
+        <li><strong>Client-Side WebAssembly Decoding:</strong> fixpdf1 unpacks the HEIF pixel matrix natively in RAM—stripping GPS location tags naturally during PNG serialization unless preserved elsewhere.</li>
         <li><strong>Download Lossless PNGs or Chain Downstream Tools:</strong> Run crisp receipt PNGs directly through <a href="/tool/ocr-extract-text">OCR Text Extractor</a> or combine expense proofs into a packet using <a href="/tool/image-to-pdf">Images to PDF</a>.</li>
       </ol>
 
@@ -489,7 +489,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         question: 'Do I need to buy the Microsoft HEVC Video Extension on Windows first?',
-        answer: 'No. Mimage handles HEIC decoding directly inside browser memory on Windows, macOS, Linux, and ChromeOS without extra OS codec purchases.'
+        answer: 'No. fixpdf1 handles HEIC decoding directly inside browser memory on Windows, macOS, Linux, and ChromeOS without extra OS codec purchases.'
       },
       {
         question: 'Does converting HEIC to PNG remove GPS location metadata?',
@@ -519,9 +519,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in browser PDF rasterization, Core Web Vitals media workflows, and zero-upload document utilities on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in browser PDF rasterization, Core Web Vitals media workflows, and zero-upload document utilities on fixpdf.org.'
     },
     primaryKeyword: 'convert pdf pages to lightweight webp images for website gallery',
     secondaryKeywords: [
@@ -540,7 +540,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       'Forcing mobile visitors to download a 15 MB PDF brochure or restaurant menu just to zoom awkwardly inside tiny phone screens kills conversion rates and hurts SEO dwell time.',
       'Rendering PDF pages directly into WebP saves 30%–40% bandwidth compared to JPEG page exports and up to 75% compared to raw PNG exports—while retaining crisp headline readability.',
       'WebP previews load natively inside standard responsive <img> tags, WordPress sliders, and Notion embeds without needing heavy client-side PDF plugins.',
-      'Mimage rasterizes every page locally via PDF.js and Canvas Web Workers at fixpdf.org/tool/pdf-to-webp so confidential decks never upload to remote servers.'
+      'fixpdf1 rasterizes every page locally via PDF.js and Canvas Web Workers at fixpdf.org/tool/pdf-to-webp so confidential decks never upload to remote servers.'
     ],
     inContentImages: [
       {
@@ -553,7 +553,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     content: `
       <h2>1. Why Web Publishers Convert Multi-Page PDFs Directly Into WebP Images</h2>
       <p>Restaurants, B2B SaaS teams, real estate agencies, and academic journals constantly try to embed multi-page PDFs—menus, product catalogs, floor plans, and keynote slides—straight onto web pages. Yet mobile visitors hate tapping links that hijack their screen with slow 12 MB PDF downloads, while search engines struggle to index visual layouts trapped inside heavy binary embeds.</p>
-      <p>Mimage’s <a href="/tool/pdf-to-webp">PDF to WebP Converter</a> at <a href="https://fixpdf.org/tool/pdf-to-webp">https://fixpdf.org/tool/pdf-to-webp</a> renders PDF pages straight inside browser memory via high-DPI Canvas buffers and encodes compact, ultra-crisp <code>.webp</code> slides ready for fast native web galleries.</p>
+      <p>fixpdf1’s <a href="/tool/pdf-to-webp">PDF to WebP Converter</a> at <a href="https://fixpdf.org/tool/pdf-to-webp">https://fixpdf.org/tool/pdf-to-webp</a> renders PDF pages straight inside browser memory via high-DPI Canvas buffers and encodes compact, ultra-crisp <code>.webp</code> slides ready for fast native web galleries.</p>
 
       <h2>2. Comparing PDF Export Formats: WebP vs. PNG vs. JPG</h2>
       <p>Match your PDF page export format to how audiences actually view your pages:</p>
@@ -569,7 +569,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
             <tr>
-              <td class="p-3 font-bold text-white">PDF to WebP (Mimage)</td>
+              <td class="p-3 font-bold text-white">PDF to WebP (fixpdf1)</td>
               <td class="p-3 text-emerald-400">95 KB – 180 KB</td>
               <td class="p-3 text-emerald-400">Sharp at high WebP quality</td>
               <td class="p-3">Responsive web galleries, menus, blog embeds</td>
@@ -649,11 +649,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         question: 'Are searchable words inside WebP exports crawlable by Google?',
-        answer: 'Images are visual raster frames, so always pair WebP previews with descriptive alt attributes, captions, or extracted text from Mimage PDF to HTML / PDF to Text for full SEO indexing.'
+        answer: 'Images are visual raster frames, so always pair WebP previews with descriptive alt attributes, captions, or extracted text from fixpdf1 PDF to HTML / PDF to Text for full SEO indexing.'
       },
       {
         question: 'Can I convert a 20-page PDF catalog into WebP files in one pass?',
-        answer: 'Yes. Mimage renders multi-page PDFs sequentially inside browser memory so you can download every page cleanly.'
+        answer: 'Yes. fixpdf1 renders multi-page PDFs sequentially inside browser memory so you can download every page cleanly.'
       },
       {
         question: 'Are private company pitch decks uploaded during PDF to WebP conversion?',
@@ -679,9 +679,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in SVG XML path parsing, print-ready PDF serialization, and zero-upload design utilities on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in SVG XML path parsing, print-ready PDF serialization, and zero-upload design utilities on fixpdf.org.'
     },
     primaryKeyword: 'convert svg vector graphic to print ready pdf free online',
     secondaryKeywords: [
@@ -699,7 +699,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     keyTakeaways: [
       'Commercial print shops, desktop office suites, and compliance portals routinely reject raw .svg files—or worse, strip external stylesheets and render broken black boxes.',
       'Screenshotting an SVG into a low-res PNG destroys infinite zoom clarity and leaves stair-stepped jagged edges on large banners and certificates.',
-      'Mimage parses SVG viewBox proportions cleanly inside browser memory to generate crisp high-precision PDF pages ready for print, signage, and client sign-off.',
+      'fixpdf1 parses SVG viewBox proportions cleanly inside browser memory to generate crisp high-precision PDF pages ready for print, signage, and client sign-off.',
       'Proprietary architectural floor plans, unreleased brand marks, and medical charts stay strictly offline inside fixpdf.org/tool/svg-to-pdf.'
     ],
     inContentImages: [
@@ -713,7 +713,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
     content: `
       <h2>1. Why Print Shops &amp; Business Teams Convert SVG Artwork Into PDF</h2>
       <p>Scalable Vector Graphics (<code>.svg</code>) power modern UI icons, interactive D3 charts, QR labels, and Figma exports—yet the moment you send an <code>.svg</code> attachment to an HR department, commercial print shop, Microsoft Word document, or legal reviewer, things break. Email apps block inline SVG attachments as potential script payloads, desktop viewers ignore missing system fonts, and print kiosks refuse to open raw XML vector markup.</p>
-      <p>Using Mimage’s <a href="/tool/svg-to-pdf">SVG to PDF Converter</a> at <a href="https://fixpdf.org/tool/svg-to-pdf">https://fixpdf.org/tool/svg-to-pdf</a> transforms raw SVG graphics cleanly into self-contained PDF documents right inside browser memory—preserving razor-sharp line geometry while unlocking universal compatibility across printers and document viewers.</p>
+      <p>Using fixpdf1’s <a href="/tool/svg-to-pdf">SVG to PDF Converter</a> at <a href="https://fixpdf.org/tool/svg-to-pdf">https://fixpdf.org/tool/svg-to-pdf</a> transforms raw SVG graphics cleanly into self-contained PDF documents right inside browser memory—preserving razor-sharp line geometry while unlocking universal compatibility across printers and document viewers.</p>
 
       <h2>2. Comparing SVG Deliverables Across Print &amp; Digital Channels</h2>
       <p>Selecting the right export bridge prevents blurry logos and rejected vendor artwork:</p>
@@ -724,7 +724,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
               <th class="p-3 border-b border-slate-700">Target Deliverable</th>
               <th class="p-3 border-b border-slate-700">Raw .SVG File</th>
               <th class="p-3 border-b border-slate-700">Low-Res Screenshot PNG</th>
-              <th class="p-3 border-b border-slate-700">Mimage SVG to PDF Export</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 SVG to PDF Export</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -758,7 +758,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       </ol>
 
       <h2>4. Connecting SVG Workflows Across fixpdf.org</h2>
-      <p>Designers and front-end engineers use <a href="/tool/svg-to-pdf">SVG to PDF</a> alongside Mimage’s broader vector toolkit:</p>
+      <p>Designers and front-end engineers use <a href="/tool/svg-to-pdf">SVG to PDF</a> alongside fixpdf1’s broader vector toolkit:</p>
       <ul>
         <li><strong>Optimize Bloated Illustrator SVGs First:</strong> Strip invisible editor metadata and redundant decimal precision with <a href="/tool/svg-optimizer">SVG Optimizer</a> before converting to PDF or CSS via <a href="/tool/svg-to-css-uri">SVG to CSS Data URI</a>.</li>
         <li><strong>Need Reverse Vector Extraction or Raster Logos?</strong> Extract PDF diagrams back to editable SVG using <a href="/tool/pdf-to-svg">PDF to SVG</a>, or export crisp transparent bitmap stamps via <a href="/tool/svg-to-png">SVG to PNG</a>.</li>
@@ -809,11 +809,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_7B: BlogPost[] = [
       },
       {
         question: 'Will my converted SVG to PDF look sharp on posters or certificates?',
-        answer: 'Yes. Mimage honors the SVG viewBox proportions cleanly at high output resolution so logos, technical diagrams, and line weights stay crisp.'
+        answer: 'Yes. fixpdf1 honors the SVG viewBox proportions cleanly at high output resolution so logos, technical diagrams, and line weights stay crisp.'
       },
       {
         question: 'Can I combine multiple converted SVG sheets into a multi-page PDF?',
-        answer: 'Yes. Export each SVG to PDF and combine them in exact order using Mimage Merge PDF or PDF Page Reorder.'
+        answer: 'Yes. Export each SVG to PDF and combine them in exact order using fixpdf1 Merge PDF or PDF Page Reorder.'
       },
       {
         question: 'Are confidential engineering or brand SVGs uploaded to fixpdf.org?',

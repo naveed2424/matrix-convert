@@ -169,10 +169,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={onNavigateHome}
           className="flex items-center gap-2.5 text-left font-bold text-lg tracking-tight text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <span className="w-8 h-8 rounded-lg bg-blue-600 text-white font-mono text-sm font-extrabold flex items-center justify-center shadow-xs notranslate" translate="no">
-            M
+          <span className="w-8 h-8 rounded-lg bg-blue-600 text-white font-mono text-xs font-extrabold flex items-center justify-center shadow-xs notranslate" translate="no">
+            F1
           </span>
-          <span className="notranslate" translate="no">Mimage</span>
+          <span className="notranslate" translate="no">fixpdf1</span>
         </button>
 
         {/* Center Zone: Single-Row Navigation */}
@@ -374,7 +374,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 role="combobox"
                 aria-expanded={searchFocused && headerQuery.trim().length > 0}
                 aria-controls="navbar-tool-search-results"
-                aria-label="Search all Mimage tools"
+                aria-label="Search all fixpdf1 tools"
                 value={headerQuery}
                 onFocus={() => setSearchFocused(true)}
                 onChange={(e) => {

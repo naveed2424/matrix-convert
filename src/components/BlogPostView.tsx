@@ -76,7 +76,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       isPartOf: {
         '@type': 'WebSite',
         '@id': 'https://fixpdf.org/#website',
-        name: 'Mimage',
+        name: 'fixpdf1',
         url: 'https://fixpdf.org/'
       },
       headline: post.title,
@@ -93,7 +93,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       },
       publisher: {
         '@type': 'Organization',
-        name: 'Mimage',
+        name: 'fixpdf1',
         url: 'https://fixpdf.org/'
       },
       about: {
@@ -138,7 +138,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
     // Dynamic page SEO & social meta sync
     const prevTitle = document.title;
-    document.title = post.metaTitle || `${post.title} | Mimage`;
+    document.title = post.metaTitle || `${post.title} | fixpdf1`;
 
     const metaUpdates: Array<{ selector: string; attr: 'content' | 'href'; value: string; prev: string | null }> = [];
     const syncHeadTag = (selector: string, attr: 'content' | 'href', value: string) => {
@@ -347,7 +347,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
         </div>
       )}
 
-      {/* Recommended Mimage Tools */}
+      {/* Recommended fixpdf1 Tools */}
       <div className="my-10 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <h3 className={`text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-4 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('relatedMimageTools')}
@@ -477,7 +477,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
               <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">Tool Anchor</span>
               <button
                 onClick={() => {
-                  const toolAnchor = `<a href="https://fixpdf.org${post.ctaLink || '/'}">${post.primaryKeyword} — Free Browser Tool on Mimage</a>`;
+                  const toolAnchor = `<a href="https://fixpdf.org${post.ctaLink || '/'}">${post.primaryKeyword} — Free Browser Tool on fixpdf1</a>`;
                   navigator.clipboard.writeText(toolAnchor);
                   setCopiedKey('tool-backlink');
                   setTimeout(() => setCopiedKey(null), 2000);

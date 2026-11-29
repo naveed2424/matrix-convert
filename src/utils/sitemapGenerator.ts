@@ -1,5 +1,6 @@
 import { TOOLS_DATA, TOOL_CATEGORIES } from '../data/toolsData';
 import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
+import { SUPPORTED_LANGUAGES, Language } from '../data/languages';
 
 export const DEFAULT_SITE_URL = 'https://fixpdf.org';
 
@@ -33,8 +34,10 @@ export interface SitemapEntry {
 
 export interface SitemapOptions {
   baseUrl?: string;
+  locale?: string;
   includeCategories?: boolean;
   includeLastMod?: boolean;
+  includeHreflang?: boolean;
   defaultLastMod?: string;
 }
 
@@ -50,9 +53,31 @@ export interface SitemapStats {
 
 export interface GeneratedSitemapResult {
   xml: string;
+  locale: string;
   baseUrl: string;
   entries: SitemapEntry[];
   stats: SitemapStats;
+}
+
+export interface LocaleSitemapBundle {
+  locale: Language;
+  filename: string;
+  publicPath: string;
+  loc: string;
+  xml: string;
+  entries: SitemapEntry[];
+  stats: SitemapStats;
+}
+
+export interface MultiLocaleSitemapBundle {
+  baseUrl: string;
+  indexXml: string;
+  indexByteSize: number;
+  lastmod: string;
+  localeCount: number;
+  totalLocalizedUrls: number;
+  perLocaleUrlCount: number;
+  locales: LocaleSitemapBundle[];
 }
 
 function escapeXml(value: string): string {
@@ -91,33 +116,36 @@ export function parseDateToIso(input?: string): string | undefined {
   return parsed.toISOString().slice(0, 10);
 }
 
-/**
- * Dynamically crawls TOOLS_DATA, TOOL_CATEGORIES, PRE_SEEDED_BLOG_POSTS,
- * and static core/company routes to build a deduplicated, valid XML sitemap.
- */
-export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedSitemapResult {
-  const baseUrl = normalizeBaseUrl(options.baseUrl);
-  const includeCategories = options.includeCategories !== false;
-  const includeLastMod = options.includeLastMod !== false;
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-29';
+export function buildLocalizedUrl(baseUrl: string, cleanPath: string, localeCode: string): string {
+  const baseLoc = cleanPath === '/' ? `${baseUrl}/` : `${baseUrl}${cleanPath}`;
+  if (!localeCode || localeCode === 'en') {
+    return baseLoc;
+  }
+  return `${baseLoc}?lang=${encodeURIComponent(localeCode)}`;
+}
 
-  const entries: SitemapEntry[] = [];
+/**
+ * Collect canonical base entries from TOOLS_DATA, TOOL_CATEGORIES, PRE_SEEDED_BLOG_POSTS,
+ * and static core/company routes without duplicating paths.
+ */
+function collectBaseSitemapPaths(options: { includeCategories: boolean; fallbackDate: string }) {
+  const { includeCategories, fallbackDate } = options;
+  const rawEntries: Array<Omit<SitemapEntry, 'loc'>> = [];
   const seenPaths = new Set<string>();
 
-  const pushEntry = (entry: Omit<SitemapEntry, 'loc'>) => {
-    const cleanPath = entry.path === '/' ? '/' : `/${entry.path.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+  const pushPath = (entry: Omit<SitemapEntry, 'loc'>) => {
+    const cleanPath =
+      entry.path === '/' ? '/' : `/${entry.path.replace(/^\/+/, '').replace(/\/+$/, '')}`;
     if (seenPaths.has(cleanPath)) return;
     seenPaths.add(cleanPath);
-    const loc = cleanPath === '/' ? `${baseUrl}/` : `${baseUrl}${cleanPath}`;
-    entries.push({
+    rawEntries.push({
       ...entry,
-      path: cleanPath,
-      loc
+      path: cleanPath
     });
   };
 
   // 1. Core landing & hub routes
-  pushEntry({
+  pushPath({
     path: '/',
     section: 'core',
     label: 'Mimage Home',
@@ -125,7 +153,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
     priority: '1.0',
     lastmod: fallbackDate
   });
-  pushEntry({
+  pushPath({
     path: '/tools',
     section: 'core',
     label: `All ${TOOLS_DATA.length} Tools Directory`,
@@ -133,7 +161,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
     priority: '0.95',
     lastmod: fallbackDate
   });
-  pushEntry({
+  pushPath({
     path: '/blog',
     section: 'core',
     label: `Guides & Articles Hub (${PRE_SEEDED_BLOG_POSTS.length})`,
@@ -154,7 +182,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
       ? '0.90'
       : '0.85';
 
-    pushEntry({
+    pushPath({
       path: toolPath,
       section: 'tool',
       label: tool.name,
@@ -168,7 +196,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   if (includeCategories) {
     for (const cat of TOOL_CATEGORIES) {
       if (cat.id === 'all') continue;
-      pushEntry({
+      pushPath({
         path: `/category/${cat.id}`,
         section: 'category',
         label: `${cat.name} (${cat.count})`,
@@ -182,7 +210,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   // 4. Dynamically crawled Blog Posts (/blog/:slug)
   for (const post of PRE_SEEDED_BLOG_POSTS) {
     const postDate = parseDateToIso(post.publishedDate) || fallbackDate;
-    pushEntry({
+    pushPath({
       path: `/blog/${post.slug}`,
       section: 'blog',
       label: post.title,
@@ -207,7 +235,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   ];
 
   for (const page of companyRoutes) {
-    pushEntry({
+    pushPath({
       path: page.path,
       section: 'company',
       label: page.label,
@@ -217,15 +245,47 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
     });
   }
 
+  return rawEntries;
+}
+
+/**
+ * Generate a deduplicated, valid XML sitemap for a single locale (including xhtml:link hreflang alternates).
+ */
+export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedSitemapResult {
+  const baseUrl = normalizeBaseUrl(options.baseUrl);
+  const locale = (options.locale || 'en').trim().toLowerCase() || 'en';
+  const includeCategories = options.includeCategories !== false;
+  const includeLastMod = options.includeLastMod !== false;
+  const includeHreflang = options.includeHreflang !== false;
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-29';
+
+  const baseEntries = collectBaseSitemapPaths({ includeCategories, fallbackDate });
+  const entries: SitemapEntry[] = baseEntries.map((entry) => ({
+    ...entry,
+    loc: buildLocalizedUrl(baseUrl, entry.path, locale)
+  }));
+
+  const xhtmlNs = includeHreflang ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : '';
   const urlBlocks = entries
     .map((entry) => {
       const lastmodTag =
         includeLastMod && entry.lastmod ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>` : '';
-      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${lastmodTag}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
+      const alternateTags = includeHreflang
+        ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(
+            buildLocalizedUrl(baseUrl, entry.path, 'en')
+          )}" />` +
+          SUPPORTED_LANGUAGES.map(
+            (lang) =>
+              `\n    <xhtml:link rel="alternate" hreflang="${escapeXml(lang.code)}" href="${escapeXml(
+                buildLocalizedUrl(baseUrl, entry.path, lang.code)
+              )}" />`
+          ).join('')
+        : '';
+      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${alternateTags}${lastmodTag}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
     })
     .join('\n');
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlBlocks}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtmlNs}>\n${urlBlocks}\n</urlset>\n`;
 
   const stats: SitemapStats = {
     totalUrls: entries.length,
@@ -237,5 +297,58 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
     byteSize: new TextEncoder().encode(xml).length
   };
 
-  return { xml, baseUrl, entries, stats };
+  return { xml, locale, baseUrl, entries, stats };
+}
+
+/**
+ * Generate separate per-language XML sitemaps for every locale in SUPPORTED_LANGUAGES
+ * plus the master XML <sitemapindex> linking all localized sitemaps.
+ */
+export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'locale'> = {}): MultiLocaleSitemapBundle {
+  const baseUrl = normalizeBaseUrl(options.baseUrl);
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-29';
+  const includeLastMod = options.includeLastMod !== false;
+
+  const locales: LocaleSitemapBundle[] = SUPPORTED_LANGUAGES.map((lang) => {
+    const result = generateDynamicSitemap({
+      ...options,
+      baseUrl,
+      locale: lang.code,
+      defaultLastMod: fallbackDate
+    });
+    const filename = `sitemaps/sitemap-${lang.code}.xml`;
+    const publicPath = `/${filename}`;
+    const loc = `${baseUrl}${publicPath}`;
+
+    return {
+      locale: lang,
+      filename,
+      publicPath,
+      loc,
+      xml: result.xml,
+      entries: result.entries,
+      stats: result.stats
+    };
+  });
+
+  const sitemapIndexNodes = locales
+    .map((item) => {
+      const lastmodTag = includeLastMod ? `\n    <lastmod>${escapeXml(fallbackDate)}</lastmod>` : '';
+      return `  <sitemap>\n    <loc>${escapeXml(item.loc)}</loc>${lastmodTag}\n  </sitemap>`;
+    })
+    .join('\n');
+
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapIndexNodes}\n</sitemapindex>\n`;
+  const perLocaleUrlCount = locales[0]?.stats.totalUrls ?? 0;
+
+  return {
+    baseUrl,
+    indexXml,
+    indexByteSize: new TextEncoder().encode(indexXml).length,
+    lastmod: fallbackDate,
+    localeCount: locales.length,
+    totalLocalizedUrls: locales.reduce((sum, l) => sum + l.stats.totalUrls, 0),
+    perLocaleUrlCount,
+    locales
+  };
 }

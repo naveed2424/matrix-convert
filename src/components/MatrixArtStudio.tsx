@@ -84,7 +84,7 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
             </div>
             <div>
               <h2 id="matrix-studio-title" className="text-lg font-bold text-white">
-                Mimage Matrix ASCII Art Studio
+                fixpdf1 Matrix ASCII Art Studio
               </h2>
               <span className="text-xs text-slate-400">
                 Classic Matrix Green Glyph Renderer &amp; ASCII Text Generator

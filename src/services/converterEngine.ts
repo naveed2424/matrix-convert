@@ -98,7 +98,7 @@ export async function convertPdf(
       const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 ${canvas.width} ${canvas.height}" width="${canvas.width}" height="${canvas.height}">
-  <!-- Converted by Mimage Vector Engine -->
+  <!-- Converted by fixpdf1 Vector Engine -->
   <rect width="100%" height="100%" fill="${settings.backgroundColor === 'white' ? '#ffffff' : 'none'}" />
   <image href="${pngData}" width="${canvas.width}" height="${canvas.height}" />
 </svg>`;
@@ -261,7 +261,7 @@ export async function convertRasterImage(
     const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 ${targetWidth} ${targetHeight}" width="${targetWidth}" height="${targetHeight}">
-  <!-- Converted by Mimage Free Tool -->
+  <!-- Converted by fixpdf1 Free Tool -->
   <image href="${pngData}" width="${targetWidth}" height="${targetHeight}" />
 </svg>`;
     const svgBlob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
@@ -577,27 +577,43 @@ export async function createZipBundle(files: ConvertedFile[]): Promise<Blob> {
 
 export function loadImageFromFile(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      resolve(img);
+    const loadFromBlob = (blob: Blob) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = async () => {
+        URL.revokeObjectURL(url);
+        const lower = file.name.toLowerCase();
+        if (blob === file && (lower.endsWith('.heic') || lower.endsWith('.heif') || file.type.includes('heic') || file.type.includes('heif'))) {
+          try {
+            const mod = await import('heic2any');
+            const heic2any = (mod.default || mod) as (options: { blob: Blob; toType: string; quality?: number }) => Promise<Blob | Blob[]>;
+            const decoded = await heic2any({ blob: file, toType: 'image/png' });
+            const resultBlob = Array.isArray(decoded) ? decoded[0] : decoded;
+            if (resultBlob) {
+              loadFromBlob(resultBlob);
+              return;
+            }
+          } catch (heicErr) {
+            console.error('heic2any decode fallback error:', heicErr);
+          }
+          reject(
+            new Error(
+              `Could not decode HEIC file "${file.name}" in this browser session. Please verify the file is a valid uncorrupted HEIC/HEIF photo.`
+            )
+          );
+        } else {
+          reject(new Error(`Could not decode image: ${file.name}`));
+        }
+      };
+      img.src = url;
     };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      const lower = file.name.toLowerCase();
-      if (lower.endsWith('.heic') || lower.endsWith('.heif')) {
-        reject(
-          new Error(
-            `This browser could not decode HEIC file "${file.name}". Safari and macOS/iOS browsers decode HEIC natively; on Chrome/Windows, export as JPG/PNG from Photos or use an OS codec.`
-          )
-        );
-      } else {
-        reject(new Error(`Could not decode image: ${file.name}`));
-      }
-    };
-    img.src = url;
+
+    loadFromBlob(file);
   });
 }
 
@@ -723,8 +739,8 @@ export async function editPdfMetadata(
   if (meta.keywords !== undefined) {
     pdfDoc.setKeywords(meta.keywords.split(',').map((k) => k.trim()));
   }
-  pdfDoc.setProducer('Mimage Client-Side Architecture');
-  pdfDoc.setCreator('Mimage (https://fixpdf.org/)');
+  pdfDoc.setProducer('fixpdf1 Client-Side Architecture');
+  pdfDoc.setCreator('fixpdf1 (https://fixpdf.org/)');
   pdfDoc.setModificationDate(new Date());
 
   const savedBytes = await pdfDoc.save();

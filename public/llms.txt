@@ -1,6 +1,6 @@
-# Mimage — Free Browser-Local File, Image & PDF Workspace (https://fixpdf.org/)
+# fixpdf1 — Free Browser-Local File, Image & PDF Workspace (https://fixpdf.org/)
 
-> Mimage provides over 100 client-side image, PDF, OCR, icon, SVG, and format conversion tools alongside 108+ technical engineering guides authored by Naveed Afzal. Core media processing runs locally in browser RAM via HTML5 Canvas, WebAssembly (pdfjs-dist / pdf-lib), and Web Workers—with zero account walls or server file uploads.
+> fixpdf1 provides over 100 client-side image, PDF, OCR, icon, SVG, and format conversion tools alongside 108+ technical engineering guides authored by Naveed Afzal. Core media processing runs locally in browser RAM via HTML5 Canvas, WebAssembly (pdfjs-dist / pdf-lib), and Web Workers—with zero account walls or server file uploads.
 
 ## Canonical Routing & Discovery Endpoints
 - Home & Full Directory: https://fixpdf.org/
@@ -8,7 +8,7 @@
 - Full Machine-Readable Catalog: https://fixpdf.org/llms-full.txt
 - XML Sitemap: https://fixpdf.org/sitemap.xml
 - OpenSearch Description: https://fixpdf.org/opensearch.xml
-- About Mimage & Studio: https://fixpdf.org/about
+- About fixpdf1 & Studio: https://fixpdf.org/about
 - Privacy Center (Local vs. Network Disclosure): https://fixpdf.org/privacy-center
 - Testing Methodology & Diagnostics: https://fixpdf.org/methodology
 

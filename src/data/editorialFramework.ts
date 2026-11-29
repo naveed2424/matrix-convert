@@ -1,5 +1,5 @@
 /**
- * Mimage Editorial Framework & Publishing Guidelines
+ * fixpdf1 Editorial Framework & Publishing Guidelines
  */
 
 export interface EditorialMasterFramework {
@@ -27,14 +27,14 @@ export interface EditorialMasterFramework {
   rawPromptText: string;
 }
 
-export const MASTER_EDITORIAL_PROMPT_TEXT = `# MIMAGE EDITORIAL STANDARDS — PRACTICAL FILE & IMAGE GUIDES
+export const MASTER_EDITORIAL_PROMPT_TEXT = `# FIXPDF1 EDITORIAL STANDARDS — PRACTICAL FILE & IMAGE GUIDES
 
-- WEBSITE NAME: Mimage (https://fixpdf.org/)
+- WEBSITE NAME: fixpdf1 (https://fixpdf.org/)
 - TARGET AUDIENCE: Everyday internet users, bloggers, web designers, developers, students, ecommerce sellers, and small businesses.
 - PRINCIPLES: Practical workflows, honest disclosure of browser-local vs network processing, realistic limitations, valid structured schema markup, and clean internal links to real tools.`;
 
 export const REGISTERED_EDITORIAL_FRAMEWORK: EditorialMasterFramework = {
-  version: '2026.5.0-Mimage',
+  version: '2026.5.0-fixpdf1',
   registeredDate: '2026-11-18',
   nicheTopic: 'Client-Side File Utilities, Image Optimization & PDF Workflows',
   targetAudience: ['United States', 'United Kingdom', 'Canada', 'Australia', 'International'],
@@ -75,7 +75,7 @@ export const REGISTERED_EDITORIAL_FRAMEWORK: EditorialMasterFramework = {
       channel: 'Google AdSense',
       status: 'Policy Compliant',
       complianceRules: [
-        'Original first-party guides authored for Mimage',
+        'Original first-party guides authored for fixpdf1',
         'Transparent ownership by Naveed Afzal with public contact, privacy center, and cookie notice',
         'Zero fake download buttons or deceptive UI patterns',
         'Valid /ads.txt publishing ID pub-8358033803354457 (ca-pub-8358033803354457)'
@@ -91,7 +91,7 @@ export const REGISTERED_EDITORIAL_FRAMEWORK: EditorialMasterFramework = {
     {
       pillar: 'Expertise',
       description: 'Clear explanations authored by Naveed Afzal and software engineering contributors.',
-      implementation: 'Actionable steps matching Mimage interactive workspaces.'
+      implementation: 'Actionable steps matching fixpdf1 interactive workspaces.'
     },
     {
       pillar: 'Authoritativeness',
@@ -126,8 +126,8 @@ export function generateSocialDistributionPack(post: {
   const url = `https://fixpdf.org/blog/${post.slug}`;
   return {
     pinterest: {
-      title: `${post.primaryKeyword}: Step-by-Step Guide | Mimage`,
-      description: `${post.metaDescription} Read the full guide on Mimage.`,
+      title: `${post.primaryKeyword}: Step-by-Step Guide | fixpdf1`,
+      description: `${post.metaDescription} Read the full guide on fixpdf1.`,
       visualConcepts: [
         'Side-by-side comparison showing original vs optimized output',
         '3-step browser-local workflow diagram',
@@ -135,13 +135,13 @@ export function generateSocialDistributionPack(post: {
       ]
     },
     linkedIn: {
-      post: `Practical walkthrough: "${post.title}".\n\nExplore browser-local image & document tools with honest privacy guarantees: ${url}\n\n#WebPerformance #Privacy #WebDev #Mimage`
+      post: `Practical walkthrough: "${post.title}".\n\nExplore browser-local image & document tools with honest privacy guarantees: ${url}\n\n#WebPerformance #Privacy #WebDev #fixpdf1`
     },
     facebook: {
-      post: `Read our step-by-step guide on Mimage: "${post.title}" — free, fast, and no sign-up required: ${url}`
+      post: `Read our step-by-step guide on fixpdf1: "${post.title}" — free, fast, and no sign-up required: ${url}`
     },
     newsletter: {
-      subject: `[Mimage Guide] ${post.title}`,
+      subject: `[fixpdf1 Guide] ${post.title}`,
       blurb: `In this guide, we walk through ${post.primaryKeyword} and show practical workflows you can run directly in your browser.`
     }
   };

@@ -232,7 +232,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
     const metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc?.getAttribute('content') || '';
 
-    document.title = deepGuide ? deepGuide.seoTitle : `${tool.name} – Free Browser Tool | Mimage`;
+    document.title = deepGuide ? deepGuide.seoTitle : `${tool.name} – Free Browser Tool | fixpdf1`;
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
@@ -267,7 +267,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         author: {
           '@type': 'Person',
           name: 'Naveed Afzal',
-          jobTitle: 'Administrator, Founder & Lead Writer at Mimage'
+          jobTitle: 'Administrator, Founder & Lead Writer at fixpdf1'
         }
       },
       {
@@ -307,11 +307,11 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         author: {
           '@type': 'Person',
           name: 'Naveed Afzal',
-          jobTitle: 'Administrator, Founder & Lead Writer at Mimage'
+          jobTitle: 'Administrator, Founder & Lead Writer at fixpdf1'
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Mimage',
+          name: 'fixpdf1',
           url: 'https://fixpdf.org/'
         }
       });
@@ -473,7 +473,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         results: [
           await editPdfMetadata(file, {
             title: file.name.replace(/\.[^/.]+$/, ''),
-            author: 'Mimage Local Engine',
+            author: 'fixpdf1 Local Engine',
             subject: 'Cleaned Document',
             keywords: 'pdf, cleaned, local'
           })
@@ -1383,7 +1383,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
             <div className="flex items-center gap-3.5">
               <img
                 src={EDITORIAL_IMAGES.authorAvatar}
-                alt="Naveed Afzal — Administrator, Founder & Lead Writer at Mimage"
+                alt="Naveed Afzal — Administrator, Founder & Lead Writer at fixpdf1"
                 className="w-12 h-12 rounded-full object-cover border border-emerald-400/50 shrink-0"
               />
               <div>
@@ -1394,7 +1394,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-400">
-                  Administrator, Founder &amp; Lead Writer at Mimage
+                  Administrator, Founder &amp; Lead Writer at fixpdf1
                 </div>
               </div>
             </div>
@@ -1464,7 +1464,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         <section className="mb-10 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" />
-            <span>Recommended Engineering &amp; Privacy Guides on Mimage Blog</span>
+            <span>Recommended Engineering &amp; Privacy Guides on fixpdf1 Blog</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {linkedBlogPosts.map((bp) => (

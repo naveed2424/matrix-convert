@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'convert webp to transparent png without losing quality online free',
     secondaryKeywords: [
@@ -47,7 +47,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     keyTakeaways: [
       'Google WebP excels on modern browsers, yet older desktop editors, legacy Microsoft Office templates, email clients, and automated print RIP servers frequently reject .webp uploads.',
       'Re-saving WebP as JPEG destroys alpha transparency with a solid white box, whereas decoding into 32-bit PNG preserves every soft drop shadow and semi-transparent edge pixel.',
-      'Mimage decodes VP8/VP8L pixel buffers straight into HTML5 Canvas PNG streams locally on your machine with zero remote file transfer.',
+      'fixpdf1 decodes VP8/VP8L pixel buffers straight into HTML5 Canvas PNG streams locally on your machine with zero remote file transfer.',
       'Batch processing lets teams convert dozens of downloaded WebP assets to PNG in one queue at fixpdf.org/tool/webp-to-png.'
     ],
     inContentImages: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     content: `
       <h2>1. Why Desktop Workflows Still Require WebP to PNG Conversion</h2>
       <p>Right-clicking product imagery, UI badges, or documentation screenshots across modern websites almost always saves a <code>.webp</code> file instead of a traditional PNG. While WebP reduces bandwidth by 25% to 35% over legacy formats, it remains stubbornly incompatible across dozens of everyday tools: legacy Adobe CS builds, enterprise CMS forms, PowerPoint slide decks on locked corporate laptops, desktop label printers, and accounting portals that enforce strict <code>.png</code> or <code>.jpg</code> extension whitelists.</p>
-      <p>Choosing JPEG solves file extension rejection at the cost of ruining transparent backgrounds. Instead, converting directly via Mimage’s <a href="/tool/webp-to-png">WebP to PNG Converter</a> at <a href="https://fixpdf.org/tool/webp-to-png">https://fixpdf.org/tool/webp-to-png</a> decodes the full VP8L lossless or VP8+Alpha payload directly into standard 32-bit RGBA PNG inside browser RAM—keeping soft drop shadows, anti-aliased logos, and sharp UI typography intact.</p>
+      <p>Choosing JPEG solves file extension rejection at the cost of ruining transparent backgrounds. Instead, converting directly via fixpdf1’s <a href="/tool/webp-to-png">WebP to PNG Converter</a> at <a href="https://fixpdf.org/tool/webp-to-png">https://fixpdf.org/tool/webp-to-png</a> decodes the full VP8L lossless or VP8+Alpha payload directly into standard 32-bit RGBA PNG inside browser RAM—keeping soft drop shadows, anti-aliased logos, and sharp UI typography intact.</p>
 
       <h2>2. WebP Internals vs. 32-Bit PNG Architecture</h2>
       <p>Understanding how browsers translate WebP streams into PNG chunks avoids unnecessary bloat or edge artifacts:</p>
@@ -72,7 +72,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
               <th class="p-3 border-b border-slate-700">Technical Property</th>
               <th class="p-3 border-b border-slate-700">Source WebP (VP8 / VP8L)</th>
               <th class="p-3 border-b border-slate-700">JPEG Fallback Export</th>
-              <th class="p-3 border-b border-slate-700">Mimage 32-Bit PNG Output</th>
+              <th class="p-3 border-b border-slate-700">fixpdf1 32-Bit PNG Output</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -112,7 +112,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       </ol>
 
       <h2>4. Chaining WebP Conversions With Print &amp; Optimization Tools</h2>
-      <p>Once your WebP file becomes a standard PNG master, you unlock full creative interoperability across the Mimage suite:</p>
+      <p>Once your WebP file becomes a standard PNG master, you unlock full creative interoperability across the fixpdf1 suite:</p>
       <ul>
         <li><strong>Need Compact Opaque Photos Instead?</strong> If transparency is unnecessary on hero photography, convert WebP to compressed JPEG via <a href="/tool/webp-to-jpg">WebP to JPG</a> or shrink high-res assets cleanly with <a href="/tool/image-compress">Image Compressor</a>.</li>
         <li><strong>Preparing App Favicons &amp; Print Proofs?</strong> Scale PNG icons to multi-resolution ICO bundles in <a href="/tool/png-to-ico">PNG to ICO</a>, embed crisp 300 DPI metadata via <a href="/tool/image-dpi-density-changer">DPI Density Changer</a>, or inspect our <a href="/blog/ultimate-guide-pdf-to-png-300-dpi">300 DPI PDF-to-PNG engineering guide</a>.</li>
@@ -167,7 +167,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       },
       {
         question: 'Can I convert multiple WebP images to PNG at once?',
-        answer: 'Yes. Mimage processes batch drops concurrently in browser memory and exports individual PNGs or a clean archive without file-count paywalls.'
+        answer: 'Yes. fixpdf1 processes batch drops concurrently in browser memory and exports individual PNGs or a clean archive without file-count paywalls.'
       },
       {
         question: 'Are my converted WebP files stored on fixpdf.org servers?',
@@ -193,9 +193,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in Core Web Vitals optimization, modern image codecs, and browser-native conversion pipelines on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in Core Web Vitals optimization, modern image codecs, and browser-native conversion pipelines on fixpdf.org.'
     },
     primaryKeyword: 'convert jpg to webp without losing quality for wordpress speed',
     secondaryKeywords: [
@@ -227,7 +227,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     content: `
       <h2>1. Why Google Lighthouse Rewards Switching From JPEG to WebP</h2>
       <p>Hero photography and product galleries routinely make up over 60% of total page weight on content blogs and e-commerce storefronts. Even carefully exported JPEGs carry decades-old 8x8 Discrete Cosine Transform limitations that struggle with smooth gradients and high-frequency textures unless pushed to heavy file sizes—directly delaying <strong>Largest Contentful Paint (LCP)</strong> on mobile devices.</p>
-      <p>Running photography through Mimage’s <a href="/tool/jpg-to-webp">JPG to WebP Converter</a> on <a href="https://fixpdf.org/tool/jpg-to-webp">https://fixpdf.org/tool/jpg-to-webp</a> transforms sluggish JPEG banners into modern VP8 WebP files right inside your browser, slashing bandwidth overhead while preserving crisp photographic contrast.</p>
+      <p>Running photography through fixpdf1’s <a href="/tool/jpg-to-webp">JPG to WebP Converter</a> on <a href="https://fixpdf.org/tool/jpg-to-webp">https://fixpdf.org/tool/jpg-to-webp</a> transforms sluggish JPEG banners into modern VP8 WebP files right inside your browser, slashing bandwidth overhead while preserving crisp photographic contrast.</p>
 
       <h2>2. Empirical JPEG vs. WebP vs. AVIF Performance Benchmarks</h2>
       <p>Choosing the optimal balance between universal CMS compatibility and byte-size efficiency depends on your delivery pipeline:</p>
@@ -333,7 +333,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       },
       {
         question: 'Can I batch convert dozens of product JPEGs to WebP at once?',
-        answer: 'Yes. Mimage processes multiple dropped JPEG files concurrently in local browser threads with zero daily quota limits.'
+        answer: 'Yes. fixpdf1 processes multiple dropped JPEG files concurrently in local browser threads with zero daily quota limits.'
       },
       {
         question: 'Should I strip EXIF metadata before publishing WebP images online?',
@@ -359,9 +359,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in precision HTML5 Canvas framing, editorial layout proportions, and privacy-first graphics tools on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in precision HTML5 Canvas framing, editorial layout proportions, and privacy-first graphics tools on fixpdf.org.'
     },
     primaryKeyword: 'crop image to exact aspect ratio pixels online free without upload',
     secondaryKeywords: [
@@ -393,7 +393,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     content: `
       <h2>1. Why Purposeful Cropping Beats Blind CSS Auto-Framing</h2>
       <p>Modern CMS themes and social feeds aggressively crop uploaded photos into strict rectangular slots. When a wide 3:2 DSLR photograph lands inside a vertical 4:5 mobile carousel or a tight 1:1 avatar frame without manual intervention, automated center-cropping routinely chops off product headlines, architectural symmetry, or subjects’ foreheads.</p>
-      <p>Mimage’s <a href="/tool/image-crop">Precision Image Cropper</a> on <a href="https://fixpdf.org/tool/image-crop">https://fixpdf.org/tool/image-crop</a> gives creators exact interactive marquee handles, locked ratio presets, and direct pixel-region extraction right inside browser RAM—ensuring every exported crop frames the focal subject cleanly with zero watermark.</p>
+      <p>fixpdf1’s <a href="/tool/image-crop">Precision Image Cropper</a> on <a href="https://fixpdf.org/tool/image-crop">https://fixpdf.org/tool/image-crop</a> gives creators exact interactive marquee handles, locked ratio presets, and direct pixel-region extraction right inside browser RAM—ensuring every exported crop frames the focal subject cleanly with zero watermark.</p>
 
       <h2>2. Platform Aspect Ratio Cheat Sheet for Creators &amp; Developers</h2>
       <p>Before slicing an asset, match your target container ratio accurately to prevent layout shift (CLS) and blurry browser scaling:</p>
@@ -503,7 +503,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       },
       {
         question: 'Can I resize the image after cropping it?',
-        answer: 'Yes. Export the cropped master and pass it straight into Mimage Image Resizer or JPG to WebP Converter to match exact web width and byte limits.'
+        answer: 'Yes. Export the cropped master and pass it straight into fixpdf1 Image Resizer or JPG to WebP Converter to match exact web width and byte limits.'
       }
     ],
     ctaText: 'Crop Images Precisely Free on fixpdf.org',
@@ -525,9 +525,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in PDF page-tree metadata manipulation, browser-side PDF binary editing, and document security on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in PDF page-tree metadata manipulation, browser-side PDF binary editing, and document security on fixpdf.org.'
     },
     primaryKeyword: 'rotate pdf pages permanently and save online free without upload',
     secondaryKeywords: [
@@ -559,7 +559,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     content: `
       <h2>1. Why Clicking "Rotate View" Fails When Emailing PDF Documents</h2>
       <p>Almost everyone has received—or accidentally sent—a multi-page contract scan where Page 1 reads cleanly upright, Page 3 lies sideways at 90 degrees, and the final signature exhibit sits completely upside down. Worse, rotating the document inside a browser PDF viewer only alters temporary viewport presentation; the moment you attach that file to an email or upload it to a client portal, recipients see the exact same sideways mess.</p>
-      <p>Using Mimage’s <a href="/tool/rotate-pdf">Rotate PDF Pages Tool</a> at <a href="https://fixpdf.org/tool/rotate-pdf">https://fixpdf.org/tool/rotate-pdf</a> rewrites the actual ISO 32000 <code>/Rotate</code> dictionary key inside the binary PDF file locally in browser memory—making orientation fixes permanent across every OS, printer driver, and mobile PDF reader.</p>
+      <p>Using fixpdf1’s <a href="/tool/rotate-pdf">Rotate PDF Pages Tool</a> at <a href="https://fixpdf.org/tool/rotate-pdf">https://fixpdf.org/tool/rotate-pdf</a> rewrites the actual ISO 32000 <code>/Rotate</code> dictionary key inside the binary PDF file locally in browser memory—making orientation fixes permanent across every OS, printer driver, and mobile PDF reader.</p>
 
       <h2>2. Lossless Dictionary Rotation vs. Destructive Re-Printing</h2>
       <p>Many users resort to "Print to PDF" to lock page rotation, unintentionally rasterizing vector text or shrinking page margins. Compare the engineering difference:</p>
@@ -587,7 +587,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
               <td class="p-3 text-rose-400">Awkward page-range tricks</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-white">Mimage Binary /Rotate Edit</td>
+              <td class="p-3 font-bold text-white">fixpdf1 Binary /Rotate Edit</td>
               <td class="p-3 text-emerald-400">Yes (saved into PDF Page Tree)</td>
               <td class="p-3 text-emerald-400">100% lossless vector &amp; OCR layer</td>
               <td class="p-3 text-emerald-400">Rotate single pages or entire deck</td>
@@ -651,7 +651,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     faq: [
       {
         question: 'Is PDF rotation saved permanently when I download the file?',
-        answer: 'Yes. Mimage updates each page object’s /Rotate entry directly inside the exported PDF structure so every desktop and mobile viewer opens it upright.'
+        answer: 'Yes. fixpdf1 updates each page object’s /Rotate entry directly inside the exported PDF structure so every desktop and mobile viewer opens it upright.'
       },
       {
         question: 'Does rotating a PDF reduce text sharpness or break selectable OCR text?',
@@ -685,9 +685,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at Mimage',
+      role: 'Administrator, Founder & Lead Writer at fixpdf1',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at Mimage specializing in accessible digital reading workflows, client-side PDF pixel transforms, and privacy-first web utilities on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in accessible digital reading workflows, client-side PDF pixel transforms, and privacy-first web utilities on fixpdf.org.'
     },
     primaryKeyword: 'invert pdf colors to dark mode permanently free online',
     secondaryKeywords: [
@@ -706,7 +706,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
       'Even when OS dark mode is active, almost all PDF viewers still blast blinding #FFFFFF white paper glare across full-screen OLED tablets during late-night study sessions.',
       'Dedicated e-ink slates, legacy tablet readers, and projector setups often lack native color-inversion toggles—baking dark mode directly into the PDF guarantees consistent comfort everywhere.',
       'Color inversion also rescues accidentally inverted microfilm, CAD blueprint plots, or camera-scanned white-on-black negatives back into readable dark-on-light pages.',
-      'Mimage executes per-page inversion natively inside browser RAM at fixpdf.org/tool/pdf-invert-colors without uploading proprietary lecture decks or lab papers.'
+      'fixpdf1 executes per-page inversion natively inside browser RAM at fixpdf.org/tool/pdf-invert-colors without uploading proprietary lecture decks or lab papers.'
     ],
     inContentImages: [
       {
@@ -719,7 +719,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_7A: BlogPost[] = [
     content: `
       <h2>1. Why Readers Permanently Invert Bright White PDF Documents</h2>
       <p>Spending three hours reading dense white-background research PDFs, sheet music, or slide handouts on an OLED laptop or iPad Pro causes noticeable ocular fatigue—especially because most browser viewers and e-reader apps ignore operating system dark themes inside document viewports. Meanwhile, engineers and archivists frequently encounter the reverse problem: white-on-black CAD drawings or legacy dark microfilm scans that waste printer toner unless inverted back to dark ink on white paper.</p>
-      <p>Mimage’s <a href="/tool/pdf-invert-colors">PDF Color Inverter</a> at <a href="https://fixpdf.org/tool/pdf-invert-colors">https://fixpdf.org/tool/pdf-invert-colors</a> transforms RGB pixel values cleanly (<code>255 - R, 255 - G, 255 - B</code>) across every PDF page right inside browser memory, exporting a universally compatible dark-mode (or restored light-mode) PDF with zero server uploads.</p>
+      <p>fixpdf1’s <a href="/tool/pdf-invert-colors">PDF Color Inverter</a> at <a href="https://fixpdf.org/tool/pdf-invert-colors">https://fixpdf.org/tool/pdf-invert-colors</a> transforms RGB pixel values cleanly (<code>255 - R, 255 - G, 255 - B</code>) across every PDF page right inside browser memory, exporting a universally compatible dark-mode (or restored light-mode) PDF with zero server uploads.</p>
 
       <h2>2. Choosing Between PDF Color Inversion, Grayscale &amp; Printing Modes</h2>
       <p>Different reading and printing goals call for distinct color pipeline tools across <strong>fixpdf.org</strong>:</p>
