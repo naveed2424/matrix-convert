@@ -27,9 +27,10 @@ import {
   getTranslation,
   getLocalizedTool,
   TOOL_TRANSLATIONS,
-  normalizeUiLangCode
+  normalizeUiLangCode,
+  hasUiDictionary
 } from '../data/languages';
-import { getLocalizedToolCategory } from '../data/blogI18n';
+import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { rescanDomTranslation } from '../services/autoTranslation';
 import { searchTools } from '../utils/toolSearch';
 
@@ -99,6 +100,8 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
   const setEffectiveQuery = onSearchChange || setLocalDirectoryQuery;
 
   const normLang = normalizeUiLangCode(currentLang);
+  const hasUiDict = hasUiDictionary(normLang);
+  const hasCatDict = hasBlogDictionary(normLang);
   const t = (k: string) => getTranslation(currentLang, k);
 
   useEffect(() => {
@@ -161,14 +164,14 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
   };
 
   const quickCollectionTabs = [
-    { id: 'all', name: getLocalizedToolCategory('all', currentLang, 'All Tools'), count: tools.length, isLocalizedDict: true },
+    { id: 'all', name: getLocalizedToolCategory('all', currentLang, 'All Tools'), count: tools.length, isLocalizedDict: hasCatDict },
     { id: 'popular', name: 'Popular', count: tools.filter((x) => x.isPopular).length, isLocalizedDict: false },
     { id: 'recent', name: 'Recently Added', count: tools.filter((x) => x.isRecentlyAdded).length, isLocalizedDict: false },
     { id: 'recommended', name: 'Recommended', count: tools.filter((x) => x.isRecommended).length, isLocalizedDict: false },
     ...TOOL_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
       ...c,
       name: getLocalizedToolCategory(c.id, currentLang, c.name),
-      isLocalizedDict: true
+      isLocalizedDict: hasCatDict
     }))
   ];
 
@@ -354,14 +357,14 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
 
                   <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                      <span className="notranslate" translate="no">
+                      <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
                         {getLocalizedToolCategory(tool.category, currentLang, tool.categoryName)}
                       </span>
                       {tool.badge ? ` · ${tool.badge}` : ''}
                     </span>
                     <span
-                      className="text-blue-600 dark:text-sky-400 font-semibold group-hover:translate-x-0.5 transition-transform notranslate"
-                      translate="no"
+                      className={`text-blue-600 dark:text-sky-400 font-semibold group-hover:translate-x-0.5 transition-transform ${hasUiDict ? 'notranslate' : ''}`}
+                      translate={hasUiDict ? 'no' : 'yes'}
                     >
                       {t('openTool')}
                     </span>

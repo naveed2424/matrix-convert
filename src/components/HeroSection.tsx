@@ -14,9 +14,10 @@ import {
   getTranslation,
   getLocalizedTool,
   TOOL_TRANSLATIONS,
-  normalizeUiLangCode
+  normalizeUiLangCode,
+  hasUiDictionary
 } from '../data/languages';
-import { getLocalizedToolCategory } from '../data/blogI18n';
+import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { rescanDomTranslation } from '../services/autoTranslation';
 import { ToolDefinition } from '../types';
 import { searchTools } from '../utils/toolSearch';
@@ -47,6 +48,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const normLang = normalizeUiLangCode(currentLang);
+  const hasUiDict = hasUiDictionary(normLang);
+  const hasCatDict = hasBlogDictionary(normLang);
   const t = (key: string) => getTranslation(currentLang, key);
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -118,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Subtitle */}
       <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-        <span className="notranslate" translate="no">{t('subTagline')}</span> Compress, resize, convert formats, strip hidden camera metadata, and organize PDFs right in your browser.
+        <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('subTagline')}</span> Compress, resize, convert formats, strip hidden camera metadata, and organize PDFs right in your browser.
       </p>
 
       {/* Primary Dropzone */}
@@ -148,7 +151,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <UploadCloud className="w-7 h-7" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white notranslate" translate="no">
+            <h2 className={`text-base sm:text-lg font-bold text-slate-900 dark:text-white ${hasUiDict ? 'notranslate' : ''}`} translate={hasUiDict ? 'no' : 'yes'}>
               {t('dropTitle')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -224,7 +227,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           {localized.name}
                         </div>
                         <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                          <span className="notranslate" translate="no">
+                          <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
                             {getLocalizedToolCategory(tool.category, currentLang, tool.categoryName)}
                           </span>{' '}
                           ·{' '}
@@ -332,8 +335,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="mt-6">
         <button
           onClick={onScrollToTools}
-          className="text-xs font-mono font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer notranslate"
-          translate="no"
+          className={`text-xs font-mono font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer ${hasUiDict ? 'notranslate' : ''}`}
+          translate={hasUiDict ? 'no' : 'yes'}
         >
           {t('browseAllBelow')} ↓
         </button>

@@ -1127,6 +1127,10 @@ export const TOOL_CATEGORY_TRANSLATIONS: Record<string, Record<string, string>> 
   }
 };
 
+export function hasBlogDictionary(lang: string): boolean {
+  return lang === 'en' || Boolean(BLOG_UI_TRANSLATIONS[lang]);
+}
+
 export function getBlogTranslation(lang: string, key: BlogUiKey): string {
   const dict = BLOG_UI_TRANSLATIONS[lang] || BLOG_UI_TRANSLATIONS.en;
   return dict[key] || BLOG_UI_TRANSLATIONS.en[key];

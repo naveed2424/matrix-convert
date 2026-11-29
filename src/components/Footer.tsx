@@ -2,7 +2,8 @@ import React from 'react';
 import {
   SUPPORTED_LANGUAGES,
   getNavTranslation,
-  normalizeUiLangCode
+  normalizeUiLangCode,
+  hasNavDictionary
 } from '../data/languages';
 import { TOOLS_DATA } from '../data/toolsData';
 import { ToolDefinition } from '../types';
@@ -30,6 +31,7 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   const normLang = normalizeUiLangCode(currentLang);
   const navT = getNavTranslation(normLang);
+  const hasNavDict = hasNavDictionary(normLang);
 
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs">
@@ -42,10 +44,10 @@ export const Footer: React.FC<FooterProps> = ({
             </span>
             <span>Mimage</span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed notranslate" translate="no">
+          <p className={`text-xs text-slate-500 dark:text-slate-400 leading-relaxed ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.footerTagline}
           </p>
-          <div className="pt-1 flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-medium notranslate" translate="no">
+          <div className={`pt-1 flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-medium ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>{navT.browserLocal}</span>
           </div>
@@ -64,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 2: Signature & Creator Tools */}
         <div>
-          <h4 className="text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] notranslate" translate="no">
+          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.signatureHeading}
           </h4>
           <ul className="space-y-2">
@@ -93,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 3: PDF & Converters */}
         <div>
-          <h4 className="text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] notranslate" translate="no">
+          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.pdfConvertersHeading}
           </h4>
           <ul className="space-y-2">
@@ -122,7 +124,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 4: Trust & Policies */}
         <div>
-          <h4 className="text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] notranslate" translate="no">
+          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.trustPolicies}
           </h4>
           <ul className="space-y-2">
@@ -219,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Col 5: Global Languages */}
         <div className="col-span-2 md:col-span-1">
-          <h4 className="text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] notranslate" translate="no">
+          <h4 className={`text-slate-900 dark:text-white font-bold mb-3 uppercase tracking-wider text-[11px] ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.languages}
           </h4>
           <ul className="space-y-1.5 grid grid-cols-2 gap-x-2">

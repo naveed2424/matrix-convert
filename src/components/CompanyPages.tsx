@@ -165,77 +165,187 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
           </div>
         )}
 
-        {/* ABOUT US */}
+        {/* ABOUT US (/about & /about-us) */}
         {pageType === 'about' && (
-          <div className="space-y-6">
+          <div className="space-y-8">
             <div className="flex items-center gap-3">
               <span className="p-2.5 rounded-xl bg-blue-100 dark:bg-sky-950/60 text-blue-600 dark:text-sky-400">
                 <Info className="w-6 h-6" />
               </span>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">About Mimage</h1>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                  About Mimage &amp; Our Studio
+                </h1>
                 <p className="text-xs font-mono text-blue-600 dark:text-sky-400">
-                  Free Online File &amp; Image Tools — Private, Fast, No Sign-Up
+                  Free Online File &amp; Image Tools on fixpdf.org — Private, Fast, No Sign-Up
                 </p>
               </div>
             </div>
 
-            <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              <p>
-                <strong>Mimage (<a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>)</strong> is a browser-first workspace built for everyday internet users, bloggers, web designers, ecommerce sellers, students, and developers.
-              </p>
-              <p>
-                Our focus is practical utility without account walls, deceptive download buttons, fabricated testimonials, or needless server uploads. Image compression, EXIF metadata removal, social media presets, PDF organization, QR code creation, and smart file signature detection run cleanly inside your own device memory.
-              </p>
+            {/* Prominent Studio & Founder Portrait Showcase */}
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] bg-slate-900">
+                <img
+                  src={EDITORIAL_IMAGES.authorAvatar}
+                  alt="Naveed Afzal — Founder, Software Engineer & Technical Writer in Mimage studio office"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-slate-950/85 backdrop-blur-sm border border-slate-800/80 text-[11px] font-mono text-slate-200">
+                  Naveed Afzal · Founder &amp; Lead Engineer, Mimage (fixpdf.org)
+                </div>
+              </div>
 
-              {/* Editorial Standards & Sustainability */}
-              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Editorial Policy &amp; Site Sustainability
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Every technical guide published on <strong>fixpdf.org</strong> is authored and verified by <strong>Naveed Afzal</strong> against working client-side implementations in Mimage, ISO/W3C format specifications, and reproducible browser behavior. To keep all {TOOLS_DATA.length}+ utilities and {PRE_SEEDED_BLOG_POSTS.length}+ engineering guides completely free without paywalls, Mimage displays non-intrusive advertising via Google AdSense clearly separated from tool action controls.
+              <div className="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Built for Browser-Local Document &amp; Image Privacy</span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                    Engineering Fast, Account-Free Utilities Directly in Your Device Memory
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <strong>Mimage (</strong>
+                    <a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline font-semibold">
+                      fixpdf.org
+                    </a>
+                    <strong>)</strong> was founded by <strong>Naveed Afzal</strong> — a software developer, technical writer (Master&apos;s in English), and digital infrastructure specialist based in France (originally from Wah Cantt) with over 20 years of hands-on web architecture and search engineering experience.
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    We created Mimage so everyday users, students, e-commerce teams, and developers never have to trade away confidential photos or legal PDFs to cloud servers, deceptive download buttons, or paywalls just to compress an image or reorder a document.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <button
+                    onClick={onBackToHome}
+                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Launch {TOOLS_DATA.length} Tools</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                  {onNavigateCompanyPage && (
+                    <button
+                      onClick={() => onNavigateCompanyPage('portfolio')}
+                      className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-emerald-500 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <User className="w-3.5 h-3.5 text-emerald-500" />
+                      <span>Founder Portfolio</span>
+                    </button>
+                  )}
+                  <a
+                    href="mailto:Afzal460@gmail.com"
+                    className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-mono text-blue-600 dark:text-sky-400 hover:underline"
+                  >
+                    Afzal460@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Verified Platform Metrics */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-slate-200 dark:border-slate-800">
+              <div>
+                <div className="text-2xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                  {TOOLS_DATA.length}+
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Browser-local utilities
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white">
+                  {PRE_SEEDED_BLOG_POSTS.length}
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Verified engineering guides
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-white">
+                  {SUPPORTED_LANGUAGES.length}
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Global UI languages
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-extrabold font-mono tabular-nums text-blue-600 dark:text-sky-400">
+                  0 Bytes
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Server upload for core tools
+                </div>
+              </div>
+            </div>
+
+            {/* Core Pillars */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2">
+                <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+                  <Cpu className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>Client-Side Architecture</span>
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Image transcoding, EXIF stripping, SVG sanitization, WebP/AVIF compression, and PDF merging run directly via HTML5 Canvas, Web Workers, and WebAssembly in your own browser.
                 </p>
               </div>
 
-              {/* Founder Card */}
-              <div className="my-6 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-700 shrink-0">
-                  <img
-                    src={EDITORIAL_IMAGES.authorAvatar}
-                    alt="Naveed Afzal - Mimage Administrator, Founder & Writer"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
+              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2">
+                <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+                  <ShieldCheck className="w-4 h-4 text-blue-500 shrink-0" />
+                  <span>Honest Disclosures</span>
                 </div>
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">Naveed Afzal</h2>
-                    <span className="text-xs font-mono text-blue-600 dark:text-sky-400 font-semibold">
-                      Administrator, Founder &amp; Lead Writer
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Administrator, software developer, and technical writer focused on lightweight browser-local utilities, accessible web workflows, and transparent engineering standards.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono pt-1">
-                    <a href="mailto:Afzal460@gmail.com" className="text-blue-600 dark:text-sky-400 hover:underline font-semibold">
-                      Afzal460@gmail.com
-                    </a>
-                    {onNavigateCompanyPage && (
-                      <>
-                        <span aria-hidden="true" className="text-slate-400">·</span>
-                        <button
-                          onClick={() => onNavigateCompanyPage('portfolio')}
-                          className="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold cursor-pointer inline-flex items-center gap-1"
-                        >
-                          <span>View Founder Portfolio</span>
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </>
-                    )}
-                  </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Every tool clearly indicates whether it executes 100% locally or triggers optional public network requests (such as Website Image Audit or OCR traineddata fetches), with strict SSRF safeguards.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2">
+                <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+                  <Globe className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>Global Accessibility</span>
                 </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  All tool pages, documentation guides, and navigation adapt cleanly across {SUPPORTED_LANGUAGES.length} international languages including full right-to-left (RTL) support for Arabic, Urdu, Persian, and Hebrew.
+                </p>
+              </div>
+            </div>
+
+            {/* Editorial Standards & Sustainability */}
+            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                Editorial Policy &amp; Site Sustainability
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Every technical guide published on <strong>fixpdf.org</strong> is authored and verified by <strong>Naveed Afzal</strong> against live client-side implementations in Mimage, ISO/W3C/IETF format specifications, and reproducible browser behavior. To keep all {TOOLS_DATA.length}+ utilities and {PRE_SEEDED_BLOG_POSTS.length}+ engineering guides completely free without paywalls, Mimage displays non-intrusive advertising via Google AdSense clearly separated from tool action controls.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono">
+                {onNavigateCompanyPage && (
+                  <>
+                    <button
+                      onClick={() => onNavigateCompanyPage('privacy-center')}
+                      className="text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                    >
+                      Inspect Privacy Center →
+                    </button>
+                    <button
+                      onClick={() => onNavigateCompanyPage('contact')}
+                      className="text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+                    >
+                      Contact Mimage Support →
+                    </button>
+                  </>
+                )}
+                {onNavigatePath && (
+                  <button
+                    onClick={() => onNavigatePath('/methodology')}
+                    className="text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+                  >
+                    Testing Methodology &amp; Diagnostics →
+                  </button>
+                )}
               </div>
             </div>
           </div>

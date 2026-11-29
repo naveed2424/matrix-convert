@@ -16,9 +16,10 @@ import {
   getLocalizedTool,
   getNavTranslation,
   normalizeUiLangCode,
+  hasNavDictionary,
   TOOL_TRANSLATIONS
 } from '../data/languages';
-import { getLocalizedToolCategory } from '../data/blogI18n';
+import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { TOOL_CATEGORIES, TOOLS_DATA } from '../data/toolsData';
 import { searchTools } from '../utils/toolSearch';
 
@@ -61,6 +62,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const normLang = normalizeUiLangCode(currentLang);
   const navT = getNavTranslation(normLang);
+  const hasNavDict = hasNavDictionary(normLang);
+  const hasCatDict = hasBlogDictionary(normLang);
   const activeLanguage =
     SUPPORTED_LANGUAGES.find((l) => l.code === normLang) || SUPPORTED_LANGUAGES[0];
 
@@ -183,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold'
               }`}
             >
-              <span className="notranslate" translate="no">{navT.tools}</span>
+              <span className={hasNavDict ? 'notranslate' : ''} translate={hasNavDict ? 'no' : 'yes'}>{navT.tools}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${toolsDropdownOpen ? 'rotate-180' : ''}`}
               />
@@ -195,13 +198,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onMouseLeave={() => setToolsDropdownOpen(false)}
               >
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
-                  <span className="text-xs font-semibold text-slate-900 dark:text-white notranslate" translate="no">
+                  <span className={`text-xs font-semibold text-slate-900 dark:text-white ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
                     {navT.allDirectory} ({TOOLS_DATA.length})
                   </span>
                   <button
                     onClick={() => handleCategoryClick('all')}
-                    className="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer notranslate"
-                    translate="no"
+                    className={`text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
+                    translate={hasNavDict ? 'no' : 'yes'}
                   >
                     {navT.viewAll}
                   </button>
@@ -210,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="grid grid-cols-3 gap-6 text-xs">
                   {/* Column 1: Signature Workflows */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400 block notranslate" translate="no">
+                    <span className={`text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400 block ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
                       {navT.signatureTools}
                     </span>
                     <ul className="space-y-2 text-slate-700 dark:text-slate-300">
@@ -258,7 +261,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {/* Column 2: 7 Categories */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block notranslate" translate="no">
+                    <span className={`text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
                       {navT.categoriesTitle}
                     </span>
                     <ul className="space-y-1.5 text-slate-700 dark:text-slate-300">
@@ -268,7 +271,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             onClick={() => handleCategoryClick(cat.id)}
                             className="hover:text-blue-600 dark:hover:text-sky-400 flex items-center justify-between w-full text-left py-0.5 cursor-pointer"
                           >
-                            <span className="notranslate" translate="no">
+                            <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
                               {getLocalizedToolCategory(cat.id, currentLang, cat.name)}
                             </span>
                             <span className="text-[11px] font-mono text-slate-400 tabular-nums">{cat.count}</span>
@@ -280,7 +283,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {/* Column 3: Popular Tasks */}
                   <div className="space-y-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block notranslate" translate="no">
+                    <span className={`text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
                       {navT.popularShortcuts}
                     </span>
                     <ul className="space-y-1.5 text-slate-700 dark:text-slate-300">
@@ -311,40 +314,40 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => handleToolClick('smart-assistant')}
-            className="px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap notranslate"
-            translate="no"
+            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.assistant}
           </button>
 
           <button
             onClick={() => handleToolClick('optimization-studio')}
-            className="px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap notranslate"
-            translate="no"
+            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.studio}
           </button>
 
           <button
             onClick={() => handleToolClick('website-image-audit')}
-            className="px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap notranslate"
-            translate="no"
+            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.audit}
           </button>
 
           <button
             onClick={onNavigateBlog}
-            className="px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap notranslate"
-            translate="no"
+            className={`px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.guides}
           </button>
 
           <button
             onClick={onNavigatePrivacyCenter}
-            className="flex items-center gap-1 px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap notranslate"
-            translate="no"
+            className={`flex items-center gap-1 px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            translate={hasNavDict ? 'no' : 'yes'}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{navT.privacy}</span>
@@ -352,8 +355,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onNavigateMethodology}
-            className="hidden xl:inline-flex px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap notranslate"
-            translate="no"
+            className={`hidden xl:inline-flex px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer whitespace-nowrap ${hasNavDict ? 'notranslate' : ''}`}
+            translate={hasNavDict ? 'no' : 'yes'}
           >
             {navT.diagnostics}
           </button>
@@ -449,7 +452,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               </span>
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                              <span className="notranslate" translate="no">
+                              <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
                                 {getLocalizedToolCategory(tool.category, currentLang, tool.categoryName)}
                               </span>{' '}
                               ·{' '}
@@ -514,7 +517,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="absolute right-0 mt-2 w-60 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-2 shadow-2xl z-50 max-h-80 overflow-y-auto"
                 onMouseLeave={() => setLangMenuOpen(false)}
               >
-                <div className="px-3.5 py-1.5 text-[10px] uppercase font-mono tracking-wider text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800 notranslate" translate="no">
+                <div className={`px-3.5 py-1.5 text-[10px] uppercase font-mono tracking-wider text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800 ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
                   {navT.translateUi}
                 </div>
                 {normLang !== 'en' && (
@@ -523,8 +526,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onSelectLang('en');
                       setLangMenuOpen(false);
                     }}
-                    className="flex items-center justify-between w-full px-3.5 py-2 text-xs text-left bg-blue-50 dark:bg-sky-950/50 text-blue-700 dark:text-sky-300 font-semibold border-b border-slate-100 dark:border-slate-800 cursor-pointer notranslate"
-                    translate="no"
+                    className={`flex items-center justify-between w-full px-3.5 py-2 text-xs text-left bg-blue-50 dark:bg-sky-950/50 text-blue-700 dark:text-sky-300 font-semibold border-b border-slate-100 dark:border-slate-800 cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
+                    translate={hasNavDict ? 'no' : 'yes'}
                   >
                     <span>{navT.resetEn}</span>
                     <span>🇺🇸</span>
@@ -657,8 +660,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2 text-slate-700 dark:text-slate-300 font-medium">
             <button
               onClick={() => handleCategoryClick('all')}
-              className="block w-full py-1.5 text-left font-semibold text-blue-600 dark:text-sky-400 cursor-pointer notranslate"
-              translate="no"
+              className={`block w-full py-1.5 text-left font-semibold text-blue-600 dark:text-sky-400 cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
+              translate={hasNavDict ? 'no' : 'yes'}
             >
               {navT.allDirectory}
             </button>
@@ -667,8 +670,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 onNavigateBlog();
               }}
-              className="block w-full py-1.5 text-left cursor-pointer notranslate"
-              translate="no"
+              className={`block w-full py-1.5 text-left cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
+              translate={hasNavDict ? 'no' : 'yes'}
             >
               {navT.guides}
             </button>
@@ -677,8 +680,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 onNavigatePrivacyCenter();
               }}
-              className="block w-full py-1.5 text-left cursor-pointer notranslate"
-              translate="no"
+              className={`block w-full py-1.5 text-left cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
+              translate={hasNavDict ? 'no' : 'yes'}
             >
               {navT.privacy}
             </button>
@@ -687,8 +690,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 onNavigateMethodology();
               }}
-              className="block w-full py-1.5 text-left cursor-pointer notranslate"
-              translate="no"
+              className={`block w-full py-1.5 text-left cursor-pointer ${hasNavDict ? 'notranslate' : ''}`}
+              translate={hasNavDict ? 'no' : 'yes'}
             >
               {navT.diagnostics}
             </button>

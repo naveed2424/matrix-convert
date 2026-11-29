@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { BlogPost, BLOG_CATEGORIES } from '../data/blogData';
 import { generateSocialDistributionPack } from '../data/editorialFramework';
-import { getBlogTranslation, getLocalizedBlogCategory } from '../data/blogI18n';
+import { getBlogTranslation, getLocalizedBlogCategory, hasBlogDictionary } from '../data/blogI18n';
+import { normalizeUiLangCode } from '../data/languages';
+import { rescanDomTranslation } from '../services/autoTranslation';
 import {
   Calendar,
   Clock,
@@ -40,10 +42,18 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sharedToast, setSharedToast] = useState(false);
 
-  const tb = (key: Parameters<typeof getBlogTranslation>[1]) => getBlogTranslation(currentLang, key);
+  const normLang = normalizeUiLangCode(currentLang);
+  const hasBlogDict = hasBlogDictionary(normLang);
+  const tb = (key: Parameters<typeof getBlogTranslation>[1]) => getBlogTranslation(normLang, key);
   const categoryInfo = BLOG_CATEGORIES.find((c) => c.key === post.category) || BLOG_CATEGORIES[0];
   const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const distributionPack = generateSocialDistributionPack(post);
+
+  useEffect(() => {
+    if (normLang !== 'en') {
+      rescanDomTranslation(currentLang, 160);
+    }
+  }, [post.slug, currentLang, normLang]);
 
   useEffect(() => {
     const blogScriptId = 'blog-schema-jsonld';
@@ -184,8 +194,8 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       <nav className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
         <button
           onClick={onBackToBlog}
-          className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer notranslate"
-          translate="no"
+          className={`hover:text-blue-600 dark:hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+          translate={hasBlogDict ? 'no' : 'yes'}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{tb('backToAllGuides')}</span>
@@ -193,14 +203,14 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
         <div className="flex items-center gap-2">
           {sharedToast && (
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold notranslate" translate="no">
+            <span className={`text-emerald-600 dark:text-emerald-400 font-semibold ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
               {tb('linkCopied')}
             </span>
           )}
           <button
             onClick={() => setShowDistributionModal(true)}
-            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-400 cursor-pointer text-xs font-mono flex items-center gap-1.5 notranslate"
-            translate="no"
+            className={`px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-400 cursor-pointer text-xs font-mono flex items-center gap-1.5 ${hasBlogDict ? 'notranslate' : ''}`}
+            translate={hasBlogDict ? 'no' : 'yes'}
           >
             <Share2 className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
             <span className="hidden sm:inline">{tb('shareSnippetPack')}</span>
@@ -217,7 +227,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* Meta Line */}
       <div className="flex flex-wrap items-center gap-3 mb-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-        <span className="text-blue-600 dark:text-sky-400 font-bold notranslate" translate="no">
+        <span className={`text-blue-600 dark:text-sky-400 font-bold ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {getLocalizedBlogCategory(categoryInfo.key, currentLang)}
         </span>
         <span>·</span>
@@ -251,8 +261,8 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             <span aria-hidden="true" className="text-slate-400">·</span>
             <button
               onClick={() => onNavigatePath('/portfolio')}
-              className="text-blue-600 dark:text-sky-400 hover:underline font-mono text-[11px] font-semibold cursor-pointer notranslate"
-              translate="no"
+              className={`text-blue-600 dark:text-sky-400 hover:underline font-mono text-[11px] font-semibold cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+              translate={hasBlogDict ? 'no' : 'yes'}
             >
               {tb('founderPortfolio')}
             </button>
@@ -277,7 +287,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* Takeaways */}
       <div className="p-6 rounded-2xl border border-blue-200 dark:border-slate-800 bg-blue-50/60 dark:bg-slate-900 mb-10">
-        <div className="flex items-center gap-2 text-blue-700 dark:text-sky-400 font-mono text-xs font-bold uppercase tracking-wider mb-3 notranslate" translate="no">
+        <div className={`flex items-center gap-2 text-blue-700 dark:text-sky-400 font-mono text-xs font-bold uppercase tracking-wider mb-3 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <ShieldCheck className="w-4 h-4" />
           <span>{tb('keyTakeaways')}</span>
         </div>
@@ -315,7 +325,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       {/* In-Content Illustrations */}
       {post.inContentImages.length > 0 && (
         <div className="my-12 space-y-6">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2 notranslate" translate="no">
+          <h3 className={`text-lg font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
             {tb('workflowIllustrations')}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -327,7 +337,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
                 <img src={img.url} alt={img.alt} referrerPolicy="no-referrer" className="w-full h-44 object-cover" />
                 <div className="p-3 text-xs space-y-1">
                   <div className="font-mono text-[11px] text-blue-600 dark:text-sky-400 font-bold">
-                    <span className="notranslate" translate="no">{tb('figureLabel')}</span> {idx + 2} · {img.placement}
+                    <span className={hasBlogDict ? 'notranslate' : ''} translate={hasBlogDict ? 'no' : 'yes'}>{tb('figureLabel')}</span> {idx + 2} · {img.placement}
                   </div>
                   <p className="text-slate-600 dark:text-slate-300">{img.caption}</p>
                 </div>
@@ -339,7 +349,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* Recommended Mimage Tools */}
       <div className="my-10 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-4 notranslate" translate="no">
+        <h3 className={`text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-4 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('relatedMimageTools')}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -367,7 +377,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
                   </span>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{link.description}</p>
                 </div>
-                <span className="text-[11px] font-mono text-blue-600 dark:text-sky-400 mt-2 inline-flex items-center gap-1 notranslate" translate="no">
+                <span className={`text-[11px] font-mono text-blue-600 dark:text-sky-400 mt-2 inline-flex items-center gap-1 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                   <span>{tb('open')}</span>
                   <ChevronRight className="w-3 h-3" />
                 </span>
@@ -376,7 +386,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
           })}
         </div>
 
-        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-500 notranslate" translate="no">
+        <div className={`mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-500 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <span>{tb('sitePages')}</span>
           <div className="flex flex-wrap items-center gap-3">
             <button onClick={() => onNavigatePath('/privacy-center')} className="hover:text-blue-600 underline cursor-pointer">
@@ -408,7 +418,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* Cite & Reference (Ready Backlink Snippets) */}
       <div className="my-10 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 notranslate" translate="no">
+        <div className={`flex flex-wrap items-center justify-between gap-2 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <h4 className="text-slate-500 font-mono font-bold uppercase text-[11px]">
             {tb('citeGuide')}
           </h4>
@@ -416,7 +426,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             {tb('canonicalSnippets')}
           </span>
         </div>
-        <p className="text-slate-600 dark:text-slate-400 leading-relaxed notranslate" translate="no">
+        <p className={`text-slate-600 dark:text-slate-400 leading-relaxed ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('citeSubtitle')}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 font-mono notranslate" translate="no">
@@ -488,7 +498,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       {/* Sources */}
       {post.externalSources.length > 0 && (
         <div className="my-10 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono">
-          <h4 className="text-slate-500 font-bold uppercase mb-3 text-[11px] notranslate" translate="no">
+          <h4 className={`text-slate-500 font-bold uppercase mb-3 text-[11px] ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
             {tb('referencesSpecs')}
           </h4>
           <ul className="space-y-2">
@@ -512,7 +522,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* FAQ */}
       <div className="my-12">
-        <div className="flex items-center gap-2 mb-5 notranslate" translate="no">
+        <div className={`flex items-center gap-2 mb-5 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <HelpCircle className="w-5 h-5 text-blue-600 dark:text-sky-400" />
           <h3 className="text-xl font-bold text-slate-900 dark:text-white">{tb('faqTitle')}</h3>
         </div>
@@ -538,14 +548,14 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       {/* CTA */}
       <div className="my-12 p-8 rounded-2xl border border-blue-200 dark:border-slate-800 bg-blue-50/70 dark:bg-slate-900 text-center space-y-3">
         <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{post.ctaText}</h3>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto notranslate" translate="no">
+        <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('ctaSub')}
         </p>
         <div className="pt-2">
           <button
             onClick={() => onNavigatePath(post.ctaLink || '/')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs cursor-pointer notranslate"
-            translate="no"
+            className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+            translate={hasBlogDict ? 'no' : 'yes'}
           >
             <span>{tb('openToolWorkspace')}</span>
             <ChevronRight className="w-4 h-4" />
@@ -555,7 +565,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* Related Articles */}
       <div className="pt-8 border-t border-slate-200 dark:border-slate-800">
-        <h4 className="text-base font-bold text-slate-900 dark:text-white mb-5 notranslate" translate="no">
+        <h4 className={`text-base font-bold text-slate-900 dark:text-white mb-5 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('moreGuides')}
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -566,7 +576,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
               className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-400 transition-colors cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-mono text-blue-600 dark:text-sky-400 uppercase font-bold block mb-1 notranslate" translate="no">
+                <span className={`text-[10px] font-mono text-blue-600 dark:text-sky-400 uppercase font-bold block mb-1 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                   {getLocalizedBlogCategory(related.category, currentLang)}
                 </span>
                 <h5 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 line-clamp-2">
@@ -591,12 +601,12 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             </button>
 
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white notranslate" translate="no">
+              <h3 className={`text-lg font-bold text-slate-900 dark:text-white ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                 {tb('shareableSnippets')}
               </h3>
 
               <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2">
-                <div className="flex items-center justify-between notranslate" translate="no">
+                <div className={`flex items-center justify-between ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                   <span className="text-xs font-mono font-bold text-blue-600 dark:text-sky-400">{tb('pinterestSummary')}</span>
                   <button
                     onClick={() => {
@@ -615,7 +625,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
               </div>
 
               <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2">
-                <div className="flex items-center justify-between notranslate" translate="no">
+                <div className={`flex items-center justify-between ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                   <span className="text-xs font-mono font-bold text-blue-600 dark:text-sky-400">{tb('newsletterExcerpt')}</span>
                   <button
                     onClick={() => {
@@ -636,8 +646,8 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
               <div className="pt-2 flex justify-end">
                 <button
                   onClick={() => setShowDistributionModal(false)}
-                  className="px-5 py-2 rounded-xl bg-blue-600 text-white font-mono text-xs font-semibold cursor-pointer notranslate"
-                  translate="no"
+                  className={`px-5 py-2 rounded-xl bg-blue-600 text-white font-mono text-xs font-semibold cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+                  translate={hasBlogDict ? 'no' : 'yes'}
                 >
                   {tb('close')}
                 </button>

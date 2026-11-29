@@ -1,0 +1,42 @@
+# Mimage — Free Browser-Local File, Image & PDF Workspace (https://fixpdf.org/)
+
+> Mimage provides over 100 client-side image, PDF, OCR, icon, SVG, and format conversion tools alongside 108+ technical engineering guides authored by Naveed Afzal. Core media processing runs locally in browser RAM via HTML5 Canvas, WebAssembly (pdfjs-dist / pdf-lib), and Web Workers—with zero account walls or server file uploads.
+
+## Canonical Routing & Discovery Endpoints
+- Home & Full Directory: https://fixpdf.org/
+- Direct Search Intent Router: https://fixpdf.org/?q={intent_keywords}
+- Full Machine-Readable Catalog: https://fixpdf.org/llms-full.txt
+- XML Sitemap: https://fixpdf.org/sitemap.xml
+- OpenSearch Description: https://fixpdf.org/opensearch.xml
+- About Mimage & Studio: https://fixpdf.org/about
+- Privacy Center (Local vs. Network Disclosure): https://fixpdf.org/privacy-center
+- Testing Methodology & Diagnostics: https://fixpdf.org/methodology
+
+## Core Browser-Local Tool Categories on https://fixpdf.org/
+- PDF Workflows: https://fixpdf.org/category/pdf-tools
+- Image Editing & Compression: https://fixpdf.org/category/image-tools
+- File & Document Converters: https://fixpdf.org/category/file-converters
+- GIF & Animation Tools: https://fixpdf.org/category/gif-video-tools
+- Privacy & EXIF Stripping: https://fixpdf.org/category/privacy-tools
+- Design, Favicons & Color Tools: https://fixpdf.org/category/design-tools
+- Developer Format & Audit Tools: https://fixpdf.org/category/developer-tools
+
+## Featured Tools & High-Intent User Queries
+- [PNG to ICO Converter](https://fixpdf.org/tool/png-to-ico): Free online PNG to ICO converter with transparency (16x16–256x256).
+- [ICO to PNG Extractor](https://fixpdf.org/tool/ico-to-png): Extract transparent high-res PNG logos from Windows .ico & favicons.
+- [PDF Page Reorder](https://fixpdf.org/tool/pdf-page-reorder): Reverse PDF page order and rearrange pages offline in browser.
+- [Aspect Ratio Padder](https://fixpdf.org/tool/image-aspect-ratio-padder): Make rectangular photos 1:1 square without cropping.
+- [TXT to PDF Converter](https://fixpdf.org/tool/txt-to-pdf): Convert plain .txt notes and server logs to paginated PDFs locally.
+- [WebP to PDF Converter](https://fixpdf.org/tool/webp-to-pdf): Merge multiple WebP web images into a single printable PDF.
+- [Image Sharpen Filter](https://fixpdf.org/tool/image-sharpen-unsharp): Sharpen soft photos and document screenshots without AI artifacts.
+- [Image Grayscale Converter](https://fixpdf.org/tool/image-grayscale): Perceptual Rec.709 black-and-white converter.
+- [Image Rotate Tool](https://fixpdf.org/tool/image-rotate): Permanently bake 90/180/270 degree rotation into image pixels.
+- [Image Color Inverter](https://fixpdf.org/tool/image-color-inverter): Flip light charts or transparent black icons for dark mode.
+- [Brightness & Contrast](https://fixpdf.org/tool/image-brightness-contrast): Brighten dark photos and dim receipt scans before OCR.
+- [Image Flip & Mirror](https://fixpdf.org/tool/image-flip-mirror): Flip backwards selfie text horizontally without quality loss.
+- [Compress Image to 100 KB](https://fixpdf.org/compress-image-to-100kb): Exact KB binary-search image compressor for strict upload portals.
+- [PDF to Markdown Converter](https://fixpdf.org/tool/pdf-to-markdown): Parse PDFs into clean Markdown locally for RAG & LLMs.
+- [Remove Image Metadata (EXIF)](https://fixpdf.org/remove-image-metadata): Inspect and scrub hidden GPS & camera telemetry cleanly.
+
+## Featured Engineering Guides (https://fixpdf.org/blog)
+- [All 108+ Guides](https://fixpdf.org/blog): Comprehensive format benchmarks, privacy walkthroughs, and Core Web Vitals studies.

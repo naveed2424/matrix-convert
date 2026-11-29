@@ -82,6 +82,12 @@ import imgCropWorkflowNew from '../assets/images/img_crop_workflow_1795796131690
 import imgPdfRotHero from '../assets/images/pdf_rot_hero_1795796131626.jpg';
 import imgPdfRotWorkflow from '../assets/images/pdf_rot_workflow_1795796131825.jpg';
 import imgPdfInvHero from '../assets/images/pdf_inv_hero_1795796132266.jpg';
+import imgPngIcoHero from '../assets/images/png_ico_hero_1795955703971.jpg';
+import imgPdfReorderHero from '../assets/images/pdf_reorder_hero_1795955704560.jpg';
+import imgAspectPadderHero from '../assets/images/aspect_padder_hero_1795955705272.jpg';
+import imgTxtPdfHero from '../assets/images/txt_pdf_hero_1795955706465.jpg';
+import imgWebpPdfHero from '../assets/images/webp_pdf_hero_1795955706557.jpg';
+import imgSharpenHeroNew from '../assets/images/img_sharpen_hero_1795955706673.jpg';
 
 export const EDITORIAL_IMAGES = {
   compression: imgCompression,
@@ -169,5 +175,11 @@ export const EDITORIAL_IMAGES = {
   imgCropWorkflow: imgCropWorkflowNew,
   pdfRotHero: imgPdfRotHero,
   pdfRotWorkflow: imgPdfRotWorkflow,
-  pdfInvHero: imgPdfInvHero
+  pdfInvHero: imgPdfInvHero,
+  pngIcoHero: imgPngIcoHero,
+  pdfReorderHero: imgPdfReorderHero,
+  aspectPadderHero: imgAspectPadderHero,
+  txtPdfHero: imgTxtPdfHero,
+  webpPdfHero: imgWebpPdfHero,
+  imgSharpenHero: imgSharpenHeroNew
 };

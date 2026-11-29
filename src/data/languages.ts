@@ -22,7 +22,21 @@ export const SUPPORTED_LANGUAGES: Language[] = [
   { code: 'bn', name: 'Bengali', nativeName: 'বাংলা', flag: '🇧🇩' },
   { code: 'nl', name: 'Dutch', nativeName: 'Nederlands', flag: '🇳🇱' },
   { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', flag: '🇹🇷' },
-  { code: 'pl', name: 'Polish', nativeName: 'Polski', flag: '🇵🇱' }
+  { code: 'pl', name: 'Polish', nativeName: 'Polski', flag: '🇵🇱' },
+  { code: 'ko', name: 'Korean', nativeName: '한국어', flag: '🇰🇷' },
+  { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', flag: '🇮🇩' },
+  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', flag: '🇻🇳' },
+  { code: 'th', name: 'Thai', nativeName: 'ไทย', flag: '🇹🇭' },
+  { code: 'uk', name: 'Ukrainian', nativeName: 'Українська', flag: '🇺🇦' },
+  { code: 'fa', name: 'Persian', nativeName: 'فارسی', flag: '🇮🇷', dir: 'rtl' },
+  { code: 'he', name: 'Hebrew', nativeName: 'עברית', flag: '🇮🇱', dir: 'rtl' },
+  { code: 'ms', name: 'Malay', nativeName: 'Bahasa Melayu', flag: '🇲🇾' },
+  { code: 'el', name: 'Greek', nativeName: 'Ελληνικά', flag: '🇬🇷' },
+  { code: 'sv', name: 'Swedish', nativeName: 'Svenska', flag: '🇸🇪' },
+  { code: 'cs', name: 'Czech', nativeName: 'Čeština', flag: '🇨🇿' },
+  { code: 'ro', name: 'Romanian', nativeName: 'Română', flag: '🇷🇴' },
+  { code: 'tl', name: 'Filipino', nativeName: 'Filipino', flag: '🇵🇭' },
+  { code: 'sw', name: 'Swahili', nativeName: 'Kiswahili', flag: '🇰🇪' }
 ];
 
 export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
@@ -1653,6 +1667,16 @@ export const NAV_TRANSLATIONS: Record<
     pdfConvertersHeading: 'PDF i Konwertery'
   }
 };
+
+export function hasUiDictionary(lang: string): boolean {
+  const code = normalizeUiLangCode(lang);
+  return code === 'en' || Boolean(UI_TRANSLATIONS[code]);
+}
+
+export function hasNavDictionary(lang: string): boolean {
+  const code = normalizeUiLangCode(lang);
+  return code === 'en' || Boolean(NAV_TRANSLATIONS[code]);
+}
 
 export function getNavTranslation(
   lang: string

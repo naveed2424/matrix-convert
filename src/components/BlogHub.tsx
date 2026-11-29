@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { BlogPost, BLOG_CATEGORIES } from '../data/blogData';
 import { REGISTERED_EDITORIAL_FRAMEWORK } from '../data/editorialFramework';
-import { getBlogTranslation, getLocalizedBlogCategory } from '../data/blogI18n';
+import { getBlogTranslation, getLocalizedBlogCategory, hasBlogDictionary } from '../data/blogI18n';
+import { normalizeUiLangCode } from '../data/languages';
 import { rescanDomTranslation } from '../services/autoTranslation';
 import { Search, Calendar, Clock, ArrowRight, ShieldCheck, BookOpen, X, CheckCircle2 } from 'lucide-react';
 
@@ -22,13 +23,15 @@ export const BlogHub: React.FC<BlogHubProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showFrameworkModal, setShowFrameworkModal] = useState<boolean>(false);
 
-  const tb = (key: Parameters<typeof getBlogTranslation>[1]) => getBlogTranslation(currentLang, key);
+  const normLang = normalizeUiLangCode(currentLang);
+  const hasBlogDict = hasBlogDictionary(normLang);
+  const tb = (key: Parameters<typeof getBlogTranslation>[1]) => getBlogTranslation(normLang, key);
 
   useEffect(() => {
-    if (currentLang !== 'en') {
-      rescanDomTranslation(currentLang, 260);
+    if (normLang !== 'en') {
+      rescanDomTranslation(currentLang, 200);
     }
-  }, [selectedCategory, searchQuery, currentLang]);
+  }, [selectedCategory, searchQuery, currentLang, normLang]);
 
   const filteredPosts = posts.filter((post) => {
     const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
@@ -45,18 +48,18 @@ export const BlogHub: React.FC<BlogHubProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-sans text-slate-800 dark:text-slate-200">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-blue-200 dark:border-slate-800 bg-blue-50 dark:bg-slate-900 text-blue-700 dark:text-sky-400 text-xs font-mono font-semibold notranslate" translate="no">
+        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-blue-200 dark:border-slate-800 bg-blue-50 dark:bg-slate-900 text-blue-700 dark:text-sky-400 text-xs font-mono font-semibold ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <BookOpen className="w-3.5 h-3.5" />
           <span>{tb('libraryBadge')}</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight notranslate" translate="no">
+        <h1 className={`text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('hubTitle')}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed notranslate" translate="no">
+        <p className={`text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('hubSubtitle')}
         </p>
 
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 notranslate" translate="no">
+        <div className={`pt-2 flex flex-wrap items-center justify-center gap-3 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <button
             onClick={onNavigateHome}
             className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm"
@@ -75,7 +78,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="mb-8 notranslate" translate="no">
+      <div className={`mb-8 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-mono text-slate-500 uppercase tracking-wider font-semibold">
             {tb('filterByTopic')}
@@ -129,8 +132,8 @@ export const BlogHub: React.FC<BlogHubProps> = ({
         {searchQuery && (
           <button
             onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-3 text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer notranslate"
-            translate="no"
+            className={`absolute right-3 top-3 text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+            translate={hasBlogDict ? 'no' : 'yes'}
           >
             {tb('clear')}
           </button>
@@ -143,7 +146,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3 text-xs font-mono">
-                <span className="text-blue-600 dark:text-sky-400 font-bold uppercase tracking-wider notranslate" translate="no">
+                <span className={`text-blue-600 dark:text-sky-400 font-bold uppercase tracking-wider ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                   {tb('featuredGuide')}
                 </span>
                 <span className="text-slate-400">·</span>
@@ -174,8 +177,8 @@ export const BlogHub: React.FC<BlogHubProps> = ({
 
                 <button
                   onClick={() => onSelectPost(featuredPost.slug)}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer notranslate"
-                  translate="no"
+                  className={`px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+                  translate={hasBlogDict ? 'no' : 'yes'}
                 >
                   <span>{tb('readGuide')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -219,7 +222,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
 
                 <div className="p-5 space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                    <span className="text-blue-600 dark:text-sky-400 font-semibold notranslate" translate="no">
+                    <span className={`text-blue-600 dark:text-sky-400 font-semibold ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
                       {getLocalizedBlogCategory(cat.key, currentLang)}
                     </span>
                     <span className="flex items-center gap-1">
@@ -249,8 +252,8 @@ export const BlogHub: React.FC<BlogHubProps> = ({
 
                 <button
                   onClick={() => onSelectPost(post.slug)}
-                  className="font-mono font-semibold text-blue-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 cursor-pointer notranslate"
-                  translate="no"
+                  className={`font-mono font-semibold text-blue-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+                  translate={hasBlogDict ? 'no' : 'yes'}
                 >
                   <span>{tb('read')}</span>
                   <ArrowRight className="w-3 h-3" />
@@ -264,15 +267,15 @@ export const BlogHub: React.FC<BlogHubProps> = ({
       {filteredPosts.length === 0 && (
         <div className="text-center py-14 space-y-3">
           <p className="text-slate-500 text-sm font-mono">
-            <span className="notranslate" translate="no">{tb('noMatches')}</span> &ldquo;{searchQuery}&rdquo;.
+            <span className={hasBlogDict ? 'notranslate' : ''} translate={hasBlogDict ? 'no' : 'yes'}>{tb('noMatches')}</span> &ldquo;{searchQuery}&rdquo;.
           </p>
           <button
             onClick={() => {
               setSearchQuery('');
               setSelectedCategory('all');
             }}
-            className="px-4 py-2 rounded-xl bg-blue-600 text-white font-mono text-xs font-semibold cursor-pointer notranslate"
-            translate="no"
+            className={`px-4 py-2 rounded-xl bg-blue-600 text-white font-mono text-xs font-semibold cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+            translate={hasBlogDict ? 'no' : 'yes'}
           >
             {tb('resetFilters')}
           </button>

@@ -99,7 +99,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   const baseUrl = normalizeBaseUrl(options.baseUrl);
   const includeCategories = options.includeCategories !== false;
   const includeLastMod = options.includeLastMod !== false;
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-23';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-29';
 
   const entries: SitemapEntry[] = [];
   const seenPaths = new Set<string>();

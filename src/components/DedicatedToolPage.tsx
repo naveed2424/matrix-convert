@@ -75,9 +75,10 @@ import {
   getTranslation,
   getLocalizedTool,
   TOOL_TRANSLATIONS,
-  normalizeUiLangCode
+  normalizeUiLangCode,
+  hasUiDictionary
 } from '../data/languages';
-import { getLocalizedToolCategory } from '../data/blogI18n';
+import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { rescanDomTranslation } from '../services/autoTranslation';
 import { TOOL_DEEP_GUIDES } from '../data/toolDeepContent';
 import { EDITORIAL_IMAGES } from '../data/editorialAssets';
@@ -344,6 +345,8 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
   const t = (key: string) => getTranslation(currentLang, key);
   const localized = getLocalizedTool(tool, currentLang);
   const normLang = normalizeUiLangCode(currentLang);
+  const hasUiDict = hasUiDictionary(normLang);
+  const hasCatDict = hasBlogDictionary(normLang);
   const hasNativeToolTranslation = Boolean(TOOL_TRANSLATIONS[normLang]?.[tool.id]);
 
   useEffect(() => {
@@ -836,10 +839,10 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
           className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-          <span className="notranslate" translate="no">{t('backToAll')}</span>
+          <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('backToAll')}</span>
         </button>
         <span>/</span>
-        <span className="notranslate" translate="no">
+        <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
           {getLocalizedToolCategory(tool.category, currentLang, tool.categoryName)}
         </span>
         <span>/</span>
@@ -1168,7 +1171,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                         className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        <span className="notranslate" translate="no">{t('download')}</span>
+                        <span className={hasUiDict ? 'notranslate' : ''} translate={hasUiDict ? 'no' : 'yes'}>{t('download')}</span>
                       </button>
                     </div>
                   ))}
@@ -1497,7 +1500,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       {/* Related Tools */}
       {relatedTools.length > 0 && (
         <section className="pt-6 border-t border-slate-200 dark:border-slate-800">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 notranslate" translate="no">{t('relatedTools')}</h2>
+          <h2 className={`text-lg font-bold text-slate-900 dark:text-white mb-4 ${hasUiDict ? 'notranslate' : ''}`} translate={hasUiDict ? 'no' : 'yes'}>{t('relatedTools')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {relatedTools.map((rt) => {
               const rLocalized = getLocalizedTool(rt, currentLang);

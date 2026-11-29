@@ -34,6 +34,11 @@ import { PdfWatermarkTool } from './components/tools/PdfWatermarkTool';
 import { PdfToTextTool } from './components/tools/PdfToTextTool';
 import { initAutoTranslate, applySiteLanguage, getSavedLanguage, rescanDomTranslation } from './services/autoTranslation';
 import { updatePageSeo } from './services/seoManager';
+import {
+  resolveReferralIntentRoute,
+  syncDiscoveryItemListSchema,
+  trackReferralIntent
+} from './services/trafficReferralAgent';
 import { ArrowLeft } from 'lucide-react';
 
 export type AppView =
@@ -130,8 +135,68 @@ export default function App() {
 
     setLegalModalType(null);
 
-    // Home or Tools Directory
+    // Home or Tools Directory (with Search Engine & LLM Referral Intent Routing)
     if (pathname === '/' || pathname === '/tools') {
+      const intentMatch = resolveReferralIntentRoute(
+        TOOLS_DATA,
+        PRE_SEEDED_BLOG_POSTS,
+        DIRECT_TOOL_PATHS,
+        getSavedLanguage()
+      );
+
+      if (intentMatch && intentMatch.targetType === 'tool' && intentMatch.matchedTool) {
+        trackReferralIntent(intentMatch);
+        window.history.replaceState({}, '', intentMatch.targetPath);
+        const found = intentMatch.matchedTool;
+        setActiveTool(found);
+        setActiveView('tool');
+        setActivePostSlug(null);
+        updatePageSeo({
+          title: `${found.name} | Mimage`,
+          description: found.shortDescription,
+          canonicalPath: intentMatch.targetPath,
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: found.categoryName, url: `/category/${found.category}` },
+            { name: found.name, url: intentMatch.targetPath }
+          ],
+          softwareApp: {
+            name: found.name,
+            description: found.shortDescription,
+            category: found.categoryName
+          }
+        });
+        trackPageView(intentMatch.targetPath);
+        return;
+      }
+
+      if (intentMatch && intentMatch.targetType === 'blog' && intentMatch.matchedPost) {
+        trackReferralIntent(intentMatch);
+        window.history.replaceState({}, '', intentMatch.targetPath);
+        const post = intentMatch.matchedPost;
+        setActivePostSlug(post.slug);
+        setActiveView('blog-post');
+        setActiveTool(null);
+        updatePageSeo({
+          title: `${post.metaTitle || post.title} | Mimage`,
+          description: post.metaDescription,
+          canonicalPath: `/blog/${post.slug}`,
+          type: 'article',
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Guides', url: '/blog' },
+            { name: post.title, url: `/blog/${post.slug}` }
+          ]
+        });
+        trackPageView(intentMatch.targetPath);
+        return;
+      }
+
+      if (intentMatch?.query) {
+        trackReferralIntent(intentMatch);
+        setSearchQuery(intentMatch.query);
+      }
+
       setActiveView('home');
       setActiveTool(null);
       setActivePostSlug(null);
@@ -141,8 +206,9 @@ export default function App() {
           'Free browser-local image compression, resizing, format conversion, EXIF metadata removal, PDF tools, OCR extraction, and website image auditing.',
         canonicalPath: pathname
       });
+      syncDiscoveryItemListSchema(TOOLS_DATA, PRE_SEEDED_BLOG_POSTS);
       trackPageView(pathname);
-      if (pathname === '/tools') {
+      if (pathname === '/tools' || intentMatch?.query) {
         setTimeout(() => document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' }), 80);
       }
       return;
