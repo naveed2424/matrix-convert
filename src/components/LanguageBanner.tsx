@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Globe, X, Check } from 'lucide-react';
-import { AUTO_TRANSLATE_LANGUAGES, detectBrowserLanguage, fromGoogleLangCode } from '../services/autoTranslation';
+import {
+  AUTO_TRANSLATE_LANGUAGES,
+  detectBrowserLanguage,
+  fromGoogleLangCode,
+  hasSavedLanguagePreference
+} from '../services/autoTranslation';
 
 interface LanguageBannerProps {
   currentLang: string;
@@ -9,22 +14,26 @@ interface LanguageBannerProps {
 
 export const LanguageBanner: React.FC<LanguageBannerProps> = ({ currentLang, onSelectLang }) => {
   const [dismissed, setDismissed] = useState(false);
-  const [browserLang, setBrowserLang] = useState<string>('en');
+  const [browserLang] = useState<string>(() => detectBrowserLanguage());
 
+  const normalizedCurrent = fromGoogleLangCode(currentLang);
+  const hasSavedPref = hasSavedLanguagePreference();
+
+  // Unhide banner when user actively changes language so banner reflects the newly chosen choice
   useEffect(() => {
-    setBrowserLang(detectBrowserLanguage());
-  }, []);
+    setDismissed(false);
+  }, [normalizedCurrent]);
 
   if (dismissed) return null;
 
-  const normalizedCurrent = fromGoogleLangCode(currentLang);
   const detectedObj =
     AUTO_TRANSLATE_LANGUAGES.find((l) => l.code === browserLang) || AUTO_TRANSLATE_LANGUAGES[0];
   const isTranslated = normalizedCurrent !== 'en';
   const currentLangObj =
     AUTO_TRANSLATE_LANGUAGES.find((l) => l.code === normalizedCurrent) || AUTO_TRANSLATE_LANGUAGES[0];
 
-  if (normalizedCurrent === 'en' && browserLang === 'en') {
+  // If user is on English with an English browser and has not overridden anything, keep banner hidden
+  if (!isTranslated && browserLang === 'en') {
     return null;
   }
 
@@ -49,6 +58,23 @@ export const LanguageBanner: React.FC<LanguageBannerProps> = ({ currentLang, onS
                 translate="no"
               >
                 English
+              </button>
+            </div>
+          ) : hasSavedPref ? (
+            <div className="flex items-center gap-2">
+              <span className="text-emerald-700 dark:text-emerald-300 flex items-center gap-1 font-medium notranslate" translate="no">
+                <Check className="w-3.5 h-3.5" />
+                <span>
+                  {currentLangObj.nativeName} ({currentLangObj.flag})
+                </span>
+              </span>
+              <span>·</span>
+              <button
+                onClick={() => onSelectLang(browserLang)}
+                className="text-blue-600 dark:text-sky-400 underline font-medium cursor-pointer notranslate"
+                translate="no"
+              >
+                {detectedObj.nativeName} ({detectedObj.flag})
               </button>
             </div>
           ) : (

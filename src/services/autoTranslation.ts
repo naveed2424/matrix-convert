@@ -95,18 +95,103 @@ export function detectBrowserLanguage(): string {
   return 'en';
 }
 
+export const LANGUAGE_STORAGE_KEY = 'matrix_preferred_lang';
+const LEGACY_LANGUAGE_STORAGE_KEY = 'mimage_site_lang';
+
+function readStoredLanguage(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const primary = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (primary) return primary;
+    const legacy = window.localStorage.getItem(LEGACY_LANGUAGE_STORAGE_KEY);
+    if (legacy) {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, legacy);
+      return legacy;
+    }
+  } catch {
+    // ignore storage access restrictions
+  }
+  return null;
+}
+
+function writeStoredLanguage(uiCode: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, uiCode);
+    window.localStorage.setItem(LEGACY_LANGUAGE_STORAGE_KEY, uiCode);
+  } catch {
+    // ignore quota / storage access errors
+  }
+}
+
+export function hasSavedLanguagePreference(): boolean {
+  return readStoredLanguage() !== null;
+}
+
+export function applyDocumentLanguageMeta(langCode: string): string {
+  const uiCode = fromGoogleLangCode(langCode);
+  if (typeof document !== 'undefined') {
+    const langObj = AUTO_TRANSLATE_LANGUAGES.find((l) => l.code === uiCode);
+    document.documentElement.lang = uiCode;
+    document.documentElement.dir = langObj?.dir || 'ltr';
+  }
+  return uiCode;
+}
+
+export function subscribeLanguageStorage(onChange: (langCode: string) => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const handler = (event: StorageEvent) => {
+    if (
+      (event.key === LANGUAGE_STORAGE_KEY || event.key === LEGACY_LANGUAGE_STORAGE_KEY) &&
+      event.newValue
+    ) {
+      const normalized = fromGoogleLangCode(event.newValue);
+      applyDocumentLanguageMeta(normalized);
+      currentTargetLang = normalized;
+      if (normalized === 'en') {
+        translationRunId += 1;
+        restoreEnglishDomNodes();
+      } else {
+        rescanDomTranslation(normalized, 80);
+      }
+      onChange(normalized);
+    }
+  };
+  window.addEventListener('storage', handler);
+  return () => window.removeEventListener('storage', handler);
+}
+
 /**
- * Get current active translation language
+ * Get current active translation language synchronously from URL override, localStorage, cookie, or browser locale
  */
 export function getSavedLanguage(): string {
   if (typeof window === 'undefined') return 'en';
 
-  const saved = localStorage.getItem('matrix_preferred_lang');
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    if (paramLang) {
+      const normalized = fromGoogleLangCode(paramLang);
+      const isSupported = AUTO_TRANSLATE_LANGUAGES.some(
+        (l) => l.code === normalized || l.googleCode.toLowerCase() === paramLang.toLowerCase()
+      );
+      if (isSupported) {
+        writeStoredLanguage(normalized);
+        return normalized;
+      }
+    }
+  } catch {
+    // ignore URL parsing error
+  }
+
+  const saved = readStoredLanguage();
   if (saved) return fromGoogleLangCode(saved);
 
   const match = document.cookie.match(/googtrans=\/en\/([a-zA-Z_-]+)/);
   if (match && match[1]) {
-    return fromGoogleLangCode(match[1]);
+    const fromCookie = fromGoogleLangCode(match[1]);
+    writeStoredLanguage(fromCookie);
+    return fromCookie;
   }
 
   return detectBrowserLanguage();
@@ -485,16 +570,12 @@ function ensureDomObserver() {
  */
 export function applySiteLanguage(langCode: string) {
   try {
-    const uiCode = fromGoogleLangCode(langCode);
+    const uiCode = applyDocumentLanguageMeta(langCode);
     const gCode = toGoogleLangCode(uiCode);
-    const langObj = AUTO_TRANSLATE_LANGUAGES.find((l) => l.code === uiCode);
 
     currentTargetLang = uiCode;
-    localStorage.setItem('matrix_preferred_lang', uiCode);
+    writeStoredLanguage(uiCode);
     setGoogleTransCookie(gCode);
-
-    document.documentElement.lang = uiCode;
-    document.documentElement.dir = langObj?.dir || 'ltr';
 
     if (activeRescanTimer !== null) {
       window.clearTimeout(activeRescanTimer);
@@ -540,34 +621,35 @@ export function rescanDomTranslation(langCode: string, delayMs = 140) {
 }
 
 /**
- * Initialize Auto-translation engine on app mount
+ * Initialize Auto-translation engine on app mount while respecting persisted localStorage preference
  */
 export function initAutoTranslate(onLanguageDetected?: (lang: string) => void) {
   if (typeof window === 'undefined' || window.__matrixAutoTranslateInit) return;
   window.__matrixAutoTranslateInit = true;
 
-  const savedRaw = localStorage.getItem('matrix_preferred_lang');
-  const savedNormalized = savedRaw ? fromGoogleLangCode(savedRaw) : null;
-  const browserLang = detectBrowserLanguage();
-  const targetInitialLang = savedNormalized || (browserLang !== 'en' ? browserLang : 'en');
+  const targetInitialLang = getSavedLanguage();
+  const hasExplicitSaved = hasSavedLanguagePreference();
 
   currentTargetLang = targetInitialLang;
+  applyDocumentLanguageMeta(targetInitialLang);
+
+  // Persist initial auto-detected or explicit preference cleanly if not already saved
+  if (!hasExplicitSaved && targetInitialLang !== 'en') {
+    writeStoredLanguage(targetInitialLang);
+  }
+
+  if (onLanguageDetected) {
+    onLanguageDetected(targetInitialLang);
+  }
 
   if (targetInitialLang !== 'en') {
     const gCode = toGoogleLangCode(targetInitialLang);
     setGoogleTransCookie(gCode);
-    document.documentElement.lang = targetInitialLang;
-    const lObj = AUTO_TRANSLATE_LANGUAGES.find((l) => l.code === targetInitialLang);
-    document.documentElement.dir = lObj?.dir || 'ltr';
-    if (onLanguageDetected) {
-      onLanguageDetected(targetInitialLang);
-    }
     ensureDomObserver();
     window.setTimeout(() => {
       void translateDomTreeTo(targetInitialLang);
-    }, 260);
+    }, 220);
   } else {
-    document.documentElement.lang = 'en';
-    document.documentElement.dir = 'ltr';
+    setGoogleTransCookie('en');
   }
 }

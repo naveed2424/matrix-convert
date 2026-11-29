@@ -32,7 +32,15 @@ import { PdfDeletePagesTool } from './components/tools/PdfDeletePagesTool';
 import { PdfRotateTool } from './components/tools/PdfRotateTool';
 import { PdfWatermarkTool } from './components/tools/PdfWatermarkTool';
 import { PdfToTextTool } from './components/tools/PdfToTextTool';
-import { initAutoTranslate, applySiteLanguage, getSavedLanguage, rescanDomTranslation } from './services/autoTranslation';
+import {
+  initAutoTranslate,
+  applySiteLanguage,
+  getSavedLanguage,
+  rescanDomTranslation,
+  applyDocumentLanguageMeta,
+  fromGoogleLangCode,
+  subscribeLanguageStorage
+} from './services/autoTranslation';
 import { updatePageSeo } from './services/seoManager';
 import {
   resolveReferralIntentRoute,
@@ -76,7 +84,11 @@ const COMPANY_PAGE_PATHS = new Set<CompanyPageType>([
 ]);
 
 export default function App() {
-  const [currentLang, setCurrentLang] = useState<string>(() => getSavedLanguage());
+  const [currentLang, setCurrentLang] = useState<string>(() => {
+    const saved = getSavedLanguage();
+    applyDocumentLanguageMeta(saved);
+    return saved;
+  });
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeTool, setActiveTool] = useState<ToolDefinition | null>(null);
@@ -95,24 +107,28 @@ export default function App() {
     document.documentElement.classList.add('dark');
   }, []);
 
-  // Initialize Google Translate auto-detection engine on mount
+  // Initialize translation engine and subscribe to cross-tab localStorage changes
   useEffect(() => {
     initAutoTranslate((detected) => {
-      setCurrentLang(detected);
+      setCurrentLang(fromGoogleLangCode(detected));
+    });
+    return subscribeLanguageStorage((updatedLang) => {
+      setCurrentLang(updatedLang);
     });
   }, []);
 
   const handleSelectLang = (code: string) => {
-    setCurrentLang(code);
-    applySiteLanguage(code);
+    const normalized = fromGoogleLangCode(code);
+    setCurrentLang(normalized);
+    applySiteLanguage(normalized);
   };
 
-  // Trigger Google Translate DOM rescan whenever SPA route or language changes
+  // Trigger DOM translation rescan whenever SPA route, filters, or language changes
   useEffect(() => {
     if (currentLang !== 'en') {
-      rescanDomTranslation(currentLang, 160);
+      rescanDomTranslation(currentLang, 140);
     }
-  }, [currentLang, activeView, activePostSlug, activeTool?.id, companyPageType]);
+  }, [currentLang, activeView, activePostSlug, activeTool?.id, companyPageType, activeCategory]);
 
   const trackPageView = (path: string) => {
     if (typeof (window as any).gtag === 'function') {

@@ -6,6 +6,22 @@
     <meta name="google-site-verification" content="AI5M8f3ekFXNXe6T0f9eKCjkJJY9777CITc5Sn0MQwg" />
     <meta name="google-adsense-account" content="ca-pub-8358033803354457" />
 
+    <!-- Sync saved UI language & RTL direction from localStorage prior to first paint -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('matrix_preferred_lang') || localStorage.getItem('mimage_site_lang');
+          if (saved) {
+            var code = saved.toLowerCase().split('-')[0];
+            if (saved.toLowerCase().indexOf('zh') === 0) code = 'zh';
+            if (code === 'iw') code = 'he';
+            document.documentElement.lang = code || 'en';
+            document.documentElement.dir = (code === 'ar' || code === 'ur' || code === 'fa' || code === 'he') ? 'rtl' : 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Google Consent Mode v2 Defaults (Restores saved consent if present) -->
     <script>
       window.dataLayer = window.dataLayer || [];
