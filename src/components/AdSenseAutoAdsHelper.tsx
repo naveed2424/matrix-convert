@@ -297,8 +297,11 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     }
   }, [activeView, isDev, publisherId, simulateZoneMarkers]);
 
-  // Run verification on mount, route transitions, and periodically
+  // Run verification on mount, route transitions, and periodically in development only
   useEffect(() => {
+    if (!isDev) {
+      return;
+    }
     if (lastRouteRef.current !== routeKey) {
       lastRouteRef.current = routeKey;
     }

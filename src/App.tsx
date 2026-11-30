@@ -3,29 +3,21 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { MatrixBackground } from './components/MatrixBackground';
 import { Navbar } from './components/Navbar';
 import { LanguageBanner } from './components/LanguageBanner';
 import { HeroSection } from './components/HeroSection';
 import { ToolsGrid } from './components/ToolsGrid';
-import { DedicatedToolPage } from './components/DedicatedToolPage';
 import { HowToGuidesSection } from './components/HowToGuidesSection';
-import { MatrixArtStudio } from './components/MatrixArtStudio';
-import { AutoDetectionModal } from './components/AutoDetectionModal';
-import { LegalPagesModal, LegalPageType } from './components/LegalPagesModal';
-import { CompanyPages, CompanyPageType } from './components/CompanyPages';
-import { BlogHub } from './components/BlogHub';
-import { BlogPostView } from './components/BlogPostView';
-import { MethodologyFeedbackPage } from './components/MethodologyFeedbackPage';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { AdSenseAutoAdsHelper } from './components/AdSenseAutoAdsHelper';
 import { Footer } from './components/Footer';
 import { TOOLS_DATA, TOOL_CATEGORIES } from './data/toolsData';
-import { PRE_SEEDED_BLOG_POSTS } from './data/blogData';
+import type { BlogPost } from './data/blogData';
+import type { LegalPageType } from './components/LegalPagesModal';
+import type { CompanyPageType } from './components/CompanyPages';
 import { ToolDefinition } from './types';
-import { getToolClosestMedia, resolveAbsoluteMediaUrl } from './utils/toolMediaMapper';
-import { getEnrichedToolSpecs } from './data/toolContentEnrichment';
 import {
   initAutoTranslate,
   applySiteLanguage,
@@ -42,6 +34,91 @@ import {
   trackReferralIntent
 } from './services/trafficReferralAgent';
 import { ArrowLeft } from 'lucide-react';
+
+const DedicatedToolPage = lazy(() =>
+  import('./components/DedicatedToolPage').then((m) => ({ default: m.DedicatedToolPage }))
+);
+const BlogHub = lazy(() =>
+  import('./components/BlogHub').then((m) => ({ default: m.BlogHub }))
+);
+const BlogPostView = lazy(() =>
+  import('./components/BlogPostView').then((m) => ({ default: m.BlogPostView }))
+);
+const CompanyPages = lazy(() =>
+  import('./components/CompanyPages').then((m) => ({ default: m.CompanyPages }))
+);
+const MethodologyFeedbackPage = lazy(() =>
+  import('./components/MethodologyFeedbackPage').then((m) => ({ default: m.MethodologyFeedbackPage }))
+);
+const MatrixArtStudio = lazy(() =>
+  import('./components/MatrixArtStudio').then((m) => ({ default: m.MatrixArtStudio }))
+);
+const AutoDetectionModal = lazy(() =>
+  import('./components/AutoDetectionModal').then((m) => ({ default: m.AutoDetectionModal }))
+);
+const LegalPagesModal = lazy(() =>
+  import('./components/LegalPagesModal').then((m) => ({ default: m.LegalPagesModal }))
+);
+
+let cachedBlogPosts: BlogPost[] | null = null;
+async function loadBlogPostsLazy(): Promise<BlogPost[]> {
+  if (cachedBlogPosts) return cachedBlogPosts;
+  const mod = await import('./data/blogData');
+  cachedBlogPosts = mod.PRE_SEEDED_BLOG_POSTS;
+  return cachedBlogPosts;
+}
+
+async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: string) {
+  updatePageSeo({
+    title: `${found.name} | fixpdf`,
+    description: found.shortDescription,
+    canonicalPath: canonicalToolPath,
+    breadcrumbs: [
+      { name: 'Home', url: '/' },
+      { name: found.categoryName, url: `/category/${found.category}` },
+      { name: found.name, url: canonicalToolPath }
+    ],
+    softwareApp: {
+      name: found.name,
+      description: found.shortDescription,
+      category: found.categoryName
+    }
+  });
+
+  const [{ getToolClosestMedia, resolveAbsoluteMediaUrl }, { getEnrichedToolSpecs }] =
+    await Promise.all([
+      import('./utils/toolMediaMapper'),
+      import('./data/toolContentEnrichment')
+    ]);
+
+  const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
+  updatePageSeo({
+    title: `${found.name} | fixpdf`,
+    description: found.shortDescription,
+    canonicalPath: canonicalToolPath,
+    ogImage: toolOgImage,
+    breadcrumbs: [
+      { name: 'Home', url: '/' },
+      { name: found.categoryName, url: `/category/${found.category}` },
+      { name: found.name, url: canonicalToolPath }
+    ],
+    softwareApp: {
+      name: found.name,
+      description: found.shortDescription,
+      category: found.categoryName
+    },
+    faqs: getEnrichedToolSpecs(found).faq
+  });
+}
+
+const RouteLoadingFallback: React.FC = () => (
+  <div className="max-w-5xl mx-auto px-4 py-20 text-center">
+    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-emerald-500/30 bg-slate-900/90 text-xs font-mono text-emerald-400">
+      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+      <span>Loading workspace...</span>
+    </div>
+  </div>
+);
 
 export type AppView =
   | 'home'
@@ -93,6 +170,7 @@ export default function App() {
 
   const [activeView, setActiveView] = useState<AppView>('home');
   const [activePostSlug, setActivePostSlug] = useState<string | null>(null);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(() => cachedBlogPosts || []);
   const [companyPageType, setCompanyPageType] = useState<CompanyPageType>('about');
   const [forceOpenCookies, setForceOpenCookies] = useState<boolean>(false);
 
@@ -132,7 +210,7 @@ export default function App() {
     }
   };
 
-  const resolveRouteFromUrl = useCallback(() => {
+  const resolveRouteFromUrl = useCallback(async () => {
     // Normalize legacy hash URLs (e.g. #/tool/pdf-to-png) into clean pathnames
     const rawHash = window.location.hash;
     if (rawHash.startsWith('#/')) {
@@ -147,71 +225,69 @@ export default function App() {
 
     // Home or Tools Directory (with Search Engine & LLM Referral Intent Routing)
     if (pathname === '/' || pathname === '/tools') {
-      const intentMatch = resolveReferralIntentRoute(
-        TOOLS_DATA,
-        PRE_SEEDED_BLOG_POSTS,
-        DIRECT_TOOL_PATHS,
-        getSavedLanguage()
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasReferralQuery = Boolean(
+        urlParams.get('q') ||
+          urlParams.get('query') ||
+          urlParams.get('intent') ||
+          urlParams.get('search') ||
+          urlParams.get('s') ||
+          urlParams.get('utm_term')
       );
 
-      if (intentMatch && intentMatch.targetType === 'tool' && intentMatch.matchedTool) {
-        trackReferralIntent(intentMatch);
-        window.history.replaceState({}, '', intentMatch.targetPath);
-        const found = intentMatch.matchedTool;
-        const canonicalToolPath = DIRECT_TOOL_PATHS.has(found.slug)
-          ? `/${found.slug}`
-          : `/tool/${found.slug}`;
-        const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
-        setActiveTool(found);
-        setActiveView('tool');
-        setActivePostSlug(null);
-        updatePageSeo({
-          title: `${found.name} | fixpdf`,
-          description: found.shortDescription,
-          canonicalPath: canonicalToolPath,
-          ogImage: toolOgImage,
-          breadcrumbs: [
-            { name: 'Home', url: '/' },
-            { name: found.categoryName, url: `/category/${found.category}` },
-            { name: found.name, url: canonicalToolPath }
-          ],
-          softwareApp: {
-            name: found.name,
-            description: found.shortDescription,
-            category: found.categoryName
-          },
-          faqs: getEnrichedToolSpecs(found).faq
-        });
-        trackPageView(canonicalToolPath);
-        return;
-      }
+      if (hasReferralQuery) {
+        const posts = await loadBlogPostsLazy();
+        setBlogPosts(posts);
+        const intentMatch = resolveReferralIntentRoute(
+          TOOLS_DATA,
+          posts,
+          DIRECT_TOOL_PATHS,
+          getSavedLanguage()
+        );
 
-      if (intentMatch && intentMatch.targetType === 'blog' && intentMatch.matchedPost) {
-        trackReferralIntent(intentMatch);
-        window.history.replaceState({}, '', intentMatch.targetPath);
-        const post = intentMatch.matchedPost;
-        setActivePostSlug(post.slug);
-        setActiveView('blog-post');
-        setActiveTool(null);
-        updatePageSeo({
-          title: `${post.metaTitle || post.title} | fixpdf`,
-          description: post.metaDescription,
-          canonicalPath: `/blog/${post.slug}`,
-          type: 'article',
-          ogImage: resolveAbsoluteMediaUrl(post.heroImage?.url),
-          breadcrumbs: [
-            { name: 'Home', url: '/' },
-            { name: 'Guides', url: '/blog' },
-            { name: post.title, url: `/blog/${post.slug}` }
-          ]
-        });
-        trackPageView(intentMatch.targetPath);
-        return;
-      }
+        if (intentMatch && intentMatch.targetType === 'tool' && intentMatch.matchedTool) {
+          trackReferralIntent(intentMatch);
+          window.history.replaceState({}, '', intentMatch.targetPath);
+          const found = intentMatch.matchedTool;
+          const canonicalToolPath = DIRECT_TOOL_PATHS.has(found.slug)
+            ? `/${found.slug}`
+            : `/tool/${found.slug}`;
+          setActiveTool(found);
+          setActiveView('tool');
+          setActivePostSlug(null);
+          applyToolSeoMetadata(found, canonicalToolPath);
+          trackPageView(canonicalToolPath);
+          return;
+        }
 
-      if (intentMatch?.query) {
-        trackReferralIntent(intentMatch);
-        setSearchQuery(intentMatch.query);
+        if (intentMatch && intentMatch.targetType === 'blog' && intentMatch.matchedPost) {
+          trackReferralIntent(intentMatch);
+          window.history.replaceState({}, '', intentMatch.targetPath);
+          const post = intentMatch.matchedPost;
+          setActivePostSlug(post.slug);
+          setActiveView('blog-post');
+          setActiveTool(null);
+          const { resolveAbsoluteMediaUrl } = await import('./utils/toolMediaMapper');
+          updatePageSeo({
+            title: `${post.metaTitle || post.title} | fixpdf`,
+            description: post.metaDescription,
+            canonicalPath: `/blog/${post.slug}`,
+            type: 'article',
+            ogImage: resolveAbsoluteMediaUrl(post.heroImage?.url),
+            breadcrumbs: [
+              { name: 'Home', url: '/' },
+              { name: 'Guides', url: '/blog' },
+              { name: post.title, url: `/blog/${post.slug}` }
+            ]
+          });
+          trackPageView(intentMatch.targetPath);
+          return;
+        }
+
+        if (intentMatch?.query) {
+          trackReferralIntent(intentMatch);
+          setSearchQuery(intentMatch.query);
+        }
       }
 
       setActiveView('home');
@@ -223,9 +299,9 @@ export default function App() {
           'Free browser-local image compression, resizing, format conversion, EXIF metadata removal, PDF tools, OCR extraction, and website image auditing.',
         canonicalPath: pathname
       });
-      syncDiscoveryItemListSchema(TOOLS_DATA, PRE_SEEDED_BLOG_POSTS);
+      syncDiscoveryItemListSchema(TOOLS_DATA, cachedBlogPosts || []);
       trackPageView(pathname);
-      if (pathname === '/tools' || intentMatch?.query) {
+      if (pathname === '/tools' || hasReferralQuery) {
         setTimeout(() => document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' }), 80);
       }
       return;
@@ -254,26 +330,9 @@ export default function App() {
       const found = TOOLS_DATA.find((t) => t.slug === segments[0] || t.id === segments[0]);
       if (found) {
         const canonicalToolPath = `/${found.slug}`;
-        const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
         setActiveTool(found);
         setActiveView('tool');
-        updatePageSeo({
-          title: `${found.name} | fixpdf`,
-          description: found.shortDescription,
-          canonicalPath: canonicalToolPath,
-          ogImage: toolOgImage,
-          breadcrumbs: [
-            { name: 'Home', url: '/' },
-            { name: found.categoryName, url: `/category/${found.category}` },
-            { name: found.name, url: canonicalToolPath }
-          ],
-          softwareApp: {
-            name: found.name,
-            description: found.shortDescription,
-            category: found.categoryName
-          },
-          faqs: getEnrichedToolSpecs(found).faq
-        });
+        applyToolSeoMetadata(found, canonicalToolPath);
         trackPageView(pathname);
         return;
       }
@@ -287,26 +346,9 @@ export default function App() {
         const canonicalToolPath = DIRECT_TOOL_PATHS.has(found.slug)
           ? `/${found.slug}`
           : `/tool/${found.slug}`;
-        const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
         setActiveTool(found);
         setActiveView('tool');
-        updatePageSeo({
-          title: `${found.name} | fixpdf`,
-          description: found.shortDescription,
-          canonicalPath: canonicalToolPath,
-          ogImage: toolOgImage,
-          breadcrumbs: [
-            { name: 'Home', url: '/' },
-            { name: found.categoryName, url: `/category/${found.category}` },
-            { name: found.name, url: canonicalToolPath }
-          ],
-          softwareApp: {
-            name: found.name,
-            description: found.shortDescription,
-            category: found.categoryName
-          },
-          faqs: getEnrichedToolSpecs(found).faq
-        });
+        applyToolSeoMetadata(found, canonicalToolPath);
         trackPageView(pathname);
         return;
       }
@@ -322,17 +364,22 @@ export default function App() {
         description: 'Practical guides on image optimization, PDF workflows, format comparisons, and browser privacy.',
         canonicalPath: '/blog'
       });
+      const posts = await loadBlogPostsLazy();
+      setBlogPosts(posts);
       trackPageView('/blog');
       return;
     }
 
     // Single Blog post (/blog/:slug)
     if (segments[0] === 'blog' && segments[1]) {
-      const post = PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === segments[1]);
+      const posts = await loadBlogPostsLazy();
+      setBlogPosts(posts);
+      const post = posts.find((p) => p.slug === segments[1]);
       if (post) {
         setActivePostSlug(post.slug);
         setActiveView('blog-post');
         setActiveTool(null);
+        const { resolveAbsoluteMediaUrl } = await import('./utils/toolMediaMapper');
         updatePageSeo({
           title: `${post.metaTitle || post.title} | fixpdf`,
           description: post.metaDescription,
@@ -418,8 +465,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    resolveRouteFromUrl();
-    const handlePopOrHash = () => resolveRouteFromUrl();
+    void resolveRouteFromUrl();
+    const handlePopOrHash = () => {
+      void resolveRouteFromUrl();
+    };
     window.addEventListener('popstate', handlePopOrHash);
     window.addEventListener('hashchange', handlePopOrHash);
     return () => {
@@ -433,7 +482,7 @@ export default function App() {
     if (window.location.pathname !== clean || window.location.hash) {
       window.history.pushState({}, '', clean);
     }
-    resolveRouteFromUrl();
+    void resolveRouteFromUrl();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -471,7 +520,7 @@ export default function App() {
   };
 
   const activePost = activePostSlug
-    ? PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === activePostSlug) || null
+    ? blogPosts.find((p) => p.slug === activePostSlug) || null
     : null;
 
   return (
@@ -515,65 +564,75 @@ export default function App() {
         />
 
         <main className="flex-1">
-          {activeView === 'tool' && activeTool && (
-            <DedicatedToolPage
-              key={activeTool.id}
-              tool={activeTool}
-              allTools={TOOLS_DATA}
-              currentLang={currentLang}
-              onBack={handleBackToAllTools}
-              onSelectTool={handleSelectTool}
-              onSelectToolSlug={handleSelectToolBySlug}
-              onSelectBlogPost={(slug) => navigateTo(`/blog/${slug}`)}
-              initialFiles={droppedFiles}
-              onConsumeInitialFiles={() => setDroppedFiles([])}
-            />
-          )}
+          <Suspense fallback={<RouteLoadingFallback />}>
+            {activeView === 'tool' && activeTool && (
+              <DedicatedToolPage
+                key={activeTool.id}
+                tool={activeTool}
+                allTools={TOOLS_DATA}
+                currentLang={currentLang}
+                onBack={handleBackToAllTools}
+                onSelectTool={handleSelectTool}
+                onSelectToolSlug={handleSelectToolBySlug}
+                onSelectBlogPost={(slug) => navigateTo(`/blog/${slug}`)}
+                initialFiles={droppedFiles}
+                onConsumeInitialFiles={() => setDroppedFiles([])}
+              />
+            )}
 
-          {activeView === 'blog' && (
-            <BlogHub
-              key={`${currentLang}-blog-hub`}
-              posts={PRE_SEEDED_BLOG_POSTS}
-              currentLang={currentLang}
-              onSelectPost={(slug) => navigateTo(`/blog/${slug}`)}
-              onNavigateHome={handleBackToAllTools}
-            />
-          )}
+            {activeView === 'blog' && (
+              blogPosts.length > 0 ? (
+                <BlogHub
+                  key={`${currentLang}-blog-hub`}
+                  posts={blogPosts}
+                  currentLang={currentLang}
+                  onSelectPost={(slug) => navigateTo(`/blog/${slug}`)}
+                  onNavigateHome={handleBackToAllTools}
+                />
+              ) : (
+                <RouteLoadingFallback />
+              )
+            )}
 
-          {activeView === 'blog-post' && activePost && (
-            <BlogPostView
-              key={`${currentLang}-blog-${activePost.slug}`}
-              post={activePost}
-              allPosts={PRE_SEEDED_BLOG_POSTS}
-              currentLang={currentLang}
-              onBackToBlog={() => navigateTo('/blog')}
-              onSelectPost={(slug) => navigateTo(`/blog/${slug}`)}
-              onSelectTool={handleSelectToolBySlug}
-              onNavigatePath={navigateTo}
-            />
-          )}
+            {activeView === 'blog-post' && (
+              activePost ? (
+                <BlogPostView
+                  key={`${currentLang}-blog-${activePost.slug}`}
+                  post={activePost}
+                  allPosts={blogPosts}
+                  currentLang={currentLang}
+                  onBackToBlog={() => navigateTo('/blog')}
+                  onSelectPost={(slug) => navigateTo(`/blog/${slug}`)}
+                  onSelectTool={handleSelectToolBySlug}
+                  onNavigatePath={navigateTo}
+                />
+              ) : (
+                <RouteLoadingFallback />
+              )
+            )}
 
-          {activeView === 'company-page' && (
-            <CompanyPages
-              key={`${currentLang}-company-${companyPageType}`}
-              pageType={companyPageType}
-              onBackToHome={handleBackToAllTools}
-              onSelectTool={handleSelectToolBySlug}
-              onSelectPost={(slug) => navigateTo(`/blog/${slug}`)}
-              onNavigateBlog={() => navigateTo('/blog')}
-              onNavigateCompanyPage={(type) => navigateTo(`/${type}`)}
-              onNavigatePath={navigateTo}
-              onOpenCookieSettings={() => setForceOpenCookies(true)}
-            />
-          )}
+            {activeView === 'company-page' && (
+              <CompanyPages
+                key={`${currentLang}-company-${companyPageType}`}
+                pageType={companyPageType}
+                onBackToHome={handleBackToAllTools}
+                onSelectTool={handleSelectToolBySlug}
+                onSelectPost={(slug) => navigateTo(`/blog/${slug}`)}
+                onNavigateBlog={() => navigateTo('/blog')}
+                onNavigateCompanyPage={(type) => navigateTo(`/${type}`)}
+                onNavigatePath={navigateTo}
+                onOpenCookieSettings={() => setForceOpenCookies(true)}
+              />
+            )}
 
-          {activeView === 'methodology' && (
-            <MethodologyFeedbackPage
-              key={`${currentLang}-methodology`}
-              onBackToHome={handleBackToAllTools}
-              onNavigatePrivacyCenter={() => navigateTo('/privacy-center')}
-            />
-          )}
+            {activeView === 'methodology' && (
+              <MethodologyFeedbackPage
+                key={`${currentLang}-methodology`}
+                onBackToHome={handleBackToAllTools}
+                onNavigatePrivacyCenter={() => navigateTo('/privacy-center')}
+              />
+            )}
+          </Suspense>
 
           {activeView === 'not-found' && (
             <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
@@ -651,22 +710,30 @@ export default function App() {
           }
         />
 
-        <MatrixArtStudio isOpen={showMatrixArtStudio} onClose={() => setShowMatrixArtStudio(false)} />
+        <Suspense fallback={null}>
+          {showMatrixArtStudio && (
+            <MatrixArtStudio isOpen={showMatrixArtStudio} onClose={() => setShowMatrixArtStudio(false)} />
+          )}
 
-        <AutoDetectionModal
-          files={droppedFiles}
-          isOpen={showAutoDetectModal}
-          onClose={() => setShowAutoDetectModal(false)}
-          allTools={TOOLS_DATA}
-          onSelectToolForFiles={handleSelectToolForFiles}
-          currentLang={currentLang}
-        />
+          {showAutoDetectModal && (
+            <AutoDetectionModal
+              files={droppedFiles}
+              isOpen={showAutoDetectModal}
+              onClose={() => setShowAutoDetectModal(false)}
+              allTools={TOOLS_DATA}
+              onSelectToolForFiles={handleSelectToolForFiles}
+              currentLang={currentLang}
+            />
+          )}
 
-        <LegalPagesModal
-          pageType={legalModalType}
-          onClose={() => setLegalModalType(null)}
-          onSelectTool={handleSelectTool}
-        />
+          {legalModalType && (
+            <LegalPagesModal
+              pageType={legalModalType}
+              onClose={() => setLegalModalType(null)}
+              onSelectTool={handleSelectTool}
+            />
+          )}
+        </Suspense>
       </div>
     </div>
   );

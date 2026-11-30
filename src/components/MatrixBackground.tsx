@@ -19,14 +19,16 @@ export const MatrixBackground: React.FC = () => {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     ctx.fillStyle = '#050807';
     ctx.fillRect(0, 0, width, height);
 
-    const colStep = 22;
+    const isMobileViewport = () => window.innerWidth < 768;
+    let colStep = isMobileViewport() ? 34 : 22;
     const fontSize = 14;
     let columns = Math.ceil(width / colStep);
 
@@ -45,6 +47,7 @@ export const MatrixBackground: React.FC = () => {
     const initColumns = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      colStep = isMobileViewport() ? 34 : 22;
       columns = Math.ceil(width / colStep);
       columnStates = Array.from({ length: columns }, () => ({
         y: Math.random() * -80,
@@ -53,6 +56,7 @@ export const MatrixBackground: React.FC = () => {
         wordIdx: 0,
         isBright: Math.random() < 0.2
       }));
+      ctx.font = `${fontSize}px "JetBrains Mono", Consolas, monospace`;
     };
 
     initColumns();
@@ -91,14 +95,13 @@ export const MatrixBackground: React.FC = () => {
 
     const cycleStart = performance.now();
     let lastTime = cycleStart;
-    const frameInterval = 1000 / 36;
     const colorIntervalMs = 5000;
     const blendDurationMs = 450;
-    ctx.font = `${fontSize}px "JetBrains Mono", Consolas, monospace`;
 
     const draw = (now: number) => {
       animationFrameId = requestAnimationFrame(draw);
       if (!isTabVisible) return;
+      const frameInterval = isMobileViewport() ? 1000 / 20 : 1000 / 34;
       const elapsed = now - lastTime;
       if (elapsed < frameInterval) return;
       lastTime = now - (elapsed % frameInterval);
@@ -118,7 +121,7 @@ export const MatrixBackground: React.FC = () => {
       const brightColor = formatRgb(previousPalette.brightRgb, currentPalette.brightRgb, blendT);
 
       // Classic Matrix dark trail fade on #050807
-      ctx.fillStyle = 'rgba(5, 8, 7, 0.14)';
+      ctx.fillStyle = 'rgba(5, 8, 7, 0.16)';
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < columnStates.length; i++) {
@@ -151,10 +154,14 @@ export const MatrixBackground: React.FC = () => {
       }
     };
 
-    animationFrameId = requestAnimationFrame(draw);
+    // Defer animation start briefly so first contentful paint & hydration finish immediately on mobile
+    startTimer = setTimeout(() => {
+      animationFrameId = requestAnimationFrame(draw);
+    }, 250);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (startTimer) clearTimeout(startTimer);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
       if (resizeTimer) clearTimeout(resizeTimer);

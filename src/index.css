@@ -55,6 +55,11 @@
   will-change: transform;
 }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
 /* Google Translate Clean Suppression of Default Chrome Frame */
 .goog-te-banner-frame,
 .goog-te-banner-frame.skiptranslate,

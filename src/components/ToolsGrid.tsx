@@ -314,7 +314,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
                 <div
                   key={tool.id}
                   onClick={() => onSelectTool(tool)}
-                  className="group relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-5 shadow-xs hover:shadow-md hover:border-blue-400 dark:hover:border-sky-500 transition-all duration-200 cursor-pointer flex flex-col justify-between"
+                  className="cv-auto group relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-blue-400 dark:hover:border-sky-500 transition-colors duration-150 cursor-pointer flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3.5">

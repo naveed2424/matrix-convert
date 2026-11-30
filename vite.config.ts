@@ -115,9 +115,9 @@ function matchLocaleSitemapPath(pathname: string): string | null {
   return m ? m[1].toLowerCase() : null;
 }
 
-function mimageDynamicSitemapPlugin(): Plugin {
+function fixpdfDynamicSitemapPlugin(): Plugin {
   return {
-    name: 'mimage-dynamic-sitemap',
+    name: 'fixpdf-dynamic-sitemap',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = req.url || '/';
@@ -191,7 +191,7 @@ function mimageDynamicSitemapPlugin(): Plugin {
           writeMultiLocaleSitemapsToDir(distDir, bundle);
         }
       } catch (err) {
-        console.warn('[mimage-dynamic-sitemap] Build-time generation skipped:', err);
+        console.warn('[fixpdf-dynamic-sitemap] Build-time generation skipped:', err);
       }
     }
   };
@@ -200,7 +200,7 @@ function mimageDynamicSitemapPlugin(): Plugin {
 export default defineConfig(() => {
   return {
     base: '/',
-    plugins: [react(), tailwindcss(), mimageDynamicSitemapPlugin()],
+    plugins: [react(), tailwindcss(), fixpdfDynamicSitemapPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -211,6 +211,24 @@ export default defineConfig(() => {
       emptyOutDir: true,
       manifest: true,
       chunkSizeWarningLimit: 2000,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('/lucide-react/')) {
+                return 'vendor-icons';
+              }
+              if (
+                id.includes('/react/') ||
+                id.includes('/react-dom/') ||
+                id.includes('/scheduler/')
+              ) {
+                return 'vendor-react';
+              }
+            }
+          }
+        }
+      }
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

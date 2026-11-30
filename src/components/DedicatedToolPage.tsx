@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, lazy, Suspense } from 'react';
 import {
   UploadCloud,
   Download,
@@ -24,53 +24,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { ToolDefinition, ConvertedFile, ConversionSettings } from '../types';
-import {
-  convertPdf,
-  convertRasterImage,
-  applyImageFilter,
-  generateMatrixAsciiArt,
-  mergeImagesToPdf,
-  createZipBundle,
-  editPdfMetadata,
-  numberPdfPages,
-  flattenPdf,
-  reorderPdfPages,
-  convertPdfMonochrome,
-  applyAdvancedImageFilter
-} from '../services/converterEngine';
-import {
-  convertPdfToMarkdown,
-  convertPdfToJson,
-  convertPdfToHtml,
-  convertPdfToWordRtf,
-  convertPdfToCsv,
-  convertPdfToBase64,
-  createTwoUpPdf,
-  convertMarkdownToPdf,
-  convertHtmlToPdf,
-  convertTxtToPdf,
-  convertCsvToPdf,
-  convertJsonToPdf,
-  convertRasterOrSvgToPdf,
-  convertJsonToCsv,
-  convertCsvToJson,
-  convertHtmlToMarkdown
-} from '../services/extraConvertersEngine';
-import {
-  convertPngToJpg,
-  convertWebpToAvif,
-  convertAvifToWebp,
-  convertGifToPng,
-  vectorizeJpgToSvg,
-  applyRoundedCornersPng,
-  buildImageCollageGrid,
-  removeBlankPdfPages,
-  convertMarkdownToHtml,
-  convertXmlToJson,
-  convertJsonToXml,
-  convertSvgToCssUri
-} from '../services/batch12Engine';
-import { formatFileSize } from '../services/advancedToolsEngine';
+import type { BlogPost } from '../data/blogData';
 import {
   getTranslation,
   getLocalizedTool,
@@ -82,31 +36,6 @@ import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { rescanDomTranslation } from '../services/autoTranslation';
 import { getToolDeepGuide, getEnrichedToolSpecs } from '../data/toolContentEnrichment';
 import { EDITORIAL_IMAGES } from '../data/editorialAssets';
-import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
-import { SmartAssistantTool } from './tools/SmartAssistantTool';
-import { WebsiteImageAuditTool } from './tools/WebsiteImageAuditTool';
-import { ImageOptimizationStudio } from './tools/ImageOptimizationStudio';
-import { ImageCompressTargetTool } from './tools/ImageCompressTargetTool';
-import { SocialMediaResizerTool } from './tools/SocialMediaResizerTool';
-import { ExifViewerRemoverTool } from './tools/ExifViewerRemoverTool';
-import { QrCodeTool } from './tools/QrCodeTool';
-import { ColorPaletteTool } from './tools/ColorPaletteTool';
-import { SvgOptimizerTool } from './tools/SvgOptimizerTool';
-import { ImageToBase64Tool } from './tools/ImageToBase64Tool';
-import { FaviconAppIconTool } from './tools/FaviconAppIconTool';
-import { GifToolsStudio } from './tools/GifToolsStudio';
-import { ImageUpscalerTool } from './tools/ImageUpscalerTool';
-import { OcrExtractTool } from './tools/OcrExtractTool';
-import { PdfCompressTool } from './tools/PdfCompressTool';
-import { PdfOrganizerTool } from './tools/PdfOrganizerTool';
-import { PdfSignTool } from './tools/PdfSignTool';
-import { PdfCropTool } from './tools/PdfCropTool';
-import { PdfMergeTool } from './tools/PdfMergeTool';
-import { PdfSplitTool } from './tools/PdfSplitTool';
-import { PdfDeletePagesTool } from './tools/PdfDeletePagesTool';
-import { PdfRotateTool } from './tools/PdfRotateTool';
-import { PdfWatermarkTool } from './tools/PdfWatermarkTool';
-import { PdfToTextTool } from './tools/PdfToTextTool';
 import { getToolClosestMedia, resolveAbsoluteMediaUrl } from '../utils/toolMediaMapper';
 import { SocialShareBar } from './SocialShareBar';
 import { ToolReviewsSection } from './ToolReviewsSection';
@@ -120,6 +49,88 @@ import {
   getRecommendedConcurrency,
   revokeConvertedUrls
 } from '../services/batchWorkerPool';
+
+const SmartAssistantTool = lazy(() =>
+  import('./tools/SmartAssistantTool').then((m) => ({ default: m.SmartAssistantTool }))
+);
+const WebsiteImageAuditTool = lazy(() =>
+  import('./tools/WebsiteImageAuditTool').then((m) => ({ default: m.WebsiteImageAuditTool }))
+);
+const ImageOptimizationStudio = lazy(() =>
+  import('./tools/ImageOptimizationStudio').then((m) => ({ default: m.ImageOptimizationStudio }))
+);
+const ImageCompressTargetTool = lazy(() =>
+  import('./tools/ImageCompressTargetTool').then((m) => ({ default: m.ImageCompressTargetTool }))
+);
+const SocialMediaResizerTool = lazy(() =>
+  import('./tools/SocialMediaResizerTool').then((m) => ({ default: m.SocialMediaResizerTool }))
+);
+const ExifViewerRemoverTool = lazy(() =>
+  import('./tools/ExifViewerRemoverTool').then((m) => ({ default: m.ExifViewerRemoverTool }))
+);
+const QrCodeTool = lazy(() =>
+  import('./tools/QrCodeTool').then((m) => ({ default: m.QrCodeTool }))
+);
+const ColorPaletteTool = lazy(() =>
+  import('./tools/ColorPaletteTool').then((m) => ({ default: m.ColorPaletteTool }))
+);
+const SvgOptimizerTool = lazy(() =>
+  import('./tools/SvgOptimizerTool').then((m) => ({ default: m.SvgOptimizerTool }))
+);
+const ImageToBase64Tool = lazy(() =>
+  import('./tools/ImageToBase64Tool').then((m) => ({ default: m.ImageToBase64Tool }))
+);
+const FaviconAppIconTool = lazy(() =>
+  import('./tools/FaviconAppIconTool').then((m) => ({ default: m.FaviconAppIconTool }))
+);
+const GifToolsStudio = lazy(() =>
+  import('./tools/GifToolsStudio').then((m) => ({ default: m.GifToolsStudio }))
+);
+const ImageUpscalerTool = lazy(() =>
+  import('./tools/ImageUpscalerTool').then((m) => ({ default: m.ImageUpscalerTool }))
+);
+const OcrExtractTool = lazy(() =>
+  import('./tools/OcrExtractTool').then((m) => ({ default: m.OcrExtractTool }))
+);
+const PdfCompressTool = lazy(() =>
+  import('./tools/PdfCompressTool').then((m) => ({ default: m.PdfCompressTool }))
+);
+const PdfOrganizerTool = lazy(() =>
+  import('./tools/PdfOrganizerTool').then((m) => ({ default: m.PdfOrganizerTool }))
+);
+const PdfSignTool = lazy(() =>
+  import('./tools/PdfSignTool').then((m) => ({ default: m.PdfSignTool }))
+);
+const PdfCropTool = lazy(() =>
+  import('./tools/PdfCropTool').then((m) => ({ default: m.PdfCropTool }))
+);
+const PdfMergeTool = lazy(() =>
+  import('./tools/PdfMergeTool').then((m) => ({ default: m.PdfMergeTool }))
+);
+const PdfSplitTool = lazy(() =>
+  import('./tools/PdfSplitTool').then((m) => ({ default: m.PdfSplitTool }))
+);
+const PdfDeletePagesTool = lazy(() =>
+  import('./tools/PdfDeletePagesTool').then((m) => ({ default: m.PdfDeletePagesTool }))
+);
+const PdfRotateTool = lazy(() =>
+  import('./tools/PdfRotateTool').then((m) => ({ default: m.PdfRotateTool }))
+);
+const PdfWatermarkTool = lazy(() =>
+  import('./tools/PdfWatermarkTool').then((m) => ({ default: m.PdfWatermarkTool }))
+);
+const PdfToTextTool = lazy(() =>
+  import('./tools/PdfToTextTool').then((m) => ({ default: m.PdfToTextTool }))
+);
+
+function formatFileSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${kb.toFixed(1)} KB`;
+  const mb = kb / 1024;
+  return `${mb.toFixed(2)} MB`;
+}
 
 interface DedicatedToolPageProps {
   tool: ToolDefinition;
@@ -223,22 +234,35 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
   const deepGuide = useMemo(() => getToolDeepGuide(tool), [tool]);
   const enrichedSpecs = useMemo(() => getEnrichedToolSpecs(tool), [tool]);
-  const explicitBlogPosts = deepGuide.relatedBlogSlugs
-    .map((s) => PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const autoMatchedBlogPosts = PRE_SEEDED_BLOG_POSTS.filter(
-    (p) =>
-      p.ctaLink === `/tool/${tool.slug}` ||
-      p.ctaLink === `/${tool.slug}` ||
-      p.ctaLink === `/tool/${tool.id}` ||
-      p.internalLinks.some(
-        (l) => l.url === `/tool/${tool.slug}` || l.url === `/${tool.slug}` || l.url === `/tool/${tool.id}`
-      )
-  );
-  const linkedBlogPosts = [
-    ...explicitBlogPosts,
-    ...autoMatchedBlogPosts.filter((p) => !explicitBlogPosts.some((e) => e.slug === p.slug))
-  ].slice(0, 3);
+  const [linkedBlogPosts, setLinkedBlogPosts] = useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    import('../data/blogData').then(({ PRE_SEEDED_BLOG_POSTS }) => {
+      if (cancelled) return;
+      const explicitBlogPosts = deepGuide.relatedBlogSlugs
+        .map((s) => PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === s))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p));
+      const autoMatchedBlogPosts = PRE_SEEDED_BLOG_POSTS.filter(
+        (p) =>
+          p.ctaLink === `/tool/${tool.slug}` ||
+          p.ctaLink === `/${tool.slug}` ||
+          p.ctaLink === `/tool/${tool.id}` ||
+          p.internalLinks.some(
+            (l) => l.url === `/tool/${tool.slug}` || l.url === `/${tool.slug}` || l.url === `/tool/${tool.id}`
+          )
+      );
+      setLinkedBlogPosts(
+        [
+          ...explicitBlogPosts,
+          ...autoMatchedBlogPosts.filter((p) => !explicitBlogPosts.some((e) => e.slug === p.slug))
+        ].slice(0, 3)
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [tool.id, tool.slug, deepGuide]);
 
   useEffect(() => {
     poolRef.current?.terminateAll();
@@ -456,66 +480,121 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
   ): Promise<{ results: ConvertedFile[] }> => {
     const file = item.file;
 
-    if (tool.id === 'pdf-2-up-handout') {
-      onItemProgress(50, `Creating 2-up sheets for ${file.name}...`);
-      return { results: [await createTwoUpPdf(file)] };
+    if (
+      [
+        'pdf-2-up-handout',
+        'pdf-to-markdown',
+        'pdf-to-json',
+        'pdf-to-html',
+        'pdf-to-word-rtf',
+        'pdf-to-csv',
+        'pdf-to-base64',
+        'markdown-to-pdf',
+        'html-to-pdf',
+        'txt-to-pdf',
+        'csv-to-pdf',
+        'json-to-pdf',
+        'json-to-csv',
+        'csv-to-json',
+        'html-to-markdown'
+      ].includes(tool.id)
+    ) {
+      const extra = await import('../services/extraConvertersEngine');
+      if (tool.id === 'pdf-2-up-handout') {
+        onItemProgress(50, `Creating 2-up sheets for ${file.name}...`);
+        return { results: [await extra.createTwoUpPdf(file)] };
+      }
+      if (tool.id === 'pdf-to-markdown') {
+        return { results: [await extra.convertPdfToMarkdown(file, onItemProgress)] };
+      }
+      if (tool.id === 'pdf-to-json') {
+        return { results: [await extra.convertPdfToJson(file, onItemProgress)] };
+      }
+      if (tool.id === 'pdf-to-html') {
+        return { results: [await extra.convertPdfToHtml(file, onItemProgress)] };
+      }
+      if (tool.id === 'pdf-to-word-rtf') {
+        return { results: [await extra.convertPdfToWordRtf(file, onItemProgress)] };
+      }
+      if (tool.id === 'pdf-to-csv') {
+        return { results: [await extra.convertPdfToCsv(file, onItemProgress)] };
+      }
+      if (tool.id === 'pdf-to-base64') {
+        onItemProgress(55, `Encoding ${file.name}...`);
+        return { results: [await extra.convertPdfToBase64(file)] };
+      }
+      if (tool.id === 'markdown-to-pdf') {
+        onItemProgress(55, `Rendering Markdown PDF...`);
+        return { results: [await extra.convertMarkdownToPdf(file)] };
+      }
+      if (tool.id === 'html-to-pdf') {
+        onItemProgress(55, `Sanitizing & paginating HTML...`);
+        return { results: [await extra.convertHtmlToPdf(file)] };
+      }
+      if (tool.id === 'txt-to-pdf') {
+        onItemProgress(55, `Wrapping text pages...`);
+        return { results: [await extra.convertTxtToPdf(file)] };
+      }
+      if (tool.id === 'csv-to-pdf') {
+        onItemProgress(55, `Formatting CSV table grid...`);
+        return { results: [await extra.convertCsvToPdf(file)] };
+      }
+      if (tool.id === 'json-to-pdf') {
+        onItemProgress(55, `Formatting JSON to PDF...`);
+        return { results: [await extra.convertJsonToPdf(file)] };
+      }
+      if (tool.id === 'json-to-csv') {
+        onItemProgress(55, `Flattening JSON to CSV...`);
+        return { results: [await extra.convertJsonToCsv(file)] };
+      }
+      if (tool.id === 'csv-to-json') {
+        onItemProgress(55, `Parsing CSV to JSON...`);
+        return { results: [await extra.convertCsvToJson(file)] };
+      }
+      if (tool.id === 'html-to-markdown') {
+        onItemProgress(55, `Converting HTML to Markdown...`);
+        return { results: [await extra.convertHtmlToMarkdown(file)] };
+      }
     }
-    if (tool.id === 'pdf-to-markdown') {
-      return { results: [await convertPdfToMarkdown(file, onItemProgress)] };
+
+    if (
+      [
+        'png-to-jpg',
+        'webp-to-avif',
+        'avif-to-webp',
+        'gif-to-png',
+        'jpg-to-svg',
+        'image-round-corners',
+        'pdf-blank-page-remover',
+        'markdown-to-html',
+        'xml-to-json',
+        'json-to-xml',
+        'svg-to-css-uri'
+      ].includes(tool.id)
+    ) {
+      const b12 = await import('../services/batch12Engine');
+      if (tool.id === 'png-to-jpg') return { results: [await b12.convertPngToJpg(file, settings)] };
+      if (tool.id === 'webp-to-avif') return { results: [await b12.convertWebpToAvif(file, settings)] };
+      if (tool.id === 'avif-to-webp') return { results: [await b12.convertAvifToWebp(file, settings)] };
+      if (tool.id === 'gif-to-png') return { results: [await b12.convertGifToPng(file, settings)] };
+      if (tool.id === 'jpg-to-svg') return { results: [await b12.vectorizeJpgToSvg(file, settings)] };
+      if (tool.id === 'image-round-corners') return { results: [await b12.applyRoundedCornersPng(file, 'rounded')] };
+      if (tool.id === 'pdf-blank-page-remover') {
+        return { results: [await b12.removeBlankPdfPages(file, onItemProgress)] };
+      }
+      if (tool.id === 'markdown-to-html') return { results: [await b12.convertMarkdownToHtml(file)] };
+      if (tool.id === 'xml-to-json') return { results: [await b12.convertXmlToJson(file)] };
+      if (tool.id === 'json-to-xml') return { results: [await b12.convertJsonToXml(file)] };
+      if (tool.id === 'svg-to-css-uri') return { results: [await b12.convertSvgToCssUri(file)] };
     }
-    if (tool.id === 'pdf-to-json') {
-      return { results: [await convertPdfToJson(file, onItemProgress)] };
-    }
-    if (tool.id === 'pdf-to-html') {
-      return { results: [await convertPdfToHtml(file, onItemProgress)] };
-    }
-    if (tool.id === 'pdf-to-word-rtf') {
-      return { results: [await convertPdfToWordRtf(file, onItemProgress)] };
-    }
-    if (tool.id === 'pdf-to-csv') {
-      return { results: [await convertPdfToCsv(file, onItemProgress)] };
-    }
-    if (tool.id === 'pdf-to-base64') {
-      onItemProgress(55, `Encoding ${file.name}...`);
-      return { results: [await convertPdfToBase64(file)] };
-    }
-    if (tool.id === 'markdown-to-pdf') {
-      onItemProgress(55, `Rendering Markdown PDF...`);
-      return { results: [await convertMarkdownToPdf(file)] };
-    }
-    if (tool.id === 'html-to-pdf') {
-      onItemProgress(55, `Sanitizing & paginating HTML...`);
-      return { results: [await convertHtmlToPdf(file)] };
-    }
-    if (tool.id === 'txt-to-pdf') {
-      onItemProgress(55, `Wrapping text pages...`);
-      return { results: [await convertTxtToPdf(file)] };
-    }
-    if (tool.id === 'csv-to-pdf') {
-      onItemProgress(55, `Formatting CSV table grid...`);
-      return { results: [await convertCsvToPdf(file)] };
-    }
-    if (tool.id === 'json-to-pdf') {
-      onItemProgress(55, `Formatting JSON to PDF...`);
-      return { results: [await convertJsonToPdf(file)] };
-    }
-    if (tool.id === 'json-to-csv') {
-      onItemProgress(55, `Flattening JSON to CSV...`);
-      return { results: [await convertJsonToCsv(file)] };
-    }
-    if (tool.id === 'csv-to-json') {
-      onItemProgress(55, `Parsing CSV to JSON...`);
-      return { results: [await convertCsvToJson(file)] };
-    }
-    if (tool.id === 'html-to-markdown') {
-      onItemProgress(55, `Converting HTML to Markdown...`);
-      return { results: [await convertHtmlToMarkdown(file)] };
-    }
+
+    const conv = await import('../services/converterEngine');
+
     if (tool.id === 'pdf-metadata-editor') {
       onItemProgress(55, `Sanitizing PDF metadata...`);
       return {
         results: [
-          await editPdfMetadata(file, {
+          await conv.editPdfMetadata(file, {
             title: file.name.replace(/\.[^/.]+$/, ''),
             author: 'fixpdf Local Engine',
             subject: 'Cleaned Document',
@@ -526,24 +605,24 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
     }
     if (tool.id === 'pdf-page-numberer') {
       onItemProgress(55, `Applying page numbers...`);
-      return { results: [await numberPdfPages(file, 'bottom-center')] };
+      return { results: [await conv.numberPdfPages(file, 'bottom-center')] };
     }
     if (tool.id === 'pdf-flatten') {
       onItemProgress(55, `Flattening annotations & form fields...`);
-      return { results: [await flattenPdf(file)] };
+      return { results: [await conv.flattenPdf(file)] };
     }
     if (tool.id === 'pdf-page-reorder') {
       onItemProgress(55, `Reversing page order...`);
-      return { results: [await reorderPdfPages(file, 'reverse')] };
+      return { results: [await conv.reorderPdfPages(file, 'reverse')] };
     }
     if (tool.id === 'pdf-grayscale') {
       return {
-        results: [await convertPdfMonochrome(file, 'grayscale', (pct) => onItemProgress(pct, 'Converting to grayscale...'))]
+        results: [await conv.convertPdfMonochrome(file, 'grayscale', (pct) => onItemProgress(pct, 'Converting to grayscale...'))]
       };
     }
     if (tool.id === 'pdf-invert-colors') {
       return {
-        results: [await convertPdfMonochrome(file, 'invert', (pct) => onItemProgress(pct, 'Generating dark-mode PDF...'))]
+        results: [await conv.convertPdfMonochrome(file, 'invert', (pct) => onItemProgress(pct, 'Generating dark-mode PDF...'))]
       };
     }
     if (tool.fromFormat === 'PDF') {
@@ -559,26 +638,26 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
           ? 'bmp'
           : 'png';
 
-      const pdfPages = await convertPdf(file, targetFmt, settings, (pct, page, total) => {
+      const pdfPages = await conv.convertPdf(file, targetFmt, settings, (pct, page, total) => {
         onItemProgress(Math.round(15 + pct * 0.8), `Rendering page ${page} of ${total}...`);
       });
       return { results: pdfPages };
     }
     if (tool.id === 'image-matrix-art') {
       onItemProgress(55, `Generating Matrix code art...`);
-      const art = await generateMatrixAsciiArt(file, settings.matrixDensity, settings.matrixCharSet);
+      const art = await conv.generateMatrixAsciiArt(file, settings.matrixDensity, settings.matrixCharSet);
       return {
         results: [{ ...art.renderedImage, textContent: art.textArt }]
       };
     }
     if (tool.id === 'image-grayscale') {
-      return { results: [await applyImageFilter(file, 'grayscale')] };
+      return { results: [await conv.applyImageFilter(file, 'grayscale')] };
     }
     if (tool.id === 'image-rotate') {
-      return { results: [await applyImageFilter(file, 'rotate-90')] };
+      return { results: [await conv.applyImageFilter(file, 'rotate-90')] };
     }
     if (tool.id === 'image-crop') {
-      return { results: [await applyImageFilter(file, 'crop-center')] };
+      return { results: [await conv.applyImageFilter(file, 'crop-center')] };
     }
     if (
       [
@@ -600,28 +679,15 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       onItemProgress(55, `Applying ${tool.name}...`);
       return {
         results: [
-          await applyAdvancedImageFilter(file, tool.id, {
+          await conv.applyAdvancedImageFilter(file, tool.id, {
             ratio: '1:1',
             threshold: settings.colorThreshold || 128
           })
         ]
       };
     }
-    if (tool.id === 'png-to-jpg') return { results: [await convertPngToJpg(file, settings)] };
-    if (tool.id === 'webp-to-avif') return { results: [await convertWebpToAvif(file, settings)] };
-    if (tool.id === 'avif-to-webp') return { results: [await convertAvifToWebp(file, settings)] };
-    if (tool.id === 'gif-to-png') return { results: [await convertGifToPng(file, settings)] };
-    if (tool.id === 'jpg-to-svg') return { results: [await vectorizeJpgToSvg(file, settings)] };
-    if (tool.id === 'image-round-corners') return { results: [await applyRoundedCornersPng(file, 'rounded')] };
-    if (tool.id === 'pdf-blank-page-remover') {
-      return { results: [await removeBlankPdfPages(file, onItemProgress)] };
-    }
-    if (tool.id === 'markdown-to-html') return { results: [await convertMarkdownToHtml(file)] };
-    if (tool.id === 'xml-to-json') return { results: [await convertXmlToJson(file)] };
-    if (tool.id === 'json-to-xml') return { results: [await convertJsonToXml(file)] };
-    if (tool.id === 'svg-to-css-uri') return { results: [await convertSvgToCssUri(file)] };
 
-    return { results: [await convertRasterImage(file, tool.toFormat, settings)] };
+    return { results: [await conv.convertRasterImage(file, tool.toFormat, settings)] };
   };
 
   const executeBatchItems = async (targetIds: string[]) => {
@@ -702,10 +768,13 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
         let packaged: ConvertedFile;
         if (tool.id === 'image-to-pdf') {
+          const { mergeImagesToPdf } = await import('../services/converterEngine');
           packaged = await mergeImagesToPdf(files);
         } else if (tool.id === 'webp-to-pdf' || tool.id === 'svg-to-pdf') {
+          const { convertRasterOrSvgToPdf } = await import('../services/extraConvertersEngine');
           packaged = await convertRasterOrSvgToPdf(files, tool.id === 'svg-to-pdf');
         } else {
+          const { buildImageCollageGrid } = await import('../services/batch12Engine');
           packaged = await buildImageCollageGrid(files, settings.backgroundColor);
         }
 
@@ -791,6 +860,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
     if (convertedResults.length === 0) return;
     setIsZipping(true);
     try {
+      const { createZipBundle } = await import('../services/converterEngine');
       const zipBlob = await createZipBundle(convertedResults);
       const zipUrl = URL.createObjectURL(zipBlob);
       const link = document.createElement('a');
@@ -982,7 +1052,15 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         <ToolTryItPreview tool={tool} hasRealFiles={files.length > 0} />
 
         {SPECIALIZED_TOOL_IDS.has(tool.id) ? (
-          renderSpecializedStudio()
+          <Suspense
+            fallback={
+              <div className="py-12 text-center text-xs font-mono text-emerald-400">
+                Loading {tool.name} studio...
+              </div>
+            }
+          >
+            {renderSpecializedStudio()}
+          </Suspense>
         ) : (
           <>
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
