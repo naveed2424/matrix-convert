@@ -77,7 +77,7 @@ export async function generateImageSizeCheatSheetPdf(): Promise<Blob> {
     color: rgb(0.05, 0.09, 0.14)
   });
 
-  page.drawText('fixpdf1 Image Size Requirements Cheat Sheet', {
+  page.drawText('fixpdf Image Size Requirements Cheat Sheet', {
     x: 36,
     y: height - 42,
     size: 18,
@@ -182,7 +182,7 @@ export async function generateImageSizeCheatSheetPdf(): Promise<Blob> {
     color: rgb(0.82, 0.85, 0.9)
   });
 
-  page.drawText('Free, private & browser-local utilities — https://fixpdf.org/ (fixpdf1) | Compiled by Naveed Afzal', {
+  page.drawText('Free, private & browser-local utilities — https://fixpdf.org/ (fixpdf) | Compiled by Naveed Afzal', {
     x: 36,
     y: 40,
     size: 8.5,
@@ -200,7 +200,7 @@ export async function downloadImageSizeCheatSheetPdf(): Promise<void> {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'fixpdf1-image-size-requirements-cheat-sheet.pdf';
+  a.download = 'fixpdf-image-size-requirements-cheat-sheet.pdf';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

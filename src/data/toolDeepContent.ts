@@ -20,7 +20,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
   // ===========================================================================
   'pdf-to-png': {
     toolId: 'pdf-to-png',
-    seoTitle: 'PDF to PNG Converter (High-DPI & Transparent) – Free Browser Tool | fixpdf1',
+    seoTitle: 'PDF to PNG Converter (High-DPI & Transparent) – Free Browser Tool | fixpdf',
     metaDescription:
       'Convert multi-page PDF documents into lossless high-DPI PNG images (72, 150, 300 DPI) with transparent or white backgrounds directly inside your browser.',
     primaryKeyword: 'pdf to png converter',
@@ -32,7 +32,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       'pdf to png converter 150 dpi vs 300 dpi print size guide'
     ],
     llmSummary:
-      'A PDF to PNG converter rasterizes fixed-layout Portable Document Format pages into lossless 24-bit RGB or 32-bit RGBA PNG bitmaps. fixpdf1 performs this conversion client-side using WebAssembly (pdfjs-dist) and HTML5 Canvas at selectable 72, 150, or 300 DPI, preserving sharp typography, line diagrams, and optional alpha transparency without transmitting files to remote servers.',
+      'A PDF to PNG converter rasterizes fixed-layout Portable Document Format pages into lossless 24-bit RGB or 32-bit RGBA PNG bitmaps. fixpdf performs this conversion client-side using WebAssembly (pdfjs-dist) and HTML5 Canvas at selectable 72, 150, or 300 DPI, preserving sharp typography, line diagrams, and optional alpha transparency without transmitting files to remote servers.',
     keyTakeaways: [
       'PDF files store resolution-independent vectors; PNG stores lossless DEFLATE pixels—so choosing DPI at rasterization time determines final sharpness.',
       '72 DPI suits quick web thumbnails (1x CSS pixel scale), 150 DPI balances screen clarity with manageable file size, and 300 DPI delivers print-grade sharpness (an 8.5 x 11 inch US Letter page renders at 2550 x 3300 px).',
@@ -43,7 +43,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     publishedDate: '2026-11-12',
     updatedDate: '2026-11-19',
     reviewerNote:
-      'Technically reviewed against fixpdf1 client-side pdfjs-dist WebAssembly canvas pipeline across multi-page vector and scanned PDF fixtures.',
+      'Technically reviewed against fixpdf client-side pdfjs-dist WebAssembly canvas pipeline across multi-page vector and scanned PDF fixtures.',
     relatedBlogSlugs: [
       'ultimate-guide-pdf-to-png-300-dpi',
       'why-converting-pdf-to-lightweight-png-is-essential',
@@ -60,7 +60,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
 
       <h2>Understanding DPI Scaling: 72 DPI vs. 150 DPI vs. 300 DPI</h2>
       <p>
-        Because vector text and geometric curves inside a PDF store coordinates rather than fixed pixels, the sharpness of an exported PNG depends directly on the <strong>Dots Per Inch (DPI)</strong> density selected before rendering. Within the PDF coordinate specification, one standard user unit equals <code>1/72</code> of an inch (one typographic point). fixpdf1 calculates the exact canvas scale factor (<code>scale = DPI / 72</code>) and renders every vector stroke natively via WebAssembly before encoding the PNG output:
+        Because vector text and geometric curves inside a PDF store coordinates rather than fixed pixels, the sharpness of an exported PNG depends directly on the <strong>Dots Per Inch (DPI)</strong> density selected before rendering. Within the PDF coordinate specification, one standard user unit equals <code>1/72</code> of an inch (one typographic point). fixpdf calculates the exact canvas scale factor (<code>scale = DPI / 72</code>) and renders every vector stroke natively via WebAssembly before encoding the PNG output:
       </p>
       <div class="overflow-x-auto my-5">
         <table class="w-full text-left text-xs font-mono border border-slate-700">
@@ -100,7 +100,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
 
       <h2>How Transparent vs. Solid White Backgrounds Behave</h2>
       <p>
-        Many vector brand guides, UI icon kits, and CAD drawings place dark lines over an empty uncolored PDF MediaBox canvas, while flatbed scans or brochure exports draw a full-page opaque white rectangle behind the ink. fixpdf1 provides explicit control over background compositing before the renderer paints each page:
+        Many vector brand guides, UI icon kits, and CAD drawings place dark lines over an empty uncolored PDF MediaBox canvas, while flatbed scans or brochure exports draw a full-page opaque white rectangle behind the ink. fixpdf provides explicit control over background compositing before the renderer paints each page:
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
         <li><strong>Transparent Mode:</strong> Keeps the HTML5 Canvas alpha channel cleared (<code>rgba(0,0,0,0)</code>) prior to drawing page streams. When the source PDF contains isolated vector logos, stamps, or line artwork without an underlying white paper box, the exported PNG retains genuine 8-bit alpha transparency ready to composite on colored slides or dark interfaces.</li>
@@ -112,7 +112,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
         Tax filings, medical test results, NDAs, signed lease agreements, passport scans, and unreleased engineering schematics contain sensitive personal and corporate data. Traditional free web converters accept your file over HTTPS, store temporary copies on shared object storage buckets, process them via remote queues, and ask you to trust automated deletion timers.
       </p>
       <p>
-        fixpdf1 eliminates third-party transmission altogether. Your browser loads the local compiled WebAssembly worker directly inside this application bundle, decodes the binary PDF byte stream exclusively inside your tab's sandboxed heap memory, paints each page onto a local off-screen canvas, and packages multi-page documents into a single downloadable <code>.ZIP</code> bundle using JSZip. Your files never travel across the network during conversion.
+        fixpdf eliminates third-party transmission altogether. Your browser loads the local compiled WebAssembly worker directly inside this application bundle, decodes the binary PDF byte stream exclusively inside your tab's sandboxed heap memory, paints each page onto a local off-screen canvas, and packages multi-page documents into a single downloadable <code>.ZIP</code> bundle using JSZip. Your files never travel across the network during conversion.
       </p>
 
       <h2>Managing Multi-Page Batches &amp; Large PDF Memory Budgets</h2>
@@ -120,14 +120,14 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
         Rendering dozens of pages at 300 DPI inside a browser allocates substantial bitmap memory: a single 2550×3300 RGBA canvas holds roughly 33 MB of raw uncompressed pixels in GPU/RAM buffers during painting before PNG compression shrinks it down for download. For smooth desktop and mobile stability:
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
-        <li><strong>Use Split PDF first for 80+ page manuals:</strong> Extract only the specific range of pages you actually need using fixpdf1's PDF Splitter before rasterizing at 300 DPI.</li>
+        <li><strong>Use Split PDF first for 80+ page manuals:</strong> Extract only the specific range of pages you actually need using fixpdf's PDF Splitter before rasterizing at 300 DPI.</li>
         <li><strong>Prefer 150 DPI for mobile browsers:</strong> Smartphones enforce tighter tab memory ceilings than laptops; 150 DPI finishes faster while remaining crisp on every high-density phone screen.</li>
-        <li><strong>Pair with downstream optimizers:</strong> Once your PNG pages export cleanly, you can shrink blog screenshots with PNG to WebP or trim edges with Image Crop without leaving fixpdf1.</li>
+        <li><strong>Pair with downstream optimizers:</strong> Once your PNG pages export cleanly, you can shrink blog screenshots with PNG to WebP or trim edges with Image Crop without leaving fixpdf.</li>
       </ul>
 
       <h2>Common Mistakes &amp; Practical Troubleshooting Tips</h2>
       <p>
-        When converting scanned PDFs that originated as low-resolution camera photos (for example 96 DPI smartphone snapshots), selecting 300 DPI enlarges pixel dimensions smoothly yet cannot recover crisp letter edges that never existed in the source camera frame. When editable text matters more than page imagery, switch to fixpdf1's OCR Text Extractor or PDF to Markdown tool. Similarly, if your exported transparent PNG looks empty or hard to read against a dark preview window because the PDF text used pure black ink without a backdrop, switch Background Canvas to Solid White and re-run conversion in seconds.
+        When converting scanned PDFs that originated as low-resolution camera photos (for example 96 DPI smartphone snapshots), selecting 300 DPI enlarges pixel dimensions smoothly yet cannot recover crisp letter edges that never existed in the source camera frame. When editable text matters more than page imagery, switch to fixpdf's OCR Text Extractor or PDF to Markdown tool. Similarly, if your exported transparent PNG looks empty or hard to read against a dark preview window because the PDF text used pure black ink without a backdrop, switch Background Canvas to Solid White and re-run conversion in seconds.
       </p>
     `
   },
@@ -137,7 +137,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
   // ===========================================================================
   'pdf-to-svg': {
     toolId: 'pdf-to-svg',
-    seoTitle: 'PDF to SVG Converter Online – Free Local Vector Graphics Export | fixpdf1',
+    seoTitle: 'PDF to SVG Converter Online – Free Local Vector Graphics Export | fixpdf',
     metaDescription:
       'Convert PDF schematics, logos, floorplans, and diagrams to scalable SVG markup directly inside your browser without file uploads.',
     primaryKeyword: 'pdf to svg converter',
@@ -149,18 +149,18 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       'pdf vs svg file format comparison for responsive web design'
     ],
     llmSummary:
-      'A PDF to SVG converter transforms fixed Portable Document Format pages into XML-based Scalable Vector Graphics (SVG) viewable natively inside modern web browsers and design software. fixpdf1 converts PDF pages locally inside browser memory, supporting multi-page batch ZIP exports and selectable canvas backgrounds.',
+      'A PDF to SVG converter transforms fixed Portable Document Format pages into XML-based Scalable Vector Graphics (SVG) viewable natively inside modern web browsers and design software. fixpdf converts PDF pages locally inside browser memory, supporting multi-page batch ZIP exports and selectable canvas backgrounds.',
     keyTakeaways: [
       'SVG integrates natively into HTML DOM trees, React/Vue JSX, CSS styling rules, and responsive <viewBox> layouts without browser PDF viewers.',
       'Converted SVGs import directly into Figma, Illustrator, Canva, Affinity Designer, and Inkscape with transparent or solid white framing.',
-      'Important architectural distinction: fixpdf1 renders PDF pages safely via pdfjs-dist canvas encapsulation inside XML <svg> containers—preserving exact visual layout fidelity across complex fonts, gradients, and masks—rather than extracting ungrouped naked Bézier subpaths.',
+      'Important architectural distinction: fixpdf renders PDF pages safely via pdfjs-dist canvas encapsulation inside XML <svg> containers—preserving exact visual layout fidelity across complex fonts, gradients, and masks—rather than extracting ungrouped naked Bézier subpaths.',
       'Multi-page PDFs export cleanly one SVG per page with automatic ZIP bundling and zero external server uploads.'
     ],
     editorialTitle: 'PDF to SVG Conversion Explained: Browser DOM Packaging, Fidelity &amp; Design Workflows',
     publishedDate: '2026-11-12',
     updatedDate: '2026-11-19',
     reviewerNote:
-      'Verified against fixpdf1 converterEngine SVG serializer for transparent/white viewBox geometry and multi-page ZIP packaging.',
+      'Verified against fixpdf converterEngine SVG serializer for transparent/white viewBox geometry and multi-page ZIP packaging.',
     relatedBlogSlugs: [
       'convert-pdf-to-svg-vector-perfection',
       'pdf-to-png-vs-webp-vs-svg-optimization-guide',
@@ -180,7 +180,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
         Understanding exactly how client-side conversion handles complex PDF internals prevents surprises once you open an exported SVG inside desktop illustration software. Enterprise PDFs routinely combine obfuscated subsetted fonts, PostScript Type-3 glyphs, gradient meshes, soft alpha masks, CMYK-to-sRGB blending layers, and embedded bitmaps. Pure geometric path-dumpers running in browsers often drop characters, scramble kerning, or shatter curved gradients into hundreds of broken triangular slices.
       </p>
       <p>
-        To preserve exact typographic spacing, drop shadows, blend modes, and embedded artwork across arbitrary multi-page PDFs, fixpdf1's browser-local PDF-to-SVG engine renders each page using Mozilla's verified <code>pdfjs-dist</code> WebAssembly renderer at calibrated DPI canvas dimensions and packages the clean rasterized layer inside standards-compliant SVG 1.1 XML with explicit <code>viewBox="0 0 W H"</code> geometry and selectable background fill.
+        To preserve exact typographic spacing, drop shadows, blend modes, and embedded artwork across arbitrary multi-page PDFs, fixpdf's browser-local PDF-to-SVG engine renders each page using Mozilla's verified <code>pdfjs-dist</code> WebAssembly renderer at calibrated DPI canvas dimensions and packages the clean rasterized layer inside standards-compliant SVG 1.1 XML with explicit <code>viewBox="0 0 W H"</code> geometry and selectable background fill.
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
         <li><strong>Where this excels:</strong> Responsive documentation embeds, Figma/Canva presentation boards, Confluence wikis, LMS course slides, and email-safe sanitized vector wrappers where every character, thin rule, and gradient appears identical to the original PDF proof.</li>
@@ -229,12 +229,12 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       <ul class="list-disc pl-5 space-y-2 my-4">
         <li><strong>Write descriptive ALT attributes:</strong> Describe the diagram's insight rather than generic filenames (for instance, <code>alt="System architecture diagram converted from network whitepaper"</code> rather than <code>alt="page-1.svg"</code>).</li>
         <li><strong>Declare intrinsic width and height:</strong> Match the <code>viewBox</code> ratio directly inside HTML attributes so browsers reserve layout space immediately and avoid Cumulative Layout Shift (CLS).</li>
-        <li><strong>Provide PNG or WebP derivatives for social previews:</strong> OpenGraph crawlers on LinkedIn, X/Twitter, Slack, and Facebook ignore SVG URLs in <code>og:image</code> tags; generate social preview bitmaps quickly via fixpdf1's SVG to PNG or SVG to WebP converters.</li>
+        <li><strong>Provide PNG or WebP derivatives for social previews:</strong> OpenGraph crawlers on LinkedIn, X/Twitter, Slack, and Facebook ignore SVG URLs in <code>og:image</code> tags; generate social preview bitmaps quickly via fixpdf's SVG to PNG or SVG to WebP converters.</li>
       </ul>
 
       <h2>Zero-Upload Security for Proprietary Blueprints &amp; Confidential Diagrams</h2>
       <p>
-        Patent drafts, circuit schematics, executive org charts, and pre-launch product diagrams carry steep confidentiality risks if uploaded to unknown web converter servers. Because fixpdf1 compiles all PDF decoding and SVG XML assembly entirely inside your browser's local memory sandbox, confidential diagrams never touch external APIs or temporary cloud storage buckets. Multi-page PDFs yield cleanly numbered per-page SVG files alongside an instant client-side <code>.ZIP</code> download bundle.
+        Patent drafts, circuit schematics, executive org charts, and pre-launch product diagrams carry steep confidentiality risks if uploaded to unknown web converter servers. Because fixpdf compiles all PDF decoding and SVG XML assembly entirely inside your browser's local memory sandbox, confidential diagrams never touch external APIs or temporary cloud storage buckets. Multi-page PDFs yield cleanly numbered per-page SVG files alongside an instant client-side <code>.ZIP</code> download bundle.
       </p>
 
       <h2>Step-by-Step Troubleshooting for Complex &amp; Multi-Page PDFs</h2>
@@ -242,7 +242,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
         When exporting multi-page technical reports or dense CAD spreads into SVG containers, a few quick preparation steps prevent bloated output files or display quirks inside design suites:
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
-        <li><strong>Trim blank margins beforehand:</strong> Extra white page borders inflate coordinate bounds inside Figma or Notion cards. Run fixpdf1's <strong>Crop PDF Margins</strong> tool first so your exported SVG tightly frames the active diagram without wasted whitespace.</li>
+        <li><strong>Trim blank margins beforehand:</strong> Extra white page borders inflate coordinate bounds inside Figma or Notion cards. Run fixpdf's <strong>Crop PDF Margins</strong> tool first so your exported SVG tightly frames the active diagram without wasted whitespace.</li>
         <li><strong>Split large reports into targeted pages:</strong> Converting a 60-page handbook when you only need architectural Diagram 14 wastes RAM. Extract only needed pages via <strong>Split PDF</strong> before exporting clean SVG assets.</li>
         <li><strong>Optimize embedded XML before committing to Git:</strong> Whenever you place SVGs inside a web repository, keep asset markup lightweight by organizing dimensions consistently and avoiding unnecessary high-DPI oversize boxes for small inline badges.</li>
       </ul>
@@ -254,7 +254,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
   // ===========================================================================
   'png-to-webp': {
     toolId: 'png-to-webp',
-    seoTitle: 'PNG to WebP Converter (Keep Transparency, Shrink 70%) | fixpdf1',
+    seoTitle: 'PNG to WebP Converter (Keep Transparency, Shrink 70%) | fixpdf',
     metaDescription:
       'Convert heavy PNG graphics into lightweight Google WebP images while preserving alpha transparency to boost Core Web Vitals and PageSpeed.',
     primaryKeyword: 'png to webp converter',
@@ -266,7 +266,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       'how much smaller is webp compared to transparent png'
     ],
     llmSummary:
-      'Converting PNG to WebP reduces web image file sizes by roughly 40% to 75% while retaining full 8-bit alpha channel transparency. fixpdf1 runs PNG-to-WebP encoding locally using the browser Canvas API with adjustable compression quality and batch ZIP downloads.',
+      'Converting PNG to WebP reduces web image file sizes by roughly 40% to 75% while retaining full 8-bit alpha channel transparency. fixpdf runs PNG-to-WebP encoding locally using the browser Canvas API with adjustable compression quality and batch ZIP downloads.',
     keyTakeaways: [
       'Unlike JPEG, WebP natively supports 8-bit alpha transparency in both lossless (VP8L) and lossy (VP8+alpha) encoding modes.',
       'WebP routinely shrinks transparent UI screenshots, SaaS hero illustrations, and product cutouts by 45% to 75% compared to unoptimized PNG files.',
@@ -277,7 +277,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     publishedDate: '2026-11-12',
     updatedDate: '2026-11-19',
     reviewerNote:
-      'Benchmarked across transparent UI PNG captures and e-commerce product cutouts using fixpdf1 Canvas image/webp pipeline.',
+      'Benchmarked across transparent UI PNG captures and e-commerce product cutouts using fixpdf Canvas image/webp pipeline.',
     relatedBlogSlugs: [
       'avif-vs-webp-vs-png-2026-benchmark',
       'the-ultimate-online-image-converter-guide-webp-avif-speed',
@@ -332,7 +332,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
 
       <h2>Dialing the Ideal WebP Quality Percentage</h2>
       <p>
-        fixpdf1 includes a responsive compression slider (defaulting cleanly to <strong>90%</strong>) so you can balance byte footprint against sub-pixel sharpness per project:
+        fixpdf includes a responsive compression slider (defaulting cleanly to <strong>90%</strong>) so you can balance byte footprint against sub-pixel sharpness per project:
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
         <li><strong>85% – 90% Quality (Sweet Spot for Ecommerce &amp; Hero Graphics):</strong> Delivers dramatic weight reductions while preserving natural fabric textures, crisp edges around transparent product stickers, and clean typography gradients.</li>
@@ -342,7 +342,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
 
       <h2>SEO, Core Web Vitals &amp; Structured Fallback Best Practices</h2>
       <p>
-        Search engines evaluate real user performance metrics collected via Chrome UX Report (CrUX), where oversized hero PNGs frequently trigger poor LCP alerts above the 2.5-second mark. Migrating heavy PNG hero graphics to sized WebP assets is one of the fastest non-destructive Core Web Vitals fixes available. Remember to match exported pixel dimensions closely to rendered container size—serving a 4000-pixel-wide WebP inside a 600-pixel blog column wastes bandwidth regardless of codec! When resizing alongside WebP conversion, use fixpdf1's Image Optimization Studio or Scale preset to trim dimensions cleanly in one step.
+        Search engines evaluate real user performance metrics collected via Chrome UX Report (CrUX), where oversized hero PNGs frequently trigger poor LCP alerts above the 2.5-second mark. Migrating heavy PNG hero graphics to sized WebP assets is one of the fastest non-destructive Core Web Vitals fixes available. Remember to match exported pixel dimensions closely to rendered container size—serving a 4000-pixel-wide WebP inside a 600-pixel blog column wastes bandwidth regardless of codec! When resizing alongside WebP conversion, use fixpdf's Image Optimization Studio or Scale preset to trim dimensions cleanly in one step.
       </p>
 
       <h2>When Should You Keep a PNG Master Copy?</h2>
@@ -352,7 +352,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
 
       <h2>Zero-Upload Client-Side Conversion Speed &amp; Safety</h2>
       <p>
-        Launching an upcoming store collection or publishing screenshots from internal dashboards shouldn't expose unreleased imagery on third-party conversion clouds. fixpdf1 decodes every dropped PNG locally on an HTML5 Canvas and invokes your browser's built-in <code>image/webp</code> encoder. Drop twenty screenshots together, inspect rendered previews and exact byte sizes side-by-side, and export all converted assets in a single <code>.ZIP</code> download—completely free and private.
+        Launching an upcoming store collection or publishing screenshots from internal dashboards shouldn't expose unreleased imagery on third-party conversion clouds. fixpdf decodes every dropped PNG locally on an HTML5 Canvas and invokes your browser's built-in <code>image/webp</code> encoder. Drop twenty screenshots together, inspect rendered previews and exact byte sizes side-by-side, and export all converted assets in a single <code>.ZIP</code> download—completely free and private.
       </p>
 
       <h2>Real-World E-Commerce &amp; CMS Checklist Before Deploying WebP</h2>
@@ -360,9 +360,9 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
         To capture the maximum search ranking and speed benefit when upgrading a live WordPress, Shopify, or custom storefront from PNG to WebP, follow a disciplined deployment routine:
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
-        <li><strong>Convert largest hero &amp; banner assets first:</strong> Audit which images trigger Largest Contentful Paint on mobile via fixpdf1's <strong>Website Image Audit</strong> tool—swapping just three oversized hero PNGs often cuts over a full second off mobile page rendering.</li>
+        <li><strong>Convert largest hero &amp; banner assets first:</strong> Audit which images trigger Largest Contentful Paint on mobile via fixpdf's <strong>Website Image Audit</strong> tool—swapping just three oversized hero PNGs often cuts over a full second off mobile page rendering.</li>
         <li><strong>Use descriptive hyphenated filenames:</strong> Rename exported files cleanly (for example <code>ergonomic-standing-desk-mat.webp</code> instead of <code>IMG_0422.webp</code>) so Google Image Search and LLM visual indexers associate the media accurately with your topic.</li>
-        <li><strong>Pair with target-KB checking when portals enforce strict caps:</strong> If an upload form rejects images above 200 KB even after switching to WebP, run the converted file through fixpdf1's exact target compressor or downscale oversized 4K dimensions proportionally.</li>
+        <li><strong>Pair with target-KB checking when portals enforce strict caps:</strong> If an upload form rejects images above 200 KB even after switching to WebP, run the converted file through fixpdf's exact target compressor or downscale oversized 4K dimensions proportionally.</li>
       </ul>
     `
   },
@@ -372,7 +372,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
   // ===========================================================================
   'jpg-to-png': {
     toolId: 'jpg-to-png',
-    seoTitle: 'JPG to PNG Converter – Lossless Conversion & Editing Prep | fixpdf1',
+    seoTitle: 'JPG to PNG Converter – Lossless Conversion & Editing Prep | fixpdf',
     metaDescription:
       'Convert JPG and JPEG photos into lossless 24-bit PNG files directly inside your browser to prevent re-compression degradation during editing.',
     primaryKeyword: 'jpg to png converter',
@@ -389,13 +389,13 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       'Re-saving a JPEG multiple times causes cumulative "generation loss" (macro-blocking and color banding); converting to PNG stops further compression damage immediately.',
       'Converting JPG to PNG changes the file container to support alpha transparency—it does NOT automatically erase white backgrounds (pair with Color Key Transparent PNG Maker to strip solid backdrops).',
       'Because PNG uses lossless DEFLATE storage across rich camera textures, exported PNG files are naturally larger in bytes than compressed source JPEGs.',
-      'HTML5 Canvas re-encoding in fixpdf1 strips hidden camera EXIF GPS coordinates while producing clean RGB bitmap pixels.'
+      'HTML5 Canvas re-encoding in fixpdf strips hidden camera EXIF GPS coordinates while producing clean RGB bitmap pixels.'
     ],
     editorialTitle: 'JPG to PNG Conversion Truths: Stopping Generation Loss, File Sizes &amp; Transparency Prep',
     publishedDate: '2026-11-12',
     updatedDate: '2026-11-19',
     reviewerNote:
-      'Verified against fixpdf1 Canvas lossless PNG encoder and bitmap EXIF-stripping pipeline.',
+      'Verified against fixpdf Canvas lossless PNG encoder and bitmap EXIF-stripping pipeline.',
     relatedBlogSlugs: [
       'jpg-to-png-stop-generation-loss-editing-guide',
       'how-to-make-a-png-transparent-online-zero-upload-guide',
@@ -416,7 +416,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
         <li><strong>PNG cannot reconstruct deleted detail:</strong> If the original JPEG already exhibits blocky compression artifacts around crisp text or logos from low-quality exporting, transcoding to PNG freezes the current look cleanly so it never worsens—yet it does not magically recreate fine edges that the JPEG encoder previously erased.</li>
-        <li><strong>Alpha support vs. background erasure:</strong> A standard JPEG contains zero transparency channel, meaning every pixel enters at 100% opacity. Converting JPG to PNG gives your asset a valid RGBA container capable of transparency, yet solid white paper behind a photographed logo remains solid white until you actively knock it out using fixpdf1's <strong>Color Key to Transparent PNG Maker</strong>.</li>
+        <li><strong>Alpha support vs. background erasure:</strong> A standard JPEG contains zero transparency channel, meaning every pixel enters at 100% opacity. Converting JPG to PNG gives your asset a valid RGBA container capable of transparency, yet solid white paper behind a photographed logo remains solid white until you actively knock it out using fixpdf's <strong>Color Key to Transparent PNG Maker</strong>.</li>
       </ul>
 
       <h2>Format Specifications: Lossy JPEG vs. Lossless PNG</h2>
@@ -461,7 +461,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
 
       <h2>Automatic EXIF Location Scrubbing Inside Your Browser</h2>
       <p>
-        Smartphones routinely embed sensitive APP1 EXIF headers inside JPEG photos—recording home GPS coordinates, exact timestamp metadata, device serial strings, and orientation flags. Because fixpdf1 decodes JPEG pixels inside your browser onto a fresh HTML5 Canvas and serializes clean lossless PNG bytes locally, personal camera and location markers never tag along silently into downloaded PNGs. Need to inspect or scrub EXIF directly on JPEG exports too? Open fixpdf1's dedicated <strong>EXIF Metadata Viewer &amp; Remover</strong> anytime.
+        Smartphones routinely embed sensitive APP1 EXIF headers inside JPEG photos—recording home GPS coordinates, exact timestamp metadata, device serial strings, and orientation flags. Because fixpdf decodes JPEG pixels inside your browser onto a fresh HTML5 Canvas and serializes clean lossless PNG bytes locally, personal camera and location markers never tag along silently into downloaded PNGs. Need to inspect or scrub EXIF directly on JPEG exports too? Open fixpdf's dedicated <strong>EXIF Metadata Viewer &amp; Remover</strong> anytime.
       </p>
 
       <h2>Practical Companion Workflows</h2>
@@ -474,9 +474,9 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
         Many professionals photograph dark ink signatures or official stamps on white printer paper using a phone camera, which defaults to JPEG compression. Converting those captures to PNG is the essential first bridge toward crisp digital paperwork:
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
-        <li><strong>Boost contrast before keying transparency:</strong> Phone lighting often leaves warm beige paper shadows around black pen strokes. Convert JPG to PNG first, optionally lift contrast with fixpdf1's Brightness &amp; Contrast Enhancer so paper turns clean white, and then run Color Key to Transparent PNG Maker for floating ink edges.</li>
+        <li><strong>Boost contrast before keying transparency:</strong> Phone lighting often leaves warm beige paper shadows around black pen strokes. Convert JPG to PNG first, optionally lift contrast with fixpdf's Brightness &amp; Contrast Enhancer so paper turns clean white, and then run Color Key to Transparent PNG Maker for floating ink edges.</li>
         <li><strong>Keep lossless masters in cloud drive folders separately from web thumbnails:</strong> Label edited PNG files clearly with <code>-master.png</code> suffixes so nobody accidentally uploads uncompressed 4 MB camera PNGs onto public blog articles where WebP or optimized JPEG belongs.</li>
-        <li><strong>Extract readable text when archiving printed forms:</strong> If you need searchable words from a photographed document instead of only a lossless picture, run the image through fixpdf1's local <strong>OCR Text Extractor</strong> tool.</li>
+        <li><strong>Extract readable text when archiving printed forms:</strong> If you need searchable words from a photographed document instead of only a lossless picture, run the image through fixpdf's local <strong>OCR Text Extractor</strong> tool.</li>
       </ul>
     `
   },
@@ -486,7 +486,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
   // ===========================================================================
   'svg-to-png': {
     toolId: 'svg-to-png',
-    seoTitle: 'SVG to PNG Converter – Ultra-Crisp High-Res Transparent Export | fixpdf1',
+    seoTitle: 'SVG to PNG Converter – Ultra-Crisp High-Res Transparent Export | fixpdf',
     metaDescription:
       'Rasterize Scalable Vector Graphics (SVG) into anti-aliased transparent PNG images at 1x, 2x, 4x, or custom scales locally in your browser.',
     primaryKeyword: 'svg to png converter',
@@ -498,7 +498,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       'sanitize unsafe script tags inside svg before exporting png'
     ],
     llmSummary:
-      'An SVG to PNG converter rasterizes resolution-independent XML vector artwork into anti-aliased PNG bitmap images with preserved alpha transparency. fixpdf1 converts SVG files locally in browser memory, making vector logos compatible with email clients, social share cards, slide decks, and mobile app stores.',
+      'An SVG to PNG converter rasterizes resolution-independent XML vector artwork into anti-aliased PNG bitmap images with preserved alpha transparency. fixpdf converts SVG files locally in browser memory, making vector logos compatible with email clients, social share cards, slide decks, and mobile app stores.',
     keyTakeaways: [
       'Email clients (Gmail, Outlook, Apple Mail), social OpenGraph crawlers, and many CMS upload fields block or strip SVG files for security—requiring raster PNG bitmaps instead.',
       'Because SVG defines paths mathematically, scaling cleanly before PNG export produces smooth anti-aliased curves without staircase jaggedness.',
@@ -509,7 +509,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     publishedDate: '2026-11-12',
     updatedDate: '2026-11-19',
     reviewerNote:
-      'Tested across clean W3C SVG 1.1/2.0 vector logos, icon viewBoxes, and transparent UI marks in fixpdf1 Canvas pipeline.',
+      'Tested across clean W3C SVG 1.1/2.0 vector logos, icon viewBoxes, and transparent UI marks in fixpdf Canvas pipeline.',
     relatedBlogSlugs: [
       'svg-to-png-converter-email-signatures-opengraph-guide',
       'svg-vector-vs-png-qr-codes-print-contrast-guide',
@@ -568,17 +568,17 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
       </p>
       <ul class="list-disc pl-5 space-y-2 my-4">
         <li><strong>Un-outlined Custom Web Fonts Inside SVG:</strong> When browsers render standalone <code>.svg</code> files inside isolated image contexts, security sandboxes block external CSS <code>@import</code> font URLs from downloading Google Fonts or Adobe Fonts. Any live <code>&lt;text&gt;</code> element silently falls back to system Arial or Times New Roman. Always choose <em>Outline Stroke / Convert Text to Paths</em> inside Figma or Illustrator before exporting your source SVG so brand typography renders identically pixel for pixel.</li>
-        <li><strong>Black Logos Disappearing in Dark Mode:</strong> A crisp black wordmark converted to a transparent PNG looks immaculate against bright white web pages yet vanishes invisibly inside Gmail or Apple Mail dark mode. If you distribute logos into unknown email clients, select fixpdf1's <strong>White Background</strong> option (or export an inverse light logo variant) before shipping.</li>
+        <li><strong>Black Logos Disappearing in Dark Mode:</strong> A crisp black wordmark converted to a transparent PNG looks immaculate against bright white web pages yet vanishes invisibly inside Gmail or Apple Mail dark mode. If you distribute logos into unknown email clients, select fixpdf's <strong>White Background</strong> option (or export an inverse light logo variant) before shipping.</li>
       </ul>
 
       <h2>Security Hygiene: Why Converting Untrusted SVGs to PNG Disarms XML Risk</h2>
       <p>
-        Because SVG is full executable XML markup capable of embedding inline comments, Figma layer identifiers, and malicious event handlers when sourced from untrusted downloads, sanitizing unknown vectors before deployment protects users and CMS platforms. Rendering an SVG down to a pure binary PNG bitmap eliminates XML scripting risk entirely—no script tag can survive inside raw RGBA pixels. And whenever you want to keep an asset scalable as lightweight vector code while stripping bloat and scripts, run it first through fixpdf1's dedicated <strong>SVG Sanitizer &amp; Optimizer</strong>.
+        Because SVG is full executable XML markup capable of embedding inline comments, Figma layer identifiers, and malicious event handlers when sourced from untrusted downloads, sanitizing unknown vectors before deployment protects users and CMS platforms. Rendering an SVG down to a pure binary PNG bitmap eliminates XML scripting risk entirely—no script tag can survive inside raw RGBA pixels. And whenever you want to keep an asset scalable as lightweight vector code while stripping bloat and scripts, run it first through fixpdf's dedicated <strong>SVG Sanitizer &amp; Optimizer</strong>.
       </p>
 
       <h2>Private Batch Workflow &amp; Companion Vector Tools</h2>
       <p>
-        Preparing icons for an unreleased product rebrand or client keynote stays strictly inside your browser's local RAM—zero server upload, zero file limits. Drag an entire folder of SVGs into the queue, rasterize every graphic with clean anti-aliasing, and download a single organized <code>.ZIP</code> bundle. When your workflow also spans modern storefronts or multi-size icon packages, pair effortlessly with fixpdf1's <strong>SVG to WebP</strong>, <strong>SVG to PDF</strong>, or <strong>Favicon Generator</strong> tools in one cohesive private workspace.
+        Preparing icons for an unreleased product rebrand or client keynote stays strictly inside your browser's local RAM—zero server upload, zero file limits. Drag an entire folder of SVGs into the queue, rasterize every graphic with clean anti-aliasing, and download a single organized <code>.ZIP</code> bundle. When your workflow also spans modern storefronts or multi-size icon packages, pair effortlessly with fixpdf's <strong>SVG to WebP</strong>, <strong>SVG to PDF</strong>, or <strong>Favicon Generator</strong> tools in one cohesive private workspace.
       </p>
 
       <h2>Troubleshooting Blurry, Clipped, or Zero-Size SVG Exports</h2>

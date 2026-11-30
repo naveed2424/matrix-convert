@@ -1,9 +1,9 @@
 import { ToolDefinition } from '../types';
-import { NEW_MIMAGE_TOOLS } from './newToolsData';
+import { NEW_FIXPDF_TOOLS } from './newToolsData';
 import { EXTRA_CONVERTER_TOOLS } from './extraConverterToolsData';
 import { BATCH12_CONVERTER_TOOLS } from './toolsBatch12Data';
 
-const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
+const LEGACY_FIXPDF_TOOLS: ToolDefinition[] = [
   // 1. PDF to PNG (Featured / Dedicated Deep Dive)
   {
     id: 'pdf-to-png',
@@ -87,11 +87,11 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
     faq: [
       {
         question: 'Are my confidential documents uploaded to your servers?',
-        answer: 'Never. fixpdf1 operates entirely client-side using WebAssembly and HTML5 Canvas technology within your browser sandboxed memory. Your files never touch an external server or database.'
+        answer: 'Never. fixpdf operates entirely client-side using WebAssembly and HTML5 Canvas technology within your browser sandboxed memory. Your files never touch an external server or database.'
       },
       {
         question: 'Can I extract multi-page PDFs at once?',
-        answer: 'Yes! When you upload a multi-page PDF, fixpdf1 renders all individual pages and allows you to download them individually or as a single neatly organized ZIP archive.'
+        answer: 'Yes! When you upload a multi-page PDF, fixpdf renders all individual pages and allows you to download them individually or as a single neatly organized ZIP archive.'
       },
       {
         question: 'What is the best DPI setting for printing?',
@@ -884,8 +884,8 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
       ]
     },
     faq: [
-      { question: 'Is signing a PDF with fixpdf1 legally binding?', answer: 'Visual signature placement adds your drawn, typed, or uploaded image directly into the PDF locally. It does not include a cryptographic certificate or constitute a legal guarantee of electronic signature validity—high-stakes contracts may require a qualified signature service.' },
-      { question: 'Do my contracts leave my computer?', answer: 'Never. fixpdf1 processes PDFs using WebAssembly and client-side memory. Your confidential files are never uploaded to any server.' }
+      { question: 'Is signing a PDF with fixpdf legally binding?', answer: 'Visual signature placement adds your drawn, typed, or uploaded image directly into the PDF locally. It does not include a cryptographic certificate or constitute a legal guarantee of electronic signature validity—high-stakes contracts may require a qualified signature service.' },
+      { question: 'Do my contracts leave my computer?', answer: 'Never. fixpdf processes PDFs using WebAssembly and client-side memory. Your confidential files are never uploaded to any server.' }
     ],
     options: {}
   },
@@ -934,7 +934,7 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
       ]
     },
     faq: [
-      { question: 'Does cropping reduce PDF resolution or blur text?', answer: 'No! fixpdf1 modifies the PDF MediaBox and CropBox geometry vectors, which preserves 100% of the original vector fonts, curves, and high-res imagery.' },
+      { question: 'Does cropping reduce PDF resolution or blur text?', answer: 'No! fixpdf modifies the PDF MediaBox and CropBox geometry vectors, which preserves 100% of the original vector fonts, curves, and high-res imagery.' },
       { question: 'Can I crop all pages at once?', answer: 'Yes, you can toggle between applying crop margins to all pages in the document or customizing specific individual pages.' }
     ],
     options: {}
@@ -1139,7 +1139,7 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
       { scenario: 'Pre-flight Client Delivery', benefit: 'Never expose confidential internal filenames or author workstations.' }
     ],
     steps: [
-      { step: 1, title: 'Upload PDF', description: 'Drop your document into fixpdf1.' },
+      { step: 1, title: 'Upload PDF', description: 'Drop your document into fixpdf.' },
       { step: 2, title: 'Edit or Purge Metadata', description: 'Customize Title, Author, Subject, and Keywords.' },
       { step: 3, title: 'Download Clean PDF', description: 'Save your sanitized PDF file.' }
     ],
@@ -1198,7 +1198,7 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
     whereToUse: [{ scenario: 'Archival & Legal Submissions', benefit: 'Ensures forms look identical across iPhone, Android, Mac Preview, and Chrome.' }],
     steps: [
       { step: 1, title: 'Upload Interactive PDF', description: 'Select your fillable form.' },
-      { step: 2, title: 'Flatten Form Layer', description: 'fixpdf1 merges AcroForms into static vector geometry.' },
+      { step: 2, title: 'Flatten Form Layer', description: 'fixpdf merges AcroForms into static vector geometry.' },
       { step: 3, title: 'Download Locked PDF', description: 'Save your read-only, tamper-proof file.' }
     ],
     formatComparison: [{ feature: 'Form State', fromVal: 'Interactive editable inputs', toVal: 'Immutable permanent vector curves' }],
@@ -1304,7 +1304,7 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
     badge: '100% Privacy Scrub',
     isPopular: true,
     shortDescription: 'Scrub GPS location coordinates, camera serial numbers, lens metadata, and device fingerprints from photos before sharing online.',
-    longDescription: 'Protect your real-world location and privacy. fixpdf1 re-draws images through a sanitized canvas pipeline that strips 100% of sensitive EXIF, TIFF, GPS, and XMP tags.',
+    longDescription: 'Protect your real-world location and privacy. fixpdf re-draws images through a sanitized canvas pipeline that strips 100% of sensitive EXIF, TIFF, GPS, and XMP tags.',
     acceptedFileTypes: ['.jpg', '.jpeg', '.png', '.webp', '.heic', 'image/*'],
     whoCanUse: [
       { persona: 'Journalists & Whistleblowers', useCase: 'Publish on-the-ground photos without exposing geographic GPS coordinates.' },
@@ -1666,11 +1666,11 @@ const LEGACY_MIMAGE_TOOLS: ToolDefinition[] = [
 ];
 
 export const TOOLS_DATA: ToolDefinition[] = [
-  ...LEGACY_MIMAGE_TOOLS.map((t) => ({
+  ...LEGACY_FIXPDF_TOOLS.map((t) => ({
     ...t,
     processingMode: t.processingMode || ('browser-local' as const)
   })),
-  ...NEW_MIMAGE_TOOLS,
+  ...NEW_FIXPDF_TOOLS,
   ...EXTRA_CONVERTER_TOOLS,
   ...BATCH12_CONVERTER_TOOLS
 ];

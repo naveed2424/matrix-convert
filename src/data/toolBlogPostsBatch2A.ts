@@ -19,7 +19,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     id: 'post-pdf-to-jpg-print-web-dpi-privacy',
     slug: 'pdf-to-jpg-converter-print-web-dpi-privacy-guide',
     title: 'PDF to JPG Conversion Guide: Choosing Safe DPI, Avoiding Blurry Text & Processing Confidential PDFs Locally',
-    metaTitle: 'PDF to JPG Converter Guide: DPI Settings, Quality & Privacy | fixpdf1',
+    metaTitle: 'PDF to JPG Converter Guide: DPI Settings, Quality & Privacy | fixpdf',
     metaDescription:
       'Convert multi-page PDF files to lightweight JPEG images locally in your browser. Learn how 72, 150, and 300 DPI affect text legibility, file weight, and why white canvas flattening prevents black borders.',
     category: 'pdf-workflows',
@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'pdf to jpg converter without uploading',
     secondaryKeywords: [
@@ -48,7 +48,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       'PDF stores resolution-independent mathematical typography; converting to JPG rasterizes pages onto fixed pixels whose clarity depends strictly on the selected DPI scale.',
       'Because JPEG lacks an alpha transparency channel, pre-filling #FFFFFF white paper paint before rendering prevents faint dark vector lines from landing on pitch-black backgrounds.',
       'Choose 72 DPI for quick portal previews, 150 DPI for readable slide decks and Retina feeds, and 300 DPI for physical printing or cropped evidence.',
-      'For fine spreadsheet borders, tiny text contracts, or transparent overlays where DCT halos look distracting, pair with fixpdf1’s lossless PDF to PNG Converter.'
+      'For fine spreadsheet borders, tiny text contracts, or transparent overlays where DCT halos look distracting, pair with fixpdf’s lossless PDF to PNG Converter.'
     ],
     inContentImages: [
       {
@@ -67,10 +67,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. When PDF to JPG Beats PDF to PNG (and When It Doesn’t)</h2>
       <p>Users frequently hesitate between exporting Portable Document Format (<code>.pdf</code>) pages into JPEG or PNG. Both formats display natively inside modern web pages, email newsletters, online assignment uploaders, real-estate listings, and messaging applications, yet their internal compression architectures behave completely differently on typography versus photography. Understanding that technical distinction saves megabytes of bandwidth while preventing unreadable, blurry receipts or fuzzy contract scans.</p>
-      <p>Whenever a PDF carries rich full-color photography—such as real-estate marketing flyers, product lookbooks, travel itineraries, portfolio magazines, or color-heavy scanned brochures—converting pages with fixpdf1’s <a href="/tool/pdf-to-jpg">PDF to JPG Converter</a> cuts exported file weights dramatically by 60% to 80% compared to lossless PNG archives. Conversely, when a document consists primarily of crisp thin dark spreadsheet gridlines, CAD architectural blueprints, barcodes, or legal signature sheets where tiny 8×8 pixel JPEG ringing halos around serif letters become distracting, switching to <a href="/tool/pdf-to-png">PDF to PNG</a> (covered in depth in our <a href="/blog/ultimate-guide-pdf-to-png-300-dpi">300 DPI PDF to PNG guide</a>) preserves pixel-exact edges with zero lossy artifacting.</p>
+      <p>Whenever a PDF carries rich full-color photography—such as real-estate marketing flyers, product lookbooks, travel itineraries, portfolio magazines, or color-heavy scanned brochures—converting pages with fixpdf’s <a href="/tool/pdf-to-jpg">PDF to JPG Converter</a> cuts exported file weights dramatically by 60% to 80% compared to lossless PNG archives. Conversely, when a document consists primarily of crisp thin dark spreadsheet gridlines, CAD architectural blueprints, barcodes, or legal signature sheets where tiny 8×8 pixel JPEG ringing halos around serif letters become distracting, switching to <a href="/tool/pdf-to-png">PDF to PNG</a> (covered in depth in our <a href="/blog/ultimate-guide-pdf-to-png-300-dpi">300 DPI PDF to PNG guide</a>) preserves pixel-exact edges with zero lossy artifacting.</p>
 
       <h2>2. How DPI Scaling Governs Exported JPEG Pixel Dimensions</h2>
-      <p>Inside the PDF specification (ISO 32000), text characters and geometric borders are stored mathematically using point coordinates where one standard typographic point equals exactly <code>1/72</code> of an inch. Because vectors carry no fixed bitmap grid, the physical sharpness of your resulting JPEG image depends entirely on the <strong>Dots Per Inch (DPI)</strong> scale multiplier evaluated at rendering time. Inside your browser, fixpdf1 loads WebAssembly <code>pdfjs-dist</code> locally, computes <code>scale = DPI / 72</code>, and paints every vector path cleanly before encoding standard JPEG bytes:</p>
+      <p>Inside the PDF specification (ISO 32000), text characters and geometric borders are stored mathematically using point coordinates where one standard typographic point equals exactly <code>1/72</code> of an inch. Because vectors carry no fixed bitmap grid, the physical sharpness of your resulting JPEG image depends entirely on the <strong>Dots Per Inch (DPI)</strong> scale multiplier evaluated at rendering time. Inside your browser, fixpdf loads WebAssembly <code>pdfjs-dist</code> locally, computes <code>scale = DPI / 72</code>, and paints every vector path cleanly before encoding standard JPEG bytes:</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
@@ -109,7 +109,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
 
       <h2>3. Why White Canvas Pre-Filling Prevents Pitch-Black Page Bugs</h2>
       <p>Many vector exports created by Adobe Illustrator, InDesign, or invoicing generators omit an explicit white background rectangle behind dark typography—assuming the downstream PDF viewer paints virtual paper white automatically. When naive online converters push transparent RGBA pixel canvases straight into a JPEG encoder (which supports zero alpha transparency channel), uninitialized transparent pixels default to binary zero (<code>rgb(0,0,0)</code>), producing completely black JPEG sheets where black text becomes invisible.</p>
-      <p>fixpdf1 protects against this recurring defect deterministically: before rendering any PDF page stream for JPEG output, it explicitly paints a solid <code>#FFFFFF</code> sheet backdrop underneath the MediaBox viewport. Every invoice table, dark stamp, and handwritten signature exports cleanly onto bright paper white.</p>
+      <p>fixpdf protects against this recurring defect deterministically: before rendering any PDF page stream for JPEG output, it explicitly paints a solid <code>#FFFFFF</code> sheet backdrop underneath the MediaBox viewport. Every invoice table, dark stamp, and handwritten signature exports cleanly onto bright paper white.</p>
 
       <h2>4. Step-by-Step Workflow: Batch Extracting Multi-Page PDFs &amp; Controlling File Size</h2>
       <p>Turning a large PDF packet into portal-ready JPEGs takes three straightforward browser steps:</p>
@@ -122,7 +122,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
 
       <h2>5. Keeping Tax Filings, Bank Statements &amp; Academic Exams Private</h2>
       <p>Users most commonly need PDF-to-image conversion right before submitting sensitive identity paperwork: bank verification letters, lease agreements, university transcripts, medical bills, or tax returns. Relying on ad-heavy cloud converter sites means uploading unencrypted private PDFs to remote servers whose storage retention policies remain opaque.</p>
-      <p>fixpdf1 eliminates upload exposure altogether. Both PDF parsing and JPEG pixel serialization run strictly inside your browser’s sandboxed memory heap—never touching external file buckets or logging your contents. Read our full architecture breakdown inside the <a href="/privacy-center">fixpdf1 Privacy Center</a> and our deep <a href="/blog/client-side-zero-knowledge-document-processing">zero-knowledge client processing guide</a>.</p>
+      <p>fixpdf eliminates upload exposure altogether. Both PDF parsing and JPEG pixel serialization run strictly inside your browser’s sandboxed memory heap—never touching external file buckets or logging your contents. Read our full architecture breakdown inside the <a href="/privacy-center">fixpdf Privacy Center</a> and our deep <a href="/blog/client-side-zero-knowledge-document-processing">zero-knowledge client processing guide</a>.</p>
     `,
     internalLinks: [
       {
@@ -161,7 +161,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     faq: [
       {
         question: 'Can I convert a 20-page PDF into individual JPG images in one click?',
-        answer: 'Yes. Drop your multi-page PDF into fixpdf1’s PDF to JPG Converter, select your DPI and JPEG quality, and download every page cleanly packaged inside one ZIP file or individually.'
+        answer: 'Yes. Drop your multi-page PDF into fixpdf’s PDF to JPG Converter, select your DPI and JPEG quality, and download every page cleanly packaged inside one ZIP file or individually.'
       },
       {
         question: 'What JPEG quality prevents blurry lettering on exported pages?',
@@ -183,7 +183,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     id: 'post-heic-to-jpg-iphone-photos-compatibility',
     slug: 'heic-to-jpg-iphone-photos-windows-cms-compatibility-guide',
     title: 'HEIC to JPG Conversion Guide: Opening iPhone Photos on Windows, Cleaning GPS EXIF & Fixing CMS Upload Rejections',
-    metaTitle: 'HEIC to JPG Converter Guide: iPhone Photos, EXIF & Privacy | fixpdf1',
+    metaTitle: 'HEIC to JPG Converter Guide: iPhone Photos, EXIF & Privacy | fixpdf',
     metaDescription:
       'Learn why iPhone .HEIC photos trigger unsupported file errors on Windows, WordPress, and portals—and how local browser conversion exports universal JPEGs without leaking family GPS metadata.',
     category: 'format-guides',
@@ -191,9 +191,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'convert heic to jpg without uploading',
     secondaryKeywords: [
@@ -231,7 +231,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. Why iPhones Capture .HEIC Photos (and Why Everyone Else Rejects Them)</h2>
       <p>Since iOS 11, Apple iPhones and iPads default to saving photographs inside the <strong>High Efficiency Image Container (<code>.heic</code>)</strong>, Apple’s implementation of the MPEG ISO/IEC 23008-12 HEIF standard powered by H.265 (HEVC) video frame encoding. Compared against 1990s JPEG compression, HEIC retains wider 10-bit shadow dynamic range, burst sequences, and auxiliary depth maps while cutting camera-roll storage weight roughly in half—allowing phone owners to store twice as many memories locally.</p>
-      <p>Compatibility headaches flare up immediately the moment photos leave Apple devices. Transferring camera folders onto a Windows PC over USB, submitting insurance claim evidence, uploading real-estate product shots into CMS dashboards, or attaching scanned receipts to employer expense portals produces immediate rejections: <em>"Unsupported file format .heic."</em> Running fixpdf1’s <a href="/tool/heic-to-jpg">HEIC to JPG / PNG Converter</a> bridges that format barrier quickly without installing questionable desktop trialware.</p>
+      <p>Compatibility headaches flare up immediately the moment photos leave Apple devices. Transferring camera folders onto a Windows PC over USB, submitting insurance claim evidence, uploading real-estate product shots into CMS dashboards, or attaching scanned receipts to employer expense portals produces immediate rejections: <em>"Unsupported file format .heic."</em> Running fixpdf’s <a href="/tool/heic-to-jpg">HEIC to JPG / PNG Converter</a> bridges that format barrier quickly without installing questionable desktop trialware.</p>
 
       <h2>2. Browser Codec Transparency: Safari vs. Chromium / Firefox on Desktop</h2>
       <p>Because H.265/HEVC video coding carries complex hardware patent licensing pools, open-source desktop browsers such as Google Chrome and Mozilla Firefox on Windows and Linux do not ship universal software HEIC decoders natively across every operating system—whereas Apple Safari on macOS and iOS hooks cleanly into Apple’s built-in hardware HEIF pipeline.</p>
@@ -269,10 +269,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
         </table>
       </div>
 
-      <p>Honest engineering means never hiding technical limits behind fake loading spinners. fixpdf1 verifies actual binary file signatures locally via <a href="/tool/smart-assistant">Smart File Assistant</a>, executes zero-upload browser decoding whenever the active browser supports HEIC image decoding (such as macOS/iOS Safari), and displays crystal-clear diagnostic guidance if your Windows or Linux browser lacks native HEVC decoding—never silently uploading private photos behind your back. When you need lossless pixel archival instead of JPEG compression, select our companion <a href="/tool/heic-to-png">HEIC to PNG Converter</a>.</p>
+      <p>Honest engineering means never hiding technical limits behind fake loading spinners. fixpdf verifies actual binary file signatures locally via <a href="/tool/smart-assistant">Smart File Assistant</a>, executes zero-upload browser decoding whenever the active browser supports HEIC image decoding (such as macOS/iOS Safari), and displays crystal-clear diagnostic guidance if your Windows or Linux browser lacks native HEVC decoding—never silently uploading private photos behind your back. When you need lossless pixel archival instead of JPEG compression, select our companion <a href="/tool/heic-to-png">HEIC to PNG Converter</a>.</p>
 
       <h2>3. Permanent iPhone Settings Tip vs. On-Demand Browser Conversion</h2>
-      <p>If you frequently transfer iPhone photos onto corporate Windows workstations, you can also tell iOS to export JPEGs automatically over USB or force capture compatibility inside <em>Settings &rarr; Camera &rarr; Formats &rarr; Most Compatible</em> (or <em>Settings &rarr; Photos &rarr; Transfer to Mac or PC &rarr; Automatic</em>). Keep <em>High Efficiency</em> enabled on your phone if storage space matters and convert selective files on demand via <a href="/tool/heic-to-jpg">fixpdf1 HEIC Converter</a> whenever portals demand standard formats.</p>
+      <p>If you frequently transfer iPhone photos onto corporate Windows workstations, you can also tell iOS to export JPEGs automatically over USB or force capture compatibility inside <em>Settings &rarr; Camera &rarr; Formats &rarr; Most Compatible</em> (or <em>Settings &rarr; Photos &rarr; Transfer to Mac or PC &rarr; Automatic</em>). Keep <em>High Efficiency</em> enabled on your phone if storage space matters and convert selective files on demand via <a href="/tool/heic-to-jpg">fixpdf HEIC Converter</a> whenever portals demand standard formats.</p>
 
       <h2>4. Protecting Personal Home Locations Embedded in iPhone Camera Rolls</h2>
       <p>Every unaltered iPhone HEIC photograph logs exact GPS latitude, longitude, compass heading, and timestamp metadata accurate down to a few meters. Selling furniture locally on classified sites, posting renovation progress on public forums, or uploading workspace receipts directly exposes home street addresses inside raw metadata tags.</p>
@@ -329,7 +329,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       },
       {
         question: 'Does my browser upload personal iPhone photos to convert HEIC?',
-        answer: 'No. Conversion runs strictly inside local browser memory. If your current desktop browser lacks a native HEIC decoder, fixpdf1 informs you honestly instead of transmitting photos silently to external servers.'
+        answer: 'No. Conversion runs strictly inside local browser memory. If your current desktop browser lacks a native HEIC decoder, fixpdf informs you honestly instead of transmitting photos silently to external servers.'
       },
       {
         question: 'Should I choose HEIC to JPG or HEIC to PNG?',
@@ -347,7 +347,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     id: 'post-ocr-extract-text-scanned-pdf-screenshots',
     slug: 'ocr-extract-text-from-scanned-pdf-screenshots-browser-guide',
     title: 'OCR Image & Scanned PDF Text Extraction: Turning Receipts, Screenshots & Flat Scans Into Editable Copy',
-    metaTitle: 'OCR Image & Scanned PDF Text Extractor Guide | fixpdf1',
+    metaTitle: 'OCR Image & Scanned PDF Text Extractor Guide | fixpdf',
     metaDescription:
       'Extract editable text from screenshots, photographed receipts, and flat scanned PDFs inside your browser via WebAssembly Tesseract OCR—plus honest tips for higher recognition accuracy.',
     category: 'ai-tools',
@@ -355,9 +355,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'ocr extract text from image and pdf browser',
     secondaryKeywords: [
@@ -374,7 +374,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     },
     keyTakeaways: [
       'Digital PDFs with selectable text extract cleanly via pdfjs-dist; flat flatbed scans and phone photos contain only pixels and require Optical Character Recognition (OCR).',
-      'fixpdf1 executes Tesseract.js LSTM neural OCR locally inside a browser Web Worker—keeping private invoices, IDs, and book pages on your hardware.',
+      'fixpdf executes Tesseract.js LSTM neural OCR locally inside a browser Web Worker—keeping private invoices, IDs, and book pages on your hardware.',
       'Honest network disclosure: OCR downloads the required language traineddata model dictionary from jsDelivr CDN on first execution before recognizing pixels locally.',
       'Boosting contrast, fixing crooked scan rotation, and scanning at 300 DPI dramatically cuts character substitution mistakes.'
     ],
@@ -394,11 +394,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     ],
     content: `
       <h2>1. Native Text Extraction vs. Pixel OCR: Choosing the Right Tool First</h2>
-      <p>Before running heavy optical character recognition, distinguish two fundamentally different document architectures. A <strong>born-digital PDF</strong> generated by Microsoft Word, Google Docs, Figma, or payroll exports already stores explicit Unicode character mappings inside its PDF text objects. For digital files where words can be highlighted with a mouse cursor, fixpdf1’s <a href="/tool/pdf-to-text">PDF to Text Extractor</a> or <a href="/tool/pdf-to-markdown">PDF to Markdown Converter</a> pulls exact copy instantaneously with zero character misreads (explained in our <a href="/blog/extracting-text-from-pdf-without-cloud-uploads-in-browser-guide">local PDF text extraction guide</a>).</p>
-      <p>Screenshots, smartphone whiteboard snapshots, photographed restaurant receipts, book pages scanned on office copiers, and delivery labels contain zero character metadata—only flat RGB pixels. That is precisely when fixpdf1’s <a href="/tool/ocr-extract-text">OCR Image &amp; PDF Text Extractor</a> transforms static pixels back into searchable, editable copy.</p>
+      <p>Before running heavy optical character recognition, distinguish two fundamentally different document architectures. A <strong>born-digital PDF</strong> generated by Microsoft Word, Google Docs, Figma, or payroll exports already stores explicit Unicode character mappings inside its PDF text objects. For digital files where words can be highlighted with a mouse cursor, fixpdf’s <a href="/tool/pdf-to-text">PDF to Text Extractor</a> or <a href="/tool/pdf-to-markdown">PDF to Markdown Converter</a> pulls exact copy instantaneously with zero character misreads (explained in our <a href="/blog/extracting-text-from-pdf-without-cloud-uploads-in-browser-guide">local PDF text extraction guide</a>).</p>
+      <p>Screenshots, smartphone whiteboard snapshots, photographed restaurant receipts, book pages scanned on office copiers, and delivery labels contain zero character metadata—only flat RGB pixels. That is precisely when fixpdf’s <a href="/tool/ocr-extract-text">OCR Image &amp; PDF Text Extractor</a> transforms static pixels back into searchable, editable copy.</p>
 
       <h2>2. How Browser WebAssembly OCR Processes Images Locally</h2>
-      <p>Commercial cloud OCR APIs force users to transmit sensitive bank invoices, doctor prescriptions, or contract exhibits over the internet to third-party processing endpoints. fixpdf1 takes a transparent local-first engineering path using <strong>Tesseract.js compiled to WebAssembly (WASM)</strong> running directly inside an isolated browser Web Worker thread:</p>
+      <p>Commercial cloud OCR APIs force users to transmit sensitive bank invoices, doctor prescriptions, or contract exhibits over the internet to third-party processing endpoints. fixpdf takes a transparent local-first engineering path using <strong>Tesseract.js compiled to WebAssembly (WASM)</strong> running directly inside an isolated browser Web Worker thread:</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
@@ -432,7 +432,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       <p>We disclose that traineddata dictionary fetch openly inside the <a href="/privacy-center">Privacy Center</a>: the static public language file downloads from CDN into your browser cache on first run, while your actual uploaded photograph or scanned PDF never leaves device memory.</p>
 
       <h2>3. Five Practical Fixes When OCR Misreads Letters or Numbers</h2>
-      <p>Long Short-Term Memory (LSTM) OCR engines achieve remarkably clean transcripts on crisp printed sans/serif paper scans, yet falter when lighting casts diagonal shadows, phone cameras tilt vertically, or desk clutter fills edges. Whenever an initial OCR pass exhibits visual substitutions (such as confusing <code>0</code> with <code>O</code>, <code>1</code> with <code>l</code>, or splitting paragraphs strangely), four quick pre-processing steps right inside fixpdf1 improve accuracy dramatically:</p>
+      <p>Long Short-Term Memory (LSTM) OCR engines achieve remarkably clean transcripts on crisp printed sans/serif paper scans, yet falter when lighting casts diagonal shadows, phone cameras tilt vertically, or desk clutter fills edges. Whenever an initial OCR pass exhibits visual substitutions (such as confusing <code>0</code> with <code>O</code>, <code>1</code> with <code>l</code>, or splitting paragraphs strangely), four quick pre-processing steps right inside fixpdf improve accuracy dramatically:</p>
       <ul>
         <li><strong>Fix Sideways Camera Angles:</strong> Tesseract scans horizontal text rows top-to-bottom. Straighten sideways or upside-down phone captures first using <a href="/tool/image-rotate">Image Rotate &amp; Flip</a> or <a href="/tool/rotate-pdf">Rotate PDF</a>.</li>
         <li><strong>Crop Out Busy Margins &amp; Desks:</strong> Wood grain tabletops, hands, keyboard keys, or neighboring columns trigger false layout bounding boxes. Isolate strictly the printed paragraph block inside <a href="/tool/image-crop">Image Crop Tool</a>.</li>
@@ -452,7 +452,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       <p>Clean plain text copied from screenshots or scanned textbook handouts also unlocks accessibility and AI workflows immediately. Screen readers cannot pronounce raw camera JPEGs lacking alt descriptions, and pasting a screenshot directly into low-token text fields wastes context budgets. Running local <a href="/tool/ocr-extract-text">Browser OCR</a> turns captured diagrams, lecture whiteboard slides, and printed technical tables into screen-reader-friendly notes, GitHub documentation snippets, or compact structured context ready for AI study summaries without transmitting courseware over remote SaaS queues.</p>
 
       <h2>6. Exporting Results Into Clean Study Notes, JSON &amp; Searchable Docs</h2>
-      <p>Once fixpdf1 completes line-by-line recognition inside your browser and outputs its transparent confidence percentage alongside editable text, copy results immediately into documentation—or convert finished plain text cleanly into shareable PDFs via <a href="/tool/txt-to-pdf">TXT to PDF</a> or <a href="/tool/markdown-to-pdf">Markdown to PDF</a>. For teams preparing structured knowledge bases from digital PDFs alongside occasional scans, combine <a href="/tool/ocr-extract-text">Browser OCR</a> cleanly with <a href="/tool/pdf-to-markdown">PDF to Markdown</a> in one unified client-side workflow.</p>
+      <p>Once fixpdf completes line-by-line recognition inside your browser and outputs its transparent confidence percentage alongside editable text, copy results immediately into documentation—or convert finished plain text cleanly into shareable PDFs via <a href="/tool/txt-to-pdf">TXT to PDF</a> or <a href="/tool/markdown-to-pdf">Markdown to PDF</a>. For teams preparing structured knowledge bases from digital PDFs alongside occasional scans, combine <a href="/tool/ocr-extract-text">Browser OCR</a> cleanly with <a href="/tool/pdf-to-markdown">PDF to Markdown</a> in one unified client-side workflow.</p>
     `,
     internalLinks: [
       {
@@ -490,7 +490,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Does fixpdf1 send my photographed receipts or IDs to a cloud OCR server?',
+        question: 'Does fixpdf send my photographed receipts or IDs to a cloud OCR server?',
         answer: 'No. Pixel decoding and Tesseract LSTM inference execute inside a local WebAssembly worker on your device. Only the public language dictionary (traineddata) is fetched from jsDelivr CDN on first load.'
       },
       {
@@ -499,7 +499,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       },
       {
         question: 'Can OCR extract text directly from multi-page scanned PDFs?',
-        answer: 'Yes. fixpdf1 renders PDF pages locally onto high-resolution canvases and feeds them sequentially through Tesseract OCR.'
+        answer: 'Yes. fixpdf renders PDF pages locally onto high-resolution canvases and feeds them sequentially through Tesseract OCR.'
       }
     ],
     ctaText: 'Extract Text With Browser OCR',
@@ -513,7 +513,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     id: 'post-remove-exif-gps-camera-metadata-privacy-audit',
     slug: 'remove-exif-gps-camera-metadata-photos-privacy-audit-guide',
     title: 'EXIF Metadata Viewer & Remover Guide: Inspecting Hidden GPS Pins, Camera Serials & Stripping Headers Safely',
-    metaTitle: 'EXIF Metadata Viewer & Remover Guide: Photo Privacy Audit | fixpdf1',
+    metaTitle: 'EXIF Metadata Viewer & Remover Guide: Photo Privacy Audit | fixpdf',
     metaDescription:
       'Inspect hidden GPS coordinates, smartphone camera models, and capture timestamps embedded inside JPEGs—then scrub sensitive EXIF tags cleanly inside your browser before uploading online.',
     category: 'privacy-security',
@@ -521,9 +521,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'exif metadata viewer and remover',
     secondaryKeywords: [
@@ -541,8 +541,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     keyTakeaways: [
       'Raw JPEGs straight from phones and DSLRs contain APP1 EXIF blocks holding GPS latitude/longitude, altitude, device model, lens focal length, and exact capture timestamps.',
       'Even when social platforms strip EXIF on timeline posts, messaging attachments ("Send as File"), classified sites, forum uploads, and email forwards frequently preserve raw metadata intact.',
-      'Inspecting files locally inside fixpdf1’s EXIF Metadata Viewer & Remover confirms whether location pins exist before wiping them cleanly.',
-      'Always double-check orientation tags—fixpdf1 preserves visual right-side-up framing when scrubbing headers so portrait shots never flip sideways.'
+      'Inspecting files locally inside fixpdf’s EXIF Metadata Viewer & Remover confirms whether location pins exist before wiping them cleanly.',
+      'Always double-check orientation tags—fixpdf preserves visual right-side-up framing when scrubbing headers so portrait shots never flip sideways.'
     ],
     inContentImages: [
       {
@@ -555,7 +555,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. Why Uploading Raw Photos to Check Privacy Metadata Defeats the Purpose</h2>
       <p>Think carefully before pasting a family photograph or private property image into an ordinary web-based "EXIF Checker." If you already suspect a JPEG holds your exact home street coordinates, school pickup location, or confidential workplace hardware tags, uploading that un-scrubbed file onto an external website hands the raw GPS telemetry straight to remote server logs just to inspect what is inside.</p>
-      <p>fixpdf1’s <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> reads binary JPEG segments exclusively inside your browser tab’s local ArrayBuffer memory. You inspect camera headers, GPS latitude/longitude pins, software fields, and capture dates offline in real time—and wipe them cleanly with zero bytes transmitted externally.</p>
+      <p>fixpdf’s <a href="/tool/remove-image-metadata">EXIF Metadata Viewer &amp; Remover</a> reads binary JPEG segments exclusively inside your browser tab’s local ArrayBuffer memory. You inspect camera headers, GPS latitude/longitude pins, software fields, and capture dates offline in real time—and wipe them cleanly with zero bytes transmitted externally.</p>
 
       <h2>2. What Hidden Information Lives Inside Standard JPEG EXIF Blocks?</h2>
       <p>Standardized by the Camera &amp; Imaging Products Association (CIPA DC-008), <strong>Exchangeable Image File Format (EXIF)</strong> metadata lives inside binary TIFF directories embedded inside JPEG <code>APP1</code> markers. Whenever journalists, ecommerce sellers, remote freelancers, or everyday users share unedited camera captures, these four tag clusters routinely expose unintended details:</p>
@@ -600,7 +600,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
 
       <h2>4. The Portrait Rotation Bug When Stripping EXIF Headers</h2>
       <p>Smartphones rarely rotate physical CMOS pixel rows when you tilt your camera upright—instead they save landscape rows and write an <code>Orientation: 6 (Rotate 90 CW)</code> flag inside EXIF. Crude metadata strippers erase the entire APP1 block blindly without baking orientation into pixels first, causing scrubbed vertical portraits to suddenly display sideways across Windows Explorer, Slack, and older browsers.</p>
-      <p>fixpdf1 resolves orientation cleanly prior to export: pixels are painted upright onto an HTML5 Canvas and re-encoded into fresh clean JPEG or PNG streams—preserving natural framing with zero stray headers left behind.</p>
+      <p>fixpdf resolves orientation cleanly prior to export: pixels are painted upright onto an HTML5 Canvas and re-encoded into fresh clean JPEG or PNG streams—preserving natural framing with zero stray headers left behind.</p>
 
       <h2>5. Document &amp; Vector Metadata Hygiene Beyond JPEG Photos</h2>
       <p>Privacy exposure extends past camera photographs alone. Microsoft Word-exported PDFs quietly embed logged-in operating system usernames inside <code>Author</code>, <code>Creator</code>, and <code>Producer</code> metadata dictionaries, while Figma and Illustrator SVG exports retain artboard file paths and layer comments inside XML tags. Before publishing project assets externally, inspect every file type cleanly across one workspace:</p>
@@ -608,7 +608,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
         <li><strong>Audit &amp; Scrub PDF Properties:</strong> Before mailing client proposals, resumes, or whistleblower submissions, inspect and clear document metadata cleanly inside <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>.</li>
         <li><strong>Flatten Interactive PDF Annotations &amp; Form Boxes:</strong> Lock down editable form fields and stamps prior to external sharing inside <a href="/tool/pdf-flatten">PDF Form &amp; Annotation Flattener</a>.</li>
         <li><strong>Sanitize Third-Party Vector SVGs:</strong> Clean hidden comments and unsafe script payloads out of downloaded brand icons using <a href="/tool/svg-optimizer">SVG Optimizer &amp; Security Sanitizer</a> (see our <a href="/blog/svg-optimizer-security-sanitizer-remove-xss-script-bloat-guide">SVG XSS sanitization guide</a>).</li>
-        <li><strong>Disable Future GPS Logging on Your Phone:</strong> Inside iOS or Android Location Privacy settings, you can also toggle off Location access for your Camera app—or keep geo-tagging enabled strictly for personal private travel albums while cleaning shared copies beforehand via fixpdf1.</li>
+        <li><strong>Disable Future GPS Logging on Your Phone:</strong> Inside iOS or Android Location Privacy settings, you can also toggle off Location access for your Camera app—or keep geo-tagging enabled strictly for personal private travel albums while cleaning shared copies beforehand via fixpdf.</li>
       </ul>
 
       <h2>6. Real-World Scenarios Where EXIF Scrubbing Protects Privacy</h2>
@@ -659,15 +659,15 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     faq: [
       {
         question: 'Can I view my photo’s GPS location tags before deciding to delete them?',
-        answer: 'Yes. fixpdf1 displays parsed EXIF camera model, timestamp, dimensions, and GPS tags right on screen inside your browser before you click to export a scrubbed clean file.'
+        answer: 'Yes. fixpdf displays parsed EXIF camera model, timestamp, dimensions, and GPS tags right on screen inside your browser before you click to export a scrubbed clean file.'
       },
       {
         question: 'Will stripping EXIF flip my vertical iPhone portrait sideways?',
-        answer: 'No. fixpdf1 renders pixels respecting EXIF orientation onto a clean HTML5 Canvas so portrait framing stays upright after metadata removal.'
+        answer: 'No. fixpdf renders pixels respecting EXIF orientation onto a clean HTML5 Canvas so portrait framing stays upright after metadata removal.'
       },
       {
         question: 'Does this tool also erase visible QR codes, names, or faces?',
-        answer: 'No—EXIF removal deletes hidden binary header text. To mask visible street signs or faces inside pixels, pair with fixpdf1’s Privacy Blur & Face Redactor tool.'
+        answer: 'No—EXIF removal deletes hidden binary header text. To mask visible street signs or faces inside pixels, pair with fixpdf’s Privacy Blur & Face Redactor tool.'
       }
     ],
     ctaText: 'Inspect & Remove EXIF Metadata Now',
@@ -681,7 +681,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     id: 'post-social-media-image-resizer-instagram-youtube-linkedin',
     slug: 'social-media-image-resizer-instagram-youtube-linkedin-sizes-guide',
     title: 'Social Media Image Size & Aspect Ratio Guide: Exporting Sharp 4:5 Instagram, 16:9 YouTube & LinkedIn Banners',
-    metaTitle: 'Social Media Image Resizer Guide: Instagram, TikTok, YouTube | fixpdf1',
+    metaTitle: 'Social Media Image Resizer Guide: Instagram, TikTok, YouTube | fixpdf',
     metaDescription:
       'Resize images cleanly for Instagram Portrait (4:5), Stories/Reels (9:16), YouTube Thumbnails (1280x720), Pinterest Pins, and LinkedIn Covers without stretching faces or triggering platform blur.',
     category: 'graphic-design',
@@ -689,9 +689,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'social media image resizer exact sizes',
     secondaryKeywords: [
@@ -723,7 +723,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     content: `
       <h2>1. Why Auto-Resizing Inside Social Apps Makes Sharp Photos Blurry</h2>
       <p>Every social network enforces strict server-side image transcoding upon upload. When creators upload an unresized 4032 × 3024 pixel camera roll photograph or a multi-megabyte screenshot directly into Instagram, Facebook, TikTok, or LinkedIn, the platform forcibly scales down dimensions on its servers and applies aggressive low-bitrate JPEG compression to slash global CDN delivery bandwidth. Unfortunately, server-side downscaling blurs crisp headline fonts, introduces ringing artifacts around logos, and dulls vibrant gradients.</p>
-      <p>Preparing exact pixel dimensions locally beforehand using fixpdf1’s <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> hands social feeds exact 1:1 pixel geometry immediately—bypassing crude automatic server resizing while protecting edge crispness and framing control.</p>
+      <p>Preparing exact pixel dimensions locally beforehand using fixpdf’s <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> hands social feeds exact 1:1 pixel geometry immediately—bypassing crude automatic server resizing while protecting edge crispness and framing control.</p>
 
       <h2>2. Complete Platform Pixel Reference Chart (Instagram, TikTok, YouTube, LinkedIn, Pinterest)</h2>
       <p>Bookmark these verified aspect ratios and pixel targets before publishing across campaigns:</p>
@@ -780,7 +780,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       </div>
 
       <h2>3. Cover Crop vs. Contain Padding: Never Stretch Aspect Ratios</h2>
-      <p>The single worst visual mistake in amateur social templates is forcing a wide 16:9 landscape shot or tall 9:16 photo into a 1:1 square by stretching width and height independently—turning faces oval and circular logos elliptical. fixpdf1 strictly preserves natural aspect ratio inside <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> (and <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a>) through two proportional geometry modes:</p>
+      <p>The single worst visual mistake in amateur social templates is forcing a wide 16:9 landscape shot or tall 9:16 photo into a 1:1 square by stretching width and height independently—turning faces oval and circular logos elliptical. fixpdf strictly preserves natural aspect ratio inside <a href="/tool/resize-image-for-instagram">Social Media Image Resizer</a> (and <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a>) through two proportional geometry modes:</p>
       <ul>
         <li><strong>Center Cover Crop:</strong> Scales your photograph proportionally until it fills 100% of the target frame height and width, trimming uniform outer margins cleanly with zero stretching distortion.</li>
         <li><strong>Contain Padding (Zero Subject Loss):</strong> Fits the entire original photo uncropped inside the exact platform rectangle using clean white, deep charcoal, or neutral border bars—essential for horizontal screenshots, architectural photography, and infographic posters where cutting off corners loses vital information.</li>
@@ -838,7 +838,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
     faq: [
       {
         question: 'Does Social Media Image Resizer stretch or squish faces?',
-        answer: 'Never. fixpdf1 locks source proportions automatically using either Cover cropping or clean Contain letterbox padding so subjects keep natural geometry.'
+        answer: 'Never. fixpdf locks source proportions automatically using either Cover cropping or clean Contain letterbox padding so subjects keep natural geometry.'
       },
       {
         question: 'What is the best Instagram feed dimension for maximum mobile screen visibility?',
@@ -846,7 +846,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2A: BlogPost[] = [
       },
       {
         question: 'Can I keep YouTube thumbnails under the 2 MB upload limit?',
-        answer: 'Yes. Select the YouTube 1280 × 720 px preset and export as JPEG—or pass a detailed PNG through fixpdf1’s exact-size Image Compressor.'
+        answer: 'Yes. Select the YouTube 1280 × 720 px preset and export as JPEG—or pass a detailed PNG through fixpdf’s exact-size Image Compressor.'
       }
     ],
     ctaText: 'Resize for Social Media Now',

@@ -1,6 +1,6 @@
 import { ToolDefinition } from '../types';
 
-export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
+export const NEW_FIXPDF_TOOLS: ToolDefinition[] = [
   // Signature Tool A: Smart File Assistant
   {
     id: 'smart-assistant',
@@ -15,7 +15,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
     isRecommended: true,
     processingMode: 'browser-local',
     maxRecommendedSizeMb: 200,
-    shortDescription: 'Inspect any file signature locally, verify true format beyond its extension, and launch only compatible fixpdf1 actions.',
+    shortDescription: 'Inspect any file signature locally, verify true format beyond its extension, and launch only compatible fixpdf actions.',
     longDescription: 'Upload or drop a file whose format or ideal next step you are unsure about. Smart File Assistant inspects the binary magic bytes in your browser, flags extension mismatches or active SVG script risks, and recommends only the workflows compatible with that exact file.',
     acceptedFileTypes: ['*/*'],
     whoCanUse: [
@@ -27,7 +27,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
     ],
     steps: [
       { step: 1, title: 'Select Any File', description: 'Drop a photo, PDF, GIF, or vector SVG into the browser dropzone.' },
-      { step: 2, title: 'Magic-Byte Inspection', description: 'fixpdf1 reads the first bytes of the file locally to confirm the real signature.' },
+      { step: 2, title: 'Magic-Byte Inspection', description: 'fixpdf reads the first bytes of the file locally to confirm the real signature.' },
       { step: 3, title: 'Launch Compatible Action', description: 'Click any suggested conversion, compression, or privacy cleanup workflow.' }
     ],
     formatComparison: [
@@ -91,7 +91,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
     },
     faq: [
       { question: 'Is this a complete technical SEO audit?', answer: 'No. This is specifically an image asset audit covering dimensions, ALT attributes, formats, and measured vs estimated byte savings.' },
-      { question: 'Why did a public URL return a CORS error?', answer: 'Browsers enforce Cross-Origin Resource Sharing (CORS) for security. Because fixpdf1 runs without a remote proxy server, if the target site does not send Access-Control-Allow-Origin headers, paste its HTML source instead.' }
+      { question: 'Why did a public URL return a CORS error?', answer: 'Browsers enforce Cross-Origin Resource Sharing (CORS) for security. Because fixpdf runs without a remote proxy server, if the target site does not send Access-Control-Allow-Origin headers, paste its HTML source instead.' }
     ],
     options: {}
   },
@@ -175,7 +175,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
       { feature: 'Size Control', fromVal: 'Manual percentage guess', toVal: 'Automated binary search targeting exact KB ceiling' }
     ],
     limitations: [
-      'Very large high-resolution images compressed to extreme targets (e.g., 10 KB) cannot reach that ceiling without aggressive quality or dimension reduction; fixpdf1 reports clearly whenever a target is not achievable without unacceptable loss.'
+      'Very large high-resolution images compressed to extreme targets (e.g., 10 KB) cannot reach that ceiling without aggressive quality or dimension reduction; fixpdf reports clearly whenever a target is not achievable without unacceptable loss.'
     ],
     troubleshooting: ['Enable "Allow proportional downscale" if a 4K image stays above 100 KB even at low JPEG quality.'],
     seoKeywords: {
@@ -297,7 +297,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
     steps: [
       { step: 1, title: 'Inspect Uploaded File', description: 'View camera, date, software, and GPS tag status immediately.' },
       { step: 2, title: 'Strip Metadata Cleanly', description: 'Export fresh JPG, PNG, or WebP without APP1/XMP segments.' },
-      { step: 3, title: 'Verify Cleaned Output', description: 'fixpdf1 scans the generated file to confirm zero EXIF tags remain.' }
+      { step: 3, title: 'Verify Cleaned Output', description: 'fixpdf scans the generated file to confirm zero EXIF tags remain.' }
     ],
     formatComparison: [{ feature: 'Transparency', fromVal: 'Blind removal only', toVal: 'Live TIFF IFD0 inspection + verified clean re-check' }],
     limitations: ['Deep vendor MakerNote sub-blocks inside RAW/HEIC are handled differently than standard JPEG APP1 TIFF headers.'],
@@ -306,7 +306,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
       shortTail: ['remove image metadata', 'exif viewer online', 'strip exif data from photo'],
       longTail: ['view and remove gps exif metadata from jpg locally']
     },
-    faq: [{ question: 'How does fixpdf1 prove metadata was removed?', answer: 'After generating the cleaned image, fixpdf1 runs our binary EXIF inspector a second time on the output file and shows the verified result.' }],
+    faq: [{ question: 'How does fixpdf prove metadata was removed?', answer: 'After generating the cleaned image, fixpdf runs our binary EXIF inspector a second time on the output file and shows the verified result.' }],
     options: { supportsQuality: true }
   },
 
@@ -338,13 +338,13 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
       'Desktop Chrome, Edge, and Firefox on Windows/Linux often lack native HEIC codec decoding in browser <img> elements. It works natively in Safari (macOS/iOS) or browsers with OS HEVC/HEIF decoders installed.'
     ],
     troubleshooting: [
-      'If your browser throws a decode error on a .heic file on Windows Chrome/Firefox, export the photo as JPG from iPhone Photos (or open fixpdf1 in Safari on Apple devices).'
+      'If your browser throws a decode error on a .heic file on Windows Chrome/Firefox, export the photo as JPG from iPhone Photos (or open fixpdf in Safari on Apple devices).'
     ],
     seoKeywords: {
       shortTail: ['heic to jpg', 'convert heic to jpg', 'heic to png online'],
       longTail: ['convert iphone heic photo to jpg in safari browser']
     },
-    faq: [{ question: 'Why do some desktop browsers fail to open HEIC directly?', answer: 'Apple HEIC uses HEVC compression which is patent-encumbered in many desktop Chrome/Firefox builds. fixpdf1 refuses to fake conversions—when a browser lacks a HEIC decoder, we display a clear explanation instead of a broken download.' }],
+    faq: [{ question: 'Why do some desktop browsers fail to open HEIC directly?', answer: 'Apple HEIC uses HEVC compression which is patent-encumbered in many desktop Chrome/Firefox builds. fixpdf refuses to fake conversions—when a browser lacks a HEIC decoder, we display a clear explanation instead of a broken download.' }],
     options: { supportsQuality: true }
   },
 
@@ -573,7 +573,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
       shortTail: ['qr code generator', 'wifi qr code maker', 'vcard qr generator svg'],
       longTail: ['free offline qr code generator png and svg without tracking']
     },
-    faq: [{ question: 'Do these QR codes expire or include tracking redirects?', answer: 'Never. fixpdf1 encodes your exact URL, Wi-Fi password, or contact card directly into the QR matrix locally.' }],
+    faq: [{ question: 'Do these QR codes expire or include tracking redirects?', answer: 'Never. fixpdf encodes your exact URL, Wi-Fi password, or contact card directly into the QR matrix locally.' }],
     options: {}
   },
 
@@ -789,7 +789,7 @@ export const NEW_MIMAGE_TOOLS: ToolDefinition[] = [
       shortTail: ['image upscaler', 'upscale image 2x 4x', 'enlarge photo smoothly'],
       longTail: ['enlarge image dimensions cleanly without pixelated blocks']
     },
-    faq: [{ question: 'Does this use generative AI to invent lost details?', answer: 'No. fixpdf1 runs locally on-device without cloud AI GPU servers. It uses multi-step bicubic interpolation paired with optional edge sharpening—fast, private, and honest about what resampling can achieve.' }],
+    faq: [{ question: 'Does this use generative AI to invent lost details?', answer: 'No. fixpdf runs locally on-device without cloud AI GPU servers. It uses multi-step bicubic interpolation paired with optional edge sharpening—fast, private, and honest about what resampling can achieve.' }],
     options: {}
   }
 ];

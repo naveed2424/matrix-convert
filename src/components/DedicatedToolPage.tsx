@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   UploadCloud,
   Download,
@@ -80,7 +80,7 @@ import {
 } from '../data/languages';
 import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { rescanDomTranslation } from '../services/autoTranslation';
-import { TOOL_DEEP_GUIDES } from '../data/toolDeepContent';
+import { getToolDeepGuide, getEnrichedToolSpecs } from '../data/toolContentEnrichment';
 import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
 import { SmartAssistantTool } from './tools/SmartAssistantTool';
@@ -99,6 +99,18 @@ import { ImageUpscalerTool } from './tools/ImageUpscalerTool';
 import { OcrExtractTool } from './tools/OcrExtractTool';
 import { PdfCompressTool } from './tools/PdfCompressTool';
 import { PdfOrganizerTool } from './tools/PdfOrganizerTool';
+import { PdfSignTool } from './tools/PdfSignTool';
+import { PdfCropTool } from './tools/PdfCropTool';
+import { PdfMergeTool } from './tools/PdfMergeTool';
+import { PdfSplitTool } from './tools/PdfSplitTool';
+import { PdfDeletePagesTool } from './tools/PdfDeletePagesTool';
+import { PdfRotateTool } from './tools/PdfRotateTool';
+import { PdfWatermarkTool } from './tools/PdfWatermarkTool';
+import { PdfToTextTool } from './tools/PdfToTextTool';
+import { getToolClosestMedia, resolveAbsoluteMediaUrl } from '../utils/toolMediaMapper';
+import { SocialShareBar } from './SocialShareBar';
+import { ToolReviewsSection } from './ToolReviewsSection';
+import { ToolTryItPreview } from './ToolTryItPreview';
 
 import { BatchQueuePanel } from './BatchQueuePanel';
 import {
@@ -121,6 +133,19 @@ interface DedicatedToolPageProps {
   onConsumeInitialFiles?: () => void;
 }
 
+const DIRECT_TOOL_CANONICAL_SLUGS = new Set([
+  'smart-assistant',
+  'website-image-audit',
+  'optimization-studio',
+  'compress-image-to-100kb',
+  'heic-to-jpg',
+  'bulk-image-converter',
+  'remove-image-metadata',
+  'resize-image-for-instagram',
+  'pdf-to-jpg',
+  'merge-pdf'
+]);
+
 const SPECIALIZED_TOOL_IDS = new Set([
   'smart-assistant',
   'website-image-audit',
@@ -142,7 +167,15 @@ const SPECIALIZED_TOOL_IDS = new Set([
   'image-upscaler',
   'ocr-extract-text',
   'pdf-compress',
-  'pdf-organizer'
+  'pdf-organizer',
+  'pdf-sign',
+  'pdf-crop',
+  'pdf-merge',
+  'pdf-split',
+  'pdf-delete-pages',
+  'pdf-rotate',
+  'pdf-watermark',
+  'pdf-to-text'
 ]);
 
 const MULTI_INPUT_MERGE_TOOL_IDS = new Set([
@@ -185,13 +218,14 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
   const convertedResults: ConvertedFile[] = isMultiMergeTool
     ? mergeResults
     : queueItems.flatMap((q) => q.results);
+  const toolMedia = getToolClosestMedia(tool);
+  const absToolImage = resolveAbsoluteMediaUrl(toolMedia.imageUrl);
 
-  const deepGuide = TOOL_DEEP_GUIDES[tool.id];
-  const explicitBlogPosts = deepGuide
-    ? deepGuide.relatedBlogSlugs
-        .map((s) => PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === s))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    : [];
+  const deepGuide = useMemo(() => getToolDeepGuide(tool), [tool]);
+  const enrichedSpecs = useMemo(() => getEnrichedToolSpecs(tool), [tool]);
+  const explicitBlogPosts = deepGuide.relatedBlogSlugs
+    .map((s) => PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const autoMatchedBlogPosts = PRE_SEEDED_BLOG_POSTS.filter(
     (p) =>
       p.ctaLink === `/tool/${tool.slug}` ||
@@ -232,7 +266,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
     const metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc?.getAttribute('content') || '';
 
-    document.title = deepGuide ? deepGuide.seoTitle : `${tool.name} – Free Browser Tool | fixpdf1`;
+    document.title = deepGuide ? deepGuide.seoTitle : `${tool.name} – Free Browser Tool | fixpdf`;
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
@@ -240,7 +274,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       );
     }
 
-    const scriptId = 'mimage-tool-schema-jsonld';
+    const scriptId = 'fixpdf-tool-schema-jsonld';
     let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
     if (!scriptEl) {
       scriptEl = document.createElement('script');
@@ -249,7 +283,10 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       document.head.appendChild(scriptEl);
     }
 
-    const toolUrl = `https://fixpdf.org/tool/${tool.slug}`;
+    const canonicalSlugPath = DIRECT_TOOL_CANONICAL_SLUGS.has(tool.slug)
+      ? `/${tool.slug}`
+      : `/tool/${tool.slug}`;
+    const toolUrl = `https://fixpdf.org${canonicalSlugPath}`;
     const graph: any[] = [
       {
         '@type': 'SoftwareApplication',
@@ -258,6 +295,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any (Browser-Based)',
         url: toolUrl,
+        ...(absToolImage ? { image: absToolImage } : {}),
         description: deepGuide ? deepGuide.metaDescription : tool.longDescription,
         offers: {
           '@type': 'Offer',
@@ -267,13 +305,13 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         author: {
           '@type': 'Person',
           name: 'Naveed Afzal',
-          jobTitle: 'Administrator, Founder & Lead Writer at fixpdf1'
+          jobTitle: 'Administrator, Founder & Lead Writer at fixpdf'
         }
       },
       {
         '@type': 'HowTo',
         name: `How to Convert ${tool.fromFormat} to ${tool.toFormat} with ${tool.name}`,
-        step: tool.steps.map((st) => ({
+        step: enrichedSpecs.steps.map((st) => ({
           '@type': 'HowToStep',
           position: st.step,
           name: st.title,
@@ -282,10 +320,10 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       }
     ];
 
-    if (tool.faq.length > 0) {
+    if (enrichedSpecs.faq.length > 0) {
       graph.push({
         '@type': 'FAQPage',
-        mainEntity: tool.faq.map((q) => ({
+        mainEntity: enrichedSpecs.faq.map((q) => ({
           '@type': 'Question',
           name: q.question,
           acceptedAnswer: {
@@ -301,17 +339,18 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         '@type': 'TechArticle',
         headline: deepGuide.editorialTitle,
         description: deepGuide.llmSummary,
+        ...(absToolImage ? { image: absToolImage } : {}),
         datePublished: deepGuide.publishedDate,
         dateModified: deepGuide.updatedDate,
         keywords: [deepGuide.primaryKeyword, ...deepGuide.longTailKeywords].join(', '),
         author: {
           '@type': 'Person',
           name: 'Naveed Afzal',
-          jobTitle: 'Administrator, Founder & Lead Writer at fixpdf1'
+          jobTitle: 'Administrator, Founder & Lead Writer at fixpdf'
         },
         publisher: {
           '@type': 'Organization',
-          name: 'fixpdf1',
+          name: 'fixpdf',
           url: 'https://fixpdf.org/'
         }
       });
@@ -326,7 +365,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       if (el) el.remove();
       poolRef.current?.terminateAll();
     };
-  }, [tool, deepGuide]);
+  }, [tool, deepGuide, enrichedSpecs, absToolImage]);
 
   const [settings, setSettings] = useState<ConversionSettings>({
     dpi: 150,
@@ -348,6 +387,11 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
   const hasUiDict = hasUiDictionary(normLang);
   const hasCatDict = hasBlogDictionary(normLang);
   const hasNativeToolTranslation = Boolean(TOOL_TRANSLATIONS[normLang]?.[tool.id]);
+  const sharePath = DIRECT_TOOL_CANONICAL_SLUGS.has(tool.slug) ? `/${tool.slug}` : `/tool/${tool.slug}`;
+  const shareUrl =
+    normLang && normLang !== 'en'
+      ? `https://fixpdf.org${sharePath}?lang=${encodeURIComponent(normLang)}`
+      : `https://fixpdf.org${sharePath}`;
 
   useEffect(() => {
     if (normLang !== 'en') {
@@ -473,7 +517,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         results: [
           await editPdfMetadata(file, {
             title: file.name.replace(/\.[^/.]+$/, ''),
-            author: 'fixpdf1 Local Engine',
+            author: 'fixpdf Local Engine',
             subject: 'Cleaned Document',
             keywords: 'pdf, cleaned, local'
           })
@@ -814,6 +858,22 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         return <PdfCompressTool />;
       case 'pdf-organizer':
         return <PdfOrganizerTool />;
+      case 'pdf-sign':
+        return <PdfSignTool onBack={onBack} embedded />;
+      case 'pdf-crop':
+        return <PdfCropTool onBack={onBack} embedded />;
+      case 'pdf-merge':
+        return <PdfMergeTool onBack={onBack} embedded />;
+      case 'pdf-split':
+        return <PdfSplitTool onBack={onBack} embedded />;
+      case 'pdf-delete-pages':
+        return <PdfDeletePagesTool onBack={onBack} embedded />;
+      case 'pdf-rotate':
+        return <PdfRotateTool onBack={onBack} embedded />;
+      case 'pdf-watermark':
+        return <PdfWatermarkTool onBack={onBack} embedded />;
+      case 'pdf-to-text':
+        return <PdfToTextTool onBack={onBack} embedded />;
       default:
         return null;
     }
@@ -854,44 +914,73 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         </span>
       </nav>
 
-      {/* Main Tool Header */}
+      {/* Main Tool Header with Closest Visual Preview */}
       <header className="mb-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <h1
-            className={`text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight ${hasNativeToolTranslation ? 'notranslate' : ''}`}
-            translate={hasNativeToolTranslation ? 'no' : 'yes'}
-          >
-            {localized.name}
-          </h1>
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>{processingLabel}</span>
-          </span>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <h1
+                className={`text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight ${hasNativeToolTranslation ? 'notranslate' : ''}`}
+                translate={hasNativeToolTranslation ? 'no' : 'yes'}
+              >
+                {localized.name}
+              </h1>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>{processingLabel}</span>
+              </span>
+            </div>
 
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-          {tool.longDescription}
-        </p>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+              {tool.longDescription}
+            </p>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <span>
-            Input: <strong className="text-slate-900 dark:text-white">{tool.fromFormat}</strong>
-          </span>
-          <span>·</span>
-          <span>
-            Output: <strong className="text-blue-600 dark:text-sky-400">{tool.toFormat}</strong>
-          </span>
-          {tool.maxRecommendedSizeMb && (
-            <>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <span>
+                Input: <strong className="text-slate-900 dark:text-white">{tool.fromFormat}</strong>
+              </span>
               <span>·</span>
-              <span>Recommended max: {tool.maxRecommendedSizeMb} MB per batch</span>
-            </>
-          )}
+              <span>
+                Output: <strong className="text-blue-600 dark:text-sky-400">{tool.toFormat}</strong>
+              </span>
+              {tool.maxRecommendedSizeMb && (
+                <>
+                  <span>·</span>
+                  <span>Recommended max: {tool.maxRecommendedSizeMb} MB per batch</span>
+                </>
+              )}
+            </div>
+
+            <SocialShareBar
+              url={shareUrl}
+              title={localized.name}
+              description={localized.shortDescription || tool.shortDescription}
+              className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800"
+            />
+          </div>
+
+          <figure className="lg:col-span-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-sm">
+            <img
+              src={toolMedia.imageUrl}
+              alt={toolMedia.alt}
+              loading="eager"
+              referrerPolicy="no-referrer"
+              className="w-full h-44 sm:h-48 object-cover block"
+            />
+            <figcaption className="px-3 py-2 text-[11px] font-mono text-slate-300 bg-slate-950/95 border-t border-slate-800 leading-snug">
+              {toolMedia.caption}
+            </figcaption>
+          </figure>
         </div>
       </header>
 
       {/* Interactive Tool Workspace */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-md mb-12 text-slate-900 dark:text-slate-100">
+      <section
+        data-adsense-exclude="true"
+        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-md mb-12 text-slate-900 dark:text-slate-100"
+      >
+        <ToolTryItPreview tool={tool} hasRealFiles={files.length > 0} />
+
         {SPECIALIZED_TOOL_IDS.has(tool.id) ? (
           renderSpecializedStudio()
         ) : (
@@ -1262,7 +1351,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
           <span>{t('whoCanUse')}</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {tool.whoCanUse.map((item, idx) => (
+          {enrichedSpecs.whoCanUse.map((item, idx) => (
             <div
               key={idx}
               className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
@@ -1281,7 +1370,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
           <span>{t('whereToUse')}</span>
         </h2>
         <div className="space-y-3">
-          {tool.whereToUse.map((item, idx) => (
+          {enrichedSpecs.whereToUse.map((item, idx) => (
             <div
               key={idx}
               className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
@@ -1296,10 +1385,10 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       {/* Steps */}
       <section className="mb-10">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
-          {t('howToConvert')}: {tool.fromFormat} → {tool.toFormat}
+          {t('howToConvert')} — How to Use {localized.name} ({tool.fromFormat} → {tool.toFormat})
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {tool.steps.map((st) => (
+          {enrichedSpecs.steps.map((st) => (
             <div
               key={st.step}
               className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
@@ -1343,7 +1432,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       <section className="mb-10">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t('faqTitle')}</h2>
         <div className="space-y-3">
-          {tool.faq.map((item, idx) => {
+          {enrichedSpecs.faq.map((item, idx) => {
             const isOpen = expandedFaq === idx;
             return (
               <div
@@ -1372,6 +1461,9 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         </div>
       </section>
 
+      {/* Worldwide Community Reviews */}
+      <ToolReviewsSection tool={tool} />
+
       {/* Deep E-E-A-T, SEO & LLM Reference Guide */}
       {deepGuide && (
         <section
@@ -1383,7 +1475,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
             <div className="flex items-center gap-3.5">
               <img
                 src={EDITORIAL_IMAGES.authorAvatar}
-                alt="Naveed Afzal — Administrator, Founder & Lead Writer at fixpdf1"
+                alt="Naveed Afzal — Administrator, Founder & Lead Writer at fixpdf"
                 className="w-12 h-12 rounded-full object-cover border border-emerald-400/50 shrink-0"
               />
               <div>
@@ -1394,7 +1486,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-400">
-                  Administrator, Founder &amp; Lead Writer at fixpdf1
+                  Administrator, Founder &amp; Lead Writer at fixpdf
                 </div>
               </div>
             </div>
@@ -1464,7 +1556,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         <section className="mb-10 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" />
-            <span>Recommended Engineering &amp; Privacy Guides on fixpdf1 Blog</span>
+            <span>Recommended Engineering &amp; Privacy Guides on fixpdf Blog</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {linkedBlogPosts.map((bp) => (

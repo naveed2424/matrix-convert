@@ -23,16 +23,16 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
     id: 'post-pdf-to-text-client-side-guide',
     slug: 'extracting-text-from-pdf-without-cloud-uploads-in-browser-guide',
     title: 'Extracting Text from PDF Without Cloud Uploads: The Complete Guide to In-Browser Parsing, Layout Retention, and LLM Ingestion',
-    metaTitle: 'Extract Text from PDF Without Uploading | fixpdf1 Free Guide',
+    metaTitle: 'Extract Text from PDF Without Uploading | fixpdf Free Guide',
     metaDescription: 'Extract text from confidential PDFs in your browser without cloud uploads. Preserve column layouts and prepare clean text for ChatGPT, Claude, and local LLMs.',
     category: 'ai-tools',
     publishedDate: '2026-11-07',
     readTime: '13 min read (2,520 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Founder & Principal Systems Architect at fixpdf1',
+      role: 'Founder & Principal Systems Architect at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Full-stack cybersecurity engineer and creator of fixpdf1. Specializes in WebAssembly sandbox pipelines and private client-side document processing.'
+      bio: 'Full-stack cybersecurity engineer and creator of fixpdf. Specializes in WebAssembly sandbox pipelines and private client-side document processing.'
     },
     primaryKeyword: 'extract text from PDF without uploading',
     secondaryKeywords: [
@@ -49,7 +49,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
     },
     keyTakeaways: [
       'Commercial cloud converters (Smallpdf, Adobe Cloud, Sejda Web) upload entire documents to external servers, creating critical compliance liabilities under HIPAA, GDPR, and enterprise NDAs.',
-      'fixpdf1 executes native PDF.js WebAssembly parsing directly within your local browser sandbox, rendering zero network bytes transmitted.',
+      'fixpdf executes native PDF.js WebAssembly parsing directly within your local browser sandbox, rendering zero network bytes transmitted.',
       'Modern LLM workflows (ChatGPT, Claude, local Ollama models) require clean, unformatted UTF-8 text free from corrupted font ligatures and broken multi-column line wraps.',
       'Extracted text can be copied to clipboard or saved as formatted .TXT files in milliseconds, even on 100+ page contracts and academic papers.'
     ],
@@ -86,14 +86,14 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
       <p>For organizations handling Non-Disclosure Agreements (NDAs), patient medical histories covered by HIPAA, European citizen personal records governed by GDPR Article 28, or proprietary source code, this conventional upload model represents a catastrophic compliance hazard. Once a file leaves your workstation, you lose all guarantees regarding log retention, cloud backups, and model training ingestion.</p>
 
       <div class="my-6 p-4 rounded-xl border border-sky-400/30 bg-sky-950/20">
-        <h4 class="text-sky-300 font-bold mb-2">Architectural Comparison: Cloud Server vs. fixpdf1 Local Wasm</h4>
+        <h4 class="text-sky-300 font-bold mb-2">Architectural Comparison: Cloud Server vs. fixpdf Local Wasm</h4>
         <div class="overflow-x-auto font-mono text-xs text-slate-300">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-sky-400/30 text-sky-400">
                 <th class="py-2 pr-4">Evaluation Metric</th>
                 <th class="py-2 pr-4">Traditional Cloud Converters</th>
-                <th class="py-2">fixpdf1 In-Browser Wasm</th>
+                <th class="py-2">fixpdf In-Browser Wasm</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-800">
@@ -128,9 +128,9 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
       </div>
 
       <h2>2. How Client-Side WebAssembly Extracts UTF-8 Streams in Real Time</h2>
-      <p>fixpdf1 solves this paradigm by embedding the Mozilla PDF.js runtime compiled into optimized WebAssembly and utilizing modern JavaScript typed arrays (<code>Uint8Array</code>). When you feed a document into the <a href="/tool/pdf-to-text" class="text-sky-400 underline font-bold">fixpdf1 PDF to Text Tool</a>, your browser reads the binary content through the HTML5 File API into sandboxed memory.</p>
+      <p>fixpdf solves this paradigm by embedding the Mozilla PDF.js runtime compiled into optimized WebAssembly and utilizing modern JavaScript typed arrays (<code>Uint8Array</code>). When you feed a document into the <a href="/tool/pdf-to-text" class="text-sky-400 underline font-bold">fixpdf PDF to Text Tool</a>, your browser reads the binary content through the HTML5 File API into sandboxed memory.</p>
 
-      <p>Inside the PDF container specification (ISO 32000-2), textual content is rarely stored as a continuous narrative string. Instead, text is organized into content streams containing glyph positioning operators such as <code>Tj</code>, <code>TJ</code>, and <code>Tm</code>. fixpdf1's parsing engine performs three sequential operations:</p>
+      <p>Inside the PDF container specification (ISO 32000-2), textual content is rarely stored as a continuous narrative string. Instead, text is organized into content streams containing glyph positioning operators such as <code>Tj</code>, <code>TJ</code>, and <code>Tm</code>. fixpdf's parsing engine performs three sequential operations:</p>
       
       <ol class="space-y-2 list-decimal list-inside text-slate-300 my-4">
         <li><strong>Font Descriptor & ToUnicode CMap Decoding:</strong> Maps embedded typefaces, TrueType subset tables, and CID font mappings back to standard Unicode UTF-8 code points, eliminating corrupted characters.</li>
@@ -141,7 +141,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
       <h2>3. Preparing PDF Text for AI Prompts & LLM Retrieval-Augmented Generation (RAG)</h2>
       <p>With the meteoric rise of Large Language Models (LLMs) such as OpenAI's GPT-4o, Anthropic's Claude 3.5 Sonnet, and open-source models like Llama 3 running via Ollama, extracting clean document text has become a mandatory daily task. However, raw copy-pasting from standard PDF viewers frequently introduces broken line breaks, hyphenated words split across lines, and mangled table cells.</p>
 
-      <p>These formatting glitches severely degrade LLM performance because they artificially inflate token counts and break semantic vector embeddings in RAG vector databases (such as Pinecone, Chroma, or pgvector). fixpdf1's in-browser engine automatically sanitizes extracted text by:</p>
+      <p>These formatting glitches severely degrade LLM performance because they artificially inflate token counts and break semantic vector embeddings in RAG vector databases (such as Pinecone, Chroma, or pgvector). fixpdf's in-browser engine automatically sanitizes extracted text by:</p>
       
       <ul class="space-y-1.5 list-disc list-inside text-slate-300 my-3">
         <li>Recombining trailing hyphenated words (e.g., "infor- / mation" becomes "information").</li>
@@ -227,7 +227,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Does this tool work on scanned image-only PDFs without OCR?',
-        answer: 'fixpdf1 extracts all native digital text streams embedded in PDFs. If a document is a pure flat photograph or photocopy without an embedded text layer, run it through an OCR engine first or use our raster preview.'
+        answer: 'fixpdf extracts all native digital text streams embedded in PDFs. If a document is a pure flat photograph or photocopy without an embedded text layer, run it through an OCR engine first or use our raster preview.'
       },
       {
         question: 'Is my confidential financial or medical data stored anywhere?',
@@ -242,7 +242,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
         answer: 'If the PDF requires a user password to open, unlock it using your standard credentials before extraction. If the PDF only restricts copying via owner permissions, our client-side parser reads the text directly.'
       }
     ],
-    ctaText: 'Extract Clean PDF Text Free & Privately on fixpdf1',
+    ctaText: 'Extract Clean PDF Text Free & Privately on fixpdf',
     ctaLink: '/tool/pdf-to-text'
   },
 
@@ -253,14 +253,14 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
     id: 'post-image-exif-stripper-privacy-guide',
     slug: 'how-to-remove-gps-camera-metadata-from-photos-exif-privacy-guide',
     title: 'How to Remove GPS and Camera Metadata from Photos Before Sharing Online: An Investigative Guide to EXIF Privacy',
-    metaTitle: 'Remove GPS & EXIF Metadata from Photos Free | fixpdf1',
+    metaTitle: 'Remove GPS & EXIF Metadata from Photos Free | fixpdf',
     metaDescription: 'Protect your privacy by stripping hidden GPS coordinates, camera serial numbers, and timestamps from JPEG and PNG photos before sharing online. 100% in-browser.',
     category: 'privacy-security',
     publishedDate: '2026-11-06',
     readTime: '14 min read (2,600 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Founder & Principal Systems Architect at fixpdf1',
+      role: 'Founder & Principal Systems Architect at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
       bio: 'Cybersecurity advocate and developer dedicated to zero-knowledge browser utilities that shield consumer privacy against automated tracking and metadata harvesting.'
     },
@@ -280,7 +280,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'Every photo captured on modern smartphones (iPhone, Samsung Galaxy, Pixel) embeds an Exchangeable Image File (EXIF) header containing exact GPS coordinates, altitude, device IDs, and timestamps.',
       'Posting unstripped photos to online marketplaces (Craigslist, Facebook Marketplace, eBay) or messaging apps can inadvertently reveal your home address and daily routines to strangers.',
-      'Unlike cloud-based metadata removers that require uploading your private family or estate photos to third-party servers, fixpdf1 sanitizes images 100% client-side via the HTML5 2D Canvas context.',
+      'Unlike cloud-based metadata removers that require uploading your private family or estate photos to third-party servers, fixpdf sanitizes images 100% client-side via the HTML5 2D Canvas context.',
       'Stripping EXIF data leaves pixel dimensions, colors, and visual resolution completely untouched while reducing file size by 15% to 35%.'
     ],
     inContentImages: [
@@ -294,7 +294,7 @@ export const FOUR_NEW_MASTER_BLOG_POSTS: BlogPost[] = [
         url: EDITORIAL_IMAGES.privacyBanner,
         alt: 'Cybersecurity padlock guarding digital photo album against metadata surveillance',
         caption: 'Figure 3: Client-side canvas re-encoding strips metadata headers cleanly without external telemetry exposure.',
-        placement: 'After section on How fixpdf1 Purges EXIF Data In-Browser'
+        placement: 'After section on How fixpdf Purges EXIF Data In-Browser'
       },
       {
         url: EDITORIAL_IMAGES.compressionGuide,
@@ -344,10 +344,10 @@ Owner Name              : John Doe</pre>
         </p>
       </div>
 
-      <h2>3. How fixpdf1 Purges EXIF Data Directly in Browser Memory</h2>
+      <h2>3. How fixpdf Purges EXIF Data Directly in Browser Memory</h2>
       <p>Traditional "free online EXIF cleaners" require uploading your family portraits and personal images to remote servers. This defeats the entire purpose of privacy: to remove personal tracking data, you must first entrust that very data to an unknown webmaster's database!</p>
 
-      <p>The <a href="/tool/image-exif-stripper" class="text-sky-400 font-bold underline">fixpdf1 EXIF Privacy Stripper</a> works on an entirely different architectural foundation. Using the browser's native HTML5 Canvas 2D rasterizer, fixpdf1 draws only the visual pixel matrix onto an isolated memory buffer. The metadata header chunks (APP1, EXIF, XMP, IPTC) are never copied to the canvas. When the canvas exports the image back as a JPEG, PNG, or WebP, a brand-new, sterile header is generated with zero personal identifiers.</p>
+      <p>The <a href="/tool/image-exif-stripper" class="text-sky-400 font-bold underline">fixpdf EXIF Privacy Stripper</a> works on an entirely different architectural foundation. Using the browser's native HTML5 Canvas 2D rasterizer, fixpdf draws only the visual pixel matrix onto an isolated memory buffer. The metadata header chunks (APP1, EXIF, XMP, IPTC) are never copied to the canvas. When the canvas exports the image back as a JPEG, PNG, or WebP, a brand-new, sterile header is generated with zero personal identifiers.</p>
 
       <h2>4. Step-by-Step Tutorial: Sanitizing Photos in 3 Easy Steps</h2>
       <div class="my-6 p-5 rounded-xl border border-sky-400/20 bg-[#071318]">
@@ -431,18 +431,18 @@ Owner Name              : John Doe</pre>
       },
       {
         question: 'Why not just use an online cloud converter to strip EXIF?',
-        answer: 'Uploading photos containing your private home GPS coordinates to an unknown cloud server exposes the very data you are trying to conceal. fixpdf1 runs 100% inside your browser memory; no file leaves your computer.'
+        answer: 'Uploading photos containing your private home GPS coordinates to an unknown cloud server exposes the very data you are trying to conceal. fixpdf runs 100% inside your browser memory; no file leaves your computer.'
       },
       {
         question: 'Does this tool remove the camera thumbnail preview stored in EXIF?',
-        answer: 'Yes. Camera EXIF headers often contain an embedded low-resolution thumbnail preview of the original, uncropped photo. fixpdf1’s canvas reconstruction completely eliminates this legacy thumbnail chunk.'
+        answer: 'Yes. Camera EXIF headers often contain an embedded low-resolution thumbnail preview of the original, uncropped photo. fixpdf’s canvas reconstruction completely eliminates this legacy thumbnail chunk.'
       },
       {
         question: 'Can I batch-clean dozens of photos before uploading to a catalog?',
         answer: 'Yes, you can drop multiple photos into the tool to sanitize them sequentially and download all cleaned assets instantly.'
       }
     ],
-    ctaText: 'Scrub Hidden GPS & Metadata Free on fixpdf1',
+    ctaText: 'Scrub Hidden GPS & Metadata Free on fixpdf',
     ctaLink: '/tool/image-exif-stripper'
   },
 
@@ -453,14 +453,14 @@ Owner Name              : John Doe</pre>
     id: 'post-transparent-png-maker-ecommerce-guide',
     slug: 'how-to-make-a-png-transparent-online-zero-upload-guide',
     title: 'How to Make a PNG Transparent Online in Seconds: Zero-Upload Background Keying for E-Commerce and Logos',
-    metaTitle: 'Make PNG Transparent Online Free | Zero Upload fixpdf1',
+    metaTitle: 'Make PNG Transparent Online Free | Zero Upload fixpdf',
     metaDescription: 'Make PNG backgrounds transparent online in 1 click. Key out solid white or green backgrounds for logos, product photos, and Amazon/Shopify stores in-browser.',
     category: 'graphic-design',
     publishedDate: '2026-11-06',
     readTime: '12 min read (2,480 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Founder & Principal Systems Architect at fixpdf1',
+      role: 'Founder & Principal Systems Architect at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
       bio: 'Full-stack graphics engineer. Developed client-side chroma-key and alpha transparency algorithms powering high-performance e-commerce workflows.'
     },
@@ -480,7 +480,7 @@ Owner Name              : John Doe</pre>
     keyTakeaways: [
       'Solid white backgrounds on logos and product photos look amateurish on dark-mode websites, custom merchandise, and social media flyers.',
       'Traditional tools like Adobe Photoshop require expensive subscriptions and tedious manual wand selections, while cloud SaaS apps slap watermarks unless you pay per cutout.',
-      'fixpdf1 utilizes an in-browser Euclidean color-distance algorithm with adjustable tolerance, keying out white, light-gray, or custom backdrop colors in milliseconds.',
+      'fixpdf utilizes an in-browser Euclidean color-distance algorithm with adjustable tolerance, keying out white, light-gray, or custom backdrop colors in milliseconds.',
       'The output is exported as an authentic 32-bit RGBA PNG with true 8-bit alpha transparency, completely watermark-free and 100% free forever.'
     ],
     inContentImages: [
@@ -524,12 +524,12 @@ Owner Name              : John Doe</pre>
         <li>They grant you 1 "free credit" before locking the page behind a mandatory credit card modal.</li>
       </ul>
 
-      <p>The <a href="/tool/image-transparent-png-maker" class="text-sky-400 font-bold underline">fixpdf1 Transparent PNG Maker</a> eliminates this friction. It runs entirely on client-side WebAssembly and HTML5 Canvas, allowing you to process an unlimited number of images at full resolution with zero watermarks, zero accounts, and zero file uploads.</p>
+      <p>The <a href="/tool/image-transparent-png-maker" class="text-sky-400 font-bold underline">fixpdf Transparent PNG Maker</a> eliminates this friction. It runs entirely on client-side WebAssembly and HTML5 Canvas, allowing you to process an unlimited number of images at full resolution with zero watermarks, zero accounts, and zero file uploads.</p>
 
       <h2>3. The Mathematics of In-Browser Euclidean Color Keying</h2>
       <p>Removing a solid background is not simply a matter of deleting pixels that are pure white (RGB: 255, 255, 255). Along the outer boundary of any graphic, anti-aliasing blends the foreground subject with the background. If a tool only removes pure #FFFFFF, the resulting graphic will have an unsightly "halo" or jagged white fringe.</p>
 
-      <p>fixpdf1 implements a <strong>3D Euclidean Color-Distance Formula</strong>. In RGB color space, the distance $\Delta E$ between a target background color $(R_1, G_1, B_1)$ and any given pixel $(R_2, G_2, B_2)$ is calculated as:</p>
+      <p>fixpdf implements a <strong>3D Euclidean Color-Distance Formula</strong>. In RGB color space, the distance $\Delta E$ between a target background color $(R_1, G_1, B_1)$ and any given pixel $(R_2, G_2, B_2)$ is calculated as:</p>
 
       <div class="my-4 p-4 rounded-xl border border-sky-400/30 bg-sky-950/20 text-center font-mono text-sm text-sky-300">
         Distance = √((R₂ - R₁)² + (G₂ - G₁)² + (B₂ - B₁)²)
@@ -621,14 +621,14 @@ Owner Name              : John Doe</pre>
       },
       {
         question: 'Does this tool leave a watermark on my logo?',
-        answer: 'Never. fixpdf1 is committed to completely watermark-free, open, client-side tools. What you create is 100% yours.'
+        answer: 'Never. fixpdf is committed to completely watermark-free, open, client-side tools. What you create is 100% yours.'
       },
       {
         question: 'Why does my exported PNG still show a white box in Windows Photos preview?',
         answer: 'Some older image viewers render transparent areas as solid white by default. When you import the PNG into Photoshop, Canva, Figma, or a web browser, the background will be genuinely transparent.'
       }
     ],
-    ctaText: 'Create Watermark-Free Transparent PNGs Free on fixpdf1',
+    ctaText: 'Create Watermark-Free Transparent PNGs Free on fixpdf',
     ctaLink: '/tool/image-transparent-png-maker'
   },
 
@@ -639,16 +639,16 @@ Owner Name              : John Doe</pre>
     id: 'post-crop-pdf-margins-white-space-guide',
     slug: 'trimming-pdf-margins-white-space-optimize-ereaders-tablets-printing',
     title: 'Trimming PDF Margins and White Space: Optimizing Digital Documents for E-Readers, Tablets, and Clean Printing',
-    metaTitle: 'Crop PDF Margins & Trim White Space Free | fixpdf1',
+    metaTitle: 'Crop PDF Margins & Trim White Space Free | fixpdf',
     metaDescription: 'Crop excessive white borders and margins from PDF pages online. Optimize books and research papers for Kindle, iPad, and paper-saving printing without uploading files.',
     category: 'pdf-workflows',
     publishedDate: '2026-11-06',
     readTime: '13 min read (2,550 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Founder & Principal Systems Architect at fixpdf1',
+      role: 'Founder & Principal Systems Architect at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Document engineering specialist and software developer. Built fixpdf1’s client-side visual crop box engine conforming to ISO 32000 CropBox standards.'
+      bio: 'Document engineering specialist and software developer. Built fixpdf’s client-side visual crop box engine conforming to ISO 32000 CropBox standards.'
     },
     primaryKeyword: 'crop PDF margins online',
     secondaryKeywords: [
@@ -666,7 +666,7 @@ Owner Name              : John Doe</pre>
     keyTakeaways: [
       'Standard academic papers and government PDFs are formatted for 8.5 × 11-inch paper with 1.5-inch margins, wasting over 35% of the total page surface area.',
       'When viewed on 6-inch e-readers (Kindle, Kobo) or 10-inch tablets, excessive margins force typography to shrink, causing severe eye strain and constant horizontal panning.',
-      'Unlike destructive raster cropping that converts text into fuzzy pixels, fixpdf1 adjusts the vector ISO PDF CropBox coordinates, preserving vector text sharpness at infinite zoom.',
+      'Unlike destructive raster cropping that converts text into fuzzy pixels, fixpdf adjusts the vector ISO PDF CropBox coordinates, preserving vector text sharpness at infinite zoom.',
       'All cropping is computed directly in your browser using pdf-lib WebAssembly, ensuring 100% confidentiality with zero cloud uploads.'
     ],
     inContentImages: [
@@ -679,7 +679,7 @@ Owner Name              : John Doe</pre>
       {
         url: EDITORIAL_IMAGES.pdfWorkflow,
         alt: 'PDF coordinate diagram showing MediaBox, CropBox, BleedBox, and TrimBox boundaries',
-        caption: 'Figure 3: ISO 32000 defines four nested bounding boxes. fixpdf1 edits the CropBox vector stream without rasterizing.',
+        caption: 'Figure 3: ISO 32000 defines four nested bounding boxes. fixpdf edits the CropBox vector stream without rasterizing.',
         placement: 'After section on The ISO 32000 Bounding Box Architecture'
       },
       {
@@ -711,7 +711,7 @@ Owner Name              : John Doe</pre>
         <li>It strips internal bookmarks, hyperlinks, and document metadata tables.</li>
       </ul>
 
-      <p>The <a href="/tool/crop-pdf-margins" class="text-sky-400 font-bold underline">fixpdf1 Crop PDF Margins Tool</a> operates at the vector object layer. Under the <strong>ISO 32000-2 (PDF 2.0)</strong> standard, a page's visual boundary is defined by five distinct bounding boxes:</p>
+      <p>The <a href="/tool/crop-pdf-margins" class="text-sky-400 font-bold underline">fixpdf Crop PDF Margins Tool</a> operates at the vector object layer. Under the <strong>ISO 32000-2 (PDF 2.0)</strong> standard, a page's visual boundary is defined by five distinct bounding boxes:</p>
 
       <div class="my-6 p-4 rounded-xl border border-sky-400/30 bg-sky-950/20">
         <h4 class="text-sky-300 font-bold mb-2">The ISO 32000 Bounding Box Hierarchy</h4>
@@ -724,7 +724,7 @@ Owner Name              : John Doe</pre>
         </ul>
       </div>
 
-      <p>When you crop a document using fixpdf1, our engine modifies the <code>/CropBox [x_min y_min x_max y_max]</code> array directly in the PDF dictionary stream. All original font glyphs, vector lines, hyperlinks, and bookmarks remain 100% intact, perfectly sharp at 1000% zoom, while your device displays only the cropped viewing area.</p>
+      <p>When you crop a document using fixpdf, our engine modifies the <code>/CropBox [x_min y_min x_max y_max]</code> array directly in the PDF dictionary stream. All original font glyphs, vector lines, hyperlinks, and bookmarks remain 100% intact, perfectly sharp at 1000% zoom, while your device displays only the cropped viewing area.</p>
 
       <h2>3. Step-by-Step Tutorial: Cropping PDF Pages In-Browser</h2>
       <div class="my-6 p-5 rounded-xl border border-sky-400/20 bg-[#071318]">
@@ -836,8 +836,8 @@ Owner Name              : John Doe</pre>
     ],
     faq: [
       {
-        question: 'Does cropping with fixpdf1 make the text blurry or pixelated?',
-        answer: 'Never. fixpdf1 updates the vector CropBox metadata coordinates under ISO 32000. All text remains 100% vector font geometry, sharp at infinite zoom.'
+        question: 'Does cropping with fixpdf make the text blurry or pixelated?',
+        answer: 'Never. fixpdf updates the vector CropBox metadata coordinates under ISO 32000. All text remains 100% vector font geometry, sharp at infinite zoom.'
       },
       {
         question: 'Can I apply different crop margins to odd and even pages (for book gutters)?',
@@ -852,7 +852,7 @@ Owner Name              : John Doe</pre>
         answer: 'Because the original file on your computer is never overwritten until you download the new file, your original PDF remains untouched. You can also re-adjust the visual handles anytime before clicking download.'
       }
     ],
-    ctaText: 'Trim PDF Margins Free & Privately on fixpdf1',
+    ctaText: 'Trim PDF Margins Free & Privately on fixpdf',
     ctaLink: '/tool/crop-pdf-margins'
   }
 ];

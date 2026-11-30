@@ -55,7 +55,7 @@ const EDIT_PDF_FAQS = [
   {
     question: 'Is it really free?',
     answer:
-      'Yes. Edit PDF Online on fixpdf1 is 100% free with no daily limits, no account sign-up wall, and zero watermarks stamped onto your downloaded PDF.'
+      'Yes. Edit PDF Online on fixpdf is 100% free with no daily limits, no account sign-up wall, and zero watermarks stamped onto your downloaded PDF.'
   },
   {
     question: 'Will my fonts change?',
@@ -96,7 +96,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
 
   useEffect(() => {
     updatePageSeo({
-      title: 'Edit PDF Online Free – No Sign-Up, No Upload | fixpdf1',
+      title: 'Edit PDF Online Free – No Sign-Up, No Upload | fixpdf',
       description:
         'Edit text, add images, sign and annotate PDFs right in your browser. Free, no watermark, and nothing is uploaded.',
       canonicalPath: '/edit-pdf-online',
@@ -106,7 +106,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
         { name: 'Edit PDF Online', url: '/edit-pdf-online' }
       ],
       softwareApp: {
-        name: 'Edit PDF Online for Free | fixpdf1',
+        name: 'Edit PDF Online for Free | fixpdf',
         description:
           'Edit text, add images, sign, highlight, and fill forms on PDF documents directly inside your browser with zero file uploads and zero watermarks.',
         category: 'PDF Tools'
@@ -604,7 +604,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
                 </div>
                 <a
                   href={downloadUrl}
-                  download={file.name.replace(/\.pdf$/i, '') + '-edited-fixpdf1.pdf'}
+                  download={file.name.replace(/\.pdf$/i, '') + '-edited-fixpdf.pdf'}
                   className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -748,13 +748,13 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
         <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
           <img
             src={EDITORIAL_IMAGES.authorAvatar}
-            alt="Naveed Afzal — Founder & Lead Engineer at fixpdf1"
+            alt="Naveed Afzal — Founder & Lead Engineer at fixpdf"
             className="w-11 h-11 rounded-full object-cover object-top border border-emerald-400/50 shrink-0"
           />
           <div className="text-xs">
             <div className="font-bold text-slate-900 dark:text-white">Naveed Afzal</div>
             <div className="text-slate-500 dark:text-slate-400">
-              Founder &amp; Lead Engineer at fixpdf1 · Browser-Local PDF Architecture
+              Founder &amp; Lead Engineer at fixpdf · Browser-Local PDF Architecture
             </div>
           </div>
         </div>
@@ -784,7 +784,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
             What you can do: edit text, add images, sign, highlight, fill forms
           </h2>
           <p>
-            Unlike restrictive trial editors that lock saving behind an email signup or stamp oversized trial logos across the center of your page, fixpdf1 runs an honest, self-contained document editor straight in your browser tab:
+            Unlike restrictive trial editors that lock saving behind an email signup or stamp oversized trial logos across the center of your page, fixpdf runs an honest, self-contained document editor straight in your browser tab:
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li><strong>Add &amp; position text overlays:</strong> Type names, dates, invoice numbers, or corrective notes with selectable point sizes and ink colors.</li>
@@ -803,7 +803,7 @@ export const PdfEditTool: React.FC<PdfEditToolProps> = ({ onBack, onSelectToolSl
             Conventional web PDF tools upload your entire document to remote cloud buckets just to place a date string or whiteout rectangle. When a file contains passport numbers, tax returns, bank statements, medical forms, or signed non-disclosure agreements, shipping unencrypted bytes across unknown third-party servers creates unnecessary privacy exposure.
           </p>
           <p>
-            Every operation inside <strong>fixpdf1 Edit PDF Online</strong> runs strictly inside your own device sandbox. Once the page loads, you can even switch off Wi-Fi or inspect your browser&apos;s Network tab—zero document payloads are uploaded anywhere.
+            Every operation inside <strong>fixpdf Edit PDF Online</strong> runs strictly inside your own device sandbox. Once the page loads, you can even switch off Wi-Fi or inspect your browser&apos;s Network tab—zero document payloads are uploaded anywhere.
           </p>
         </section>
 

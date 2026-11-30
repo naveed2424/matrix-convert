@@ -76,7 +76,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       isPartOf: {
         '@type': 'WebSite',
         '@id': 'https://fixpdf.org/#website',
-        name: 'fixpdf1',
+        name: 'fixpdf',
         url: 'https://fixpdf.org/'
       },
       headline: post.title,
@@ -93,7 +93,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       },
       publisher: {
         '@type': 'Organization',
-        name: 'fixpdf1',
+        name: 'fixpdf',
         url: 'https://fixpdf.org/'
       },
       about: {
@@ -138,7 +138,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
     // Dynamic page SEO & social meta sync
     const prevTitle = document.title;
-    document.title = post.metaTitle || `${post.title} | fixpdf1`;
+    document.title = post.metaTitle || `${post.title} | fixpdf`;
 
     const metaUpdates: Array<{ selector: string; attr: 'content' | 'href'; value: string; prev: string | null }> = [];
     const syncHeadTag = (selector: string, attr: 'content' | 'href', value: string) => {
@@ -347,10 +347,10 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
         </div>
       )}
 
-      {/* Recommended fixpdf1 Tools */}
+      {/* Recommended fixpdf Tools */}
       <div className="my-10 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <h3 className={`text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-4 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
-          {tb('relatedMimageTools')}
+          {tb('relatedFixPdfTools')}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {post.internalLinks.map((link, idx) => {
@@ -394,7 +394,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             </button>
             <span>·</span>
             <button onClick={() => onNavigatePath('/about')} className="hover:text-blue-600 underline cursor-pointer">
-              {tb('aboutMimage')}
+              {tb('aboutFixPdf')}
             </button>
             <span>·</span>
             <button onClick={() => onNavigatePath('/terms')} className="hover:text-blue-600 underline cursor-pointer">
@@ -477,7 +477,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
               <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">Tool Anchor</span>
               <button
                 onClick={() => {
-                  const toolAnchor = `<a href="https://fixpdf.org${post.ctaLink || '/'}">${post.primaryKeyword} — Free Browser Tool on fixpdf1</a>`;
+                  const toolAnchor = `<a href="https://fixpdf.org${post.ctaLink || '/'}">${post.primaryKeyword} — Free Browser Tool on fixpdf</a>`;
                   navigator.clipboard.writeText(toolAnchor);
                   setCopiedKey('tool-backlink');
                   setTimeout(() => setCopiedKey(null), 2000);

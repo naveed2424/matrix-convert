@@ -1,6 +1,6 @@
-import { ToolDefinition, MimageCategoryId } from '../types';
+import { ToolDefinition, FixPdfCategoryId } from '../types';
 
-const CATEGORY_LABELS: Record<MimageCategoryId, string> = {
+const CATEGORY_LABELS: Record<FixPdfCategoryId, string> = {
   'image-tools': 'Image Tools',
   'pdf-tools': 'PDF Tools',
   'file-converters': 'File Converters',
@@ -13,7 +13,7 @@ const CATEGORY_LABELS: Record<MimageCategoryId, string> = {
 interface CompactToolInput {
   id: string;
   name: string;
-  category: MimageCategoryId;
+  category: FixPdfCategoryId;
   fromFormat: string;
   toFormat: string;
   badge: string;
@@ -95,7 +95,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     ],
     steps: [
       { title: 'Drop Your PDF Document', description: 'Select one or multiple PDF files with selectable text layers.' },
-      { title: 'Analyze Font Hierarchy Locally', description: 'fixpdf1 inspects text item bounding boxes and font sizes to reconstruct headings and lists.' },
+      { title: 'Analyze Font Hierarchy Locally', description: 'fixpdf inspects text item bounding boxes and font sizes to reconstruct headings and lists.' },
       { title: 'Copy or Download .MD File', description: 'Copy Markdown directly into your LLM prompt or save the .md file.' }
     ],
     formatComparison: [
@@ -266,7 +266,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['pdf to word', 'pdf to rtf', 'convert pdf to editable word document free'],
     longTail: ['convert confidential pdf to editable microsoft word rtf locally no upload'],
     faq: [
-      { question: 'Why does fixpdf1 export RTF instead of complex binary DOCX?', answer: 'Rich Text Format (.rtf) opens natively inside every version of Microsoft Word, Google Docs, Apple Pages, and LibreOffice without relying on closed cloud conversion servers, keeping confidential contracts 100% on your device.' }
+      { question: 'Why does fixpdf export RTF instead of complex binary DOCX?', answer: 'Rich Text Format (.rtf) opens natively inside every version of Microsoft Word, Google Docs, Apple Pages, and LibreOffice without relying on closed cloud conversion servers, keeping confidential contracts 100% on your device.' }
     ],
     limitations: [
       'Converts embedded text and heading flow; complex multi-column tables, floating logos, and embedded charts simplify into sequential paragraphs.',
@@ -306,7 +306,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['pdf to csv', 'extract table from pdf to excel csv', 'convert pdf statement to csv'],
     longTail: ['privacy safe pdf bank statement to csv converter in browser'],
     faq: [
-      { question: 'How does fixpdf1 split columns without border lines?', answer: 'It measures the horizontal PDF coordinate gap between text tokens on each baseline row and separates cells whenever horizontal spacing exceeds standard word gaps.' }
+      { question: 'How does fixpdf split columns without border lines?', answer: 'It measures the horizontal PDF coordinate gap between text tokens on each baseline row and separates cells whenever horizontal spacing exceeds standard word gaps.' }
     ],
     limitations: [
       'Heavily merged cells, wrapped multi-line cells inside one table row, or scanned PDFs may require minor cleanup in Excel after export.'
@@ -459,7 +459,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['csv to pdf', 'convert csv to pdf table', 'spreadsheet csv to pdf free'],
     longTail: ['convert large csv spreadsheet into formatted landscape pdf table'],
     faq: [
-      { question: 'What happens if a CSV has more than 5 columns?', answer: 'fixpdf1 automatically switches the PDF layout to Landscape A4 orientation to give columns generous breathing room.' }
+      { question: 'What happens if a CSV has more than 5 columns?', answer: 'fixpdf automatically switches the PDF layout to Landscape A4 orientation to give columns generous breathing room.' }
     ],
     limitations: [
       'Capped at the first 12 columns to preserve legibility on A4 landscape sheets.'
@@ -497,7 +497,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['json to pdf', 'convert json to pdf', 'pretty print json pdf'],
     longTail: ['format and convert json file to paginated pdf online free'],
     faq: [
-      { question: 'Does it validate JSON syntax?', answer: 'Yes! If your JSON has missing quotes or trailing commas, fixpdf1 alerts you clearly before export.' }
+      { question: 'Does it validate JSON syntax?', answer: 'Yes! If your JSON has missing quotes or trailing commas, fixpdf alerts you clearly before export.' }
     ],
     limitations: [
       'Very large multi-megabyte JSON files generate hundreds of pages and may exceed browser memory.'
@@ -536,7 +536,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['webp to pdf', 'convert webp to pdf', 'combine webp into pdf'],
     longTail: ['convert multiple webp images into one pdf document free'],
     faq: [
-      { question: 'Can I convert several WebP images into one PDF at once?', answer: 'Yes! Upload multiple WebP files in the queue and fixpdf1 merges all of them sequentially into one PDF.' }
+      { question: 'Can I convert several WebP images into one PDF at once?', answer: 'Yes! Upload multiple WebP files in the queue and fixpdf merges all of them sequentially into one PDF.' }
     ],
     limitations: [
       'Animated WebP files embed their first static frame inside the generated PDF page.'
@@ -770,7 +770,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['png to avif', 'convert png to avif', 'avif compressor online'],
     longTail: ['convert transparent png to avif browser client side'],
     faq: [
-      { question: 'Why might my browser say AVIF encoding is unsupported?', answer: 'Safari and certain mobile browsers decode AVIF well but only expose PNG/JPEG/WebP on canvas.toBlob(). fixpdf1 strictly verifies genuine AVIF output instead of silently giving you a misnamed PNG.' }
+      { question: 'Why might my browser say AVIF encoding is unsupported?', answer: 'Safari and certain mobile browsers decode AVIF well but only expose PNG/JPEG/WebP on canvas.toBlob(). fixpdf strictly verifies genuine AVIF output instead of silently giving you a misnamed PNG.' }
     ],
     limitations: [
       'Requires a browser that supports native Canvas `image/avif` encoding (modern Chromium desktop or Firefox).'
@@ -1123,7 +1123,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['svg to jpg', 'convert svg to jpeg', 'vector svg to jpg'],
     longTail: ['convert svg graphic to white background jpg online free'],
     faq: [
-      { question: 'Will transparent SVG backgrounds turn black?', answer: 'No—fixpdf1 automatically paints a clean white canvas behind transparent SVG artwork before encoding JPG.' }
+      { question: 'Will transparent SVG backgrounds turn black?', answer: 'No—fixpdf automatically paints a clean white canvas behind transparent SVG artwork before encoding JPG.' }
     ],
     limitations: [
       'Rasterizing removes infinite vector zoom after conversion; set a higher scale or edit source SVG if print banners are needed.'
@@ -1164,7 +1164,7 @@ export const EXTRA_CONVERTER_TOOLS: ToolDefinition[] = [
     shortTail: ['json to csv', 'convert json to csv', 'nested json to csv online'],
     longTail: ['flatten nested json objects to excel csv locally without upload'],
     faq: [
-      { question: 'What if my JSON rows have slightly different keys?', answer: 'fixpdf1 inspects all objects to build a complete union header list, leaving missing values cleanly blank in those rows.' }
+      { question: 'What if my JSON rows have slightly different keys?', answer: 'fixpdf inspects all objects to build a complete union header list, leaving missing values cleanly blank in those rows.' }
     ],
     limitations: [
       'Deeply nested arrays inside objects serialize as compact JSON strings within their cell.'

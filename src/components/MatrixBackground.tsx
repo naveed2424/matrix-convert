@@ -31,7 +31,7 @@ export const MatrixBackground: React.FC = () => {
     let columns = Math.ceil(width / colStep);
 
     const chars = '0101101001ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜXYZ0123456789';
-    const toolKeywords = ['FIXPDF1', 'WEBP', 'AVIF', 'PDF->PNG', 'EXIF_CLR', 'SVG_OPT', 'ZIP_PACK'];
+    const toolKeywords = ['FIXPDF', 'WEBP', 'AVIF', 'PDF->PNG', 'EXIF_CLR', 'SVG_OPT', 'ZIP_PACK'];
 
     interface ColumnState {
       y: number;
@@ -70,8 +70,30 @@ export const MatrixBackground: React.FC = () => {
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
-    let lastTime = performance.now();
+    interface MatrixPalette {
+      baseRgb: [number, number, number];
+      brightRgb: [number, number, number];
+    }
+
+    // Cycle Matrix rain colors every 5 seconds: Blue -> White -> Yellow -> Green -> Cyan -> Magenta -> repeat
+    const colorCycle: MatrixPalette[] = [
+      { baseRgb: [56, 189, 248], brightRgb: [224, 242, 254] },   // 0–5s: Electric Blue
+      { baseRgb: [241, 245, 249], brightRgb: [255, 255, 255] },  // 5–10s: Crisp White
+      { baseRgb: [250, 204, 21], brightRgb: [254, 249, 195] },   // 10–15s: Neon Yellow
+      { baseRgb: [0, 255, 102], brightRgb: [236, 253, 245] },    // 15–20s: Matrix Green
+      { baseRgb: [34, 211, 238], brightRgb: [207, 250, 254] },   // 20–25s: Cyber Cyan
+      { baseRgb: [244, 114, 182], brightRgb: [252, 231, 243] }   // 25–30s: Neon Magenta
+    ];
+
+    const lerpChannel = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
+    const formatRgb = (a: [number, number, number], b: [number, number, number], t: number) =>
+      `rgb(${lerpChannel(a[0], b[0], t)}, ${lerpChannel(a[1], b[1], t)}, ${lerpChannel(a[2], b[2], t)})`;
+
+    const cycleStart = performance.now();
+    let lastTime = cycleStart;
     const frameInterval = 1000 / 36;
+    const colorIntervalMs = 5000;
+    const blendDurationMs = 450;
     ctx.font = `${fontSize}px "JetBrains Mono", Consolas, monospace`;
 
     const draw = (now: number) => {
@@ -80,6 +102,20 @@ export const MatrixBackground: React.FC = () => {
       const elapsed = now - lastTime;
       if (elapsed < frameInterval) return;
       lastTime = now - (elapsed % frameInterval);
+
+      const totalElapsed = Math.max(0, now - cycleStart);
+      const phaseIndex = Math.floor(totalElapsed / colorIntervalMs) % colorCycle.length;
+      const prevPhaseIndex = (phaseIndex - 1 + colorCycle.length) % colorCycle.length;
+      const phaseProgressMs = totalElapsed % colorIntervalMs;
+      const blendT =
+        totalElapsed < colorIntervalMs
+          ? 1
+          : Math.min(1, phaseProgressMs / blendDurationMs);
+
+      const currentPalette = colorCycle[phaseIndex];
+      const previousPalette = colorCycle[prevPhaseIndex];
+      const baseColor = formatRgb(previousPalette.baseRgb, currentPalette.baseRgb, blendT);
+      const brightColor = formatRgb(previousPalette.brightRgb, currentPalette.brightRgb, blendT);
 
       // Classic Matrix dark trail fade on #050807
       ctx.fillStyle = 'rgba(5, 8, 7, 0.14)';
@@ -101,7 +137,7 @@ export const MatrixBackground: React.FC = () => {
           }
         }
 
-        ctx.fillStyle = col.isBright ? '#ecfdf5' : '#00ff66';
+        ctx.fillStyle = col.isBright ? brightColor : baseColor;
         ctx.fillText(ch, x, y);
         col.y += col.speed;
 

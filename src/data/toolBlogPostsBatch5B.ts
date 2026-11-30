@@ -18,7 +18,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     id: 'post-image-collage-grid-contact-sheet-aspect-safe-guide',
     slug: 'photo-grid-collage-contact-sheet-maker-aspect-safe-png-guide',
     title: 'Photo Grid & Contact Sheet Maker Guide: Combine Screenshots & Product Shots Into Balanced Matrices Without Cropping',
-    metaTitle: 'Photo Grid & Contact Sheet Maker: Aspect-Safe PNG Matrix | fixpdf1',
+    metaTitle: 'Photo Grid & Contact Sheet Maker: Aspect-Safe PNG Matrix | fixpdf',
     metaDescription:
       'Combine 2 to 24+ photos or UI screenshots into one crisp proportional PNG contact sheet directly in browser RAM on fixpdf.org. Zero forced square cropping or watermarks.',
     category: 'graphic-design',
@@ -26,9 +26,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 engineering browser-local layout builders, batch image packers, and photography contact sheets on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf engineering browser-local layout builders, batch image packers, and photography contact sheets on fixpdf.org.'
     },
     primaryKeyword: 'photo grid contact sheet maker free no watermark',
     secondaryKeywords: [
@@ -45,7 +45,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     },
     keyTakeaways: [
       'Traditional social collage apps force every mixed photo into aggressive square `object-cover` boxes, slicing heads, price tags, and mobile navigation bars off the edges.',
-      'fixpdf1 calculates proportional containment padding across dynamic grid rows inside browser Canvas RAM so portrait and landscape frames never lose a single pixel.',
+      'fixpdf calculates proportional containment padding across dynamic grid rows inside browser Canvas RAM so portrait and landscape frames never lose a single pixel.',
       'Combining 6 UI bug captures or 9 ceramic product angles into one clean sheet slashes attachment fatigue in GitHub pull requests, Jira tickets, and client proofing emails.',
       'Supports transparent, solid white, or deep obsidian spacing canvases with zero watermarks on fixpdf.org.'
     ],
@@ -60,7 +60,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     content: `
       <h2>1. Why Social Collage Apps Fail Real Engineering, QA &amp; Photography Workflows</h2>
       <p>Most free "collage makers" online are engineered exclusively for influencer holiday scrapbooks—forcing users into rigid aspect ratios, plastering diagonal corner watermarks across free downloads, and slicing portrait UI screenshots down the middle inside rigid square slots. If you are a front-end engineer attaching Desktop + Tablet + Mobile states to a GitHub pull request, a QA analyst documenting a four-step checkout bug, or a commercial photographer emailing 16 outfit selects to a stylist, cropped edges destroy the exact details reviewers need to inspect.</p>
-      <p>fixpdf1’s <a href="/tool/image-collage-grid">Photo Grid &amp; Contact Sheet Maker</a> on <strong>fixpdf.org</strong> solves that friction deterministically inside browser RAM. Select 2 to 24+ mixed JPG, PNG, or WebP files, pick a Transparent, White, or Dark backdrop canvas, and download one balanced, distortion-free PNG matrix without losing edge UI chrome or camera framing.</p>
+      <p>fixpdf’s <a href="/tool/image-collage-grid">Photo Grid &amp; Contact Sheet Maker</a> on <strong>fixpdf.org</strong> solves that friction deterministically inside browser RAM. Select 2 to 24+ mixed JPG, PNG, or WebP files, pick a Transparent, White, or Dark backdrop canvas, and download one balanced, distortion-free PNG matrix without losing edge UI chrome or camera framing.</p>
 
       <h2>2. Proportional Containment vs Destructive Auto-Cropping</h2>
       <p>Understanding how layout engines fit mixed portrait-and-landscape inputs clarifies why contact sheets outperform consumer collage templates:</p>
@@ -70,7 +70,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Grid Architecture Trait</th>
               <th class="p-3 border-b border-slate-700">Typical Social Collage App</th>
-              <th class="p-3 border-b border-slate-700">fixpdf1 Contact Grid Matrix</th>
+              <th class="p-3 border-b border-slate-700">fixpdf Contact Grid Matrix</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -107,10 +107,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
 
       <h2>4. Tuning Input Dimensions &amp; Preventing Browser Tab Memory Spikes</h2>
       <p>Creating a 20-image contact sheet directly out of raw 6000x4000px camera PNGs can push total canvas pixel dimensions beyond what mobile browser tabs comfortably allocate without downscaling. For fast, razor-sharp proof sheets, standardize individual shots down to crisp 1000px–1400px thumbnails beforehand using <a href="/tool/image-resize">Image Resizer</a> (explored in our <a href="/blog/image-resizer-exact-pixel-dimensions-aspect-ratio-without-blur-guide">image resizing guide</a>), add subtle branding frames if desired with <a href="/tool/image-border-polaroid">Border &amp; Polaroid Maker</a>, and drop the normalized batch into the grid builder.</p>
-      <p>Selecting fixpdf1’s Transparent canvas mode also empowers agency art directors to drop the entire finished contact grid directly onto colored Keynote presentations, Obsidian dark notes, or dark-mode developer portals without awkward white margin bars boxing the grid cells.</p>
+      <p>Selecting fixpdf’s Transparent canvas mode also empowers agency art directors to drop the entire finished contact grid directly onto colored Keynote presentations, Obsidian dark notes, or dark-mode developer portals without awkward white margin bars boxing the grid cells.</p>
 
       <h2>5. Troubleshooting Multi-File Selection &amp; Web Delivery Compression</h2>
-      <p>The most common friction users hit isn’t visual alignment—it’s the native operating system file dialog. Double-clicking only one image creates a single-cell frame; hold <code>Ctrl</code> (Windows/Linux) or <code>Cmd</code> (macOS) inside the picker—or simply highlight multiple screenshots in Finder/Explorer and drag the entire group straight onto the fixpdf1 dropzone on <strong>fixpdf.org</strong>. Need ultra-fast web delivery afterward without sacrificing grid text clarity? Convert finished PNG contact sheets directly into next-gen bitstreams with <a href="/tool/png-to-avif">PNG to AVIF</a> or <a href="/tool/png-to-webp">PNG to WebP</a>.</p>
+      <p>The most common friction users hit isn’t visual alignment—it’s the native operating system file dialog. Double-clicking only one image creates a single-cell frame; hold <code>Ctrl</code> (Windows/Linux) or <code>Cmd</code> (macOS) inside the picker—or simply highlight multiple screenshots in Finder/Explorer and drag the entire group straight onto the fixpdf dropzone on <strong>fixpdf.org</strong>. Need ultra-fast web delivery afterward without sacrificing grid text clarity? Convert finished PNG contact sheets directly into next-gen bitstreams with <a href="/tool/png-to-avif">PNG to AVIF</a> or <a href="/tool/png-to-webp">PNG to WebP</a>.</p>
 
       <h2>6. Designing Print-Ready &amp; High-DPI Contact Proof Catalogs</h2>
       <p>Commercial studios, real-estate appraisers, and e-commerce merchandising teams frequently move finished photo grids straight from digital review into physical print binders or high-resolution client PDF lookbooks. Two quick finishing steps elevate amateur contact sheets to publication grade: first, inspect the finished composite inside <a href="/tool/image-dpi-density-changer">Image DPI &amp; Print Density Changer</a> (covered in our <a href="/blog/change-image-dpi-72-to-300-600-dpi-for-print-without-quality-loss-guide">300 DPI print density guide</a>) when target print bureaus demand explicit 300 DPI metadata headers.</p>
@@ -167,7 +167,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
         answer: 'High-resolution 4K originals multiply canvas pixel RAM quickly. Resizing raw camera files down to 1200px width beforehand keeps even 24-photo grids lightning fast on mobile devices.'
       },
       {
-        question: 'Does fixpdf1 add any watermark or require account login for contact sheets?',
+        question: 'Does fixpdf add any watermark or require account login for contact sheets?',
         answer: 'Never. Grids export completely clean with zero watermarks, zero sign-ups, and zero remote server file transfers.'
       }
     ],
@@ -182,7 +182,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     id: 'post-pdf-blank-page-remover-duplex-scanner-cleanup-guide',
     slug: 'pdf-blank-page-remover-clean-duplex-scans-contracts-locally-guide',
     title: 'PDF Blank Page Remover Guide: Automatically Strip Empty Duplex Scanner Pages From Contracts & Books Locally',
-    metaTitle: 'PDF Blank Page Auto-Remover Guide: Clean Duplex Scans | fixpdf1',
+    metaTitle: 'PDF Blank Page Auto-Remover Guide: Clean Duplex Scans | fixpdf',
     metaDescription:
       'Automatically detect and strip empty verso scanner sheets from multi-page PDFs locally inside your browser on fixpdf.org. Safe for confidential legal, tax, and HR packets.',
     category: 'pdf-workflows',
@@ -190,9 +190,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in WebAssembly PDF rendering, ink-density analysis, and confidential legal-tech workflows on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in WebAssembly PDF rendering, ink-density analysis, and confidential legal-tech workflows on fixpdf.org.'
     },
     primaryKeyword: 'remove blank pages from pdf automatically private',
     secondaryKeywords: [
@@ -210,7 +210,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     keyTakeaways: [
       'High-speed duplex Automatic Document Feeders (ADFs) capture both sides of single-sided contracts by default, filling 80-page packets with 35 empty verso sheets.',
       'Scrolling manually through 100+ thumbnails clicking trash icons wastes billing hours and causes accidental deletions on light pencil annotations.',
-      'fixpdf1 renders every PDF page in client browser RAM, computes non-white ink variance pixel-by-pixel (filtering tiny dust/punch-hole noise), and rebuilds a clean contiguous PDF.',
+      'fixpdf renders every PDF page in client browser RAM, computes non-white ink variance pixel-by-pixel (filtering tiny dust/punch-hole noise), and rebuilds a clean contiguous PDF.',
       'Confidential legal briefs, medical intake packets, and tax returns never touch external servers on fixpdf.org.'
     ],
     inContentImages: [
@@ -224,7 +224,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     content: `
       <h2>1. The Hidden Time Sink Inside Every Duplex-Scanned Contract &amp; Tax Packet</h2>
       <p>Law offices, accounting teams, logistics brokers, and university libraries run double-sided stacks through sheet-fed Automatic Document Feeders every hour. Because many packets mix duplex cover terms with single-sided signature pages, receipt appendices, or divider tabs, scanning in duplex mode avoids flipping paper manually—but dumps dozens of dead white verso pages straight into the output PDF.</p>
-      <p>Worse yet, legal discovery teams and compliance portals reject sloppy packets padded with blank pages—or trigger awkward e-signature scroll jumps during closing. Uploading confidential discovery exhibits, bank statements, or signed HR NDAs to random free "PDF blank page remover" sites creates an immediate compliance breach. fixpdf1’s <a href="/tool/pdf-blank-page-remover">PDF Blank Page Auto-Remover</a> on <strong>fixpdf.org</strong> solves both problems strictly inside browser memory: analyze every sheet via client-side ink variance scanning and download a contiguous clean PDF without sending a single byte upstream.</p>
+      <p>Worse yet, legal discovery teams and compliance portals reject sloppy packets padded with blank pages—or trigger awkward e-signature scroll jumps during closing. Uploading confidential discovery exhibits, bank statements, or signed HR NDAs to random free "PDF blank page remover" sites creates an immediate compliance breach. fixpdf’s <a href="/tool/pdf-blank-page-remover">PDF Blank Page Auto-Remover</a> on <strong>fixpdf.org</strong> solves both problems strictly inside browser memory: analyze every sheet via client-side ink variance scanning and download a contiguous clean PDF without sending a single byte upstream.</p>
 
       <h2>2. Why Visual Pixel-Density Analysis Outperforms Naive PDF Byte Checks</h2>
       <p>Why can’t tools simply look for "zero text objects" inside PDF code to spot blank pages? Because scanned sheets contain <strong>no text objects at all</strong>—every scanned page is one embedded raster JPEG or TIFF strip containing millions of nearly-white scanner background pixels plus subtle paper-grain noise or staple-hole dots:</p>
@@ -249,7 +249,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
               <td class="p-3 text-rose-400">Fails on off-white warm paper &amp; scanner shadow dust</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-white">fixpdf1 Ink-Density Threshold</td>
+              <td class="p-3 font-bold text-white">fixpdf Ink-Density Threshold</td>
               <td class="p-3">Renders bitmap locally &amp; measures non-background stroke ratio</td>
               <td class="p-3 text-emerald-400">Ignores tiny hole-punch specks while saving sparse signature pages</td>
             </tr>
@@ -259,14 +259,14 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
 
       <h2>3. Three-Step Duplex Cleanup &amp; Legal Packet Finalization Pipeline</h2>
       <ol>
-        <li><strong>Run Automated Blank Sheet Stripping:</strong> Drop scanned contracts, closing loan binders, or university course packets directly into <a href="/tool/pdf-blank-page-remover">fixpdf.org/tool/pdf-blank-page-remover</a>. fixpdf1 renders and inspects every page sequentially in local browser memory, lists exactly which page numbers tested blank, and rebuilds a contiguous PDF automatically.</li>
+        <li><strong>Run Automated Blank Sheet Stripping:</strong> Drop scanned contracts, closing loan binders, or university course packets directly into <a href="/tool/pdf-blank-page-remover">fixpdf.org/tool/pdf-blank-page-remover</a>. fixpdf renders and inspects every page sequentially in local browser memory, lists exactly which page numbers tested blank, and rebuilds a contiguous PDF automatically.</li>
         <li><strong>Re-Order Dividers &amp; Inspect Thumbnails Visually:</strong> Want full manual certainty on ultra-faint pencil marginalia or rotated upside-down exhibits? Open the trimmed document directly inside <a href="/tool/pdf-organizer">PDF Page Organizer</a> (covered in our <a href="/blog/pdf-organizer-reorder-rotate-delete-pages-privately-in-browser-guide">PDF Organizer visual guide</a>) to rotate skewed pages, extract subsets, or reorder appendices cleanly.</li>
         <li><strong>Stamp Bates Numbers, Flatten Forms &amp; Shrink Weight:</strong> Once blank verso gaps are eliminated, stamp sequential exhibit indexes with <a href="/tool/pdf-page-numberer">PDF Page Numberer &amp; Bates Stamper</a>, lock fillable form annotations via <a href="/tool/pdf-flatten">PDF Flattener</a>, scrub leftover creator properties in <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, and shrink bloated scanner weights using <a href="/tool/pdf-compress">PDF Compressor</a>.</li>
       </ol>
 
       <h2>4. Built-In Safeguards Against Zero-Page Corruption &amp; Sparse Signature Sheets</h2>
-      <p>Automated cleanup utilities should never silently destroy faint notarized stamps or sparse witness signature lines. fixpdf1 embeds two deliberate engineering safeguards inside our client-side scanner analyzer: first, pages carrying genuine dark signatures, stamped seals, or one-line headers clear our subtle ink-density variance threshold cleanly even when 98% of the page area is blank white bond paper—while micro-specks from staple holes or feeder roller dust fall below the contiguous ink threshold and get cleanly pruned.</p>
-      <p>Second, if someone drops a completely empty test scan where zero pages contain recognizable ink, fixpdf1 actively prevents an invalid zero-page PDF structure by preserving Page 1 and surfacing a helpful diagnostic warning. If an old grayscale scan is washed out and extraordinarily faint, quickly confirm page visually inside <a href="/tool/delete-pdf-pages">Delete PDF Pages</a> or boost scanned photocopy legibility beforehand.</p>
+      <p>Automated cleanup utilities should never silently destroy faint notarized stamps or sparse witness signature lines. fixpdf embeds two deliberate engineering safeguards inside our client-side scanner analyzer: first, pages carrying genuine dark signatures, stamped seals, or one-line headers clear our subtle ink-density variance threshold cleanly even when 98% of the page area is blank white bond paper—while micro-specks from staple holes or feeder roller dust fall below the contiguous ink threshold and get cleanly pruned.</p>
+      <p>Second, if someone drops a completely empty test scan where zero pages contain recognizable ink, fixpdf actively prevents an invalid zero-page PDF structure by preserving Page 1 and surfacing a helpful diagnostic warning. If an old grayscale scan is washed out and extraordinarily faint, quickly confirm page visually inside <a href="/tool/delete-pdf-pages">Delete PDF Pages</a> or boost scanned photocopy legibility beforehand.</p>
 
       <h2>5. Preparing Cleaned Scans for Searchable OCR, Markdown &amp; CSV Extraction</h2>
       <p>Stripping blank verso pages upstream improves accuracy and runtime speed across every downstream document utility on <strong>fixpdf.org</strong>: clean contiguous inputs stop empty-page separator noise inside <a href="/tool/ocr-extract-text">OCR Text Extractor</a>, eliminate hollow blank section headings inside <a href="/tool/pdf-to-markdown">PDF to Markdown</a> RAG knowledge prep, and keep invoice tables clean inside <a href="/tool/pdf-to-csv">PDF Table to CSV Extractor</a>. Need clean digital margins on scanned textbook PDFs afterward? Trim uneven gray scanner edges via <a href="/tool/crop-pdf-margins">Crop PDF Margins</a>.</p>
@@ -315,7 +315,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     faq: [
       {
         question: 'Does the Blank Page Remover delete real pages that only hold a short signature?',
-        answer: 'No. fixpdf1 renders pages into local memory and detects contiguous non-white ink variance—preserving real signatures, short titles, and stamps while targeting empty verso sheets and tiny dust specks.'
+        answer: 'No. fixpdf renders pages into local memory and detects contiguous non-white ink variance—preserving real signatures, short titles, and stamps while targeting empty verso sheets and tiny dust specks.'
       },
       {
         question: 'Are confidential legal briefs or tax returns uploaded anywhere for scanning?',
@@ -323,11 +323,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
       },
       {
         question: 'What happens if a PDF happens to contain only blank pages?',
-        answer: 'fixpdf1 prevents corrupt zero-page PDF outputs by automatically preserving Page 1 and surfacing a clear explanation notice.'
+        answer: 'fixpdf prevents corrupt zero-page PDF outputs by automatically preserving Page 1 and surfacing a clear explanation notice.'
       },
       {
         question: 'Can I strip blank pages from a password-encrypted PDF?',
-        answer: 'Encrypted PDFs must be decrypted with your authorized password first using fixpdf1’s local PDF Unlocker before page pixel scanning can inspect them.'
+        answer: 'Encrypted PDFs must be decrypted with your authorized password first using fixpdf’s local PDF Unlocker before page pixel scanning can inspect them.'
       }
     ],
     ctaText: 'Strip Blank Scanner Pages From PDFs Privately on fixpdf.org',
@@ -341,7 +341,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     id: 'post-markdown-to-html-gfm-semantic-html5-static-docs-guide',
     slug: 'markdown-to-html-converter-gfm-tables-clean-semantic-html5-guide',
     title: 'Markdown to HTML5 Converter Guide: Compile GitHub READMEs, Release Notes & LLM Answers Into Clean Offline Webpages',
-    metaTitle: 'Markdown to HTML Converter Guide: GFM Tables & Safe HTML5 | fixpdf1',
+    metaTitle: 'Markdown to HTML Converter Guide: GFM Tables & Safe HTML5 | fixpdf',
     metaDescription:
       'Convert GitHub Flavored Markdown (.md) into standalone, sanitized semantic HTML5 documents directly inside browser memory on fixpdf.org. Zero npm packages or CLI tools required.',
     category: 'ai-tools',
@@ -349,9 +349,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 engineering client-side CommonMark compilers, RAG format bridges, and developer documentation tools on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf engineering client-side CommonMark compilers, RAG format bridges, and developer documentation tools on fixpdf.org.'
     },
     primaryKeyword: 'markdown to html5 converter clean semantic online',
     secondaryKeywords: [
@@ -368,7 +368,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     },
     keyTakeaways: [
       'Raw `.md` files render poorly when opened in standard desktop browsers, emailed to non-technical clients, or pasted into legacy CMS editors expecting HTML markup.',
-      'fixpdf1 compiles GitHub Flavored Markdown—including pipe tables, fenced code blocks, headings, lists, and blockquotes—into standalone, dependency-free HTML5.',
+      'fixpdf compiles GitHub Flavored Markdown—including pipe tables, fenced code blocks, headings, lists, and blockquotes—into standalone, dependency-free HTML5.',
       'Built-in XSS sanitization neutralizes dangerous `javascript:` URI links and escapes raw inline code tags before generating copyable markup.',
       'Round-trip smoothly between Markdown to HTML, HTML to Markdown, and Markdown to PDF entirely locally on fixpdf.org.'
     ],
@@ -383,7 +383,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     content: `
       <h2>1. Closing the Last-Mile Gap Between Markdown Drafts and Universal Web Viewing</h2>
       <p>Developers write changelogs, API guides, architecture decision records, and AI prompt responses in <strong>Markdown (<code>.md</code>)</strong> because plain text is effortless to edit and version in Git. Non-engineering stakeholders—clients, product managers, legal reviewers, and WordPress admins—rarely want to inspect raw backticks and pipe characters, however. Send an executive a raw <code>RELEASE_NOTES.md</code> attachment and their OS either asks which text editor to install or opens an unstyled monospace wall of symbols.</p>
-      <p>Spinning up a whole VitePress, Hugo, or Node <code>marked</code> script just to convert one three-page README into shareable HTML takes far too long. fixpdf1’s <a href="/tool/markdown-to-html">Markdown to Clean HTML5 Converter</a> on <strong>fixpdf.org</strong> compiles <code>.md</code> or <code>.txt</code> files directly inside browser memory into self-contained, styled semantic HTML5 ready to copy-paste into CMS editors or save as an offline double-clickable webpage.</p>
+      <p>Spinning up a whole VitePress, Hugo, or Node <code>marked</code> script just to convert one three-page README into shareable HTML takes far too long. fixpdf’s <a href="/tool/markdown-to-html">Markdown to Clean HTML5 Converter</a> on <strong>fixpdf.org</strong> compiles <code>.md</code> or <code>.txt</code> files directly inside browser memory into self-contained, styled semantic HTML5 ready to copy-paste into CMS editors or save as an offline double-clickable webpage.</p>
 
       <h2>2. How CommonMark &amp; GFM Tokens Compile to Accessible HTML5 Tags</h2>
       <p>Clean semantic HTML outperforms chaotic visual-editor <code>&lt;div&gt;</code> soup for both accessibility screen readers and SEO crawlers:</p>
@@ -429,7 +429,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
       </ol>
 
       <h2>4. Connecting Full Documentation &amp; AI RAG Pipelines on fixpdf.org</h2>
-      <p>Modern writing and knowledge engineering pipelines move smoothly in both directions. fixpdf1 connects the entire plain-text, HTML, and archival document lifecycle inside local browser memory:</p>
+      <p>Modern writing and knowledge engineering pipelines move smoothly in both directions. fixpdf connects the entire plain-text, HTML, and archival document lifecycle inside local browser memory:</p>
       <ul>
         <li><strong>Need Paginated Print Documents Instead of Web Pages?</strong> Drop the exact same <code>.md</code> draft into <a href="/tool/markdown-to-pdf">Markdown to PDF Converter</a> (covered in our <a href="/blog/markdown-to-pdf-converter-technical-docs-readme-resume-guide">Markdown to PDF technical publishing guide</a>) or compile HTML templates directly via <a href="/tool/html-to-pdf">HTML to PDF</a> so board packets and resumes preserve deterministic page breaks.</li>
         <li><strong>Going Reverse (Web HTML or PDF Back to Clean Markdown for LLMs)?</strong> Strip bloated navigation sidebars, ad wrappers, and footer tags into lean token-efficient AI prompt chunks using <a href="/tool/html-to-markdown">HTML to Markdown</a> (see our <a href="/blog/html-to-markdown-clean-llm-ingestion-documentation-guide">HTML to Markdown LLM ingestion playbook</a>) or extract multi-column whitepapers cleanly via <a href="/tool/pdf-to-markdown">PDF to Markdown</a>.</li>
@@ -438,7 +438,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
 
       <h2>5. Fixing Common GFM Table, Nested List &amp; Code Fence Glitches</h2>
       <p>If a pasted Markdown table renders in raw output as plain pipe-separated lines rather than an HTML <code>&lt;table&gt;</code>, inspect two subtle rules from the GitHub Flavored Markdown specification: first, always leave one completely empty blank line directly above the table header row; second, confirm the header separator row uses hyphens across every column (such as <code>| --- | --- |</code>) matching your header pipe count cleanly.</p>
-      <p>Similarly, when embedding multi-language code blocks inside numbered installation steps, keep four-space indentation aligned consistently and close every triple-backtick fence on its own clean line. If you are pasting raw Markdown generated by ChatGPT, Claude, or Gemini that mixes HTML tags inside explanatory prose, fixpdf1 automatically entity-escapes characters inside fenced blocks while sanitizing suspicious URI schemes so copied HTML drops safely into internal Confluence, Zendesk, or WordPress portals.</p>
+      <p>Similarly, when embedding multi-language code blocks inside numbered installation steps, keep four-space indentation aligned consistently and close every triple-backtick fence on its own clean line. If you are pasting raw Markdown generated by ChatGPT, Claude, or Gemini that mixes HTML tags inside explanatory prose, fixpdf automatically entity-escapes characters inside fenced blocks while sanitizing suspicious URI schemes so copied HTML drops safely into internal Confluence, Zendesk, or WordPress portals.</p>
 
       <h2>6. Print Stylesheets, Accessibility Landmarks &amp; Static Hosting Portability</h2>
       <p>Once your clean HTML5 file downloads from <strong>fixpdf.org</strong>, it unlocks deployment flexibility plain Markdown never matches cleanly on its own. Drop exported HTML files straight onto Cloudflare Pages, GitHub Pages, or internal intranet portals as lightweight standalone technical specs—or open them locally in any browser and press Print knowing semantic headings, tables, and contrast-tuned code surfaces hold together cleanly without external stylesheet failures. Clean heading landmarks (<code>&lt;h1&gt;</code>–<code>&lt;h3&gt;</code>) and semantic <code>&lt;thead&gt;</code> scopes also help screen readers and enterprise search crawlers index internal runbooks accurately.</p>
@@ -483,7 +483,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     faq: [
       {
         question: 'Does Markdown to HTML preserve GitHub tables and fenced code blocks?',
-        answer: 'Yes. fixpdf1 compiles GFM pipe tables (`| col |`) into semantic `<table>` tags and escapes triple-backtick code fences inside crisp `<pre><code>` blocks.'
+        answer: 'Yes. fixpdf compiles GFM pipe tables (`| col |`) into semantic `<table>` tags and escapes triple-backtick code fences inside crisp `<pre><code>` blocks.'
       },
       {
         question: 'Are raw HTML code snippets inside Markdown code blocks protected against XSS execution?',
@@ -509,7 +509,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     id: 'post-xml-to-json-domparser-attributes-arrays-private-guide',
     slug: 'xml-to-json-converter-preserve-attributes-arrays-browser-domparser-guide',
     title: 'XML to JSON Parser Guide: Convert Enterprise SOAP Payloads, RSS Feeds & Sitemaps Without Leaking API Secrets',
-    metaTitle: 'XML to JSON Converter Guide: Preserving @attributes & Arrays | fixpdf1',
+    metaTitle: 'XML to JSON Converter Guide: Preserving @attributes & Arrays | fixpdf',
     metaDescription:
       'Parse XML, RSS, SVG, and Maven/SOAP payloads into indented JSON inside local browser DOMParser on fixpdf.org. Preserves XML @attributes and grouped arrays with zero server logging.',
     category: 'ai-tools',
@@ -517,9 +517,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 focusing on client-side structured data parsers, privacy-safe API debugging utilities, and JSON/XML schema tools on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf focusing on client-side structured data parsers, privacy-safe API debugging utilities, and JSON/XML schema tools on fixpdf.org.'
     },
     primaryKeyword: 'xml to json converter preserve attributes private',
     secondaryKeywords: [
@@ -536,7 +536,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     },
     keyTakeaways: [
       'Pasting production SOAP invoices, SAML assertions, or internal ERP customer feeds into random ad-supported "XML beautifier" sites is a top shadow-IT security leak vector.',
-      'fixpdf1 parses XML strictly via your browser’s built-in W3C `DOMParser`, isolating payloads in local RAM with zero HTTP POST requests.',
+      'fixpdf parses XML strictly via your browser’s built-in W3C `DOMParser`, isolating payloads in local RAM with zero HTTP POST requests.',
       'Element attributes map cleanly into predictable `@attributes` objects, mixed inner nodes preserve `#text`, and repeated sibling tags automatically collapse into JSON arrays.',
       'Switch seamlessly anytime to JSON to XML, CSV to JSON, or PDF to CSV across fixpdf.org.'
     ],
@@ -551,10 +551,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     content: `
       <h2>1. The Security Hazard Hidden Inside Random "XML to JSON" Web Tools</h2>
       <p>Every backend engineer, integrations consultant, and SEO analyst regularly collides with verbose angle-bracket trees: legacy banking SOAP responses, Maven <code>pom.xml</code> graphs, SAML identity assertions, WooCommerce RSS product feeds, or large <code>sitemap.xml</code> exports. Converting those trees into clean JavaScript-native <strong>JSON</strong> makes inspecting nested keys, writing TypeScript interfaces, or feeding LLM structured prompts dramatically easier.</p>
-      <p>Yet standard online converters carry a silent risk: most send your pasted text straight to a backend API endpoint for server-side parsing—meaning confidential customer IDs, staging webhook tokens, or private ERP inventory tables get logged onto third-party infrastructure. fixpdf1’s <a href="/tool/xml-to-json">XML to JSON Parser &amp; Converter</a> on <strong>fixpdf.org</strong> executes natively inside your browser’s W3C <code>DOMParser</code> sandbox so proprietary XML files never leave your laptop.</p>
+      <p>Yet standard online converters carry a silent risk: most send your pasted text straight to a backend API endpoint for server-side parsing—meaning confidential customer IDs, staging webhook tokens, or private ERP inventory tables get logged onto third-party infrastructure. fixpdf’s <a href="/tool/xml-to-json">XML to JSON Parser &amp; Converter</a> on <strong>fixpdf.org</strong> executes natively inside your browser’s W3C <code>DOMParser</code> sandbox so proprietary XML files never leave your laptop.</p>
 
       <h2>2. Deterministic Handling of Attributes, Text Nodes &amp; Repeated Siblings</h2>
-      <p>Unlike naive flat key-value pairs, real XML mixes attributes inside opening tags with repeated child elements and character text. Understanding fixpdf1’s mapping structure prevents broken downstream scripts:</p>
+      <p>Unlike naive flat key-value pairs, real XML mixes attributes inside opening tags with repeated child elements and character text. Understanding fixpdf’s mapping structure prevents broken downstream scripts:</p>
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
           <thead class="bg-slate-950 text-emerald-400">
@@ -597,10 +597,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
       </ol>
 
       <h2>4. Inspecting Sitemaps, SVG Markup &amp; Live Web Metadata Together</h2>
-      <p>Technical SEOs and platform engineers routinely convert downloaded <code>sitemap.xml</code> trees via <a href="/tool/xml-to-json">XML to JSON</a> to audit <code>&lt;urlset&gt;</code> entry arrays, verify canonical URL trailing-slash consistency, and filter <code>&lt;lastmod&gt;</code> timestamps programmatically—pairing cleanly with fixpdf1’s built-in <a href="/sitemap-tools">Dynamic Sitemap Generator</a> and <a href="/tool/website-image-audit">Website Image Weight Audit</a> on <strong>fixpdf.org</strong>. Front-end engineers can also drop raw vector icon files to inspect serialized path attributes or sanitize SVG markup locally with <a href="/tool/svg-optimizer">SVG Optimizer</a>.</p>
+      <p>Technical SEOs and platform engineers routinely convert downloaded <code>sitemap.xml</code> trees via <a href="/tool/xml-to-json">XML to JSON</a> to audit <code>&lt;urlset&gt;</code> entry arrays, verify canonical URL trailing-slash consistency, and filter <code>&lt;lastmod&gt;</code> timestamps programmatically—pairing cleanly with fixpdf’s built-in <a href="/sitemap-tools">Dynamic Sitemap Generator</a> and <a href="/tool/website-image-audit">Website Image Weight Audit</a> on <strong>fixpdf.org</strong>. Front-end engineers can also drop raw vector icon files to inspect serialized path attributes or sanitize SVG markup locally with <a href="/tool/svg-optimizer">SVG Optimizer</a>.</p>
 
       <h2>5. Fixing the Top Two XML Parser Errors Before Shipping Integrations</h2>
-      <p>Legacy exports assembled via brittle string concatenation frequently trip strict parsers with two predictable culprits: first, bare ampersands inside company descriptions (such as <code>&lt;vendor&gt;Hayes &amp; Bell&lt;/vendor&gt;</code> emitted without proper <code>&amp;amp;</code> entity escaping); second, unclosed HTML-style void tags like <code>&lt;br&gt;</code> pasted inside non-CDATA XML nodes. Because W3C <code>DOMParser</code> catches broken entities deterministically, engineers identify corrupt upstream records immediately—and when re-serializing JSON back out via <a href="/tool/json-to-xml">JSON to XML</a>, fixpdf1 automatically escapes every reserved character and normalizes digit-prefixed JSON keys so your outbound XML validates everywhere.</p>
+      <p>Legacy exports assembled via brittle string concatenation frequently trip strict parsers with two predictable culprits: first, bare ampersands inside company descriptions (such as <code>&lt;vendor&gt;Hayes &amp; Bell&lt;/vendor&gt;</code> emitted without proper <code>&amp;amp;</code> entity escaping); second, unclosed HTML-style void tags like <code>&lt;br&gt;</code> pasted inside non-CDATA XML nodes. Because W3C <code>DOMParser</code> catches broken entities deterministically, engineers identify corrupt upstream records immediately—and when re-serializing JSON back out via <a href="/tool/json-to-xml">JSON to XML</a>, fixpdf automatically escapes every reserved character and normalizes digit-prefixed JSON keys so your outbound XML validates everywhere.</p>
 
       <h2>6. Designing TypeScript Interfaces &amp; LLM Schema Prompts From Parsed JSON</h2>
       <p>Migrating legacy XML feeds into clean indented JSON pays huge dividends in modern AI-assisted development workflows as well. Raw verbose XML with repetitive closing tags consumes dramatically more LLM context window tokens than compact JSON key-value pairs—meaning feeding parsed JSON output straight into code assistants saves up to 35%–45% prompt tokens while cutting hallucinated bracket typos during automated TypeScript or Zod schema synthesis.</p>
@@ -645,7 +645,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'How does fixpdf1 preserve XML attributes like id or currency inside JSON?',
+        question: 'How does fixpdf preserve XML attributes like id or currency inside JSON?',
         answer: 'Attributes on any XML element are cleanly mapped into a structured `@attributes` child object, while inner text alongside attributes stays intact under `#text`.'
       },
       {
@@ -672,7 +672,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     id: 'post-svg-to-css-uri-zero-http-request-utf8-icons-guide',
     slug: 'svg-to-css-data-uri-optimizer-eliminate-icon-requests-without-base64-guide',
     title: 'SVG to CSS Data URI Guide: Inline Crisp UI Icons Directly Inside Stylesheets Without Base64 Bloat',
-    metaTitle: 'SVG to CSS Data URI Guide: Minified UTF-8 vs Base64 | fixpdf1',
+    metaTitle: 'SVG to CSS Data URI Guide: Minified UTF-8 vs Base64 | fixpdf',
     metaDescription:
       'Minify SVG icons, sanitize inline scripts, and generate lightweight URL-encoded CSS background-image Data URIs locally on fixpdf.org—typically 25% smaller than Base64.',
     category: 'seo-performance',
@@ -680,9 +680,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 writing practical CSS performance guides, SVG compression benchmarks, and front-end build tools on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf writing practical CSS performance guides, SVG compression benchmarks, and front-end build tools on fixpdf.org.'
     },
     primaryKeyword: 'svg to css data uri generator without base64',
     secondaryKeywords: [
@@ -700,7 +700,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     keyTakeaways: [
       'Every tiny 400-byte chevron, custom checkbox, or divider SVG fetched as an external file incurs DNS/TLS/HTTP connection overhead or flash-of-missing-icon flicker.',
       'Base64 encoding inflates ASCII SVG markup by ~33% and harms gzip compressibility; selective UTF-8 URL encoding (`%23` for `#`, single quotes) averages 20%–35% smaller.',
-      'fixpdf1 strips XML comments, editor metadata cruft, and risky `<script>` fragments before generating clean ready-to-paste CSS `background-image` rules.',
+      'fixpdf strips XML comments, editor metadata cruft, and risky `<script>` fragments before generating clean ready-to-paste CSS `background-image` rules.',
       'Executes instantaneously inside client browser memory on fixpdf.org—also pairs smoothly with JPG to SVG and PNG to SVG vectorizers.'
     ],
     inContentImages: [
@@ -714,7 +714,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
     content: `
       <h2>1. Why Tiny External Icon Requests Quietly Slow Down First Paint</h2>
       <p>Front-end teams spend days shaving kilobytes off hero banners, only to overlook twenty tiny 380-byte UI icons—custom <code>&lt;select&gt;</code> dropdown chevrons, toggle checkmarks, accordion carets, and subtle decorative wave dividers—each firing its own separate network request or triggering layout flicker before CSS paints. Inlining small SVG glyphs directly inside CSS via <strong>Data URIs</strong> (<code>background-image: url("data:image/svg+xml,...")</code>) eliminates those extra round-trips so UI chrome appears synchronously with your stylesheet.</p>
-      <p>Most online "Data URI encoders" blindly dump SVG XML through binary Base64, inflating clean readable tags by ~33% into opaque gibberish strings. fixpdf1’s <a href="/tool/svg-to-css-uri">SVG to CSS Data URI Optimizer</a> on <strong>fixpdf.org</strong> minifies SVG whitespace and metadata first, sanitizes potential <code>&lt;script&gt;</code> tags, and outputs compact UTF-8 URL-encoded CSS rules—saving ~25% over Base64 while remaining completely editable in source control.</p>
+      <p>Most online "Data URI encoders" blindly dump SVG XML through binary Base64, inflating clean readable tags by ~33% into opaque gibberish strings. fixpdf’s <a href="/tool/svg-to-css-uri">SVG to CSS Data URI Optimizer</a> on <strong>fixpdf.org</strong> minifies SVG whitespace and metadata first, sanitizes potential <code>&lt;script&gt;</code> tags, and outputs compact UTF-8 URL-encoded CSS rules—saving ~25% over Base64 while remaining completely editable in source control.</p>
 
       <h2>2. UTF-8 URL-Encoded SVG vs Base64 Data URI Benchmark</h2>
       <p>Comparing actual stylesheet byte costs demonstrates why CSS engineers prefer selective percent-encoding for text-based XML vectors:</p>
@@ -736,7 +736,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
               <td class="p-3 text-rose-400">No (opaque binary string)</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-white">fixpdf1 UTF-8 Data URI</td>
+              <td class="p-3 font-bold text-white">fixpdf UTF-8 Data URI</td>
               <td class="p-3 text-emerald-400">~475 chars (Minified + lean)</td>
               <td class="p-3 text-emerald-400">High (predictable SVG XML keywords)</td>
               <td class="p-3 text-emerald-400">Yes (swap <code>%23hex</code> inline)</td>
@@ -754,7 +754,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
       <h2>3. Three-Step Zero-Request Icon Pipeline on fixpdf.org</h2>
       <ol>
         <li><strong>Trace or Sanitize Clean SVG Art:</strong> Start from custom UI vectors—or trace raster marks cleanly first using <a href="/tool/jpg-to-svg">JPG to SVG Vectorizer</a> or <a href="/tool/png-to-svg">PNG to SVG</a> (detailed in our <a href="/blog/png-to-svg-vectorizer-trace-logos-signatures-clean-paths-guide">SVG path vectorization guide</a>). Have complex Figma exports stuffed with hidden artboard layers? Clean them cleanly first via <a href="/tool/svg-optimizer">SVG Optimizer &amp; Security Sanitizer</a> (see our <a href="/blog/svg-optimizer-security-sanitizer-remove-xss-script-bloat-guide">SVG sanitizer playbook</a>).</li>
-        <li><strong>Minify &amp; Encode in Browser Memory:</strong> Drop single or batch <code>.svg</code> files into <a href="/tool/svg-to-css-uri">fixpdf.org/tool/svg-to-css-uri</a>. fixpdf1 strips Illustrator/Figma editor comments, neutralizes unsafe inline script elements, normalizes double quotes to single quotes cleanly, and percent-encodes reserved CSS characters (<code># → %23</code>, angle brackets).</li>
+        <li><strong>Minify &amp; Encode in Browser Memory:</strong> Drop single or batch <code>.svg</code> files into <a href="/tool/svg-to-css-uri">fixpdf.org/tool/svg-to-css-uri</a>. fixpdf strips Illustrator/Figma editor comments, neutralizes unsafe inline script elements, normalizes double quotes to single quotes cleanly, and percent-encodes reserved CSS characters (<code># → %23</code>, angle brackets).</li>
         <li><strong>Paste Clean CSS Utility Classes:</strong> Copy the generated rule directly into Tailwind CSS custom utilities, custom radio/checkbox indicators, or decorative pseudo-elements (<code>::after</code>)—complete with explicit CSS sizing guidance.</li>
       </ol>
 
@@ -768,7 +768,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
       <h2>6. Handling Dark Mode Colors, CSS Masking &amp; CurrentColor Strategies</h2>
       <p>Notice one subtle CSS architectural nuance when deploying Data URI SVG icons: unlike inline <code>&lt;svg&gt;</code> elements pasted straight inside HTML markup, CSS <code>background-image: url("data:image/svg+xml,...")</code> rules cannot inherit <code>currentColor</code> dynamically from parent text styles. Front-end engineers solve dark/light theme toggling cleanly using two battle-tested techniques:</p>
       <ul>
-        <li><strong>Dual Light/Dark UTF-8 URI Variables:</strong> Because fixpdf1 outputs readable URL-encoded SVG strings instead of opaque Base64 gibberish, swapping stroke color from <code>%230f172a</code> (slate) to <code>%2300ff66</code> (emerald) inside CSS custom properties takes two seconds without re-exporting artwork.</li>
+        <li><strong>Dual Light/Dark UTF-8 URI Variables:</strong> Because fixpdf outputs readable URL-encoded SVG strings instead of opaque Base64 gibberish, swapping stroke color from <code>%230f172a</code> (slate) to <code>%2300ff66</code> (emerald) inside CSS custom properties takes two seconds without re-exporting artwork.</li>
         <li><strong>CSS <code>mask-image</code> Single-File Tinting:</strong> Pair the exact generated SVG Data URI with CSS <code>mask-image: url(...)</code> and set <code>background-color: currentColor</code>—automatically inheriting hover, focus, and dark-mode color transitions from one miniature asset.</li>
       </ul>
 
@@ -819,8 +819,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_5B: BlogPost[] = [
         answer: 'CSS background-image elements require explicit width and height dimensions (and usually background-size: contain; background-repeat: no-repeat) because empty tags collapse to zero pixels otherwise.'
       },
       {
-        question: 'Does fixpdf1 strip comments and unsafe script tags from uploaded SVGs?',
-        answer: 'Yes. Before generating the CSS snippet, fixpdf1 strips XML comments, editor metadata cruft, and `<script>` blocks inside local browser memory.'
+        question: 'Does fixpdf strip comments and unsafe script tags from uploaded SVGs?',
+        answer: 'Yes. Before generating the CSS snippet, fixpdf strips XML comments, editor metadata cruft, and `<script>` blocks inside local browser memory.'
       },
       {
         question: 'When should I keep an SVG as an external file instead of CSS Data URI?',

@@ -40,14 +40,14 @@ async function generatePDF() {
       height: 1,
       color: borderCol,
     });
-    page.drawText('MatrixConvert | LinkedIn Authority Article & Viral Campaign', {
+    page.drawText('fixpdf | LinkedIn Authority Article & Viral Campaign', {
       x: margin,
       y: pageHeight - 26,
       size: 8,
       font: fontRegular,
       color: grayText,
     });
-    page.drawText('https://mimage.netlify.app', {
+    page.drawText('https://fixpdf.org/', {
       x: pageWidth - margin - 120,
       y: pageHeight - 26,
       size: 8,
@@ -160,7 +160,7 @@ async function generatePDF() {
     color: primaryColor,
   });
   y -= 14;
-  currentPage.drawText('Target Platform: LinkedIn Articles / Newsletter | Live Platform: https://mimage.netlify.app/', {
+  currentPage.drawText('Target Platform: LinkedIn Articles / Newsletter | Live Platform: https://fixpdf.org/', {
     x: margin,
     y,
     size: 9,
@@ -212,7 +212,7 @@ async function generatePDF() {
   y -= 16;
 
   drawWrappedText(
-    'As an engineer with two decades in software architecture, I built MatrixConvert (https://mimage.netlify.app/) to solve this exact vulnerability. Modern browsers now possess multi-threaded SIMD WebAssembly capabilities and HTML5 Canvas pipelines capable of crunching megabytes in milliseconds.',
+    'As an engineer with two decades in software architecture, I built fixpdf (https://fixpdf.org/) to solve this exact vulnerability. Modern browsers now possess multi-threaded SIMD WebAssembly capabilities and HTML5 Canvas pipelines capable of crunching megabytes in milliseconds.',
     9.5,
     fontRegular,
     primaryColor,
@@ -299,7 +299,7 @@ async function generatePDF() {
     font: fontBold,
     color: emeraldColor,
   });
-  currentPage.drawText('Test MatrixConvert live now: https://mimage.netlify.app/', {
+  currentPage.drawText('Test fixpdf live now: https://fixpdf.org/', {
     x: margin + 14,
     y: y - 34,
     size: 11,
@@ -347,7 +347,7 @@ async function generatePDF() {
     '',
     'Why take that risk when modern browsers can do 100% of the work right on your machine?',
     '',
-    'Over the past months, I engineered MatrixConvert (https://mimage.netlify.app/) - a next-gen web app powered entirely by client-side WebAssembly.',
+    'Over the past months, I engineered fixpdf (https://fixpdf.org/) - a next-gen web app powered entirely by client-side WebAssembly.',
     '',
     'What it does in 1 click:',
     '-> Compress MBs to KBs (perfect for restrictive job and visa portals)',
@@ -355,7 +355,7 @@ async function generatePDF() {
     '-> Merge and split multi-page PDF documents',
     '-> 0% cloud storage. 100% privacy. Nothing ever touches an external server.',
     '',
-    'Give it a test drive here: https://mimage.netlify.app/',
+    'Give it a test drive here: https://fixpdf.org/',
     '',
     'Curious: what tool do you currently use when a website rejects your file for being "too big"? Let me know in the comments!',
     '',
@@ -402,14 +402,14 @@ async function generatePDF() {
     font: fontBold,
     color: emeraldColor,
   });
-  currentPage.drawText('20+ years building high-traffic platforms (Codra, Webdia), Sejda.store, FreeQRcode.fr, CVGratuit.shop, and MatrixConvert.', {
+  currentPage.drawText('20+ years building high-traffic platforms (Codra, Webdia), Sejda.store, FreeQRcode.fr, CVGratuit.shop, and fixpdf.', {
     x: margin + 14,
     y: y - 46,
     size: 8,
     font: fontRegular,
     color: grayText,
   });
-  currentPage.drawText('Portfolio & Connect: Afzal460@gmail.com | Website: https://mimage.netlify.app/', {
+  currentPage.drawText('Portfolio & Connect: Afzal460@gmail.com | Website: https://fixpdf.org/', {
     x: margin + 14,
     y: y - 62,
     size: 8,
@@ -438,7 +438,7 @@ async function generatePDF() {
     fs.mkdirSync(outDir, { recursive: true });
   }
 
-  const filePath = path.join(outDir, 'LinkedIn_Article_MatrixConvert_Naveed_Afzal.pdf');
+  const filePath = path.join(outDir, 'LinkedIn_Article_fixpdf_Naveed_Afzal.pdf');
   fs.writeFileSync(filePath, pdfBytes);
   console.log(`PDF successfully created at: ${filePath} (${pdfBytes.length} bytes)`);
 }

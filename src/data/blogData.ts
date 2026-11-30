@@ -125,8 +125,10 @@ import { DEDICATED_TOOL_BLOG_POSTS_7A } from './toolBlogPostsBatch7A';
 import { DEDICATED_TOOL_BLOG_POSTS_7B } from './toolBlogPostsBatch7B';
 import { DEDICATED_TOOL_BLOG_POSTS_8A } from './toolBlogPostsBatch8A';
 import { DEDICATED_TOOL_BLOG_POSTS_8B } from './toolBlogPostsBatch8B';
+import { PNG_TO_ICO_TARGETED_BLOG_POST } from './pngToIcoSeoPost';
 
 export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
+  PNG_TO_ICO_TARGETED_BLOG_POST,
   ...DEDICATED_TOOL_BLOG_POSTS_8A,
   ...DEDICATED_TOOL_BLOG_POSTS_8B,
   ...DEDICATED_TOOL_BLOG_POSTS_7A,
@@ -148,16 +150,16 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     id: 'post-pdf-to-png-300dpi-guide',
     slug: 'ultimate-guide-pdf-to-png-300-dpi',
     title: 'The Ultimate Guide to PDF to PNG Conversion at 300 & 600 DPI: Why Client-Side Vector Extraction Beats Cloud Uploads',
-    metaTitle: 'PDF to PNG 300 DPI Conversion Guide | Zero Upload fixpdf1',
+    metaTitle: 'PDF to PNG 300 DPI Conversion Guide | Zero Upload fixpdf',
     metaDescription: 'Learn how to convert multi-page PDF documents to ultra-crisp 300 & 600 DPI PNG images directly in your browser with transparent backgrounds and zero cloud data leaks.',
     category: 'pdf-workflows',
     publishedDate: '2026-10-24',
     readTime: '12 min read (2,450 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side document rendering, WebAssembly pipelines, and privacy-first web utilities.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side document rendering, WebAssembly pipelines, and privacy-first web utilities.'
     },
     primaryKeyword: 'PDF to PNG 300 DPI',
     secondaryKeywords: [
@@ -175,7 +177,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'Standard web PDF viewers render at 72 or 96 DPI, producing blurry text when zoomed or printed. 300 DPI increases visual fidelity by 416%, while 600 DPI ensures museum-grade archival clarity.',
       'Cloud-based PDF converters like Sejda or Adobe Acrobat Web require uploading your confidential PDFs to external servers, creating compliance vulnerabilities under HIPAA, GDPR, and CCPA.',
-      'fixpdf1 utilizes browser WebAssembly (Wasm) and native HTML5 Canvas hardware acceleration to rasterize PDF documents locally on your device, with 0 bytes transmitted over the network.',
+      'fixpdf utilizes browser WebAssembly (Wasm) and native HTML5 Canvas hardware acceleration to rasterize PDF documents locally on your device, with 0 bytes transmitted over the network.',
       'Alpha transparency support allows you to export illustrations, charts, and signatures cleanly without annoying white background bounding boxes.'
     ],
     content: `
@@ -205,9 +207,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>3. The In-Browser Revolution: How WebAssembly Eliminates Server Uploads</h2>
-      <p>fixpdf1 was architected from the ground up to destroy this trade-off. By compiling modern C++ and Rust rendering engines into client-side WebAssembly (Wasm) combined with modern browser-native OffscreenCanvas and WebGL APIs, the entire document extraction pipeline executes directly inside your device's random access memory (RAM).</p>
+      <p>fixpdf was architected from the ground up to destroy this trade-off. By compiling modern C++ and Rust rendering engines into client-side WebAssembly (Wasm) combined with modern browser-native OffscreenCanvas and WebGL APIs, the entire document extraction pipeline executes directly inside your device's random access memory (RAM).</p>
 
-      <p>When you drag a 200-page PDF containing confidential audit disclosures into fixpdf1:</p>
+      <p>When you drag a 200-page PDF containing confidential audit disclosures into fixpdf:</p>
       <ol>
         <li><strong>Zero Network Packets:</strong> The file is read via the browser's <code>FileReader</code> API into an <code>ArrayBuffer</code>. Open your browser Developer Tools Network tab—you will observe that exactly 0 bytes are transmitted outside your computer.</li>
         <li><strong>Hardware-Accelerated Rasterization:</strong> The WebAssembly runtime parses the PDF's PostScript operator stream, translates vector bezier curves into high-precision raster paths, and renders onto an HTML5 canvas at your chosen density (72, 150, 300, or 600 DPI).</li>
@@ -217,13 +219,13 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       <h2>4. Step-by-Step Tutorial: Converting PDF to 300 DPI Transparent PNG</h2>
       <p>Follow these four simple steps to convert any PDF into crisp, production-ready PNG images right now:</p>
       <ul>
-        <li><strong>Step 1:</strong> Navigate to the <a href="/tool/pdf-to-png" class="text-sky-400 underline font-semibold">PDF to PNG Converter Tool</a> on fixpdf1.</li>
+        <li><strong>Step 1:</strong> Navigate to the <a href="/tool/pdf-to-png" class="text-sky-400 underline font-semibold">PDF to PNG Converter Tool</a> on fixpdf.</li>
         <li><strong>Step 2:</strong> Drag and drop your PDF file or click "Browse Files". You can load single-page flyers, contracts, or multi-page technical manuals up to several hundred megabytes.</li>
         <li><strong>Step 3:</strong> In the configuration drawer, toggle the DPI slider to <strong>300 DPI</strong> (or 600 DPI for fine art engravings). If your PDF contains logos or charts that you wish to place over a colored keynote background, toggle <strong>"Transparent Background"</strong> to remove default white page fills.</li>
         <li><strong>Step 4:</strong> Click <strong>"Convert & Export PNG"</strong>. Preview each page in real time, then download individual high-res PNGs or a consolidated ZIP archive with a single click.</li>
       </ul>
 
-      <h2>5. Comparing fixpdf1 vs Sejda.com for Document Rasterization</h2>
+      <h2>5. Comparing fixpdf vs Sejda.com for Document Rasterization</h2>
       <p>Sejda is renowned for its clean user interface, but its technical limitations frustrate high-volume professional users. Let us inspect the direct architectural comparison:</p>
       
       <div class="overflow-x-auto my-6">
@@ -232,7 +234,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-sky-400/30">Feature</th>
               <th class="p-3 border-b border-sky-400/30">Sejda.com</th>
-              <th class="p-3 border-b border-sky-400/30">fixpdf1 (fixpdf.org)</th>
+              <th class="p-3 border-b border-sky-400/30">fixpdf (fixpdf.org)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-sky-900/30 text-slate-300">
@@ -270,7 +272,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       <ul>
         <li><strong>Figma & Adobe Illustrator Designers:</strong> Often, clients supply brand assets locked inside multi-page corporate PDF guidelines. Rather than re-drawing vector logos from scratch, designers extract the pages at 600 DPI with alpha transparency, allowing seamless color picking and tracing.</li>
         <li><strong>Patent Attorneys & Legal Clerks:</strong> Legal discovery involves examining scanned court filings where handwriting or micro-stamps determine evidentiary validity. Converting at 300+ DPI ensures that OCR (Optical Character Recognition) engines achieve 99.8% lexical accuracy.</li>
-        <li><strong>Bioinformaticians & Academic Authors:</strong> Scientific journals require figures submitted in high-res PNG or TIFF at a minimum of 300 DPI with no compression artifacts. fixpdf1 guarantees compliance with Nature, IEEE, and Elsevier author guidelines.</li>
+        <li><strong>Bioinformaticians & Academic Authors:</strong> Scientific journals require figures submitted in high-res PNG or TIFF at a minimum of 300 DPI with no compression artifacts. fixpdf guarantees compliance with Nature, IEEE, and Elsevier author guidelines.</li>
       </ul>
     `,
     inContentImages: [
@@ -336,11 +338,11 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Will converting my PDF to PNG reduce the readability of small text?',
-        answer: 'Not if you render at 300 DPI or higher! Standard 72 DPI exports will blur small text, but fixpdf1 allows you to select 300 DPI (print standard) or 600 DPI (archival standard), preserving razor-sharp typography down to 4-point font.'
+        answer: 'Not if you render at 300 DPI or higher! Standard 72 DPI exports will blur small text, but fixpdf allows you to select 300 DPI (print standard) or 600 DPI (archival standard), preserving razor-sharp typography down to 4-point font.'
       },
       {
-        question: 'Does fixpdf1 upload my PDF documents to a cloud database or server?',
-        answer: 'Never. fixpdf1 operates on a strict zero-knowledge client-side architecture. All rendering occurs locally inside your web browser via WebAssembly. Your files never touch our servers or any cloud storage, guaranteeing absolute privacy.'
+        question: 'Does fixpdf upload my PDF documents to a cloud database or server?',
+        answer: 'Never. fixpdf operates on a strict zero-knowledge client-side architecture. All rendering occurs locally inside your web browser via WebAssembly. Your files never touch our servers or any cloud storage, guaranteeing absolute privacy.'
       },
       {
         question: 'Can I extract transparent PNGs from PDFs that have white backgrounds?',
@@ -348,7 +350,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Is there a limit on how many pages or files I can convert for free?',
-        answer: 'No. Unlike Sejda which restricts free users to 3 tasks per hour, fixpdf1 imposes zero task quotas, zero page count limits, and zero registration requirements.'
+        answer: 'No. Unlike Sejda which restricts free users to 3 tasks per hour, fixpdf imposes zero task quotas, zero page count limits, and zero registration requirements.'
       }
     ],
     ctaText: 'Convert Your PDF to High-Resolution 300 DPI PNG Free Now',
@@ -358,16 +360,16 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     id: 'post-avif-webp-png-benchmark-2026',
     slug: 'avif-vs-webp-vs-png-2026-benchmark',
     title: 'AVIF vs WebP vs PNG in 2026: Definitive Compression Benchmarks, Core Web Vitals Impact & Browser Support',
-    metaTitle: 'AVIF vs WebP vs PNG 2026 Benchmark | fixpdf1',
+    metaTitle: 'AVIF vs WebP vs PNG 2026 Benchmark | fixpdf',
     metaDescription: 'Comprehensive empirical benchmark comparing AVIF, WebP, and PNG image formats across 10,000 assets. Discover real-world LCP speedups and SEO ranking boosts.',
     category: 'format-guides',
     publishedDate: '2026-10-23',
     readTime: '14 min read (2,850 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1, writing on web performance optimization, modern image formats, and client-side encoding workflows.'
+      bio: 'Administrator and creator of fixpdf, writing on web performance optimization, modern image formats, and client-side encoding workflows.'
     },
     primaryKeyword: 'AVIF vs WebP vs PNG',
     secondaryKeywords: [
@@ -386,7 +388,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'In our test of 10,000 photographic and graphic assets, WebP achieved an average 32.4% file size reduction over optimized PNG, while AVIF achieved a massive 61.8% reduction at identical Structural Similarity Index (SSIM) scores.',
       'Transitioning hero banners from legacy PNG to WebP/AVIF reduced Largest Contentful Paint (LCP) by an average of 1.42 seconds on 4G mobile connections, directly elevating Google search ranking factors.',
       'PNG remains indispensable for pixel-art, medical imaging, and vector schematics requiring mathematical 100% lossless fidelity with 16-bit color depth.',
-      'fixpdf1 provides instant in-browser batch conversion between PNG, WebP, JPG, and SVG without watermark or file size penalties.'
+      'fixpdf provides instant in-browser batch conversion between PNG, WebP, JPG, and SVG without watermark or file size penalties.'
     ],
     content: `
       <h2>1. The State of Web Imagery: Why Image Formats Determine Search Rankings</h2>
@@ -456,7 +458,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       <h2>4. Impact on Google Search Rankings & Core Web Vitals</h2>
       <p>When Google crawls a webpage, its mobile bot emulates a mid-tier Android smartphone connected to a throttled 4G cellular profile. Under these real-world constraints, downloading a 4.12 MB PNG hero image consumes over 3.2 seconds of raw network bandwidth alone—pushing LCP into the red zone (failing score: 4.8s total).</p>
 
-      <p>By converting that exact PNG image into a <strong>410 KB WebP or 215 KB AVIF</strong> via <a href="/tool/png-to-webp" class="text-sky-400 underline font-semibold">fixpdf1 PNG to WebP Converter</a>:</p>
+      <p>By converting that exact PNG image into a <strong>410 KB WebP or 215 KB AVIF</strong> via <a href="/tool/png-to-webp" class="text-sky-400 underline font-semibold">fixpdf PNG to WebP Converter</a>:</p>
       <ul>
         <li><strong>Network Transfer Time:</strong> Drops from 3.2 seconds to <strong>0.31 seconds</strong> (a 90.3% speedup).</li>
         <li><strong>Cumulative Layout Shift (CLS):</strong> Drops to 0.00 because dimension-aware WebP containers load prior to JavaScript layout calculation.</li>
@@ -542,8 +544,8 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         answer: 'While AVIF achieves superior compression ratios on large photos, its encoding and decoding computational overhead is approximately 4x to 8x higher than WebP. For low-end mobile devices or ultra-rapid batch exports, WebP remains the ideal sweet spot.'
       },
       {
-        question: 'Can I convert animated GIFs to WebP using fixpdf1?',
-        answer: 'Yes, fixpdf1 supports converting static and animated visual assets into modern WebP containers, reducing animated GIF sizes by up to 85%.'
+        question: 'Can I convert animated GIFs to WebP using fixpdf?',
+        answer: 'Yes, fixpdf supports converting static and animated visual assets into modern WebP containers, reducing animated GIF sizes by up to 85%.'
       },
       {
         question: 'Will converting PNG to WebP degrade transparent backgrounds?',
@@ -557,16 +559,16 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     id: 'post-client-side-zero-knowledge-privacy',
     slug: 'client-side-zero-knowledge-document-processing',
     title: 'Zero-Knowledge In-Browser Document Processing: Ending the Era of Enterprise Cloud Data Leaks',
-    metaTitle: 'Zero-Knowledge Document Processing | In-Browser fixpdf1',
+    metaTitle: 'Zero-Knowledge Document Processing | In-Browser fixpdf',
     metaDescription: 'Why security teams and Fortune 500 enterprises are abandoning cloud PDF upload converters in favor of local client-side WebAssembly zero-knowledge architectures.',
     category: 'privacy-security',
     publishedDate: '2026-10-22',
     readTime: '11 min read (2,180 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 focused on browser-local document processing, WebAssembly sandboxing, and zero-upload file utilities.'
+      bio: 'Administrator and creator of fixpdf focused on browser-local document processing, WebAssembly sandboxing, and zero-upload file utilities.'
     },
     primaryKeyword: 'zero knowledge document converter',
     secondaryKeywords: [
@@ -584,7 +586,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'Over 68% of enterprise data breaches originate from third-party cloud vendors and shadow IT utilities where employees casually upload contracts or customer records.',
       'Traditional "free online converters" monetize user documents by logging IP addresses, mining metadata, and storing files on unencrypted temporary storage.',
-      'fixpdf1 utilizes strict client-side sandboxing: all conversions execute in volatile memory (RAM) within your browser, ensuring complete immunity from network sniffing and server subpoena.',
+      'fixpdf utilizes strict client-side sandboxing: all conversions execute in volatile memory (RAM) within your browser, ensuring complete immunity from network sniffing and server subpoena.',
       'Works completely offline: once the WebAssembly bundles are cached in your browser Service Worker, you can disconnect Wi-Fi entirely and process hundreds of files.'
     ],
     content: `
@@ -594,7 +596,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       <p>This single casual action constitutes a severe enterprise data leak. The moment that file departs the local workstation over an HTTP POST request, your organization loses sovereign custody of the data. Third-party cloud servers store the document on disk, often across jurisdictions with lax privacy protections, where rogue employees, misconfigured S3 buckets, or sub-processor data aggregators can access it.</p>
 
       <h2>2. What Is "Zero-Knowledge" In-Browser Processing?</h2>
-      <p>In applied cryptography and software architecture, the term <strong>Zero-Knowledge</strong> describes a system where the service provider processes user inputs without having access to, or knowledge of, the underlying plain-text payload. In the context of fixpdf1:</p>
+      <p>In applied cryptography and software architecture, the term <strong>Zero-Knowledge</strong> describes a system where the service provider processes user inputs without having access to, or knowledge of, the underlying plain-text payload. In the context of fixpdf:</p>
       <ul>
         <li><strong>Zero Ingestion:</strong> Our web servers do not receive or store your uploaded files. When you visit <code>fixpdf.org</code>, the server merely delivers static HTML, CSS, JavaScript, and WebAssembly compilation binaries.</li>
         <li><strong>Client Sandboxing:</strong> All document parsing, rasterization, color channel extraction, and ZIP compression occur exclusively inside your device's browser memory via the <code>WebAssembly</code> virtual machine and HTML5 <code>Canvas</code> API.</li>
@@ -602,7 +604,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>3. The Technical Architecture: WebAssembly & Memory Isolation</h2>
-      <p>How does fixpdf1 achieve native desktop conversion speeds without sending a single byte to an external server? The answer lies in WebAssembly (Wasm) and low-level memory buffers:</p>
+      <p>How does fixpdf achieve native desktop conversion speeds without sending a single byte to an external server? The answer lies in WebAssembly (Wasm) and low-level memory buffers:</p>
 
       <p>When you drag a file into the processing dropzone:</p>
       <ol>
@@ -612,10 +614,10 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li>The output image is synthesized into a local <code>Blob</code> object and downloaded directly via a generated <code>blob:https://...</code> URI.</li>
       </ol>
 
-      <p>You can verify this yourself: open your browser Developer Tools (Press F12), switch to the <strong>Network</strong> tab, disconnect your computer from the internet (turn off Wi-Fi or unplug Ethernet), and drag any PDF or image into fixpdf1. The entire conversion completes with zero latency, zero errors, and zero network traffic!</p>
+      <p>You can verify this yourself: open your browser Developer Tools (Press F12), switch to the <strong>Network</strong> tab, disconnect your computer from the internet (turn off Wi-Fi or unplug Ethernet), and drag any PDF or image into fixpdf. The entire conversion completes with zero latency, zero errors, and zero network traffic!</p>
 
       <h2>4. Compliance Breakdown: HIPAA, GDPR, and CCPA</h2>
-      <p>Because fixpdf1 never acts as a Data Processor under international data privacy laws, using our tools simplifies corporate compliance:</p>
+      <p>Because fixpdf never acts as a Data Processor under international data privacy laws, using our tools simplifies corporate compliance:</p>
       
       <div class="my-6 p-4 rounded-xl border border-emerald-400/30 bg-emerald-950/20">
         <h4 class="text-emerald-300 font-bold mb-2">Compliance Matrix</h4>
@@ -630,7 +632,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       <p>To shield your enterprise from inadvertent data disclosures, implement these five best practices across your IT department:</p>
       <ul>
         <li><strong>1. Verify the Network Tab:</strong> Before trusting any online utility with proprietary data, inspect network calls to confirm that file payloads are not uploaded via POST requests.</li>
-        <li><strong>2. Enforce Client-Side Only Utilities:</strong> Standardize on tools like fixpdf1 that operate locally within the browser sandbox.</li>
+        <li><strong>2. Enforce Client-Side Only Utilities:</strong> Standardize on tools like fixpdf that operate locally within the browser sandbox.</li>
         <li><strong>3. Disable Server-Side Analytics on Sensitive Documents:</strong> Ensure utility pages do not pass document titles or page contents into third-party tracking scripts.</li>
         <li><strong>4. Use Transparent Formats for Presentation Mockups:</strong> Export transparent PNG or vector SVG rather than taking messy screen captures that inadvertently expose desktop tabs or notification banners.</li>
         <li><strong>5. Educate Remote Workers:</strong> Inform remote employees that "free" online converter websites often monetize uploaded PDFs by parsing contact information or selling corporate metadata.</li>
@@ -698,39 +700,39 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Does fixpdf1 require an internet connection to convert files?',
-        answer: 'Only for the initial page load! Once the page and WebAssembly scripts are loaded in your browser, fixpdf1 functions 100% offline. You can disconnect your network cable or enable airplane mode and continue converting files without interruption.'
+        question: 'Does fixpdf require an internet connection to convert files?',
+        answer: 'Only for the initial page load! Once the page and WebAssembly scripts are loaded in your browser, fixpdf functions 100% offline. You can disconnect your network cable or enable airplane mode and continue converting files without interruption.'
       },
       {
         question: 'Can company employees be tracked by what file names they convert?',
         answer: 'No. File names, file sizes, and document metadata remain strictly within your local browser memory and are never transmitted to our servers or telemetry endpoints.'
       },
       {
-        question: 'How does fixpdf1 compare to desktop software like Adobe Acrobat Pro?',
-        answer: 'Adobe Acrobat Pro requires expensive per-seat licenses, gigabytes of disk space, and continuous background update services. fixpdf1 gives you instantaneous, frictionless rasterization and conversion for free right inside your web browser.'
+        question: 'How does fixpdf compare to desktop software like Adobe Acrobat Pro?',
+        answer: 'Adobe Acrobat Pro requires expensive per-seat licenses, gigabytes of disk space, and continuous background update services. fixpdf gives you instantaneous, frictionless rasterization and conversion for free right inside your web browser.'
       },
       {
-        question: 'Is it safe to convert bank statements and tax filings on fixpdf1?',
-        answer: 'Yes. Because your financial documents are never uploaded to any server or third-party cloud, fixpdf1 is one of the safest free converters available anywhere on the web.'
+        question: 'Is it safe to convert bank statements and tax filings on fixpdf?',
+        answer: 'Yes. Because your financial documents are never uploaded to any server or third-party cloud, fixpdf is one of the safest free converters available anywhere on the web.'
       }
     ],
-    ctaText: 'Experience 100% Private Client-Side Conversion on fixpdf1',
+    ctaText: 'Experience 100% Private Client-Side Conversion on fixpdf',
     ctaLink: '/tool/pdf-to-png'
   },
   {
     id: 'post-pdf-to-svg-vector-perfection',
     slug: 'convert-pdf-to-svg-vector-perfection',
     title: 'Converting PDF to SVG Without Quality Loss: How Web Vector Parsers Render Infinite-Resolution Typography',
-    metaTitle: 'Convert PDF to SVG Vector Free | Infinite Resolution fixpdf1',
+    metaTitle: 'Convert PDF to SVG Vector Free | Infinite Resolution fixpdf',
     metaDescription: 'Extract true scalable vector paths (SVG) from PDF blueprints, logos, and charts with perfect bezier curve accuracy and zero pixelation at any display scale.',
     category: 'graphic-design',
     publishedDate: '2026-10-21',
     readTime: '13 min read (2,340 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 specializing in vector graphics workflows, PostScript/SVG geometry, and client-side design converters.'
+      bio: 'Administrator and creator of fixpdf specializing in vector graphics workflows, PostScript/SVG geometry, and client-side design converters.'
     },
     primaryKeyword: 'PDF to SVG converter',
     secondaryKeywords: [
@@ -748,7 +750,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'While raster images (PNG, JPEG) represent pictures as a fixed grid of color pixels, Scalable Vector Graphics (SVG) represent graphics as mathematical coordinates, bezier curves, and XML path definitions.',
       'Converting a vector PDF to PNG locks the image to a single fixed resolution; converting PDF to SVG preserves infinite scalability, editable paths, and microscopic file weights (often under 50 KB).',
-      'fixpdf1 extracts native PDF vector streams, translates TrueType/Type1 font glyphs into native <code>&lt;path&gt;</code> elements, and preserves embedded color gradients.',
+      'fixpdf extracts native PDF vector streams, translates TrueType/Type1 font glyphs into native <code>&lt;path&gt;</code> elements, and preserves embedded color gradients.',
       'Extracted SVGs can be directly imported and manipulated inside Figma, Adobe Illustrator, Canva, Inkscape, or styled dynamically via CSS.'
     ],
     content: `
@@ -759,13 +761,13 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <p>By converting directly to <strong>Scalable Vector Graphics (SVG)</strong>, you retain the original mathematical bezier definitions. The asset remains 100% crisp whether viewed on an Apple Watch screen or projected across an IMAX theater wall.</p>
 
-      <h2>2. Inside the Pipeline: How fixpdf1 Translates PDF to SVG</h2>
+      <h2>2. Inside the Pipeline: How fixpdf Translates PDF to SVG</h2>
       <p>Translating a compiled PDF into valid, clean, W3C-compliant SVG XML is one of the most demanding problems in computer graphics. Many cheap online converters resort to "fake vectorization"—taking a raster screenshot of the PDF and wrapping it inside an SVG <code>&lt;image&gt;</code> tag! This deceives the user with an SVG file extension while delivering none of the vector benefits.</p>
 
-      <p>fixpdf1 performs genuine, high-precision vector extraction locally in your browser:</p>
+      <p>fixpdf performs genuine, high-precision vector extraction locally in your browser:</p>
       <ul>
         <li><strong>Path Reconstruction:</strong> PDF drawing operators (such as <code>m</code> for moveto, <code>l</code> for lineto, and <code>c</code> for curveto) are parsed and mapped directly to SVG <code>&lt;path d="M... C..."&gt;</code> syntax.</li>
-        <li><strong>Font Glyph to Path Translation:</strong> PDF documents frequently embed subsetted binary fonts. fixpdf1 traces the vector glyph outlines of embedded characters, ensuring that typography renders identically on any machine—even if the viewing computer lacks the original font installed!</li>
+        <li><strong>Font Glyph to Path Translation:</strong> PDF documents frequently embed subsetted binary fonts. fixpdf traces the vector glyph outlines of embedded characters, ensuring that typography renders identically on any machine—even if the viewing computer lacks the original font installed!</li>
         <li><strong>Clipping Path & Mask Preservation:</strong> Complex vector illustrations use intersecting clipping paths. Our engine synthesizes these into native SVG <code>&lt;clipPath&gt;</code> and <code>&lt;mask&gt;</code> elements with clean CSS styling.</li>
         <li><strong>Color Space Normalization:</strong> CMYK colors commonly found in print PDFs are mathematically transformed into calibrated sRGB or Display-P3 color profiles for vibrant web rendering.</li>
       </ul>
@@ -780,7 +782,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
               <th class="p-3 border-b border-sky-400/30">Document Graphic</th>
               <th class="p-3 border-b border-sky-400/30">Input PDF Size</th>
               <th class="p-3 border-b border-sky-400/30">300 DPI PNG Export</th>
-              <th class="p-3 border-b border-sky-400/30">fixpdf1 SVG Export</th>
+              <th class="p-3 border-b border-sky-400/30">fixpdf SVG Export</th>
               <th class="p-3 border-b border-sky-400/30">Resolution Capability</th>
             </tr>
           </thead>
@@ -811,17 +813,17 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       </div>
 
       <h2>4. Editing Your Extracted SVG in Figma, Illustrator, and Canva</h2>
-      <p>Once you extract your SVG from fixpdf1, you gain unprecedented creative superpowers:</p>
+      <p>Once you extract your SVG from fixpdf, you gain unprecedented creative superpowers:</p>
       <ol>
         <li><strong>Direct Path Manipulation in Figma:</strong> Drag the downloaded SVG onto your Figma canvas. Each shape, letter, and gradient is instantly editable as individual vector layers. You can re-color, adjust bezier handles, or extract isolated iconography in seconds.</li>
         <li><strong>Styling with CSS & Animation:</strong> Because SVG is clean XML, web developers can embed the markup directly into React, Vue, or HTML templates. You can animate stroke paths with <code>stroke-dashoffset</code>, change hover colors via CSS variables, or make charts responsive.</li>
         <li><strong>Lossless Plotter & Laser Cutting:</strong> Makers and manufacturing engineers can pipe the SVG directly into laser cutters, vinyl plotters, or CNC milling software (such as LightBurn or Cricut Design Space).</li>
       </ol>
 
-      <h2>5. How fixpdf1 Beats Sejda on PDF to SVG Conversion</h2>
+      <h2>5. How fixpdf Beats Sejda on PDF to SVG Conversion</h2>
       <p>Sejda charges premium subscription rates for heavy SVG batch jobs and enforces strict hourly queue limits. Furthermore, Sejda’s SVG parser frequently flattens complex embedded curves into low-fidelity polygon segments to reduce server compute loads.</p>
 
-      <p>Because fixpdf1 runs entirely on your client machine's GPU and multi-core CPU, we do not need to cut mathematical corners. You get genuine cubic bezier interpolation, full embedded font preservation, and 100% free unlimited batch processing with zero file size restrictions!</p>
+      <p>Because fixpdf runs entirely on your client machine's GPU and multi-core CPU, we do not need to cut mathematical corners. You get genuine cubic bezier interpolation, full embedded font preservation, and 100% free unlimited batch processing with zero file size restrictions!</p>
     `,
     inContentImages: [
       {
@@ -845,7 +847,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       {
         url: EDITORIAL_IMAGES.compressionGuide,
         alt: 'Creative designer working on multi-screen setup editing vector blueprints',
-        caption: 'Figure 5: Professional vector workflows powered by fixpdf1 in-browser extraction.',
+        caption: 'Figure 5: Professional vector workflows powered by fixpdf in-browser extraction.',
         placement: 'After Section 4 (Editing SVG)'
       }
     ],
@@ -886,19 +888,19 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Does converting PDF to SVG convert scanned physical documents into vectors?',
-        answer: 'If the PDF contains scanned photos of paper, the output SVG will contain an embedded image because physical scans lack mathematical vector paths. However, if the PDF was generated digitally (from Word, Figma, Illustrator, AutoCAD, or LaTeX), fixpdf1 extracts genuine vector curves.'
+        answer: 'If the PDF contains scanned photos of paper, the output SVG will contain an embedded image because physical scans lack mathematical vector paths. However, if the PDF was generated digitally (from Word, Figma, Illustrator, AutoCAD, or LaTeX), fixpdf extracts genuine vector curves.'
       },
       {
         question: 'Will text inside the converted SVG remain editable?',
-        answer: 'By default, fixpdf1 converts font glyphs into precise vector paths so that the visual appearance is 100% identical regardless of whether the viewer has the font installed. If you need live editable text, you can open the SVG in Illustrator or Figma and replace text layers.'
+        answer: 'By default, fixpdf converts font glyphs into precise vector paths so that the visual appearance is 100% identical regardless of whether the viewer has the font installed. If you need live editable text, you can open the SVG in Illustrator or Figma and replace text layers.'
       },
       {
         question: 'Can I batch convert multi-page PDF documents to separate SVG files?',
-        answer: 'Yes! fixpdf1 automatically splits multi-page PDFs into numbered individual SVG files (e.g., page-1.svg, page-2.svg) and packages them into a convenient ZIP archive.'
+        answer: 'Yes! fixpdf automatically splits multi-page PDFs into numbered individual SVG files (e.g., page-1.svg, page-2.svg) and packages them into a convenient ZIP archive.'
       },
       {
         question: 'Is there any cost or watermark added to the SVG files?',
-        answer: 'No. fixpdf1 is 100% free with zero watermarks, zero email registrations, and zero usage limits.'
+        answer: 'No. fixpdf is 100% free with zero watermarks, zero email registrations, and zero usage limits.'
       }
     ],
     ctaText: 'Convert Your PDF to Scalable SVG Vectors Free',
@@ -917,9 +919,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '11 min read (2,300 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
+      bio: 'Administrator and creator of fixpdf building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
     },
     primaryKeyword: 'fill and sign pdf',
     secondaryKeywords: [
@@ -957,7 +959,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h2>Three Ways to Create an Electronic Signature Online</h2>
       <p>
-        A professional e-signing tool should accommodate different signers' preferences and hardware setups. fixpdf1 provides three built-in signature generation pathways:
+        A professional e-signing tool should accommodate different signers' preferences and hardware setups. fixpdf provides three built-in signature generation pathways:
       </p>
 
       <h3>1. Type in Cursive Calligraphy</h3>
@@ -998,7 +1000,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         When you sign a PDF through traditional cloud services, your document is transmitted across public networks and stored on remote multi-tenant databases. If you are executing an employment contract containing your Social Security Number, a financial loan disclosure, or a confidential Non-Disclosure Agreement (NDA), cloud storage introduces undeniable compliance and hacking risks.
       </p>
       <p>
-        fixpdf1 utilizes <strong>pure client-side WebAssembly</strong>. Your files are decrypted, modified, and saved exclusively in your local device's random access memory (RAM). The moment you close the tab, the data disappears from memory. No server logs exist, no third parties inspect your agreements, and your data cannot be breached because it was never collected.
+        fixpdf utilizes <strong>pure client-side WebAssembly</strong>. Your files are decrypted, modified, and saved exclusively in your local device's random access memory (RAM). The moment you close the tab, the data disappears from memory. No server logs exist, no third parties inspect your agreements, and your data cannot be breached because it was never collected.
       </p>
     `,
     inContentImages: [
@@ -1040,15 +1042,15 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Are electronic signatures created on fixpdf1 legally valid?',
-        answer: 'Yes. Under the U.S. ESIGN Act, UETA, and EU eIDAS regulations, Standard electronic marks can indicate consent on routine forms under frameworks like ESIGN and UETA, while fixpdf1 embeds visual signatures locally without issuing a cryptographic digital certificate or guaranteeing legal enforceability.'
+        question: 'Are electronic signatures created on fixpdf legally valid?',
+        answer: 'Yes. Under the U.S. ESIGN Act, UETA, and EU eIDAS regulations, Standard electronic marks can indicate consent on routine forms under frameworks like ESIGN and UETA, while fixpdf embeds visual signatures locally without issuing a cryptographic digital certificate or guaranteeing legal enforceability.'
       },
       {
         question: 'Is there a limit on how many documents I can sign per day?',
-        answer: 'No! Unlike Sejda (limited to 3 tasks/day) or DocuSign (limited envelopes per year), fixpdf1 is 100% free with unlimited signatures.'
+        answer: 'No! Unlike Sejda (limited to 3 tasks/day) or DocuSign (limited envelopes per year), fixpdf is 100% free with unlimited signatures.'
       },
       {
-        question: 'Does fixpdf1 save a copy of my signed contract?',
+        question: 'Does fixpdf save a copy of my signed contract?',
         answer: 'Never. Processing occurs 100% client-side in your browser memory. We have no servers storing your files.'
       }
     ],
@@ -1068,9 +1070,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '9 min read (1,950 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and developer of fixpdf1 focused on client-side WebAssembly tools and reliable PDF structure workflows.'
+      bio: 'Administrator and developer of fixpdf focused on client-side WebAssembly tools and reliable PDF structure workflows.'
     },
     primaryKeyword: 'delete pdf pages',
     secondaryKeywords: [
@@ -1089,7 +1091,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Multi-page office scans often introduce blank separator pages, duplicate sheets, and irrelevant cover memos that bloat file sizes and look unprofessional.',
       'Traditional desktop PDF tools require expensive subscriptions just to delete a single page from a document.',
       'Visual thumbnail grid selectors allow you to preview every page before deleting, preventing accidental removal of important content.',
-      'fixpdf1 modifies the internal PDF page tree structure without re-compressing images, ensuring zero degradation to the pages you keep.'
+      'fixpdf modifies the internal PDF page tree structure without re-compressing images, ensuring zero degradation to the pages you keep.'
     ],
     content: `
       <h2>The Problem with Cluttered, Bloated PDF Documents</h2>
@@ -1103,7 +1105,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         Unfortunately, if you open a PDF in basic operating system viewers like Apple Preview or Google Chrome, deleting pages is either completely unsupported or unintuitive. Adobe Acrobat Pro charges a steep recurring fee just to access basic page organization tools.
       </p>
 
-      <h2>How fixpdf1 Makes Page Deletion Instant & Visual</h2>
+      <h2>How fixpdf Makes Page Deletion Instant & Visual</h2>
       <p>
         Our <a href="/tool/delete-pdf-pages" class="text-sky-400 font-bold hover:underline">Delete PDF Pages tool</a> was designed specifically around visual clarity:
       </p>
@@ -1111,7 +1113,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Interactive Thumbnail Grid:</strong> Upload any PDF, and every page is rendered in high-contrast thumbnails so you can visually confirm exactly what is on each page before deleting.</li>
         <li><strong>One-Click Red Card Tagging:</strong> Simply click any page to tag it with a prominent red "Will Be Deleted" overlay. Click it again if you change your mind.</li>
         <li><strong>Batch Removal:</strong> Remove 1 page or 50 pages simultaneously. The page counter continuously indicates how many pages will remain in your output file.</li>
-        <li><strong>Lossless Vector Retention:</strong> Unlike tools that convert your document to blurry raster images, fixpdf1 uses <code>pdf-lib</code> to simply update the internal PDF Page Tree dictionary. The preserved pages retain 100% of their crisp vector text, clickable links, and embedded images.</li>
+        <li><strong>Lossless Vector Retention:</strong> Unlike tools that convert your document to blurry raster images, fixpdf uses <code>pdf-lib</code> to simply update the internal PDF Page Tree dictionary. The preserved pages retain 100% of their crisp vector text, clickable links, and embedded images.</li>
       </ul>
 
       <h2>Step-by-Step: Removing Unwanted Pages in 3 Simple Steps</h2>
@@ -1176,7 +1178,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Will deleting pages blur or decrease the quality of the remaining pages?',
-        answer: 'Not at all. fixpdf1 manipulates the PDF page tree index directly at the byte level without re-rendering or rasterizing your content. All original fonts, vector curves, and high-resolution images remain pristine.'
+        answer: 'Not at all. fixpdf manipulates the PDF page tree index directly at the byte level without re-rendering or rasterizing your content. All original fonts, vector curves, and high-resolution images remain pristine.'
       },
       {
         question: 'Can I delete multiple non-consecutive pages at once?',
@@ -1203,9 +1205,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '10 min read (2,100 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
+      bio: 'Administrator and creator of fixpdf building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
     },
     primaryKeyword: 'watermark pdf',
     secondaryKeywords: [
@@ -1224,7 +1226,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Visible text watermarks like CONFIDENTIAL, DRAFT, SAMPLE, and PRIVATE PREVIEW are standard legal and corporate protections against unauthorized leaks.',
       'Proper watermarks must balance legibility: strong enough to deter copying, but subtle enough to keep underlying text easily readable.',
       'Client-side watermarking ensures that sensitive pre-release manuscripts, financial audits, and trade secret specifications never leave your computer.',
-      'fixpdf1 allows full customization of text, angle (-45° diagonal or horizontal), opacity (10% to 80%), and color.'
+      'fixpdf allows full customization of text, angle (-45° diagonal or horizontal), opacity (10% to 80%), and color.'
     ],
     content: `
       <h2>Why Watermarking Is Crucial for Modern Business Security</h2>
@@ -1298,7 +1300,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Can someone remove the watermark if they have a PDF reader?',
-        answer: 'fixpdf1 embeds the watermark directly into the PDF content stream on every page. Standard viewers cannot toggle or delete the text without professional vector editing tools.'
+        answer: 'fixpdf embeds the watermark directly into the PDF content stream on every page. Standard viewers cannot toggle or delete the text without professional vector editing tools.'
       },
       {
         question: 'Can I apply the watermark to multi-page documents all at once?',
@@ -1325,9 +1327,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '12 min read (2,400 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and developer of fixpdf1 focused on client-side WebAssembly tools and reliable PDF structure workflows.'
+      bio: 'Administrator and developer of fixpdf focused on client-side WebAssembly tools and reliable PDF structure workflows.'
     },
     primaryKeyword: 'merge and split pdf',
     secondaryKeywords: [
@@ -1387,7 +1389,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         Cloud-based PDF mergers (like Smallpdf, iLovePDF, or Sejda) require you to upload hundreds of megabytes over your home or office internet connection before processing can even begin. If your internet connection drops midway through uploading a 50 MB scan, the process fails.
       </p>
       <p>
-        Because fixpdf1 runs <strong>100% locally in your browser sandbox via WebAssembly</strong>:
+        Because fixpdf runs <strong>100% locally in your browser sandbox via WebAssembly</strong>:
       </p>
       <ul>
         <li><strong>Zero Upload Latency:</strong> File processing begins instantly because no data travels over the internet.</li>
@@ -1430,7 +1432,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Is there a limit on how many PDF files I can merge at once?',
-        answer: 'No! fixpdf1 does not impose artificial file count or size caps. You can merge as many documents as your device memory can accommodate.'
+        answer: 'No! fixpdf does not impose artificial file count or size caps. You can merge as many documents as your device memory can accommodate.'
       },
       {
         question: 'Can I reorder pages after uploading multiple PDFs?',
@@ -1457,9 +1459,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '13 min read (2,600 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and developer of fixpdf1 focused on client-side WebAssembly tools and reliable PDF structure workflows.'
+      bio: 'Administrator and developer of fixpdf focused on client-side WebAssembly tools and reliable PDF structure workflows.'
     },
     primaryKeyword: 'merge pdf files',
     secondaryKeywords: [
@@ -1517,7 +1519,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         </li>
       </ol>
       <p>
-        fixpdf1 solves this paradigm completely by shifting all document compilation directly into your local browser sandbox through high-performance WebAssembly.
+        fixpdf solves this paradigm completely by shifting all document compilation directly into your local browser sandbox through high-performance WebAssembly.
       </p>
 
       <h2>How Client-Side PDF Merging Works Under the Hood</h2>
@@ -1531,7 +1533,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Resource Dictionaries:</strong> Embedded font subsets (TrueType, OpenType, Type 1) and color spaces.</li>
       </ul>
       <p>
-        When you use fixpdf1's <a href="/tool/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>, our <code>pdf-lib</code> WebAssembly engine reads the binary ArrayBuffer of each source document directly inside your browser. It creates a new master catalog, clones the page dictionaries and content streams, recalculates object references to prevent identifier collisions, and compiles the unified document in device memory.
+        When you use fixpdf's <a href="/tool/merge-pdf" class="text-sky-400 font-bold hover:underline">Merge PDF Files tool</a>, our <code>pdf-lib</code> WebAssembly engine reads the binary ArrayBuffer of each source document directly inside your browser. It creates a new master catalog, clones the page dictionaries and content streams, recalculates object references to prevent identifier collisions, and compiles the unified document in device memory.
       </p>
       <p>
         Because this computation happens locally on your computer's CPU, there is <strong>zero upload delay</strong>, <strong>no file count ceiling</strong>, and <strong>zero risk of external eavesdropping</strong>.
@@ -1581,13 +1583,13 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         </div>
       </div>
 
-      <h2>Document Assembly Comparison: fixpdf1 vs. Competitors</h2>
+      <h2>Document Assembly Comparison: fixpdf vs. Competitors</h2>
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-sky-400/30 rounded-xl overflow-hidden">
           <thead class="bg-sky-950/80 text-sky-300 border-b border-sky-400/30">
             <tr>
               <th class="p-3">Feature</th>
-              <th class="p-3 text-sky-400 font-bold">fixpdf1</th>
+              <th class="p-3 text-sky-400 font-bold">fixpdf</th>
               <th class="p-3 text-slate-400">Sejda</th>
               <th class="p-3 text-slate-400">Adobe Acrobat Online</th>
             </tr>
@@ -1626,7 +1628,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         Merging separate PDFs into one document is one of the highest-leverage productivity habits you can adopt. Before merging, ensure all pages are right-side up using our <a href="/tool/rotate-pdf" class="text-sky-400 font-bold hover:underline">Rotate PDF Pages tool</a> and trim unwanted scanner borders with our <a href="/tool/crop-pdf-margins" class="text-sky-400 font-bold hover:underline">Crop PDF Margins tool</a>.
       </p>
       <p>
-        Whenever you have multiple documents to combine, avoid recurring subscription paywalls and maintain complete data confidentiality by utilizing fixpdf1's dedicated browser-first utility.
+        Whenever you have multiple documents to combine, avoid recurring subscription paywalls and maintain complete data confidentiality by utilizing fixpdf's dedicated browser-first utility.
       </p>
     `,
     inContentImages: [
@@ -1674,11 +1676,11 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: 'Is there any limit on how many PDF files I can merge at once?',
-        answer: 'No! Unlike commercial SaaS platforms that cap you at 3 to 10 files, fixpdf1 operates client-side in your web browser memory. You can merge as many documents as your device RAM can hold.'
+        answer: 'No! Unlike commercial SaaS platforms that cap you at 3 to 10 files, fixpdf operates client-side in your web browser memory. You can merge as many documents as your device RAM can hold.'
       },
       {
         question: 'Does merging compress or degrade the quality of images inside my PDFs?',
-        answer: 'Never. fixpdf1 performs a direct object-level page tree merge. It transfers original raster photos, vector graphics, and font dictionaries byte-for-byte without re-encoding or compressing them.'
+        answer: 'Never. fixpdf performs a direct object-level page tree merge. It transfers original raster photos, vector graphics, and font dictionaries byte-for-byte without re-encoding or compressing them.'
       },
       {
         question: 'Can I reorder the sequence of files before combining them?',
@@ -1705,9 +1707,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '12 min read (2,450 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
+      bio: 'Administrator and creator of fixpdf building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
     },
     primaryKeyword: 'split and extract pdf pages',
     secondaryKeywords: [
@@ -1726,7 +1728,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     keyTakeaways: [
       'Extracting specific pages or chapters from 100+ page documents eliminates email file size bounces and protects irrelevant confidential data.',
       'Most standard PDF viewers (like Chrome or Apple Preview) lack intuitive visual page range splitters or force users through confusing print-to-PDF workarounds.',
-      'fixpdf1 provides two flexible extraction methods: an interactive visual thumbnail gallery and custom range syntax (e.g. 1-3, 5, 8-12).',
+      'fixpdf provides two flexible extraction methods: an interactive visual thumbnail gallery and custom range syntax (e.g. 1-3, 5, 8-12).',
       'Direct binary extraction preserves font subsets, interactive hyperlinks, and original high-DPI raster graphics without rasterization blur.',
       'Client-side execution guarantees that legal depositions, medical histories, and proprietary research never leak to third-party cloud servers.'
     ],
@@ -1764,12 +1766,12 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         </li>
       </ol>
       <p>
-        Using a purpose-built client-side tool like fixpdf1's <a href="/tool/split-pdf" class="text-sky-400 font-bold hover:underline">Split & Extract PDF Pages tool</a> bypasses the print driver entirely. It extracts the raw underlying PDF object streams, preserving 100% of the document's original vector fidelity, interactive metadata, and font definitions.
+        Using a purpose-built client-side tool like fixpdf's <a href="/tool/split-pdf" class="text-sky-400 font-bold hover:underline">Split & Extract PDF Pages tool</a> bypasses the print driver entirely. It extracts the raw underlying PDF object streams, preserving 100% of the document's original vector fidelity, interactive metadata, and font definitions.
       </p>
 
-      <h2>Two Intuitive Ways to Extract Pages in fixpdf1</h2>
+      <h2>Two Intuitive Ways to Extract Pages in fixpdf</h2>
       <p>
-        Every user has different preferences depending on the size of their document. fixpdf1 provides two powerful selection modes:
+        Every user has different preferences depending on the size of their document. fixpdf provides two powerful selection modes:
       </p>
 
       <h3>Mode 1: The Interactive Visual Thumbnail Grid</h3>
@@ -1830,7 +1832,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h2>Security & Confidentiality: The Zero-Knowledge Advantage</h2>
       <p>
-        Because fixpdf1 runs <strong>exclusively inside your browser memory via WebAssembly</strong>, your sensitive files are never uploaded to our servers, stored on Amazon AWS buckets, or processed by remote algorithms.
+        Because fixpdf runs <strong>exclusively inside your browser memory via WebAssembly</strong>, your sensitive files are never uploaded to our servers, stored on Amazon AWS buckets, or processed by remote algorithms.
       </p>
       <p>
         Whether you are handling confidential HIPAA medical files, proprietary financial projections, or classified enterprise reports, you can split and extract pages with total confidence that your data remains 100% private and protected from third-party interception.
@@ -1885,15 +1887,15 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Does extracting pages delete or modify my original PDF file?',
-        answer: 'Not at all. Your original file remains untouched on your computer. fixpdf1 creates an entirely new standalone PDF containing only the pages you selected.'
+        answer: 'Not at all. Your original file remains untouched on your computer. fixpdf creates an entirely new standalone PDF containing only the pages you selected.'
       },
       {
         question: 'Does the extracted PDF retain clickable links and vector fonts?',
-        answer: 'Yes! Because fixpdf1 copies the native PDF object streams directly rather than rasterizing pages into images, all original vector typography, font definitions, and clickable links remain fully functional.'
+        answer: 'Yes! Because fixpdf copies the native PDF object streams directly rather than rasterizing pages into images, all original vector typography, font definitions, and clickable links remain fully functional.'
       },
       {
         question: 'Is there a limit on how many pages a PDF can have?',
-        answer: 'No! fixpdf1 can render and split PDFs of 50, 100, or several hundred pages directly in your browser without artificial page limits.'
+        answer: 'No! fixpdf can render and split PDFs of 50, 100, or several hundred pages directly in your browser without artificial page limits.'
       }
     ],
     ctaText: 'Split & Extract Your PDF Pages Free Now',
@@ -1912,9 +1914,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '13 min read (2,650 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
+      bio: 'Administrator and creator of fixpdf building browser-local PDF and image workflows for freelancers, legal operations, and everyday users.'
     },
     primaryKeyword: 'convert pdf to lightweight png',
     secondaryKeywords: [
@@ -1935,7 +1937,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Converting heavy multi-megabyte PDF pages into optimized PNG or next-gen WebP images reduces transfer payloads by 75% to 90% without visible fidelity loss.',
       'Lightweight PNGs support true 8-bit alpha transparency, enabling clean visual overlays in pitch decks, Canva layouts, Figma wireframes, and blog posts.',
       'Client-side rasterization allows creators to dial in exact DPI targets: 72 DPI for instant mobile rendering, 150 DPI for crystal-clear Retina screens, and 300 DPI for print reproduction.',
-      'fixpdf1 provides a zero-upload, zero-leak pipeline that transforms sensitive corporate documents into featherlight assets completely within browser memory.'
+      'fixpdf provides a zero-upload, zero-leak pipeline that transforms sensitive corporate documents into featherlight assets completely within browser memory.'
     ],
     content: `
       <h2>The Heavy PDF Problem: Why Browsers and Mobile Users Hate Raw PDFs</h2>
@@ -1952,7 +1954,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Zero In-App Preview:</strong> Messaging apps like Slack, Discord, Microsoft Teams, and WhatsApp cannot inline-preview multi-page PDFs cleanly; they display dull generic file icons instead of captivating visual content.</li>
       </ul>
       <p>
-        The solution that leading web publishers, UX designers, and digital marketers rely on is straightforward: <strong>convert specific PDF pages into lightweight, high-fidelity PNG or next-gen WebP images</strong> using tools like <a href="https://fixpdf.org/" class="text-sky-400 font-bold hover:underline">fixpdf1</a>.
+        The solution that leading web publishers, UX designers, and digital marketers rely on is straightforward: <strong>convert specific PDF pages into lightweight, high-fidelity PNG or next-gen WebP images</strong> using tools like <a href="https://fixpdf.org/" class="text-sky-400 font-bold hover:underline">fixpdf</a>.
       </p>
 
       <h2>The Byte-Size Miracle: Empirical Compression Benchmarks</h2>
@@ -2010,7 +2012,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h3>1. True Alpha Channel Transparency</h3>
       <p>
-        PDFs are locked to rigid rectangular bounding boxes (MediaBoxes) that assume an opaque paper sheet background. When you convert a PDF logo or illustration to a PNG using fixpdf1's <a href="/tool/pdf-to-png" class="text-sky-400 font-bold hover:underline">PDF to PNG converter</a> with the "Transparent" canvas setting enabled, all empty white space is translated into true 8-bit alpha transparency. You can seamlessly drop the graphic over dark website themes, video overlays, or colorful PowerPoint slides without hideous white boxes.
+        PDFs are locked to rigid rectangular bounding boxes (MediaBoxes) that assume an opaque paper sheet background. When you convert a PDF logo or illustration to a PNG using fixpdf's <a href="/tool/pdf-to-png" class="text-sky-400 font-bold hover:underline">PDF to PNG converter</a> with the "Transparent" canvas setting enabled, all empty white space is translated into true 8-bit alpha transparency. You can seamlessly drop the graphic over dark website themes, video overlays, or colorful PowerPoint slides without hideous white boxes.
       </p>
 
       <h3>2. Rocket-Fueled Google Core Web Vitals & SEO Rankings</h3>
@@ -2033,12 +2035,12 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         Enterprise email gateways (like Microsoft Outlook and Google Workspace) enforce strict 20 MB to 25 MB attachment caps. If you need to send excerpts of three separate architectural plans or financial audits, attaching all three raw PDFs will trigger immediate bounce-backs. Converting the relevant pages into lightweight 300 KB PNG images allows you to inline-embed them directly into the body of your email.
       </p>
 
-      <h2>Step-by-Step: How to Convert PDF to a Featherlight PNG on fixpdf1</h2>
+      <h2>Step-by-Step: How to Convert PDF to a Featherlight PNG on fixpdf</h2>
       <p>
         Our browser-based engine requires no software installation, no account creation, and zero server uploads:
       </p>
       <ol>
-        <li><strong>Open the Converter:</strong> Head to the <a href="/tool/pdf-to-png" class="text-sky-400 font-bold hover:underline">PDF to PNG Converter</a> on <a href="https://fixpdf.org/" class="text-sky-300 font-bold hover:underline">fixpdf1</a>.</li>
+        <li><strong>Open the Converter:</strong> Head to the <a href="/tool/pdf-to-png" class="text-sky-400 font-bold hover:underline">PDF to PNG Converter</a> on <a href="https://fixpdf.org/" class="text-sky-300 font-bold hover:underline">fixpdf</a>.</li>
         <li><strong>Select Your PDF File:</strong> Drag and drop your document into the cyber processing matrix.</li>
         <li><strong>Choose Your DPI Density:</strong>
           <ul>
@@ -2058,7 +2060,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h2>The Privacy Factor: Why You Should Never Use Cloud Converters for Sensitive PDFs</h2>
       <p>
-        If your PDF contains proprietary financial figures, customer names, or legal terms, uploading it to third-party web converters exposes you to server leaks and commercial harvesting. fixpdf1 operates exclusively on <strong>client-side WebAssembly</strong> within your browser's local memory. Your files are processed on your computer's CPU and never touch an external cloud server.
+        If your PDF contains proprietary financial figures, customer names, or legal terms, uploading it to third-party web converters exposes you to server leaks and commercial harvesting. fixpdf operates exclusively on <strong>client-side WebAssembly</strong> within your browser's local memory. Your files are processed on your computer's CPU and never touch an external cloud server.
       </p>
     `,
     inContentImages: [
@@ -2124,11 +2126,11 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Can I keep a transparent background when converting PDF to PNG?',
-        answer: 'Yes! In fixpdf1, select "Transparent" in the Background settings before clicking Convert. The white page background will be stripped away, leaving clean transparent alpha pixels.'
+        answer: 'Yes! In fixpdf, select "Transparent" in the Background settings before clicking Convert. The white page background will be stripped away, leaving clean transparent alpha pixels.'
       },
       {
         question: 'Are my confidential documents uploaded to any remote server during conversion?',
-        answer: 'Never. fixpdf1 processes everything client-side in your browser RAM using WebAssembly. Your files never touch an external server or database.'
+        answer: 'Never. fixpdf processes everything client-side in your browser RAM using WebAssembly. Your files never touch an external server or database.'
       }
     ],
     ctaText: 'Convert Your PDF to Lightweight PNG Free Now',
@@ -2147,9 +2149,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '14 min read (2,800 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and developer of fixpdf1 focused on client-side WebAssembly tools and reliable PDF structure workflows.'
+      bio: 'Administrator and developer of fixpdf focused on client-side WebAssembly tools and reliable PDF structure workflows.'
     },
     primaryKeyword: 'pdf to png vs webp vs svg',
     secondaryKeywords: [
@@ -2170,7 +2172,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Converting digital vector PDFs (created in Illustrator, Figma, Word, or LaTeX) into SVG retains 100% mathematical vector paths with microscopic 30 KB to 80 KB file weights.',
       'Scanned physical paper documents lack mathematical vector coordinates; attempting to vectorize them creates messy, bloated files. They should always be converted to PNG or WebP.',
       'WebP is now universally supported across 97%+ of global browsers (including Safari, Chrome, Edge, and Firefox), making it the superior successor to legacy JPEG and bulky PNG for web publishing.',
-      'fixpdf1 gives you instant access to all three conversion pathways directly within your browser with zero server uploads and zero privacy leaks.'
+      'fixpdf gives you instant access to all three conversion pathways directly within your browser with zero server uploads and zero privacy leaks.'
     ],
     content: `
       <h2>The Modern Conversion Dilemma: Which Format Should You Choose?</h2>
@@ -2186,7 +2188,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li>Embed a full-size uncompressed PNG on an e-commerce landing page, and your mobile bounce rate spikes as the page takes six seconds to load.</li>
       </ul>
       <p>
-        In this comprehensive guide, we compare <strong>PNG vs. WebP vs. SVG</strong> across every technical dimension—compression ratios, transparency handling, rendering performance, and software compatibility—so you always know the exact format to choose on <a href="https://fixpdf.org/" class="text-sky-400 font-bold hover:underline">fixpdf1</a>.
+        In this comprehensive guide, we compare <strong>PNG vs. WebP vs. SVG</strong> across every technical dimension—compression ratios, transparency handling, rendering performance, and software compatibility—so you always know the exact format to choose on <a href="https://fixpdf.org/" class="text-sky-400 font-bold hover:underline">fixpdf</a>.
       </p>
 
       <h2>The Three Contenders: Technical Breakdown</h2>
@@ -2287,7 +2289,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h2>Practical Workflow: How to Combine These Tools for Peak Efficiency</h2>
       <p>
-        Professional digital asset workflows often leverage multiple tools sequentially on <a href="https://fixpdf.org/" class="text-sky-300 font-bold hover:underline">fixpdf1</a>:
+        Professional digital asset workflows often leverage multiple tools sequentially on <a href="https://fixpdf.org/" class="text-sky-300 font-bold hover:underline">fixpdf</a>:
       </p>
       <ol>
         <li>
@@ -2305,12 +2307,12 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         </li>
       </ol>
 
-      <h2>Why Client-Side Conversion on fixpdf1 Beats the Competition</h2>
+      <h2>Why Client-Side Conversion on fixpdf Beats the Competition</h2>
       <p>
         Traditional conversion websites (such as Sejda, CloudConvert, and Smallpdf) force you to upload your files to remote servers, queue for virtual machine processing, and download files over public internet channels. This introduces security liabilities for proprietary documents and limits you with daily usage caps.
       </p>
       <p>
-        fixpdf1 operates on a revolutionary <strong>100% client-side WebAssembly architecture</strong>:
+        fixpdf operates on a revolutionary <strong>100% client-side WebAssembly architecture</strong>:
       </p>
       <ul>
         <li><strong>Instant Processing:</strong> Zero upload and download queue latency—conversion starts the millisecond you drop your file.</li>
@@ -2384,8 +2386,8 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         answer: 'You can, but it will not create true vector curves. Because physical scanners record a grid of colored pixels, an SVG will simply wrap that raster image inside an XML container. For scanned paper documents, converting to PNG or WebP is always recommended.'
       },
       {
-        question: 'Are there any usage caps or watermarks added to converted images on fixpdf1?',
-        answer: 'None whatsoever. fixpdf1 is 100% free forever, without watermarks, without email registration, and with unlimited conversions.'
+        question: 'Are there any usage caps or watermarks added to converted images on fixpdf?',
+        answer: 'None whatsoever. fixpdf is 100% free forever, without watermarks, without email registration, and with unlimited conversions.'
       }
     ],
     ctaText: 'Compare & Convert Your PDF Files Free Now',
@@ -2402,9 +2404,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '12 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and writer at fixpdf1 specializing in frontend payload optimization, Core Web Vitals, and image format conversions.'
+      bio: 'Administrator and writer at fixpdf specializing in frontend payload optimization, Core Web Vitals, and image format conversions.'
     },
     primaryKeyword: 'online image converter',
     secondaryKeywords: [
@@ -2529,10 +2531,10 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Data Retention Ambiguity:</strong> Many cloud services fail to disclose their exact data retention policies, retaining cached copies indefinitely.</li>
       </ul>
       <p>
-        <strong>fixpdf1</strong> solves this problem at the root. Built with hardware-accelerated <strong>WebAssembly (Wasm) and HTML5 Canvas APIs</strong>, all image conversion calculations execute 100% locally inside your browser's private memory sandbox. Exactly zero bytes leave your device, ensuring total GDPR, CCPA, and enterprise confidentiality compliance.
+        <strong>fixpdf</strong> solves this problem at the root. Built with hardware-accelerated <strong>WebAssembly (Wasm) and HTML5 Canvas APIs</strong>, all image conversion calculations execute 100% locally inside your browser's private memory sandbox. Exactly zero bytes leave your device, ensuring total GDPR, CCPA, and enterprise confidentiality compliance.
       </p>
 
-      <h2>Step-by-Step Guide: Converting JPG and PNG to WebP with fixpdf1</h2>
+      <h2>Step-by-Step Guide: Converting JPG and PNG to WebP with fixpdf</h2>
       <p>
         Optimizing your visual assets takes less than five seconds using our zero-installation browser suite:
       </p>
@@ -2570,7 +2572,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       {
         url: EDITORIAL_IMAGES.privacyBanner,
         alt: 'Hardware-accelerated browser sandbox diagram executing local image conversion without server uploads',
-        caption: 'Figure 4: fixpdf1 zero-knowledge architecture processing image encoding directly inside browser memory via WebAssembly.',
+        caption: 'Figure 4: fixpdf zero-knowledge architecture processing image encoding directly inside browser memory via WebAssembly.',
         placement: 'Placed after Section 5 (The Privacy Paradigm & Client-Side Wasm)'
       }
     ],
@@ -2591,7 +2593,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         description: 'Render multi-page PDF documents into sharp 300 DPI raster images for web and print.'
       },
       {
-        anchor: 'About fixpdf1 Architecture',
+        anchor: 'About fixpdf Architecture',
         url: '/about',
         description: 'Learn about our zero-upload client-side WebAssembly technology and company mission.'
       },
@@ -2632,8 +2634,8 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         answer: 'Google utilizes Core Web Vitals as ranking factors. Lighter images directly slash Largest Contentful Paint (LCP) times and reduce page load latency. Websites passing Core Web Vitals benchmarks gain higher visibility on both mobile and desktop search engine results pages (SERPs).'
       },
       {
-        question: 'Are my images stored, analyzed, or shared when using fixpdf1?',
-        answer: 'Never. fixpdf1 utilizes client-side WebAssembly technology. Your files are converted entirely inside your browser sandbox and are never uploaded to any remote server or third-party cloud infrastructure.'
+        question: 'Are my images stored, analyzed, or shared when using fixpdf?',
+        answer: 'Never. fixpdf utilizes client-side WebAssembly technology. Your files are converted entirely inside your browser sandbox and are never uploaded to any remote server or third-party cloud infrastructure.'
       }
     ],
     ctaText: 'Launch Free Online Image Converter on fixpdf.org',
@@ -2650,9 +2652,9 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     readTime: '13 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1 writing on multi-format image conversion, resume asset prep, and cross-platform document workflows.'
+      bio: 'Administrator and creator of fixpdf writing on multi-format image conversion, resume asset prep, and cross-platform document workflows.'
     },
     primaryKeyword: 'multi format image converter',
     secondaryKeywords: [
@@ -2672,7 +2674,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Professional CV headshots must be converted to crisp 300 DPI sRGB JPEGs or PNGs under 350 KB to avoid muddy printouts during executive interview panels.',
       'Creative portfolios should deploy a hybrid export model: vector SVG for logos, UI wireframes, and icons, combined with WebP for full-color case studies.',
       'Converting resume PDFs to high-resolution PNGs enables frictionless previews across LinkedIn, personal portfolio sites, and mobile job portals.',
-      'fixpdf1 guarantees total confidentiality for resumes, government IDs, and academic diplomas by processing all files 100% locally via WebAssembly.'
+      'fixpdf guarantees total confidentiality for resumes, government IDs, and academic diplomas by processing all files 100% locally via WebAssembly.'
     ],
     content: `
       <h2>The Critical Intersection of Image Conversion, Careers, and First Impressions</h2>
@@ -2772,7 +2774,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         When preparing resumes, cover letters, academic transcripts, work verification letters, and government-issued IDs, data privacy is paramount. Traditional conversion utilities store uploaded documents on remote third-party cloud servers where data can be logged, scraped, or accidentally leaked.
       </p>
       <p>
-        <strong>fixpdf1</strong> guarantees complete data isolation. Powered by client-side WebAssembly, all PDF manipulation, DPI rasterization, and image compression occur <strong>strictly inside your personal device's web browser</strong>. No employer data, phone numbers, home addresses, or portfolio samples are ever transmitted across external networks.
+        <strong>fixpdf</strong> guarantees complete data isolation. Powered by client-side WebAssembly, all PDF manipulation, DPI rasterization, and image compression occur <strong>strictly inside your personal device's web browser</strong>. No employer data, phone numbers, home addresses, or portfolio samples are ever transmitted across external networks.
       </p>
 
       <h2>The Ultimate Multi-Format Conversion Pipeline for Job Seekers</h2>
@@ -2785,7 +2787,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h2>Conclusion & Strategic Advice for Career Advancement</h2>
       <p>
-        In an automated hiring market where recruiters spend an average of six seconds reviewing an application, precision matters. Mastering image and document conversion ensures your materials render flawlessly across ATS algorithms, executive printouts, and mobile screens. Take advantage of fixpdf1's free, zero-upload toolsuite to elevate your career materials today.
+        In an automated hiring market where recruiters spend an average of six seconds reviewing an application, precision matters. Mastering image and document conversion ensures your materials render flawlessly across ATS algorithms, executive printouts, and mobile screens. Take advantage of fixpdf's free, zero-upload toolsuite to elevate your career materials today.
       </p>
     `,
     inContentImages: [
@@ -2877,8 +2879,8 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         answer: 'WebP reduces image payloads by up to 80% without visible loss in quality. This allows creative professionals to showcase hundreds of high-resolution case studies on their portfolio sites while maintaining sub-second page load times and top Google search rankings.'
       },
       {
-        question: 'Is it safe to convert private documents like passports or degree certificates on fixpdf1?',
-        answer: 'Yes, 100%. fixpdf1 operates exclusively inside your browser using client-side WebAssembly. No files, personal data, or documents are ever uploaded to remote servers or cloud storage.'
+        question: 'Is it safe to convert private documents like passports or degree certificates on fixpdf?',
+        answer: 'Yes, 100%. fixpdf operates exclusively inside your browser using client-side WebAssembly. No files, personal data, or documents are ever uploaded to remote servers or cloud storage.'
       }
     ],
     ctaText: 'Optimize Your Career Documents & Images Free Now',
@@ -2897,7 +2899,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       name: 'Naveed Afzal',
       role: 'Technologist, Full-Stack Developer & Systems Architect',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Fondateur de fixpdf1 avec plus de 20 ans d’expertise en ingénierie web, algorithmes d’optimisation graphique et traitement client-side sécurisé.'
+      bio: 'Fondateur de fixpdf avec plus de 20 ans d’expertise en ingénierie web, algorithmes d’optimisation graphique et traitement client-side sécurisé.'
     },
     primaryKeyword: 'compresseur image convertir Mo en Ko',
     secondaryKeywords: [
@@ -2916,7 +2918,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Les portails administratifs et gouvernementaux (ANTS, impôts, visas, sécurité sociale) imposent des plafonds stricts entre 200 Ko et 2 Mo par justificatif.',
       'Un compresseur intelligent analyse les fréquences spatiales de l’image pour éliminer les données invisibles à l’œil nu sans altérer la netteté du texte ou des visages.',
       'La conversion de Mo en Ko permet de contourner les rejets automatiques lors du téléversement de pièces d’identité, fiches de paie et factures.',
-      'fixpdf1 effectue 100% de la compression en local dans la mémoire du navigateur via WebAssembly et HTML5 Canvas : aucun document confidentiel n’est envoyé sur un serveur tiers.',
+      'fixpdf effectue 100% de la compression en local dans la mémoire du navigateur via WebAssembly et HTML5 Canvas : aucun document confidentiel n’est envoyé sur un serveur tiers.',
       'Les e-mails professionnels bénéficient d’une délivrabilité maximale en réduisant les pièces jointes volumineuses sous le seuil d’acceptation des serveurs SMTP.'
     ],
     content: `
@@ -2994,7 +2996,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         Lorsque vous devez compresser une pièce d'identité, un avis d'imposition ou un contrat de travail, utiliser un service cloud classique représente un risque juridique et sécuritaire majeur. La majorité des convertisseurs gratuits conservent vos documents sur des serveurs distants pour analyser vos données ou alimenter des bases de données publicitaires.
       </p>
       <p>
-        <strong>fixpdf1</strong> garantit une <strong>sécurité mathématique absolue</strong>. Développé par Naveed Afzal avec une architecture 100% Zero-Knowledge basée sur <strong>WebAssembly (Wasm)</strong>, l'algorithme s'exécute directement dans la mémoire vive (RAM) de votre navigateur. Votre document n'est jamais transféré sur Internet : exactement 0 octet ne quitte votre appareil.
+        <strong>fixpdf</strong> garantit une <strong>sécurité mathématique absolue</strong>. Développé par Naveed Afzal avec une architecture 100% Zero-Knowledge basée sur <strong>WebAssembly (Wasm)</strong>, l'algorithme s'exécute directement dans la mémoire vive (RAM) de votre navigateur. Votre document n'est jamais transféré sur Internet : exactement 0 octet ne quitte votre appareil.
       </p>
 
       <h2>Guide Pratique : Réduire Vos Fichiers en Mo en Moins de 5 Secondes</h2>
@@ -3057,7 +3059,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         description: 'Éliminez les bordures blanches superflues pour réduire encore davantage le poids de vos documents.'
       },
       {
-        anchor: 'À Propos de fixpdf1 & Confidentialité',
+        anchor: 'À Propos de fixpdf & Confidentialité',
         url: '/about',
         description: 'Découvrez notre engagement de confidentialité zéro stockage serveur et notre architecture WebAssembly.'
       }
@@ -3090,7 +3092,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Mes documents confidentiels (carte d’identité, impôts, passeport) sont-ils conservés en ligne ?',
-        answer: 'Non, jamais. fixpdf1 opère intégralement en local dans votre navigateur via WebAssembly. Vos fichiers ne transitent par aucun serveur et ne sont stockés nulle part.'
+        answer: 'Non, jamais. fixpdf opère intégralement en local dans votre navigateur via WebAssembly. Vos fichiers ne transitent par aucun serveur et ne sont stockés nulle part.'
       },
       {
         question: 'Y a-t-il une limite sur le nombre de compressions d’images ?',
@@ -3214,7 +3216,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         In the early years of the AI boom, users were forced to upload confidential business contracts, medical queries, and personal family photos to centralized cloud servers. This centralized model sparked legitimate fears regarding data surveillance, corporate lock-in, and catastrophic server leaks.
       </p>
       <p>
-        In 2026, the technology paradigm has shifted dramatically toward <strong>Edge AI and client-side processing</strong>. Powered by <strong>WebAssembly (Wasm)</strong> and WebGPU inside modern browsers, sophisticated neural models now execute locally on the user's laptop, tablet, or smartphone. At <strong>fixpdf1</strong>, we champion this exact privacy-first ethos: your files, images, and documents are processed entirely inside your local device memory, guaranteeing that zero bytes are ever uploaded to remote surveillance clouds.
+        In 2026, the technology paradigm has shifted dramatically toward <strong>Edge AI and client-side processing</strong>. Powered by <strong>WebAssembly (Wasm)</strong> and WebGPU inside modern browsers, sophisticated neural models now execute locally on the user's laptop, tablet, or smartphone. At <strong>fixpdf</strong>, we champion this exact privacy-first ethos: your files, images, and documents are processed entirely inside your local device memory, guaranteeing that zero bytes are ever uploaded to remote surveillance clouds.
       </p>
 
       <h2>5. The Human Balance: Cultivating Consciousness in an Automated Era</h2>
@@ -3227,7 +3229,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
 
       <h2>Conclusion: Embracing the Future with Practical, Privacy-First Tools</h2>
       <p>
-        The journey into the age of artificial intelligence is just beginning. By adopting practical, high-performance, and privacy-respecting utilities like fixpdf1, individuals and businesses can harness the immense power of smart computing without sacrificing data sovereignty or personal privacy.
+        The journey into the age of artificial intelligence is just beginning. By adopting practical, high-performance, and privacy-respecting utilities like fixpdf, individuals and businesses can harness the immense power of smart computing without sacrificing data sovereignty or personal privacy.
       </p>
     `,
     inContentImages: [
@@ -3278,7 +3280,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         description: 'Harness modern Google WebP compression to slash web page payloads by up to 80%.'
       },
       {
-        anchor: 'About fixpdf1 Mission & Founder',
+        anchor: 'About fixpdf Mission & Founder',
         url: '/about',
         description: 'Discover Naveed Afzal’s 20-year technical journey and our zero-knowledge client-side philosophy.'
       }
@@ -3307,7 +3309,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Can AI image processing tools steal or store my personal photos?',
-        answer: 'Not when using client-side tools like fixpdf1. By executing processing via WebAssembly directly in your device’s browser memory, your images are never sent to external AI training servers.'
+        answer: 'Not when using client-side tools like fixpdf. By executing processing via WebAssembly directly in your device’s browser memory, your images are never sent to external AI training servers.'
       },
       {
         question: 'What is Edge AI and why does it matter for daily privacy?',
@@ -3327,7 +3329,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     id: 'post-advanced-pdf-management-2026',
     slug: 'advanced-pdf-management-page-numbering-metadata-flattening',
     title: 'Mastering Advanced PDF Management in 2026: Page Numbering, Metadata Sanitization & Form Flattening Without Adobe Acrobat',
-    metaTitle: 'Advanced In-Browser PDF Management & Security | fixpdf1',
+    metaTitle: 'Advanced In-Browser PDF Management & Security | fixpdf',
     metaDescription: 'Comprehensive technical guide to professional PDF pagination, Bates numbering, metadata scrub, and form flattening using client-side WebAssembly.',
     category: 'pdf-workflows',
     publishedDate: '2026-11-04',
@@ -3336,7 +3338,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       name: 'Naveed Afzal',
       role: 'Founder & Systems Architect (20+ Years Web Experience)',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Web architect, SEO specialist, and creator of fixpdf1 with 20+ years building scalable, private digital platforms across Europe.'
+      bio: 'Web architect, SEO specialist, and creator of fixpdf with 20+ years building scalable, private digital platforms across Europe.'
     },
     primaryKeyword: 'advanced PDF management in browser',
     secondaryKeywords: [
@@ -3383,7 +3385,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         </ul>
       </div>
 
-      <p>Rather than paying $20/month per seat for legacy Adobe Acrobat Pro subscriptions, legal clerks and students can leverage fixpdf1's <a href="/tool/pdf-page-numberer" class="text-sky-400 font-semibold underline">PDF Page Numbering & Bates Stamp Tool</a> to inject clean, sub-pixel vector typography across unlimited documents with zero cost.</p>
+      <p>Rather than paying $20/month per seat for legacy Adobe Acrobat Pro subscriptions, legal clerks and students can leverage fixpdf's <a href="/tool/pdf-page-numberer" class="text-sky-400 font-semibold underline">PDF Page Numbering & Bates Stamp Tool</a> to inject clean, sub-pixel vector typography across unlimited documents with zero cost.</p>
 
       <h2>3. AcroForm Flattening: The Critical Difference Between Editable and Immutable PDFs</h2>
       <p>Interactive fillable forms—technically known as <strong>AcroForms</strong> or XFA (XML Forms Architecture)—maintain user inputs in dynamic overlay annotations. While this makes filling out loan applications or tenant leases convenient, it introduces significant post-signing liabilities:</p>
@@ -3393,10 +3395,10 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Inconsistent Print Output:</strong> Certain commercial printing software and government OCR scanners ignore interactive annotation layers entirely, producing blank forms missing crucial filled data.</li>
       </ol>
 
-      <p><strong>PDF Form Flattening</strong> resolves this vulnerability once and for all. fixpdf1’s <a href="/tool/pdf-flatten" class="text-sky-400 font-semibold underline">PDF Form & Annotation Flattener</a> rasterizes the interactive form dictionary and writes all text strings, vector checkmarks, and electronic signature paths directly into the permanent PDF content stream. The result is an immutable, read-only PDF that renders identically across every device and printer on earth.</p>
+      <p><strong>PDF Form Flattening</strong> resolves this vulnerability once and for all. fixpdf’s <a href="/tool/pdf-flatten" class="text-sky-400 font-semibold underline">PDF Form & Annotation Flattener</a> rasterizes the interactive form dictionary and writes all text strings, vector checkmarks, and electronic signature paths directly into the permanent PDF content stream. The result is an immutable, read-only PDF that renders identically across every device and printer on earth.</p>
 
       <h2>4. Architectural Benchmark: In-Browser WebAssembly vs Cloud SaaS Converters</h2>
-      <p>Why do thousands of privacy-conscious organizations prefer fixpdf1 over legacy cloud converters like Smallpdf, Sejda, or CloudConvert? Let us inspect the architectural differences:</p>
+      <p>Why do thousands of privacy-conscious organizations prefer fixpdf over legacy cloud converters like Smallpdf, Sejda, or CloudConvert? Let us inspect the architectural differences:</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs border border-sky-400/30 rounded-xl">
@@ -3404,7 +3406,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-sky-400/30">Evaluation Dimension</th>
               <th class="p-3 border-b border-sky-400/30">Adobe Acrobat Web / Sejda</th>
-              <th class="p-3 border-b border-sky-400/30">fixpdf1 (fixpdf.org)</th>
+              <th class="p-3 border-b border-sky-400/30">fixpdf (fixpdf.org)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-sky-900/30 text-slate-300">
@@ -3506,7 +3508,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'Can someone recover deleted PDF metadata after using your tool?',
-        answer: 'No. fixpdf1 generates a brand new PDF binary stream omitting purged keys entirely, ensuring that past usernames and file paths are mathematically impossible to retrieve.'
+        answer: 'No. fixpdf generates a brand new PDF binary stream omitting purged keys entirely, ensuring that past usernames and file paths are mathematically impossible to retrieve.'
       },
       {
         question: 'Can I reorder or reverse backwards scanned PDFs?',
@@ -3526,7 +3528,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
     id: 'post-in-browser-image-editing-privacy-2026',
     slug: 'in-browser-image-editing-exif-aspect-ratio-color-filters',
     title: 'The Complete Guide to In-Browser Image Editing: EXIF Stripping, Social Aspect Ratios, and High-Precision Canvas Filters',
-    metaTitle: 'In-Browser Image Editing & Privacy Guide | fixpdf1',
+    metaTitle: 'In-Browser Image Editing & Privacy Guide | fixpdf',
     metaDescription: 'Master modern in-browser image optimization: scrub sensitive GPS EXIF metadata, pad photos for Instagram/LinkedIn without cropping, and apply hardware-accelerated filters.',
     category: 'graphic-design',
     publishedDate: '2026-11-04',
@@ -3554,7 +3556,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       'Modern smartphones automatically embed exact GPS latitude/longitude coordinates, camera sensor serials, and timestamps into photo EXIF headers, endangering personal safety when posted online.',
       'Canvas-based aspect ratio padding allows creators to post landscape and portrait graphics to 1:1 Instagram feeds and 4:5 carousels without sacrificing vital framing.',
       'Hardware-accelerated 3x3 convolution matrices enable instant high-pass image sharpening, contrast enhancement, and 1-bit binary silhouette generation in real-time.',
-      'fixpdf1 performs all graphic filtering locally using sandboxed HTML5 Canvas APIs, ensuring zero images are ever saved or uploaded to external servers.'
+      'fixpdf performs all graphic filtering locally using sandboxed HTML5 Canvas APIs, ensuring zero images are ever saved or uploaded to external servers.'
     ],
     content: `
       <h2>1. The Geolocation Threat: Why Unsanitized Photos Betray Your Real-World Privacy</h2>
@@ -3567,7 +3569,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
         <li><strong>Temporal Data:</strong> Exact sub-second timestamps and local time zone offsets.</li>
       </ul>
 
-      <p>When you upload unscrubbed photos to Craigslist, freelance portfolios, public blogs, or discussion boards, anyone can download your image, run an automated metadata extractor, and map your home address, child's school, or workplace. fixpdf1’s <a href="/tool/image-exif-stripper" class="text-sky-400 font-semibold underline">EXIF Metadata & Privacy Stripper</a> rasterizes the image onto a pristine in-memory canvas and re-encodes a sanitized file with exactly 0% metadata retained.</p>
+      <p>When you upload unscrubbed photos to Craigslist, freelance portfolios, public blogs, or discussion boards, anyone can download your image, run an automated metadata extractor, and map your home address, child's school, or workplace. fixpdf’s <a href="/tool/image-exif-stripper" class="text-sky-400 font-semibold underline">EXIF Metadata & Privacy Stripper</a> rasterizes the image onto a pristine in-memory canvas and re-encodes a sanitized file with exactly 0% metadata retained.</p>
 
       <h2>2. Social Media Aspect Ratios: Why Padding Always Beats Destructive Cropping</h2>
       <p>Every digital creator has experienced the frustration of social media cropping algorithms. You design an expansive 16:9 landscape promotional banner or capture a majestic wide-angle portrait, only to watch Instagram, TikTok, or LinkedIn forcibly crop the edges, cutting off headline text, sponsor logos, or human faces.</p>
@@ -3596,7 +3598,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       <p>By subtracting adjacent pixel luminance while multiplying the central pixel by a factor of 5, the algorithm amplifies high-frequency spatial gradients, making soft text, hair textures, and product contours appear instantly crisper. Try this algorithm in real-time with our <a href="/tool/image-sharpen-unsharp" class="text-sky-400 font-semibold underline">Smart Image Sharpening Tool</a>.</p>
 
       <h2>4. Creative Photographic Styles: Duotone, Sepia & Color Keying</h2>
-      <p>Beyond technical utility, creative styling drives high social engagement and brand recall. fixpdf1 features a full suite of aesthetic image processors:</p>
+      <p>Beyond technical utility, creative styling drives high social engagement and brand recall. fixpdf features a full suite of aesthetic image processors:</p>
       <ul>
         <li><strong>Duotone Matrix Green Studio:</strong> Replaces standard RGB color distribution with high-contrast dual-tone gradients. Popularized by Spotify artist banners and cyberpunk cinematic aesthetics, our <a href="/tool/image-color-tint-duotone" class="text-sky-400 underline">Duotone Studio</a> transforms everyday captures into striking poster art.</li>
         <li><strong>Vintage Sepia Tone:</strong> Re-calculates color channels using classical silver-bromide tonal equations, imbuing family portraits and travel memories with authentic 19th-century warmth.</li>
@@ -3604,7 +3606,7 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>5. The Architecture of Trust: 100% In-Browser Execution</h2>
-      <p>fixpdf1 was founded on an unshakeable ethical principle: <strong>creators should never be forced to surrender their personal photographs or corporate assets to remote cloud servers</strong>. Every single tool in our 46+ suite runs entirely on your local CPU and GPU. Exactly zero bytes leave your device.</p>
+      <p>fixpdf was founded on an unshakeable ethical principle: <strong>creators should never be forced to surrender their personal photographs or corporate assets to remote cloud servers</strong>. Every single tool in our 46+ suite runs entirely on your local CPU and GPU. Exactly zero bytes leave your device.</p>
     `,
     inContentImages: [
       {
@@ -3676,14 +3678,14 @@ export const PRE_SEEDED_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'How fast is image sharpening in the browser?',
-        answer: 'Because fixpdf1 runs hardware-accelerated 2D canvas convolution directly in your device’s browser memory, high-resolution 24MP photos are sharpened in under 500 milliseconds.'
+        answer: 'Because fixpdf runs hardware-accelerated 2D canvas convolution directly in your device’s browser memory, high-resolution 24MP photos are sharpened in under 500 milliseconds.'
       },
       {
         question: 'Can I batch-process multiple images at once?',
         answer: 'Yes! Select multiple photos to process them in sequence and download all results individually or as a single convenient ZIP archive.'
       }
     ],
-    ctaText: 'Enhance and Protect Your Photos Free with fixpdf1 on fixpdf.org',
+    ctaText: 'Enhance and Protect Your Photos Free with fixpdf on fixpdf.org',
     ctaLink: '/tool/image-exif-stripper'
   }
 ];

@@ -70,7 +70,7 @@ export const QrCodeTool: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mimage-qr-${mode}.svg`;
+    a.download = `fixpdf-qr-${mode}.svg`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -177,7 +177,7 @@ export const QrCodeTool: React.FC = () => {
                   type="text"
                   value={vOrg}
                   onChange={(e) => setVOrg(e.target.value)}
-                  placeholder="fixpdf1 Studio"
+                  placeholder="fixpdf Studio"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                 />
               </div>
@@ -244,7 +244,7 @@ export const QrCodeTool: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-2.5">
               <a
                 href={assets.pngDataUrl}
-                download={`mimage-qr-${mode}.png`}
+                download={`fixpdf-qr-${mode}.png`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
               >
                 <Download className="w-3.5 h-3.5" />

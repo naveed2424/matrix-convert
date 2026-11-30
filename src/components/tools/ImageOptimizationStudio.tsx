@@ -219,7 +219,7 @@ export const ImageOptimizationStudio: React.FC<ImageOptimizationStudioProps> = (
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mimage-optimized-${Date.now()}.zip`;
+    a.download = `fixpdf-optimized-${Date.now()}.zip`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

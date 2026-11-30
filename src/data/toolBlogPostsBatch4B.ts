@@ -18,7 +18,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     id: 'post-image-watermark-overlay-client-proofs-brand-protection-guide',
     slug: 'batch-image-watermark-overlay-brand-logo-text-stamps-browser-guide',
     title: 'Batch Image Watermark Guide: Protect Photography Proofs & Product Galleries With Tiled or Corner Brand Stamps',
-    metaTitle: 'Batch Image Watermark Guide: Text & Logo Overlays | fixpdf1',
+    metaTitle: 'Batch Image Watermark Guide: Text & Logo Overlays | fixpdf',
     metaDescription:
       'Apply semi-transparent brand text, copyright stamps, diagonal proof grids, or PNG logo watermarks to dozens of photos locally in your browser without cloud uploads.',
     category: 'graphic-design',
@@ -26,9 +26,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 writing on copyright visual protection, alpha compositing math, and photography proof pipelines.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf writing on copyright visual protection, alpha compositing math, and photography proof pipelines.'
     },
     primaryKeyword: 'batch watermark images online private free',
     secondaryKeywords: [
@@ -47,7 +47,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       'Sending unwatermarked high-res client proofs or e-commerce studio shots online invites unauthorized scraping and unpaid usage before invoices clear.',
       'Corner logos preserve showcase aesthetics on published portfolios, whereas angled 20%–30% tiled watermarks deter cropping on unpaid draft previews.',
       'Transparent RGBA PNG logos with tuned opacity maintain legibility across bright highlights and deep shadows simultaneously.',
-      'fixpdf1 composites watermarks strictly inside local browser Canvas RAM so raw studio photography never leaves your computer.'
+      'fixpdf composites watermarks strictly inside local browser Canvas RAM so raw studio photography never leaves your computer.'
     ],
     inContentImages: [
       {
@@ -60,7 +60,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     content: `
       <h2>1. Why Smart Watermarking Still Matters in an Era of Automated Scrapers</h2>
       <p>Independent photographers, Etsy artists, architectural visualizers, and direct-to-consumer e-commerce brands spend substantial budgets lighting and retouching original imagery—only to find those crisp studio shots scraped onto marketplace copycats within days of launch. Meanwhile, freelance creatives sending unwatermarked proofs prior to final payment risk clients screenshotting or downloading raw assets before approving invoices.</p>
-      <p>Effective watermarking balances deterrence with presentation. Stamp too aggressively at 95% solid opacity across a subject’s face, and clients cannot evaluate skin tones or lighting; stamp a tiny badge near the extreme bottom corner, and anyone can trim it cleanly with a three-second crop. Using <a href="/tool/image-watermark-overlay">fixpdf1 Image Watermark &amp; Stamp Overlay</a>, you calibrate custom text notices, brand typography, diagonal repeating proof grids, or transparent PNG logo marks locally inside browser memory across your entire deliverable set.</p>
+      <p>Effective watermarking balances deterrence with presentation. Stamp too aggressively at 95% solid opacity across a subject’s face, and clients cannot evaluate skin tones or lighting; stamp a tiny badge near the extreme bottom corner, and anyone can trim it cleanly with a three-second crop. Using <a href="/tool/image-watermark-overlay">fixpdf Image Watermark &amp; Stamp Overlay</a>, you calibrate custom text notices, brand typography, diagonal repeating proof grids, or transparent PNG logo marks locally inside browser memory across your entire deliverable set.</p>
 
       <h2>2. Selecting the Optimal Watermark Strategy for Your Deliverable</h2>
       <p>Matching placement geometry and alpha transparency directly to the business context avoids cluttering finalized assets while still locking unpaid previews tightly:</p>
@@ -108,7 +108,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       </ul>
 
       <h2>4. Connecting Watermarking to Complete Creative Delivery</h2>
-      <p>After stamping proof shots or brand assets locally, chain fixpdf1 tools cleanly without re-uploading files anywhere: compile watermarked event proofs into a shareable client lookbook using <a href="/tool/image-to-pdf">Images to PDF</a>, batch-transcode portfolio galleries into fast WebP payloads inside <a href="/tool/bulk-image-converter">Bulk Image Converter</a>, or inspect hex harmonies cleanly with <a href="/tool/color-palette-generator">Color Palette Generator</a>.</p>
+      <p>After stamping proof shots or brand assets locally, chain fixpdf tools cleanly without re-uploading files anywhere: compile watermarked event proofs into a shareable client lookbook using <a href="/tool/image-to-pdf">Images to PDF</a>, batch-transcode portfolio galleries into fast WebP payloads inside <a href="/tool/bulk-image-converter">Bulk Image Converter</a>, or inspect hex harmonies cleanly with <a href="/tool/color-palette-generator">Color Palette Generator</a>.</p>
 
       <h2>5. Troubleshooting Watermark Legibility, Cropping &amp; Archival Masters</h2>
       <p>Applying a hasty opaque stamp ruins otherwise crisp photography, while keeping watermarks too faint invites effortless screenshot theft. Keep these three field-tested engineering guardrails in place across studio shoots:</p>
@@ -122,7 +122,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       <p>Before emailing client ZIP links or publishing portfolio cards online, zoom two representative dark and bright images to 100% scale to confirm your alpha stamp reads clearly without obscuring key facial expressions, product SKU stitching, or architectural trim lines. Verify aspect ratios across desktop and mobile crops so corner seals remain comfortably inside safe margins rather than colliding with social preview frames. Finally, verify file metadata cleanliness in case camera shooting timestamps or studio GPS coordinates lingered on original proofs.</p>
 
       <h2>7. Attribution &amp; Creative Workflow Backlinks</h2>
-      <p>Studios, real-estate agencies, and e-commerce teams documenting brand protection playbooks can copy ready-to-paste HTML and Markdown backlinks to <a href="/tool/image-watermark-overlay">fixpdf1 Batch Image Watermark Tool</a> directly from the citation box below.</p>
+      <p>Studios, real-estate agencies, and e-commerce teams documenting brand protection playbooks can copy ready-to-paste HTML and Markdown backlinks to <a href="/tool/image-watermark-overlay">fixpdf Batch Image Watermark Tool</a> directly from the citation box below.</p>
     `,
     internalLinks: [
       {
@@ -169,7 +169,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       },
       {
         question: 'Does adding a watermark degrade original photo crispness?',
-        answer: 'fixpdf1 composites the watermark at full target resolution using HTML5 Canvas hardware acceleration without forcing lossy multi-server re-compression.'
+        answer: 'fixpdf composites the watermark at full target resolution using HTML5 Canvas hardware acceleration without forcing lossy multi-server re-compression.'
       },
       {
         question: 'Are photos or brand logos uploaded to external servers?',
@@ -187,7 +187,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     id: 'post-image-dpi-density-changer-300-600-dpi-print-header-guide',
     slug: 'change-image-dpi-72-to-300-600-dpi-for-print-without-quality-loss-guide',
     title: 'How to Change Image DPI from 72 to 300 or 600 DPI Safely Without Resampling Pixel Quality',
-    metaTitle: 'Change Image DPI to 300 & 600 DPI Guide | Print Prep fixpdf1',
+    metaTitle: 'Change Image DPI to 300 & 600 DPI Guide | Print Prep fixpdf',
     metaDescription:
       'Fix "image resolution must be 300 DPI" print shop and Amazon KDP errors locally in your browser. Update PNG pHYs and JPEG JFIF headers cleanly without blurring pixels.',
     category: 'format-guides',
@@ -195,9 +195,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 focusing on PNG pHYs chunk specifications, JPEG JFIF density metadata, and print preflight accuracy.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf focusing on PNG pHYs chunk specifications, JPEG JFIF density metadata, and print preflight accuracy.'
     },
     primaryKeyword: 'change image dpi to 300 without losing quality',
     secondaryKeywords: [
@@ -216,7 +216,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       'Every digital image on disk stores integer width×height pixels plus an optional DPI/PPI density metadata tag—web cameras and Figma often stamp 72 or 96 DPI by default.',
       'Print vendors, Amazon KDP, Etsy POD portals, and academic journals inspect that header tag and reject crisp 3000×2400px files purely because the metadata reads 72 DPI.',
       'True DPI header patching updates JPEG APP0 JFIF and PNG pHYs chunks cleanly without fuzzing pixels—while tiny low-res graphics require upscaling first.',
-      'fixpdf1’s Print DPI Density Changer edits binary density headers instantaneously inside browser memory with zero cloud uploads.'
+      'fixpdf’s Print DPI Density Changer edits binary density headers instantaneously inside browser memory with zero cloud uploads.'
     ],
     inContentImages: [
       {
@@ -229,7 +229,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     content: `
       <h2>1. Why Print Shops &amp; Publishing Portals Reject Sharp Photos for "72 DPI"</h2>
       <p>Every week, authors uploading book covers to Amazon KDP, designers submitting conference posters, and Etsy sellers exporting high-resolution printable wall art hit the exact same maddening error message: <em>"Your image is 72 DPI. Print requires at least 300 DPI."</em> Even when your artwork already measures a crisp 3600 × 2400 pixels, browsers, Android cameras, iPhones, and screenshot utilities commonly default the embedded print density tag to <strong>72 or 96 Dots Per Inch</strong>.</p>
-      <p>Using naive photo editors to change DPI frequently backfires if "Resample Image" stays checked—causing Photoshop or online tools to bloat files unnecessarily or interpolate blur across crisp typography. fixpdf1’s <a href="/tool/image-dpi-density-changer">Print DPI Density Changer</a> writes exact physical density metadata directly into image binary headers inside your browser so qualifying high-pixel artwork passes commercial preflight gates instantly.</p>
+      <p>Using naive photo editors to change DPI frequently backfires if "Resample Image" stays checked—causing Photoshop or online tools to bloat files unnecessarily or interpolate blur across crisp typography. fixpdf’s <a href="/tool/image-dpi-density-changer">Print DPI Density Changer</a> writes exact physical density metadata directly into image binary headers inside your browser so qualifying high-pixel artwork passes commercial preflight gates instantly.</p>
 
       <h2>2. Understanding Binary Print Headers: Pixels vs. Physical Inches</h2>
       <p>To master print preflight forever, remember one simple formula: <strong>Physical Print Inches = Pixel Width ÷ Target DPI</strong>. When your artwork measures 3000 × 2400 pixels, rewriting the metadata header cleanly determines physical print scale without inventing fake pixels:</p>
@@ -288,7 +288,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       <p>After downloading your density-updated PNG or JPEG, open your operating system file inspector—such as <em>Get Info</em> on macOS or <em>Properties &gt; Details</em> on Windows—to confirm horizontal and vertical resolution both report crisp <strong>300 DPI</strong> or <strong>600 DPI</strong> values. Divide raw pixel width and height by 300 to confirm physical printed dimensions match your book cover, poster, or business card template before submitting print jobs. This two-step check catches accidental low-res crops early and eliminates expensive proof reprints.</p>
 
       <h2>6. Authoritative Citation &amp; Print Team Backlinks</h2>
-      <p>Print coordinators, indie book authors, and merch sellers can share or link directly to <a href="/tool/image-dpi-density-changer">fixpdf1 300/600 DPI Density Changer</a> inside preflight checklists using the copyable HTML and Markdown backlinks below.</p>
+      <p>Print coordinators, indie book authors, and merch sellers can share or link directly to <a href="/tool/image-dpi-density-changer">fixpdf 300/600 DPI Density Changer</a> inside preflight checklists using the copyable HTML and Markdown backlinks below.</p>
     `,
     internalLinks: [
       {
@@ -338,7 +338,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
         answer: 'Many web apps omit the PNG pHYs chunk entirely, causing OS viewers to default to 72 or 96 DPI. Writing an explicit 11,811 px/m pHYs chunk with valid CRC32 updates OS inspectors immediately.'
       },
       {
-        question: 'Does fixpdf1 upload high-resolution client artwork to a server to change DPI?',
+        question: 'Does fixpdf upload high-resolution client artwork to a server to change DPI?',
         answer: 'Never. Binary chunk parsing and JFIF density patching occur 100% locally inside browser memory.'
       }
     ],
@@ -353,7 +353,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     id: 'post-png-to-avif-next-gen-alpha-compression-core-web-vitals-guide',
     slug: 'png-to-avif-converter-transparent-images-85-percent-smaller-web-guide',
     title: 'PNG to AVIF Converter Guide: Shrink Heavy Transparent UI Graphics by Up to 85% for Instant Core Web Vitals',
-    metaTitle: 'PNG to AVIF Converter Guide: Transparent Web Optimization | fixpdf1',
+    metaTitle: 'PNG to AVIF Converter Guide: Transparent Web Optimization | fixpdf',
     metaDescription:
       'Convert heavy 32-bit transparent PNGs into lightweight next-gen AVIF assets directly in your browser. Preserve crisp alpha channels while smashing Largest Contentful Paint.',
     category: 'seo-performance',
@@ -361,9 +361,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 exploring AV1 intra-frame image encoding, alpha transparency compression, and Core Web Vitals.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf exploring AV1 intra-frame image encoding, alpha transparency compression, and Core Web Vitals.'
     },
     primaryKeyword: 'convert png to avif transparent online free',
     secondaryKeywords: [
@@ -382,7 +382,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       'Design exports in 32-bit RGBA PNG preserve crisp alpha cutouts cleanly—but routinely weigh 1.5 MB to 4 MB per hero product image.',
       'AVIF supports full alpha transparency alongside 10-bit/12-bit color gradients while shrinking PNG payloads by 70% to 90% on real photographic cutouts.',
       'Modern Safari, Chrome, Edge, and Firefox support AVIF natively, making HTML <picture> fallbacks effortless.',
-      'fixpdf1 encodes PNGs straight to AVIF inside browser memory with zero watermark stamps or rate limits.'
+      'fixpdf encodes PNGs straight to AVIF inside browser memory with zero watermark stamps or rate limits.'
     ],
     inContentImages: [
       {
@@ -395,7 +395,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     content: `
       <h2>1. The Hidden Cost of Transparent PNGs on Modern Landing Pages</h2>
       <p>Open almost any SaaS landing page, hardware storefront, or hero section built in React or Next.js and inspect the Network tab: oversized <code>product-cutout.png</code> and <code>dashboard-shadow.png</code> files routinely consume 1.5 MB to 5 MB apiece. Designers default to 32-bit PNG because crisp transparent backgrounds, smooth rounded drop shadows, and glowing UI overlays break completely inside opaque JPEGs.</p>
-      <p>Yet PNG relies on lossless 1996 DEFLATE filtering—meaning every subtle alpha feathering gradient around a soft shadow stores bloated uncompressed bytes. By running heavy transparent graphics through <a href="/tool/png-to-avif">fixpdf1 PNG to AVIF Converter</a>, teams keep smooth alpha cutouts intact while stripping 70% to 90% of transmitted byte weight straight off Largest Contentful Paint (LCP).</p>
+      <p>Yet PNG relies on lossless 1996 DEFLATE filtering—meaning every subtle alpha feathering gradient around a soft shadow stores bloated uncompressed bytes. By running heavy transparent graphics through <a href="/tool/png-to-avif">fixpdf PNG to AVIF Converter</a>, teams keep smooth alpha cutouts intact while stripping 70% to 90% of transmitted byte weight straight off Largest Contentful Paint (LCP).</p>
 
       <h2>2. Comparing PNG, WebP, and AVIF for Transparent Assets</h2>
       <p>As documented in our broader <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">2026 AVIF vs. WebP vs. PNG Benchmark</a>, each format carries specific engineering trade-offs:</p>
@@ -460,7 +460,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       <p>Once you swap heavy hero PNGs for freshly encoded AVIF files inside your codebase or CMS media library, verify MIME delivery headers (<code>image/avif</code>) on your CDN and confirm cache-control immutability so returning visitors skip redundant downloads. Compare real field payloads inside Google Lighthouse and Chrome DevTools Network waterfall before and after migration—teams commonly watch multi-megabyte landing pages slim below 500 KB total visual transfer while maintaining smooth alpha cutouts across light and dark interfaces.</p>
 
       <h2>6. Direct Developer Reference &amp; Web Perf Backlinks</h2>
-      <p>Performance engineers and SEO teams documenting Core Web Vitals sprints can embed clean semantic backlinks to <a href="/tool/png-to-avif">fixpdf1 PNG to AVIF Converter</a> straight from the citation panel below this guide.</p>
+      <p>Performance engineers and SEO teams documenting Core Web Vitals sprints can embed clean semantic backlinks to <a href="/tool/png-to-avif">fixpdf PNG to AVIF Converter</a> straight from the citation panel below this guide.</p>
     `,
     internalLinks: [
       {
@@ -510,7 +510,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
         answer: 'For flat geometric logos and UI icons, tracing or exporting clean SVG vector files is usually even smaller and infinitely crisp; AVIF shines brightest on complex graphics and photography.'
       },
       {
-        question: 'Does fixpdf1 send my unreleased UI designs to cloud encoders?',
+        question: 'Does fixpdf send my unreleased UI designs to cloud encoders?',
         answer: 'No. Conversion runs inside your browser tab with zero remote server storage or tracking.'
       }
     ],
@@ -525,7 +525,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     id: 'post-pdf-to-csv-extract-financial-tables-privately-in-browser',
     slug: 'pdf-to-csv-extract-bank-statements-invoices-tables-browser-guide',
     title: 'PDF to CSV Table Extractor Guide: Pull Financial Ledgers, Invoices & Catalog Tables Into Clean Spreadsheets Privately',
-    metaTitle: 'PDF to CSV Extractor Guide: Bank & Invoice Tables Locally | fixpdf1',
+    metaTitle: 'PDF to CSV Extractor Guide: Bank & Invoice Tables Locally | fixpdf',
     metaDescription:
       'Extract tabular data from PDF financial statements, invoices, and price lists into RFC 4180 CSV spreadsheets inside your browser. Zero uploads of sensitive numbers.',
     category: 'pdf-workflows',
@@ -533,9 +533,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 covering PDF coordinate text-run parsing, RFC 4180 CSV escaping, and confidential financial data workflows.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf covering PDF coordinate text-run parsing, RFC 4180 CSV escaping, and confidential financial data workflows.'
     },
     primaryKeyword: 'extract tables from pdf to csv privately in browser',
     secondaryKeywords: [
@@ -554,7 +554,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       'Copy-pasting tables directly from a PDF viewer collapses column alignment and scrambles dates, descriptions, and currency values into one messy column.',
       'Uploading bank statements, payroll ledgers, or supplier invoices to random cloud "PDF to Excel" sites creates severe financial data exposure.',
       'Coordinate-based browser parsing reads exact X/Y glyph baselines via PDF.js inside RAM to reconstruct clean RFC 4180 CSV rows without leaving your device.',
-      'Clean extracted CSVs convert effortlessly afterward into API-ready JSON or structured PDFs inside fixpdf1.'
+      'Clean extracted CSVs convert effortlessly afterward into API-ready JSON or structured PDFs inside fixpdf.'
     ],
     inContentImages: [
       {
@@ -567,7 +567,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     content: `
       <h2>1. Why Highlight-and-Copy Fails Catastrophically on PDF Financial Tables</h2>
       <p>Accountants, procurement analysts, and founders frequently receive critical tabular datasets locked inside static PDFs: monthly bank statements, shipping manifests, supplier price sheets, tax schedules, and itemized invoices. Because PDFs describe visual ink placement rather than semantic spreadsheet rows, selecting a table with your mouse and pasting into Excel or Google Sheets usually collapses five crisp columns into a single garbled text column—turning a two-minute reconciliation task into forty minutes of manual cleanup.</p>
-      <p>Turning to third-party cloud converters creates an even bigger risk: transmitting sensitive corporate cashflow statements, vendor pricing contracts, or employee payroll tables onto unverified external servers. <a href="/tool/pdf-to-csv">fixpdf1 PDF to CSV Table Extractor</a> parses digital PDF text runs strictly inside local browser memory, aligning rows by horizontal coordinates and exporting clean comma-separated spreadsheets with zero cloud ingestion.</p>
+      <p>Turning to third-party cloud converters creates an even bigger risk: transmitting sensitive corporate cashflow statements, vendor pricing contracts, or employee payroll tables onto unverified external servers. <a href="/tool/pdf-to-csv">fixpdf PDF to CSV Table Extractor</a> parses digital PDF text runs strictly inside local browser memory, aligning rows by horizontal coordinates and exporting clean comma-separated spreadsheets with zero cloud ingestion.</p>
 
       <h2>2. Comparing Digital Vector PDFs vs. Flat Scanned Paper Tables</h2>
       <p>Before running any PDF extraction tool, identify which kind of PDF holds your table so you pick the cleanest extraction pipeline on the first pass:</p>
@@ -577,7 +577,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">PDF Source Type</th>
               <th class="p-3 border-b border-slate-700">Quick Verification Test</th>
-              <th class="p-3 border-b border-slate-700">Best Local fixpdf1 Tool</th>
+              <th class="p-3 border-b border-slate-700">Best Local fixpdf Tool</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -602,7 +602,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
 
       <h2>3. How Coordinate Grouping &amp; RFC 4180 Escaping Protect Currency Fields</h2>
       <p>Naive line-by-line text splitters break instantly on financial spreadsheets containing formatted numbers like <code>"$1,420.50"</code> or vendor descriptions containing internal commas (e.g., <code>"Acme Supplies, Inc."</code>). Without proper CSV quoting, that embedded comma splits one vendor cell into two shifted columns across the rest of the row.</p>
-      <p>fixpdf1 buckets PDF text runs cleanly by vertical Y-baseline tolerance first, groups column boundaries by horizontal X-offset spacing, and wraps any cell containing commas, line breaks, or quotation marks in valid <strong>IETF RFC 4180</strong> double quotes. Exporting clean UTF-8 ensures accents, currency symbols (€, £, ¥), and ISO dates load predictably inside Microsoft Excel, Apple Numbers, Google Sheets, and PostgreSQL/Python ingestion scripts.</p>
+      <p>fixpdf buckets PDF text runs cleanly by vertical Y-baseline tolerance first, groups column boundaries by horizontal X-offset spacing, and wraps any cell containing commas, line breaks, or quotation marks in valid <strong>IETF RFC 4180</strong> double quotes. Exporting clean UTF-8 ensures accents, currency symbols (€, £, ¥), and ISO dates load predictably inside Microsoft Excel, Apple Numbers, Google Sheets, and PostgreSQL/Python ingestion scripts.</p>
 
       <h2>4. Chaining Extracted Tables Into Complete Local Data Pipelines</h2>
       <ul>
@@ -623,7 +623,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       <p>After importing extracted CSV data into Excel, LibreOffice Calc, or Google Sheets, run a fast column-count sanity check and sum currency totals directly against the closing balance printed at the bottom of your original PDF statement. Comparing automated row sums against the PDF footer balance immediately flags any wrapped multi-line memo rows or subtotal headers inside long quarterly ledgers—giving accountants deterministic audit accuracy in seconds without manual ten-key re-typing.</p>
 
       <h2>7. Financial Operations &amp; Analytics Backlinks</h2>
-      <p>Bookkeepers, analysts, and operations teams documenting zero-upload spreadsheet SOPs can cite <a href="/tool/pdf-to-csv">fixpdf1 PDF to CSV Extractor</a> using the HTML and Markdown snippets right below this post, with full transparency guarantees published in our <a href="/privacy-center">Privacy Center</a>.</p>
+      <p>Bookkeepers, analysts, and operations teams documenting zero-upload spreadsheet SOPs can cite <a href="/tool/pdf-to-csv">fixpdf PDF to CSV Extractor</a> using the HTML and Markdown snippets right below this post, with full transparency guarantees published in our <a href="/privacy-center">Privacy Center</a>.</p>
     `,
     internalLinks: [
       {
@@ -661,7 +661,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Is it safe to extract bank statements or payroll PDFs into CSV on fixpdf1?',
+        question: 'Is it safe to extract bank statements or payroll PDFs into CSV on fixpdf?',
         answer: 'Yes. PDF parsing and CSV generation execute 100% locally inside your browser tab via JavaScript and WebAssembly. Your financial statements are never uploaded to external servers.'
       },
       {
@@ -670,7 +670,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       },
       {
         question: 'Will commas inside dollar amounts like $1,250.00 break columns in Excel?',
-        answer: 'No. fixpdf1 wraps delimited values containing commas or quotes using RFC 4180 double-quote escaping so cells align accurately inside Excel and Google Sheets.'
+        answer: 'No. fixpdf wraps delimited values containing commas or quotes using RFC 4180 double-quote escaping so cells align accurately inside Excel and Google Sheets.'
       },
       {
         question: 'Can I extract selected pages only from a large annual report PDF?',
@@ -688,7 +688,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     id: 'post-app-icon-generator-ios-android-xcode-mipmap-complete-guide',
     slug: 'app-icon-generator-ios-xcode-android-adaptive-mipmap-icons-guide',
     title: 'iOS & Android App Icon Generator Guide: Export Every Xcode AppIcon & Android Mipmap Size From One 1024px Master',
-    metaTitle: 'App Icon Generator Guide: iOS Xcode & Android Mipmap | fixpdf1',
+    metaTitle: 'App Icon Generator Guide: iOS Xcode & Android Mipmap | fixpdf',
     metaDescription:
       'Generate crisp iOS App Store (1024px–120px) and Android Play Console / mipmap app icon bundles from one master graphic inside your browser. Zero watermarks.',
     category: 'graphic-design',
@@ -696,9 +696,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 covering Apple Human Interface Guidelines, Android Adaptive Icon safe zones, and mobile release engineering.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf covering Apple Human Interface Guidelines, Android Adaptive Icon safe zones, and mobile release engineering.'
     },
     primaryKeyword: 'app icon generator ios android zip free',
     secondaryKeywords: [
@@ -717,7 +717,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       'App Store Connect immediately rejects iOS 1024×1024 marketing icons that contain alpha transparency, rounded corners baked into pixels, or missing @2x/@3x Asset Catalog variants.',
       'Android devices mask icons dynamically into circles, teardrops, or squircles—requiring centered key visuals inside the inner 66% safe zone.',
       'Exporting 15+ density files manually in Figma or Photoshop introduces naming typos in Xcode Contents.json or Android mipmap folders.',
-      'fixpdf1 slices every required mobile icon pixel dimension cleanly inside local browser memory for instant ZIP download.'
+      'fixpdf slices every required mobile icon pixel dimension cleanly inside local browser memory for instant ZIP download.'
     ],
     inContentImages: [
       {
@@ -730,7 +730,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
     content: `
       <h2>1. Why Missing One App Icon Slot Still Blocks Mobile Release Pipelines</h2>
       <p>Building a polished React Native, Flutter, SwiftUI, or Kotlin mobile application feels exhilarating—right until release night when App Store Connect or Google Play Console halts submission over icon asset validation errors. Apple famously rejects marketing icons containing transparent pixels or manually pre-rounded corners, while Android devices apply OEM masks ranging from crisp circles on Pixel phones to rounded squares on Samsung One UI—chopping off logos that sit too close to the canvas edge.</p>
-      <p>Manually resizing, sharpening, renaming, and organizing more than a dozen PNG derivatives from <code>1024×1024</code> all the way down to <code>48×48</code> wastes tedious sprint cycles. <a href="/tool/app-icon-generator">fixpdf1 App Icon Generator (iOS &amp; Android)</a> takes a single high-resolution square graphic and cleanly generates every mobile icon tier locally inside browser memory without uploading unreleased app branding anywhere.</p>
+      <p>Manually resizing, sharpening, renaming, and organizing more than a dozen PNG derivatives from <code>1024×1024</code> all the way down to <code>48×48</code> wastes tedious sprint cycles. <a href="/tool/app-icon-generator">fixpdf App Icon Generator (iOS &amp; Android)</a> takes a single high-resolution square graphic and cleanly generates every mobile icon tier locally inside browser memory without uploading unreleased app branding anywhere.</p>
 
       <h2>2. Platform Requirements Matrix: Apple iOS vs. Android Studio</h2>
       <p>Inspecting both store specifications side by side highlights why mobile engineers generate dedicated full-bleed square masters rather than reusing website favicons:</p>
@@ -771,7 +771,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
         <li><strong>Keep Brand Micro-Details Simple Down to 48px:</strong> Tiny hairline strokes vanish at notification sizes. Inspect exported 48px and 60px tiles visually, and apply a touch of gentle clarity via <a href="/tool/image-sharpen-unsharp">Image Sharpen</a> on tiny icons if needed.</li>
       </ul>
 
-      <h2>4. Completing Your App Launch Brand Kit on fixpdf1</h2>
+      <h2>4. Completing Your App Launch Brand Kit on fixpdf</h2>
       <p>Once your mobile app icons download locally in a neat package, finish surrounding launch assets inside the same private workspace: generate matching browser &amp; PWA favicons via <a href="/tool/favicon-generator">Favicon Generator</a>, build store-download QR banners for flyers via <a href="/tool/qr-code-generator">QR Code Generator</a> (<a href="/blog/qr-code-standards-versions-error-correction-quiet-zone" class="text-emerald-400 underline">QR Print Guide</a>), optimize storefront screenshots cleanly into lightweight <a href="/tool/png-to-avif">AVIF</a> or <a href="/tool/png-to-webp">WebP</a> assets, and scrub accidental GPS locations from test device screenshots with <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>.</p>
 
       <h2>5. Troubleshooting Xcode Contents.json &amp; Google Play Validation Warnings</h2>
@@ -786,7 +786,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       <p>Before submitting your mobile archive to App Store Connect or Google Play Console, verify that all generated PNG files retain exact square aspect ratios, valid color profiles, and zero stray filename spaces inside <code>AppIcon.appiconset</code> or <code>res/mipmap-*</code> directories. Test adaptive masking directly inside Android Studio’s Asset Previewer (switching between Circle, Squircle, and Rounded Square shapes) and inspect your iOS home-screen preview inside Xcode Simulator so brand typography and emblems sit proudly centered without edge clipping.</p>
 
       <h2>7. Mobile Engineering &amp; Release Checklist Backlinks</h2>
-      <p>Indie mobile developers and agencies standardizing React Native, Flutter, or Swift release playbooks can embed clean semantic backlinks directly to <a href="/tool/app-icon-generator">fixpdf1 App Icon Generator</a> using the copyable citation snippets right below this guide.</p>
+      <p>Indie mobile developers and agencies standardizing React Native, Flutter, or Swift release playbooks can embed clean semantic backlinks directly to <a href="/tool/app-icon-generator">fixpdf App Icon Generator</a> using the copyable citation snippets right below this guide.</p>
     `,
     internalLinks: [
       {
@@ -833,10 +833,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_4B: BlogPost[] = [
       },
       {
         question: 'Can I also generate matching website and PWA icons from the same logo?',
-        answer: 'Yes. Use App Icon Generator for iOS/Android mobile bundles and fixpdf1 Favicon Generator for browser ICO, Apple Touch, and 192px/512px manifest icons.'
+        answer: 'Yes. Use App Icon Generator for iOS/Android mobile bundles and fixpdf Favicon Generator for browser ICO, Apple Touch, and 192px/512px manifest icons.'
       },
       {
-        question: 'Are unreleased app logos uploaded to fixpdf1 servers during icon generation?',
+        question: 'Are unreleased app logos uploaded to fixpdf servers during icon generation?',
         answer: 'No. Every dimension resize and PNG encoding runs locally inside your browser tab so stealth-mode app branding stays completely private.'
       }
     ],

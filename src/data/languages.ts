@@ -41,7 +41,7 @@ export const SUPPORTED_LANGUAGES: Language[] = [
 
 export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Universal Free Image & Document Converter',
     subTagline: 'Convert PDF, PNG, SVG, WebP, JPG, AVIF, Markdown, XML and 100+ formats directly in your browser. 100% Free, zero file uploads, instant client-side privacy.',
     allTools: 'All 100+ Tools',
@@ -76,7 +76,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Transparent',
     white: 'Solid White',
     allFreePledge: 'Free forever for everyone. No registration, no watermarks, no daily limits.',
-    languageBannerText: 'fixpdf1 is also available in your language.',
+    languageBannerText: 'fixpdf is also available in your language.',
     switchLang: 'Switch language',
     openTool: 'Open Converter →',
     readyForDownload: 'Ready for Download',
@@ -89,7 +89,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Learn how to convert, optimize, and export documents and graphics with zero quality loss.'
   },
   es: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Conversor Universal Gratuito de Imágenes y Documentos',
     subTagline: 'Convierte PDF, PNG, SVG, WebP, JPG, ICO y más de 30 formatos directamente en tu navegador. 100% Gratis, sin subir archivos.',
     allTools: 'Todas las 35+ Herramientas',
@@ -124,7 +124,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Transparente',
     white: 'Blanco Sólido',
     allFreePledge: 'Gratis para siempre. Sin registro, sin marcas de agua, sin límites.',
-    languageBannerText: 'fixpdf1 está disponible en español.',
+    languageBannerText: 'fixpdf está disponible en español.',
     switchLang: 'Cambiar de idioma',
     openTool: 'Abrir Conversor →',
     readyForDownload: 'Listo para Descargar',
@@ -137,7 +137,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Aprende a convertir, optimizar y exportar documentos e imágenes sin pérdida de calidad.'
   },
   fr: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Convertisseur Gratuit d\'Images et de Documents',
     subTagline: 'Convertissez PDF, PNG, SVG, WebP, JPG, ICO et 30+ formats dans votre navigateur. 100% Gratuit, aucun envoi de fichier sur serveur.',
     allTools: 'Tous les 35+ Outils',
@@ -172,7 +172,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Transparent',
     white: 'Blanc uni',
     allFreePledge: 'Gratuit pour toujours. Sans inscription, sans filigrane, sans limite.',
-    languageBannerText: 'fixpdf1 est disponible en français.',
+    languageBannerText: 'fixpdf est disponible en français.',
     switchLang: 'Changer de langue',
     openTool: 'Ouvrir l\'Outil →',
     readyForDownload: 'Prêt pour le Téléchargement',
@@ -185,7 +185,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Découvrez comment convertir, compresser et exporter sans perte de netteté.'
   },
   de: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Kostenloser Bild- & Dokumentkonverter',
     subTagline: 'Konvertieren Sie PDF, PNG, SVG, WebP, JPG, ICO und über 30 Formate direkt im Browser. 100% Kostenlos und privat.',
     allTools: 'Alle 35+ Werkzeuge',
@@ -220,7 +220,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Transparent',
     white: 'Weiß',
     allFreePledge: 'Für immer kostenlos. Ohne Anmeldung, ohne Wasserzeichen.',
-    languageBannerText: 'fixpdf1 ist auf Deutsch verfügbar.',
+    languageBannerText: 'fixpdf ist auf Deutsch verfügbar.',
     switchLang: 'Sprache wechseln',
     openTool: 'Werkzeug öffnen →',
     readyForDownload: 'Bereit zum Download',
@@ -233,7 +233,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Erfahren Sie, wie Sie Grafiken und PDFs ohne Qualitätsverlust konvertieren.'
   },
   it: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Convertitore Gratuito di Immagini e Documenti',
     subTagline: 'Converti PDF, PNG, SVG, WebP, JPG, ICO e più di 30 formati direttamente nel browser. 100% Gratuito, nessun upload sul server.',
     allTools: 'Tutti i 35+ Strumenti',
@@ -268,7 +268,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Trasparente',
     white: 'Bianco Solido',
     allFreePledge: 'Gratuito per sempre. Nessuna registrazione, senza watermark.',
-    languageBannerText: 'fixpdf1 è disponibile in italiano.',
+    languageBannerText: 'fixpdf è disponibile in italiano.',
     switchLang: 'Cambia lingua',
     openTool: 'Apri Strumento →',
     readyForDownload: 'Pronto per il Download',
@@ -281,7 +281,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Impara a convertire e comprimere immagini e PDF senza perdere qualità.'
   },
   pt: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Conversor Gratuito de Imagens e Documentos',
     subTagline: 'Converta PDF, PNG, SVG, WebP, JPG, ICO e mais de 30 formatos no seu navegador. 100% Gratuito, sem envio para servidores.',
     allTools: 'Todas as 35+ Ferramentas',
@@ -316,7 +316,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Transparente',
     white: 'Branco Sólido',
     allFreePledge: 'Gratuito para sempre. Sem cadastro, sem marcas d\'água.',
-    languageBannerText: 'fixpdf1 está disponível em português.',
+    languageBannerText: 'fixpdf está disponível em português.',
     switchLang: 'Mudar idioma',
     openTool: 'Abrir Conversor →',
     readyForDownload: 'Pronto para Download',
@@ -329,7 +329,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Aprenda a converter e otimizar imagens e documentos com total nitidez.'
   },
   ja: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: '完全無料の画像・ドキュメント変換ツール',
     subTagline: 'PDF、PNG、SVG、WebP、JPG、ICOなど30種類以上の形式をブラウザ上で安全に変換。100%無料、サーバー送信なしの完全プライバシー。',
     allTools: '全35+ツール一覧',
@@ -364,7 +364,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: '透過背景',
     white: '白背景',
     allFreePledge: '誰でもずっと完全無料。会員登録不要・透かしなし・無制限。',
-    languageBannerText: 'fixpdf1 は日本語でご利用いただけます。',
+    languageBannerText: 'fixpdf は日本語でご利用いただけます。',
     switchLang: '言語を切り替える',
     openTool: 'ツールを開く →',
     readyForDownload: 'ダウンロードの準備完了',
@@ -377,7 +377,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: '画質を落とさずに画像やPDFを変換・圧縮する方法をご紹介します。'
   },
   zh: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: '完全免费的图像与文档转换器',
     subTagline: '在浏览器本地直接转换 PDF、PNG、SVG、WebP、JPG、ICO 等30多种格式。100%免费，文件无需上传云端，保障个人隐私。',
     allTools: '全部 35+ 款工具',
@@ -412,7 +412,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: '透明背景',
     white: '纯白背景',
     allFreePledge: '永久免费供所有人使用。无须注册、无水印、无限制。',
-    languageBannerText: 'fixpdf1 现已支持简体中文。',
+    languageBannerText: 'fixpdf 现已支持简体中文。',
     switchLang: '切换语言',
     openTool: '打开工具 →',
     readyForDownload: '文件已生成，可供下载',
@@ -425,7 +425,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: '快速掌握高质量转换、矢量导出及图片压缩技巧。'
   },
   ru: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Бесплатный Конвертер Изображений и Документов',
     subTagline: 'Конвертируйте PDF, PNG, SVG, WebP, JPG, ICO и более 30 форматов прямо в браузере. 100% Бесплатно, без загрузки на сервер.',
     allTools: 'Все 35+ Инструментов',
@@ -460,7 +460,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Прозрачный',
     white: 'Белый',
     allFreePledge: 'Бесплатно навсегда. Без регистрации и водяных знаков.',
-    languageBannerText: 'fixpdf1 доступен на русском языке.',
+    languageBannerText: 'fixpdf доступен на русском языке.',
     switchLang: 'Переключить язык',
     openTool: 'Открыть Конвертер →',
     readyForDownload: 'Готово к Скачиванию',
@@ -473,7 +473,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Узнайте, как конвертировать и сжимать файлы без потери качества.'
   },
   ar: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'محول صور ومستندات مجاني وشامل',
     subTagline: 'قم بتحويل PDF وPNG وSVG وWebP وJPG وICO وأكثر من 30 صيغة في متصفحك مباشرة. مجاني 100%، بدون رفع ملفات.',
     allTools: 'جميع الـ 35+ أداة',
@@ -508,7 +508,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'شفافة',
     white: 'أبيض ناصع',
     allFreePledge: 'مجاني للجميع إلى الأبد. بدون تسجيل أو علامة مائية.',
-    languageBannerText: 'fixpdf1 متاح باللغة العربية.',
+    languageBannerText: 'fixpdf متاح باللغة العربية.',
     switchLang: 'تغيير اللغة',
     openTool: 'فتح المحول ←',
     readyForDownload: 'الملفات جاهزة للتحميل',
@@ -521,7 +521,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'تعلم كيفية تحويل وضغط المستندات والصور بأعلى دقة ممكنة.'
   },
   hi: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'मुफ़्त इमेज और डॉक्यूमेंट कन्वर्टर',
     subTagline: 'PDF, PNG, SVG, WebP, JPG, ICO और 30+ फ़ॉर्मेट्स को सीधे अपने ब्राउज़र में बदलें। 100% मुफ़्त और सुरक्षित।',
     allTools: 'सभी 35+ टूल्स',
@@ -556,7 +556,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'पारदर्शी (Transparent)',
     white: 'सफेद',
     allFreePledge: 'हमेशा के लिए मुफ़्त। बिना किसी रजिस्ट्रेशन के।',
-    languageBannerText: 'fixpdf1 हिन्दी में भी उपलब्ध है।',
+    languageBannerText: 'fixpdf हिन्दी में भी उपलब्ध है।',
     switchLang: 'भाषा बदलें',
     openTool: 'टूल खोलें →',
     readyForDownload: 'डाउनलोड के लिए तैयार',
@@ -569,7 +569,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'बिना क्वालिटी खोए फ़ाइलें कन्वर्ट और कंप्रेस करने का आसान तरीका।'
   },
   nl: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Gratis Afbeeldingen- en Documentconverter',
     subTagline: 'Converteer PDF, PNG, SVG, WebP, JPG, ICO en 30+ formaten direct in je browser. 100% Gratis en veilig.',
     allTools: 'Alle 35+ Gereedschappen',
@@ -604,7 +604,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Transparant',
     white: 'Wit',
     allFreePledge: 'Voor altijd gratis. Geen registratie, geen watermerken.',
-    languageBannerText: 'fixpdf1 is ook beschikbaar in het Nederlands.',
+    languageBannerText: 'fixpdf is ook beschikbaar in het Nederlands.',
     switchLang: 'Taal wisselen',
     openTool: 'Open Converter →',
     readyForDownload: 'Klaar om te Downloaden',
@@ -617,7 +617,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Ontdek hoe u afbeeldingen en PDF\'s converteert zonder kwaliteitsverlies.'
   },
   bn: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'ইউনিভার্সাল ফ্রি ইমেজ এবং ডকুমেন্ট কনভার্টার',
     subTagline: 'PDF, PNG, SVG, WebP, JPG, ICO সহ ৪৬+ ফরম্যাট সরাসরি আপনার ব্রাউজারে কনভার্ট করুন। ১০০% ফ্রি, কোনো ফাইল আপলোড নেই।',
     allTools: 'সব ৪৬+ টুলস',
@@ -652,7 +652,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'স্বচ্ছ (Transparent)',
     white: 'সাদা',
     allFreePledge: 'সবার জন্য চিরকাল বিনামূল্যে। কোনো রেজিস্ট্রেশন বা সীমা নেই।',
-    languageBannerText: 'fixpdf1 এখন বাংলাতেও উপলব্ধ।',
+    languageBannerText: 'fixpdf এখন বাংলাতেও উপলব্ধ।',
     switchLang: 'বাংলা ভাষায় পরিবর্তন করুন',
     openTool: 'টুল খুলুন →',
     readyForDownload: 'ডাউনলোডের জন্য প্রস্তুত',
@@ -665,7 +665,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'কোয়ালিটি না হারিয়ে কীভাবে ডকুমেন্ট এবং ছবি কনভার্ট করবেন তা শিখুন।'
   },
   ur: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'مفت امیج اور دستاویز کنورٹر',
     subTagline: 'براہ راست اپنے براؤزر میں PDF، PNG، SVG، WebP، JPG، AVIF اور 100+ فارمیٹس تبدیل کریں۔ 100% مفت اور مکمل رازداری۔',
     allTools: 'تمام 108 ٹولز',
@@ -700,7 +700,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'شفاف (Transparent)',
     white: 'سفید',
     allFreePledge: 'سب کے لیے ہمیشہ مفت۔ کوئی رجسٹریشن یا حد نہیں۔',
-    languageBannerText: 'fixpdf1 اردو میں بھی دستیاب ہے۔',
+    languageBannerText: 'fixpdf اردو میں بھی دستیاب ہے۔',
     switchLang: 'زبان تبدیل کریں',
     openTool: 'ٹول کھولیں →',
     readyForDownload: 'ڈاؤن لوڈ کے لیے تیار',
@@ -713,7 +713,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'معیار کھوئے بغیر تصاویر اور دستاویزات کو تبدیل اور آپٹیمائز کرنا سیکھیں۔'
   },
   tr: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Ücretsiz Görsel ve Belge Dönüştürücü',
     subTagline: 'PDF, PNG, SVG, WebP, JPG, AVIF ve 100+ formatı doğrudan tarayıcınızda dönüştürün. %100 Ücretsiz, sunucuya dosya yükleme yok.',
     allTools: 'Tüm 108 Araç',
@@ -748,7 +748,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Şeffaf',
     white: 'Beyaz',
     allFreePledge: 'Herkes için sonsuza dek ücretsiz. Kayıt ve filigran yok.',
-    languageBannerText: 'fixpdf1 Türkçe olarak da kullanılabilir.',
+    languageBannerText: 'fixpdf Türkçe olarak da kullanılabilir.',
     switchLang: 'Dili değiştir',
     openTool: 'Aracı Aç →',
     readyForDownload: 'İndirmeye Hazır',
@@ -761,7 +761,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     howToSubtitle: 'Kalite kaybı olmadan belgeleri ve görselleri dönüştürmeyi öğrenin.'
   },
   pl: {
-    appTitle: 'fixpdf1',
+    appTitle: 'fixpdf',
     tagline: 'Darmowy Konwerter Obrazów i Dokumentów',
     subTagline: 'Konwertuj PDF, PNG, SVG, WebP, JPG, AVIF i ponad 100 formatów bezpośrednio w przeglądarce. 100% za darmo, bez wysyłania na serwer.',
     allTools: 'Wszystkie 108 Narzędzi',
@@ -796,7 +796,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     transparent: 'Przezroczyste',
     white: 'Białe',
     allFreePledge: 'Zawsze za darmo. Bez rejestracji i znaków wodnych.',
-    languageBannerText: 'fixpdf1 jest dostępny po polsku.',
+    languageBannerText: 'fixpdf jest dostępny po polsku.',
     switchLang: 'Zmień język',
     openTool: 'Otwórz Narzędzie →',
     readyForDownload: 'Gotowe do Pobrania',

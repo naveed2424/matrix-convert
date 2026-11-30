@@ -8,7 +8,7 @@ export interface ConsentPreferences {
   updatedAt: string;
 }
 
-const CONSENT_STORAGE_KEY = 'mimage_consent_v1';
+const CONSENT_STORAGE_KEY = 'fixpdf_consent_v1';
 
 export function getStoredConsent(): ConsentPreferences | null {
   try {
@@ -131,7 +131,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
       </div>
 
       <p className="text-xs text-slate-300 leading-relaxed">
-        fixpdf1 processes your images and PDFs locally in browser memory. We use strictly necessary local storage for UI preferences, plus optional Google Analytics 4 and Google AdSense cookies to keep all 108+ tools free. Read our{' '}
+        fixpdf processes your images and PDFs locally in browser memory. We use strictly necessary local storage for UI preferences, plus optional Google Analytics 4 and Google AdSense cookies to keep all 108+ tools free. Read our{' '}
         <button onClick={onNavigatePrivacy} className="text-sky-400 underline hover:text-sky-300 cursor-pointer">
           Privacy Policy
         </button>{' '}

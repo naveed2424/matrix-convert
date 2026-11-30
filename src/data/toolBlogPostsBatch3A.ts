@@ -18,7 +18,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     id: 'post-smart-file-assistant-magic-bytes-extension-mismatch',
     slug: 'smart-file-assistant-magic-bytes-fix-wrong-file-extension-guide',
     title: 'How Magic Bytes Expose Disguised WebP, AVIF & Renamed Downloads Before Upload Forms Reject Them',
-    metaTitle: 'Magic Bytes File Inspector Guide: Fix Wrong Image Extensions | fixpdf1',
+    metaTitle: 'Magic Bytes File Inspector Guide: Fix Wrong Image Extensions | fixpdf',
     metaDescription:
       'Discover why saving a .jpg image from websites often downloads hidden WebP or AVIF bytes—and how inspecting binary magic signatures locally in your browser fixes corrupted Photoshop and portal errors.',
     category: 'privacy-security',
@@ -26,9 +26,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, binary forensics, and transparent web engineering.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, binary forensics, and transparent web engineering.'
     },
     primaryKeyword: 'check real file type magic bytes browser',
     secondaryKeywords: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       <h2>1. Why Downloaded "JPEGs" Refuse to Open in Photoshop or Upload Forms</h2>
       <p>Nearly every web designer, student, and marketer has encountered this baffling scenario: you right-click an image inside Google Chrome, save it cleanly as <code>product-shot.jpg</code>, see it preview normally inside your browser tab, and then attempt to drop it into Adobe Photoshop, Affinity Photo, or an ecommerce upload form—only to receive a cryptic rejection: <em>"Could not complete your request because a JPEG SOFn, DQT, or DHT marker is missing"</em> or <em>"Unsupported file structure."</em></p>
       <p>The image itself is rarely corrupted. Instead, content delivery networks such as Cloudflare, Cloudinary, Imgix, and Fastly frequently perform silent content negotiation based on browser <code>Accept</code> headers. Even when the URL path ends in <code>.jpg</code>, the server streams compressed <strong>WebP</strong> or <strong>AVIF</strong> bytes inside the response body. Chrome decodes the bytes effortlessly by sniffing headers, whereas strict desktop editors and legacy uploaders blindly look for genuine JPEG markers at byte offset zero and crash.</p>
-      <p>fixpdf1’s <a href="/tool/smart-assistant">Smart File Assistant</a> resolves this blind spot instantaneously by examining actual binary header signatures inside browser memory before choosing how to convert, sanitize, or organize any file.</p>
+      <p>fixpdf’s <a href="/tool/smart-assistant">Smart File Assistant</a> resolves this blind spot instantaneously by examining actual binary header signatures inside browser memory before choosing how to convert, sanitize, or organize any file.</p>
 
       <h2>2. How Magic-Byte Binary Fingerprinting Works Under the Hood</h2>
       <p>Every major file container standard specifies an unmistakable opening byte sequence—known in systems engineering as a <strong>magic number</strong> or binary file signature. Regardless of whether someone renamed a document accidentally on Windows Explorer or scraped an obfuscated web download, the opening bytes inside the local <code>File</code> slice tell the unambiguous truth:</p>
@@ -72,7 +72,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">True Format</th>
               <th class="p-3 border-b border-slate-700">Opening Hexadecimal Signature</th>
-              <th class="p-3 border-b border-slate-700">Recommended fixpdf1 Fix</th>
+              <th class="p-3 border-b border-slate-700">Recommended fixpdf Fix</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -107,7 +107,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
 
       <h2>3. Why Simply Renaming ".jpg" to ".webp" Still Isn't Enough for Portals</h2>
       <p>Once people discover that a saved <code>hero.jpg</code> actually contains WebP or AVIF bytes, many try renaming the filename suffix manually to <code>hero.webp</code>. While Photoshop and Affinity open the file afterward once the extension matches the byte stream, strict job boards, WordPress theme uploaders, legacy HR applicant tracking portals, banking KYC verifiers, and email marketing builders reject <code>.webp</code> and <code>.avif</code> uploads completely regardless of extension.</p>
-      <p>Renaming alone fixes only desktop application sniffing—not upstream platform format rules. fixpdf1’s <a href="/tool/smart-assistant">Smart File Assistant</a> reads only the leading header slice inside local memory and immediately surfaces one-click action cards calibrated to the authentic decoded format: re-encoding disguised WebP/AVIF bytes cleanly into universal baseline JPEG (with calibrated 4:2:0 or 4:4:4 chroma retention) or crisp 32-bit RGBA PNG streams with matched binary headers and valid internal chunk checksums.</p>
+      <p>Renaming alone fixes only desktop application sniffing—not upstream platform format rules. fixpdf’s <a href="/tool/smart-assistant">Smart File Assistant</a> reads only the leading header slice inside local memory and immediately surfaces one-click action cards calibrated to the authentic decoded format: re-encoding disguised WebP/AVIF bytes cleanly into universal baseline JPEG (with calibrated 4:2:0 or 4:4:4 chroma retention) or crisp 32-bit RGBA PNG streams with matched binary headers and valid internal chunk checksums.</p>
 
       <h2>4. Catching Hidden Privacy Metadata &amp; Malicious SVG Disguises</h2>
       <p>Beyond extension mismatches, binary inspection also functions as an essential safety checkpoint before opening unfamiliar attachments, purchasing digital design packs, or importing vendor brand downloads:</p>
@@ -119,7 +119,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       </ul>
 
       <h2>5. Zero-Upload Forensics: Inspecting Confidential Files Without Cloud Leaks</h2>
-      <p>Traditional online "file identifier" and MIME-checker tools require transmitting sensitive archives across public servers simply to inspect four or sixteen header bytes. Every tax statement, passport photo, or unreleased architectural CAD diagram sent solely to verify its format becomes an unnecessary data liability. fixpdf1 inspects local files through standard HTML5 <code>File.slice(0, 64).arrayBuffer()</code> calls—never touching or parsing bytes past the tiny leading header window for identification, never transmitting file payloads externally, and giving instant client-side routing into downstream workflows including <a href="/tool/optimization-studio">Image Optimization Studio</a>, <a href="/tool/avif-to-png">AVIF to PNG</a>, <a href="/tool/webp-to-jpg">WebP to JPG</a>, <a href="/tool/pdf-to-png">PDF to PNG</a>, and <a href="/tool/bulk-image-converter">Bulk Image Converter</a>.</p>
+      <p>Traditional online "file identifier" and MIME-checker tools require transmitting sensitive archives across public servers simply to inspect four or sixteen header bytes. Every tax statement, passport photo, or unreleased architectural CAD diagram sent solely to verify its format becomes an unnecessary data liability. fixpdf inspects local files through standard HTML5 <code>File.slice(0, 64).arrayBuffer()</code> calls—never touching or parsing bytes past the tiny leading header window for identification, never transmitting file payloads externally, and giving instant client-side routing into downstream workflows including <a href="/tool/optimization-studio">Image Optimization Studio</a>, <a href="/tool/avif-to-png">AVIF to PNG</a>, <a href="/tool/webp-to-jpg">WebP to JPG</a>, <a href="/tool/pdf-to-png">PDF to PNG</a>, and <a href="/tool/bulk-image-converter">Bulk Image Converter</a>.</p>
     `,
     internalLinks: [
       {
@@ -162,7 +162,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       },
       {
         question: 'Can inspecting an unknown image upload my confidential file to a server?',
-        answer: 'No. fixpdf1 reads only local header bytes inside your browser tab via FileReader/ArrayBuffer APIs with zero external server uploads.'
+        answer: 'No. fixpdf reads only local header bytes inside your browser tab via FileReader/ArrayBuffer APIs with zero external server uploads.'
       },
       {
         question: 'Why did saving a photo from an online shop give me AVIF bytes inside a .jpg filename?',
@@ -180,7 +180,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     id: 'post-images-to-pdf-combine-receipts-scans-portfolios',
     slug: 'images-to-pdf-combine-photos-receipts-clean-a4-layout-guide',
     title: 'Images to PDF Guide: Combining Smartphone Receipts, Handwritten Scans & Artwork Into Clean Printable A4 Packets',
-    metaTitle: 'Images to PDF Converter Guide: A4 Margins, Order & Size | fixpdf1',
+    metaTitle: 'Images to PDF Converter Guide: A4 Margins, Order & Size | fixpdf',
     metaDescription:
       'Turn multiple JPG, PNG, or WebP photos into one cleanly ordered A4 or US Letter PDF document locally inside your browser—without blurry scaling, upside-down receipts, or 25 MB email bloat.',
     category: 'pdf-workflows',
@@ -188,9 +188,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and reproducible engineering guides.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and reproducible engineering guides.'
     },
     primaryKeyword: 'convert multiple images to pdf locally',
     secondaryKeywords: [
@@ -209,7 +209,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       'Shipping raw 48-megapixel phone photos straight into PDF containers creates massive 25 MB+ attachments that bounce in email gateways.',
       'Pre-sizing or mildly compressing giant camera rolls before assembly preserves sharp legible receipts while cutting final PDF size by 70%–85%.',
       'Consistent A4 or US Letter page scaling prevents chaotic PDF viewers where Page 1 zooms at 4000px width and Page 2 drops to tiny 600px screenshots.',
-      'Combining identity cards, tax receipts, or signed apartment forms inside fixpdf1 happens strictly in browser memory with zero third-party document storage.'
+      'Combining identity cards, tax receipts, or signed apartment forms inside fixpdf happens strictly in browser memory with zero third-party document storage.'
     ],
     inContentImages: [
       {
@@ -222,7 +222,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     content: `
       <h2>1. Why Combining Photos Into One Clean PDF Solves Real Portal Headaches</h2>
       <p>Every tax season, scholarship deadline, insurance claim, visa appointment, or contractor invoice forces users to solve the same frustrating packaging challenge: you have eight separate smartphone photos—front and back passport scans, utility invoices, whiteboard notes, or product lookbook slides—and the submission portal accepts strictly <strong>one multi-page PDF attachment</strong>.</p>
-      <p>Dumping unedited images directly into hasty mobile print tools frequently generates an ugly mismatch: one page appears four times wider than the next, sideways photos stay rotated horizontally, and five simple phone snapshots balloon into an unsendable 28-megabyte file. Using fixpdf1’s <a href="/tool/image-to-pdf">Images to PDF Document Converter</a> builds crisp, consistently scaled multi-page documents completely inside local browser RAM.</p>
+      <p>Dumping unedited images directly into hasty mobile print tools frequently generates an ugly mismatch: one page appears four times wider than the next, sideways photos stay rotated horizontally, and five simple phone snapshots balloon into an unsendable 28-megabyte file. Using fixpdf’s <a href="/tool/image-to-pdf">Images to PDF Document Converter</a> builds crisp, consistently scaled multi-page documents completely inside local browser RAM.</p>
 
       <h2>2. Standardized Page Sizing vs. Raw Pixel-to-Point Wrapping</h2>
       <p>Notice the fundamental geometric trap hidden inside many quick photo-to-PDF scripts. When a tool creates each PDF page matching exact pixel counts (<code>1 px = 1 PDF point</code>), a sharp 3024 × 4032 iPhone snapshot creates a monstrous 42 × 56 inch poster page, while a compact 800 × 600 desktop screenshot shrinks down to postcard dimensions right below it. Opening that mismatched PDF forces recipients to zoom in and out frantically on every scroll.</p>
@@ -257,7 +257,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       </div>
 
       <h2>3. Step-by-Step Workflow for Polished, Lightweight Multi-Page PDFs</h2>
-      <p>Combine four quick preparation habits right inside fixpdf1 so every exported packet reads like a studio deliverable rather than messy camera-roll dumps:</p>
+      <p>Combine four quick preparation habits right inside fixpdf so every exported packet reads like a studio deliverable rather than messy camera-roll dumps:</p>
       <ol>
         <li><strong>Fix Crooked Angles &amp; Desk Backgrounds First:</strong> Rotate sideways shots cleanly in <a href="/tool/image-rotate">Image Rotate &amp; Flip</a> and crop out messy kitchen tables around tax slips inside <a href="/tool/image-crop">Image Crop Tool</a>.</li>
         <li><strong>Right-Size Huge 12MP–48MP Photos:</strong> If combining 10+ camera snaps under strict 5 MB employer upload rules, scale image dimensions down proportionally to ~1400 px wide inside <a href="/tool/image-resize">Image Resizer</a> or run frames through <a href="/tool/compress-image-to-100kb">Exact Target-KB Compressor</a> beforehand.</li>
@@ -275,10 +275,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       </ul>
 
       <h2>5. Keeping Receipts, Passports &amp; Medical Claims Offline</h2>
-      <p>People rarely notice how often phone camera receipts and identity cards leak sensitive records when uploaded to generic cloud "JPG to PDF" aggregators. Because fixpdf1 builds the PDF binary object tree straight inside your active browser tab using JavaScript ArrayBuffers and WebAssembly helpers, driver’s licenses, tax proofs, medical bills, signed apartment leases, and confidential client architecture photos never touch third-party storage servers or analytics queues.</p>
+      <p>People rarely notice how often phone camera receipts and identity cards leak sensitive records when uploaded to generic cloud "JPG to PDF" aggregators. Because fixpdf builds the PDF binary object tree straight inside your active browser tab using JavaScript ArrayBuffers and WebAssembly helpers, driver’s licenses, tax proofs, medical bills, signed apartment leases, and confidential client architecture photos never touch third-party storage servers or analytics queues.</p>
 
       <h2>6. Reverse Extraction, Page Layout &amp; Text Accessibility Afterward</h2>
-      <p>Need to grab clean graphics back out of a compiled presentation later, verify page counts, or turn flat photographic invoices into searchable text notes? fixpdf1 supports full round-trip publishing workflows locally: reorder or remove stray cover pages inside <a href="/tool/pdf-organizer">PDF Organizer</a>, arrange dual-slide handouts cleanly with <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout Maker</a>, export crisp slide frames back out via <a href="/tool/pdf-to-jpg">PDF to JPG</a> or <a href="/tool/pdf-to-png">PDF to PNG</a>, or transcribe printed text inside photo-based PDFs directly via <a href="/tool/ocr-extract-text">OCR Text Extraction</a> (covered in our <a href="/blog/ocr-extract-text-from-scanned-pdf-screenshots-browser-guide">local browser OCR guide</a>).</p>
+      <p>Need to grab clean graphics back out of a compiled presentation later, verify page counts, or turn flat photographic invoices into searchable text notes? fixpdf supports full round-trip publishing workflows locally: reorder or remove stray cover pages inside <a href="/tool/pdf-organizer">PDF Organizer</a>, arrange dual-slide handouts cleanly with <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout Maker</a>, export crisp slide frames back out via <a href="/tool/pdf-to-jpg">PDF to JPG</a> or <a href="/tool/pdf-to-png">PDF to PNG</a>, or transcribe printed text inside photo-based PDFs directly via <a href="/tool/ocr-extract-text">OCR Text Extraction</a> (covered in our <a href="/blog/ocr-extract-text-from-scanned-pdf-screenshots-browser-guide">local browser OCR guide</a>).</p>
     `,
     internalLinks: [
       {
@@ -321,11 +321,11 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       },
       {
         question: 'Why did my 8-photo PDF end up larger than 15 MB, and how do I shrink it?',
-        answer: 'Raw 12MP–48MP phone photos pack huge pixel counts even inside PDF wrappers. Pre-resize photos cleanly to 1200–1600 px width or run the final export through fixpdf1’s PDF Compressor.'
+        answer: 'Raw 12MP–48MP phone photos pack huge pixel counts even inside PDF wrappers. Pre-resize photos cleanly to 1200–1600 px width or run the final export through fixpdf’s PDF Compressor.'
       },
       {
         question: 'Are passport photos and personal receipts uploaded when assembling a PDF?',
-        answer: 'No. fixpdf1 embeds images into binary PDF structures directly inside client browser memory with zero external uploads.'
+        answer: 'No. fixpdf embeds images into binary PDF structures directly inside client browser memory with zero external uploads.'
       }
     ],
     ctaText: 'Combine Images Into PDF Now',
@@ -339,7 +339,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     id: 'post-image-optimization-studio-batch-webp-avif-pipeline',
     slug: 'image-optimization-studio-batch-resize-strip-exif-webp-avif-guide',
     title: 'Batch Image Optimization Pipeline: Resizing, Stripping EXIF & Exporting WebP/AVIF Storefront Bundles in One Pass',
-    metaTitle: 'Batch Image Optimization Studio Guide: WebP, AVIF & Resize | fixpdf1',
+    metaTitle: 'Batch Image Optimization Studio Guide: WebP, AVIF & Resize | fixpdf',
     metaDescription:
       'Replace multi-step photo editing chores with one unified browser-local pipeline: cap oversized pixel dimensions, wipe camera GPS tags, convert to WebP/AVIF, and export store-ready ZIP packs.',
     category: 'seo-performance',
@@ -347,9 +347,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and reproducible engineering guides.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and reproducible engineering guides.'
     },
     primaryKeyword: 'batch image optimization studio browser',
     secondaryKeywords: [
@@ -368,7 +368,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       'Encoding an oversized 4500 px camera photo into WebP without resizing wastes ~60% of possible byte savings because displays rarely render cards wider than 1200–1600 px.',
       'Running resizing, EXIF stripping, and modern format conversion in ONE sequential in-memory pass prevents repeated lossy generation degradation.',
       'Ecommerce stores publishing clean WebP or AVIF galleries slash Largest Contentful Paint (LCP) durations significantly across 4G mobile visitors.',
-      'fixpdf1’s Image Optimization Studio executes every transform inside browser RAM and packs finished bundles cleanly into one downloadable ZIP.'
+      'fixpdf’s Image Optimization Studio executes every transform inside browser RAM and packs finished bundles cleanly into one downloadable ZIP.'
     ],
     inContentImages: [
       {
@@ -381,7 +381,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     content: `
       <h2>1. Why Single-Task Editing Fails When Shipping 50+ Product or Blog Assets</h2>
       <p>Most digital teams publish images through an exhausting chain of disjointed single-purpose utilities: first cropping photos locally, then opening an EXIF stripper tab, then scaling pixels down inside a resizer, and finally uploading everything onto yet another format converter before hitting WordPress, Shopify, or Webflow. Worse than lost time, saving a photograph repeatedly as lossy JPEG across four separate steps introduces noticeable <strong>generation loss</strong>—muting natural fabric textures and creating blockiness around typography.</p>
-      <p>fixpdf1’s <a href="/tool/optimization-studio">Image Optimization Studio</a> consolidates resizing, EXIF metadata removal, next-gen format encoding (WebP, AVIF, optimized JPEG, or lossless PNG), before-and-after byte savings tracking, and bulk <code>.ZIP</code> archival into a single clean client-side pass.</p>
+      <p>fixpdf’s <a href="/tool/optimization-studio">Image Optimization Studio</a> consolidates resizing, EXIF metadata removal, next-gen format encoding (WebP, AVIF, optimized JPEG, or lossless PNG), before-and-after byte savings tracking, and bulk <code>.ZIP</code> archival into a single clean client-side pass.</p>
 
       <h2>2. The Three-Lever Optimization Formula (Resolution × Codec × Metadata)</h2>
       <p>True web payload speed stems from pulling three distinct engineering levers simultaneously rather than relying on heavy quality crushing alone:</p>
@@ -429,7 +429,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
 
       <h2>4. How Batch Optimization Solves Google Core Web Vitals Audits</h2>
       <p>Running Google PageSpeed Insights or Lighthouse on an unoptimized storefront almost universally returns two high-impact warnings: <em>"Serve images in next-gen formats"</em> and <em>"Properly size images."</em> Shipping 3000-pixel original uploads inside 400-pixel storefront grids stalls mobile memory allocation, delays above-the-fold Largest Contentful Paint (LCP), and wastes user cellular quotas.</p>
-      <p>Calibrating width caps around responsive breakpoints delivers the cleanest balance across standard mobile and high-DPI desktop viewports: target <strong>1400–1600 px width</strong> for wide hero banners, <strong>800–1000 px</strong> for in-article editorial figures, and <strong>600 px</strong> for compact category grid thumbnails. Pair pre-launch processing inside <a href="/tool/optimization-studio">Image Optimization Studio</a> with post-deploy diagnostics inside fixpdf1’s <a href="/tool/website-image-audit">Website Image Audit</a>. Auditing your live URL confirms which exact images lack explicit width/height attributes, lazy loading, or modern formats.</p>
+      <p>Calibrating width caps around responsive breakpoints delivers the cleanest balance across standard mobile and high-DPI desktop viewports: target <strong>1400–1600 px width</strong> for wide hero banners, <strong>800–1000 px</strong> for in-article editorial figures, and <strong>600 px</strong> for compact category grid thumbnails. Pair pre-launch processing inside <a href="/tool/optimization-studio">Image Optimization Studio</a> with post-deploy diagnostics inside fixpdf’s <a href="/tool/website-image-audit">Website Image Audit</a>. Auditing your live URL confirms which exact images lack explicit width/height attributes, lazy loading, or modern formats.</p>
 
       <h2>5. Avoiding Transparent Cutout Traps &amp; Color Profile Shifts</h2>
       <p>One classic batch migration disaster strikes teams converting mixed product folders (some <code>.jpg</code> lifestyle scenes, some transparent <code>.png</code> sticker cutouts) straight into legacy JPEG: transparent corners suddenly turn jet-black or harsh opaque white blocks! Keeping target export set to <strong>WebP or AVIF</strong> avoids that trap completely because both modern formats natively preserve crisp 8-bit alpha channel transparency alongside far tighter lossy or lossless encoding than PNG.</p>
@@ -497,7 +497,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     id: 'post-privacy-blur-pixel-redaction-true-destruction-guide',
     slug: 'privacy-blur-face-redactor-irreversible-pixelation-security-guide',
     title: 'True Pixel Redaction vs. Unsafe Gaussian Blur: Hiding Faces, License Plates & Sensitive Invoices Permanently',
-    metaTitle: 'Privacy Blur & Pixel Redactor Guide: Permanent Image Masking | fixpdf1',
+    metaTitle: 'Privacy Blur & Pixel Redactor Guide: Permanent Image Masking | fixpdf',
     metaDescription:
       'Learn why sloppy semi-transparent marker strokes and light directional blurs fail privacy audits—and how flattening masked rectangles directly onto local raster pixels protects sensitive screenshots.',
     category: 'privacy-security',
@@ -505,9 +505,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, visual privacy hygiene, and transparent web engineering.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, visual privacy hygiene, and transparent web engineering.'
     },
     primaryKeyword: 'blur faces and sensitive info in image locally',
     secondaryKeywords: [
@@ -526,7 +526,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       'Translucent digital highlighter strokes (common on phone markup editors) leave underlying readable letters intact once brightness and contrast are boosted.',
       'Reversible swirl filters and tiny 2-pixel blurs retain predictable spatial patterns recoverable via modern de-convolution attacks on clear text.',
       'True security redaction either overwrites pixel blocks completely with solid black bars or collapses distinct sub-blocks into averaged coarse mosaic tiles.',
-      'Running Privacy Blur & Face Redactor locally inside fixpdf1 guarantees original unmasked screenshots never touch external editing servers.'
+      'Running Privacy Blur & Face Redactor locally inside fixpdf guarantees original unmasked screenshots never touch external editing servers.'
     ],
     inContentImages: [
       {
@@ -540,7 +540,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       <h2>1. The Famous "iPhone Highlighter Marker" Mistake Still Leaks Sensitive Screenshots</h2>
       <p>Every week, developers share API dashboard screenshots on GitHub Issues, landlords post property inspection photos, and freelancers upload software bug videos—confident that dragging a quick translucent black pen stroke across an email address, bank routing number, or license plate hid it completely. Unfortunately, digital highlighter brushes operate with alpha transparency (frequently 70%–85% opacity), leaving faint underlying character luminance intact inside the exported PNG.</p>
       <p>Anyone downloading that screenshot only needs ten seconds inside an exposure slider to boost shadows and contrast—revealing obscured passwords, home addresses, and phone numbers in plain sight. Even stronger caution applies to light Gaussian blurs or swirl distortions: security researchers have repeatedly demonstrated reconstructing clear typed text underneath low-radius directional blurs or swirl filters mathematically.</p>
-      <p>Using fixpdf1’s dedicated <a href="/tool/image-blur-redact">Privacy Blur &amp; Face Redactor</a> overwrites selected pixel regions destructively directly onto an offline HTML5 Canvas buffer before saving a fresh flat bitmap.</p>
+      <p>Using fixpdf’s dedicated <a href="/tool/image-blur-redact">Privacy Blur &amp; Face Redactor</a> overwrites selected pixel regions destructively directly onto an offline HTML5 Canvas buffer before saving a fresh flat bitmap.</p>
 
       <h2>2. Comparing Redaction Methods: Solid Bar vs. Coarse Mosaic vs. Light Blur</h2>
       <p>Different privacy scenarios demand different levels of mathematical irreversibility. Choose the masking mode tailored cleanly to what sits underneath the brush:</p>
@@ -584,7 +584,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
 
       <h2>4. Beware the Embedded EXIF Thumbnail Leak After Cropping or Redacting</h2>
       <p>Most security-conscious users never realize a famous digital forensics trap lurks inside standard smartphone JPEGs: cameras routinely save a secondary 160 × 120 pixel <strong>embedded EXIF thumbnail preview</strong> inside the file’s header block alongside device serial IDs, exact shutter timestamps, and home GPS coordinates. In several historic software incidents, journalists or individuals cropped or painted black boxes over a photo using flawed desktop tools that wrote out the censored main picture while mistakenly copying over the original uncensored EXIF preview thumbnail!</p>
-      <p>fixpdf1 protects you twice over cleanly: rendering redactions directly inside <a href="/tool/image-blur-redact">Privacy Blur &amp; Face Redactor</a> builds a brand-new clean HTML5 Canvas bitmap that completely discards old EXIF preview thumbnails, vector edit history, and camera headers—and you can double-verify zero lingering GPS, serial, or preview headers in seconds inside <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a> (detailed in our <a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">EXIF GPS privacy audit guide</a>).</p>
+      <p>fixpdf protects you twice over cleanly: rendering redactions directly inside <a href="/tool/image-blur-redact">Privacy Blur &amp; Face Redactor</a> builds a brand-new clean HTML5 Canvas bitmap that completely discards old EXIF preview thumbnails, vector edit history, and camera headers—and you can double-verify zero lingering GPS, serial, or preview headers in seconds inside <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a> (detailed in our <a href="/blog/remove-exif-gps-camera-metadata-photos-privacy-audit-guide">EXIF GPS privacy audit guide</a>).</p>
 
       <h2>5. Practical Screenshot Hygiene Checklist for Engineering &amp; Legal Teams</h2>
       <p>Adopt a quick three-point checklist before embedding any annotated screenshot inside public issue trackers, helpdesk portals, or Slack threads:</p>
@@ -596,7 +596,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
 
       <h2>6. Never Upload Unredacted Evidence to "Blur Online" Cloud Sites</h2>
       <p>Notice the subtle irony of conventional online redaction tools: to hide a sensitive invoice total, home street sign, or minor’s face before sharing online, users transmit the <em>completely unmasked raw original photograph</em> over the internet onto someone else’s third-party conversion server! Even if the returned download looks blurred, the raw unredacted copy already traversed external server endpoints, CDN queues, and temporary RAM/disk caches outside your control.</p>
-      <p>fixpdf1 keeps sensitive pre-redacted photography locked strictly inside local client browser memory. Draw coarse pixel blocks, clean heavy blurs, or opaque solid fills instantaneously offline—even with Wi-Fi disabled once loaded—and inspect every pixel margin before saving. Exporting redacted identity documents or multi-page compliance exhibits afterward? Convert finished flat PNGs cleanly with <a href="/tool/image-to-pdf">Images to PDF</a>, lock interactive form annotations flat inside <a href="/tool/pdf-flatten">PDF Form &amp; Annotation Flattener</a>, or remove confidential PDF author metadata via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>.</p>
+      <p>fixpdf keeps sensitive pre-redacted photography locked strictly inside local client browser memory. Draw coarse pixel blocks, clean heavy blurs, or opaque solid fills instantaneously offline—even with Wi-Fi disabled once loaded—and inspect every pixel margin before saving. Exporting redacted identity documents or multi-page compliance exhibits afterward? Convert finished flat PNGs cleanly with <a href="/tool/image-to-pdf">Images to PDF</a>, lock interactive form annotations flat inside <a href="/tool/pdf-flatten">PDF Form &amp; Annotation Flattener</a>, or remove confidential PDF author metadata via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>.</p>
     `,
     internalLinks: [
       {
@@ -634,8 +634,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Can redacted pixels be recovered from a flattened PNG saved by fixpdf1?',
-        answer: 'No. fixpdf1 renders redaction blocks straight onto a new HTML5 Canvas bitmap without retaining Photoshop/Figma layer history, overwriting underlying pixels permanently.'
+        question: 'Can redacted pixels be recovered from a flattened PNG saved by fixpdf?',
+        answer: 'No. fixpdf renders redaction blocks straight onto a new HTML5 Canvas bitmap without retaining Photoshop/Figma layer history, overwriting underlying pixels permanently.'
       },
       {
         question: 'Should I use blur or solid black boxes to hide passwords and API keys?',
@@ -657,7 +657,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     id: 'post-gif-maker-compressor-palette-quantization-speed-guide',
     slug: 'gif-maker-and-compressor-palette-colors-fps-file-size-guide',
     title: 'Animated GIF Maker & Compressor Guide: Building Crisp Product Demos Under Discord, GitHub & Slack Upload Caps',
-    metaTitle: 'GIF Maker & Compressor Guide: Frame Delay, FPS & Size Caps | fixpdf1',
+    metaTitle: 'GIF Maker & Compressor Guide: Frame Delay, FPS & Size Caps | fixpdf',
     metaDescription:
       'Assemble PNG/JPG screenshots into crisp looping animated GIFs and shrink oversized GIFs under 5 MB or 10 MB platform caps without muddying typography or stuttering motion.',
     category: 'format-guides',
@@ -665,9 +665,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web codec optimization, and practical developer guides.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web codec optimization, and practical developer guides.'
     },
     primaryKeyword: 'create and compress animated gif in browser',
     secondaryKeywords: [
@@ -686,7 +686,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
       'Introduced in 1987, the GIF89a standard supports a maximum of 256 indexed colors per frame—making screen-recorded natural video bloom rapidly into multi-megabyte files.',
       'Software UI walk-throughs, step-by-step carousel previews, and GitHub README demos compress extraordinarily well when built directly from crisp screenshots at 600–900 px width.',
       'Lowering frame rate from 30 FPS to 8–12 FPS or tightening variable frame pauses slashes byte weight by 60%+ while keeping documentation transitions smooth.',
-      'Pair fixpdf1’s GIF Maker from Images with GIF Compressor locally inside your browser to clear Discord, Slack, Jira, and GitHub attachment caps.'
+      'Pair fixpdf’s GIF Maker from Images with GIF Compressor locally inside your browser to clear Discord, Slack, Jira, and GitHub attachment caps.'
     ],
     inContentImages: [
       {
@@ -699,7 +699,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     content: `
       <h2>1. Why Animated GIFs Still Dominate GitHub READMEs, Slack &amp; Bug Reports</h2>
       <p>Even in an era of MP4 and WebM video streaming, the humble <code>.gif</code> remains irreplaceable across technical documentation, software changelogs, Jira bug tickets, email product updates, and Discord/Slack channels. Unlike embedded video files—which require HTML5 player controls, autoplay policies, or explicit click-to-play taps—an animated GIF plays automatically inside standard Markdown <code>![demo](preview.gif)</code> blocks anywhere on earth.</p>
-      <p>However, creators frequently hit an immediate technical wall: assembling twenty 4K screenshots or exporting raw screen loops yields a sluggish 32 MB monster rejected instantly by GitHub Issues (10 MB limit), Discord free uploads, and CMS asset policies. Building intentional frame loops with fixpdf1’s <a href="/tool/gif-maker">GIF Maker from Images</a> and tuning finished assets inside <a href="/tool/gif-compressor">GIF Compressor</a> solves payload bloat cleanly inside browser RAM.</p>
+      <p>However, creators frequently hit an immediate technical wall: assembling twenty 4K screenshots or exporting raw screen loops yields a sluggish 32 MB monster rejected instantly by GitHub Issues (10 MB limit), Discord free uploads, and CMS asset policies. Building intentional frame loops with fixpdf’s <a href="/tool/gif-maker">GIF Maker from Images</a> and tuning finished assets inside <a href="/tool/gif-compressor">GIF Compressor</a> solves payload bloat cleanly inside browser RAM.</p>
 
       <h2>2. Understanding the GIF89a 256-Color Bottleneck</h2>
       <p>To optimize animated GIFs intelligently instead of guessing, understand one 1987 architectural constraint: every GIF frame stores pixels using an <strong>indexed 256-color palette</strong> rather than full 16.7-million-color 24-bit RGB channels. Whenever a frame mixes complex photographs, sunset gradients, or smooth shadows, the GIF encoder must run color quantization and Floyd-Steinberg dithering—creating noisy speckled dots that defeat LZW dictionary compression and inflate bytes drastically.</p>
@@ -756,7 +756,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
 
       <h2>5. Knowing When Static WebP or AVIF Beats Looping GIFs Completely</h2>
       <p>Animated GIFs excel at showing 3- to 10-second click sequences, interactive before-and-after toggles, and micro-motion badges inside Markdown docs or legacy email portals that disallow interactive HTML5 <code>&lt;video&gt;</code> tags. However, never force static explanatory diagrams, infographic charts, or long full-screen blog hero banners into oversized animated GIF wrappers just to look flashy—static multi-frame GIF payloads waste megabytes, drain mobile battery loops, and hurt Google Core Web Vitals load scores.</p>
-      <p>Notice also platform byte ceilings before hitting publish: Discord free servers cap uploads at 8–10 MB, Slack previews smooth crisp loops best under 5 MB, and GitHub issue trackers render compact sub-4 MB GIFs cleanly without stalling mobile pull-request reviews. Whenever a visual story needs sharp still diagrams rather than motion loops—or when reducing overall storefront page weight—convert cleanly into lean static formats via <a href="/tool/png-to-webp">PNG to WebP</a>, <a href="/tool/png-to-avif">PNG to AVIF</a>, or crisp scalable <a href="/tool/svg-to-png">SVG to PNG</a> and <a href="/tool/svg-to-webp">SVG to WebP</a> exports processed inside the exact same private zero-upload fixpdf1 environment, with zero watermarks or hourly limits.</p>
+      <p>Notice also platform byte ceilings before hitting publish: Discord free servers cap uploads at 8–10 MB, Slack previews smooth crisp loops best under 5 MB, and GitHub issue trackers render compact sub-4 MB GIFs cleanly without stalling mobile pull-request reviews. Whenever a visual story needs sharp still diagrams rather than motion loops—or when reducing overall storefront page weight—convert cleanly into lean static formats via <a href="/tool/png-to-webp">PNG to WebP</a>, <a href="/tool/png-to-avif">PNG to AVIF</a>, or crisp scalable <a href="/tool/svg-to-png">SVG to PNG</a> and <a href="/tool/svg-to-webp">SVG to WebP</a> exports processed inside the exact same private zero-upload fixpdf environment, with zero watermarks or hourly limits.</p>
     `,
     internalLinks: [
       {
@@ -795,7 +795,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_3A: BlogPost[] = [
     faq: [
       {
         question: 'Can I control how fast each frame plays when creating a GIF from images?',
-        answer: 'Yes. fixpdf1’s GIF Maker lets you configure frame interval delay so slides can flip rapidly for motion animations or pause longer on readable UI tutorial steps.'
+        answer: 'Yes. fixpdf’s GIF Maker lets you configure frame interval delay so slides can flip rapidly for motion animations or pause longer on readable UI tutorial steps.'
       },
       {
         question: 'Why does resizing a GIF from 1920 px to 720 px reduce size so dramatically?',

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-  <ShortName>fixpdf1 Tools</ShortName>
+  <ShortName>fixpdf Tools</ShortName>
   <Description>Search 100+ free browser-local image, PDF, and document utilities on fixpdf.org</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Url type="text/html" method="get" template="https://fixpdf.org/tools?q={searchTerms}" />

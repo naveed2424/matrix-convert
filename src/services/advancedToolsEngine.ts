@@ -383,7 +383,7 @@ export async function createAnimatedGifFromImages(
   return {
     id: `gif-${Date.now()}`,
     originalName: files.map((f) => f.name).join(', '),
-    convertedName: `mimage-animation-${targetWidth}px.gif`,
+    convertedName: `fixpdf-animation-${targetWidth}px.gif`,
     originalSize: totalOrigSize,
     convertedSize: gifBlob.size,
     dataUrl,
@@ -597,7 +597,7 @@ export async function generateIconPackageZip(
 <link rel="manifest" href="/site.webmanifest" />`;
 
   const zipBlob = await zip.generateAsync({ type: 'blob' });
-  const zipName = mode === 'favicon' ? 'mimage-favicon-package.zip' : 'mimage-app-icons.zip';
+  const zipName = mode === 'favicon' ? 'fixpdf-favicon-package.zip' : 'fixpdf-app-icons.zip';
 
   return { zipBlob, zipName, generatedFiles, htmlSnippet };
 }
@@ -708,8 +708,8 @@ export async function compressPdfInBrowser(
 
   if (mode === 'lossless-structure') {
     const pdfDoc = await PDFDocument.load(arrayBuffer);
-    pdfDoc.setProducer('fixpdf1 Client PDF Optimizer');
-    pdfDoc.setCreator('fixpdf1 (https://fixpdf.org/)');
+    pdfDoc.setProducer('fixpdf Client PDF Optimizer');
+    pdfDoc.setCreator('fixpdf (https://fixpdf.org/)');
     const saved = await pdfDoc.save({ useObjectStreams: true });
     const safeBuffer = saved.buffer.slice(saved.byteOffset, saved.byteOffset + saved.byteLength) as ArrayBuffer;
     const blob = new Blob([safeBuffer], { type: 'application/pdf' });
@@ -772,7 +772,7 @@ export async function compressPdfInBrowser(
     });
   }
 
-  outPdf.setProducer('fixpdf1 Client PDF Compressor');
+  outPdf.setProducer('fixpdf Client PDF Compressor');
   const savedBytes = await outPdf.save({ useObjectStreams: true });
   const safeBuffer = savedBytes.buffer.slice(savedBytes.byteOffset, savedBytes.byteOffset + savedBytes.byteLength) as ArrayBuffer;
   const blob = new Blob([safeBuffer], { type: 'application/pdf' });

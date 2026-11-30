@@ -5,7 +5,7 @@ import { getPdfjs, loadImageFromFile } from './converterEngine';
 
 /**
  * -----------------------------------------------------------------------------
- * FIXPDF1 EXTRA CONVERTERS ENGINE (30 High-Demand PDF, LLM & File Converters)
+ * FIXPDF EXTRA CONVERTERS ENGINE (30 High-Demand PDF, LLM & File Converters)
  * Pure Browser-Local Processing using pdfjs-dist, pdf-lib, jsPDF, DOMParser & Canvas
  * -----------------------------------------------------------------------------
  */
@@ -48,7 +48,7 @@ export function makeDocumentBadgePreview(extLabel: string, line1: string, line2 
   <text x="240" y="77" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" font-weight="700" fill="#34d399">${safeExt}</text>
   <text x="240" y="138" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e2e8f0">${safeL1}</text>
   <text x="240" y="166" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#94a3b8">${safeL2}</text>
-  <text x="240" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#10b981" fill-opacity="0.8">FIXPDF1 · BROWSER-LOCAL ENGINE</text>
+  <text x="240" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#10b981" fill-opacity="0.8">FIXPDF · BROWSER-LOCAL ENGINE</text>
 </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -289,7 +289,7 @@ export async function convertPdfToJson(
     originalSizeBytes: file.size,
     pageCount: pages.length,
     detectedBodyFontSize: modalFontSize,
-    generatedBy: 'fixpdf1 Local PDF Engine',
+    generatedBy: 'fixpdf Local PDF Engine',
     pages: pages.map((p) => {
       const words = p.rawText ? p.rawText.split(/\s+/).filter(Boolean).length : 0;
       return {

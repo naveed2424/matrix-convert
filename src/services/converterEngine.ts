@@ -98,7 +98,7 @@ export async function convertPdf(
       const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 ${canvas.width} ${canvas.height}" width="${canvas.width}" height="${canvas.height}">
-  <!-- Converted by fixpdf1 Vector Engine -->
+  <!-- Converted by fixpdf Vector Engine -->
   <rect width="100%" height="100%" fill="${settings.backgroundColor === 'white' ? '#ffffff' : 'none'}" />
   <image href="${pngData}" width="${canvas.width}" height="${canvas.height}" />
 </svg>`;
@@ -261,7 +261,7 @@ export async function convertRasterImage(
     const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 ${targetWidth} ${targetHeight}" width="${targetWidth}" height="${targetHeight}">
-  <!-- Converted by fixpdf1 Free Tool -->
+  <!-- Converted by fixpdf Free Tool -->
   <image href="${pngData}" width="${targetWidth}" height="${targetHeight}" />
 </svg>`;
     const svgBlob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
@@ -739,8 +739,8 @@ export async function editPdfMetadata(
   if (meta.keywords !== undefined) {
     pdfDoc.setKeywords(meta.keywords.split(',').map((k) => k.trim()));
   }
-  pdfDoc.setProducer('fixpdf1 Client-Side Architecture');
-  pdfDoc.setCreator('fixpdf1 (https://fixpdf.org/)');
+  pdfDoc.setProducer('fixpdf Client-Side Architecture');
+  pdfDoc.setCreator('fixpdf (https://fixpdf.org/)');
   pdfDoc.setModificationDate(new Date());
 
   const savedBytes = await pdfDoc.save();

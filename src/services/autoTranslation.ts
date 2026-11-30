@@ -1,5 +1,5 @@
 /**
- * fixpdf1 Hybrid Automatic Translation Service
+ * fixpdf Hybrid Automatic Translation Service
  * Synchronizes React i18n dictionaries + React-safe client-side DOM Text/Attribute Translator
  * across 30 international languages (all Home, Tool, Blog, Legal, and Studio pages).
  */
@@ -96,7 +96,7 @@ export function detectBrowserLanguage(): string {
 }
 
 export const LANGUAGE_STORAGE_KEY = 'matrix_preferred_lang';
-const LEGACY_LANGUAGE_STORAGE_KEY = 'mimage_site_lang';
+const LEGACY_LANGUAGE_STORAGE_KEY = 'fixpdf_site_lang';
 
 function readStoredLanguage(): string | null {
   if (typeof window === 'undefined') return null;
@@ -249,7 +249,7 @@ function getLangCache(uiCode: string): Map<string, string> {
 
   map = new Map<string, string>();
   try {
-    const raw = sessionStorage.getItem(`mimage_tr_cache_v2_${uiCode}`);
+    const raw = sessionStorage.getItem(`fixpdf_tr_cache_v2_${uiCode}`);
     if (raw) {
       const parsed = JSON.parse(raw) as Record<string, string>;
       Object.entries(parsed).forEach(([k, v]) => map!.set(k, v));
@@ -270,7 +270,7 @@ function persistLangCache(uiCode: string, map: Map<string, string>) {
       obj[k] = v;
       count += 1;
     }
-    sessionStorage.setItem(`mimage_tr_cache_v2_${uiCode}`, JSON.stringify(obj));
+    sessionStorage.setItem(`fixpdf_tr_cache_v2_${uiCode}`, JSON.stringify(obj));
   } catch {
     // ignore quota errors
   }

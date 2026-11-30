@@ -13,9 +13,10 @@ import { deletePdfPages, renderPdfThumbnails } from '../../services/pdfAdvancedE
 
 interface PdfDeletePagesToolProps {
   onBack: () => void;
+  embedded?: boolean;
 }
 
-export const PdfDeletePagesTool: React.FC<PdfDeletePagesToolProps> = ({ onBack }) => {
+export const PdfDeletePagesTool: React.FC<PdfDeletePagesToolProps> = ({ onBack, embedded = false }) => {
   const [file, setFile] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [pages, setPages] = useState<{ pageNumber: number; dataUrl: string; width: number; height: number }[]>([]);
@@ -77,30 +78,34 @@ export const PdfDeletePagesTool: React.FC<PdfDeletePagesToolProps> = ({ onBack }
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <button
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          <span>Back to All Tools</span>
-        </button>
-        <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-          <span>Browser-Local Page Deletion</span>
-        </span>
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
-        <div className="text-center max-w-xl mx-auto mb-8">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
-            Delete PDF Pages
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Click any page thumbnail to mark it for removal and export the cleaned PDF locally.
-          </p>
+    <div className={embedded ? '' : 'max-w-5xl mx-auto px-4 sm:px-6 py-8'}>
+      {!embedded && (
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>Back to All Tools</span>
+          </button>
+          <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Browser-Local Page Deletion</span>
+          </span>
         </div>
+      )}
+
+      <div className={embedded ? '' : 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm'}>
+        {!embedded && (
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+              Delete PDF Pages
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Click any page thumbnail to mark it for removal and export the cleaned PDF locally.
+            </p>
+          </div>
+        )}
 
         {errorMsg && (
           <div className="mb-4 p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">

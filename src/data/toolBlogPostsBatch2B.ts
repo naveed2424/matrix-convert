@@ -19,7 +19,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     id: 'post-favicon-generator-html-manifest-complete',
     slug: 'favicon-generator-html-manifest-apple-touch-icon-complete-guide',
     title: 'Modern Favicon Generator Guide: Exact Google Search Icon Sizes, Apple Touch PNGs & Copy-Paste HTML Head Tags',
-    metaTitle: 'Favicon Generator Guide: ICO, PNG & HTML Head Tags | fixpdf1',
+    metaTitle: 'Favicon Generator Guide: ICO, PNG & HTML Head Tags | fixpdf',
     metaDescription:
       'Generate a complete multi-platform favicon ZIP bundle (ICO, 16x16, 32x32, 48x48, 180x180 Apple Touch, 192/512 Android PWA) plus clean HTML manifest tags without broken search icons.',
     category: 'graphic-design',
@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'favicon generator html snippet complete package',
     secondaryKeywords: [
@@ -48,7 +48,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       'Google Search documentation explicitly requires site favicons to be multiples of 48px square (e.g., 48×48, 96×96, 144×144, or SVG)—skipping 48px causes generic globe placeholders in search snippets.',
       'Modern sites no longer need 25 bloated icon files: a tight, standards-backed bundle combining multi-resolution favicon.ico, 48×48/96×96 PNG, 180×180 apple-touch-icon, and 192×192 / 512×512 web manifest PNGs covers 99.9% of browsers.',
       'Apple iOS home screen shortcuts strip transparency into solid black unless your 180×180 icon carries a solid padded backdrop.',
-      'fixpdf1 builds the entire icon package, site.webmanifest, and ready-to-paste <head> HTML snippet locally inside browser memory.'
+      'fixpdf builds the entire icon package, site.webmanifest, and ready-to-paste <head> HTML snippet locally inside browser memory.'
     ],
     inContentImages: [
       {
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     content: `
       <h2>1. Why Old-School Single 16×16 Favicons Fail in Google Search &amp; Mobile Browsers</h2>
       <p>Years ago, exporting one tiny 16 × 16 pixel <code>favicon.ico</code> into a website’s root folder satisfied desktop visitors completely. Today, your site icon serves as your brand’s primary identity anchor across high-DPI Retina browser tabs, Safari bookmarks, iPhone Home Screen pins, Android launcher shortcuts, progressive web app splash screens, AI search citations, and Google Search mobile result cards.</p>
-      <p>More critically, Google Search’s official favicon specification explicitly warns developers that search favicons must be square and sized in <strong>multiples of 48 pixels</strong> (<code>48×48</code>, <code>96×96</code>, <code>144×144</code>, or clean SVG)—noting that sites serving only tiny 16×16 icons routinely trigger generic gray globe placeholders next to search titles. Using fixpdf1’s <a href="/tool/favicon-generator">Favicon Generator &amp; HTML Package</a> compiles every required standard size together cleanly inside your browser without uploading private pre-launch brand marks.</p>
+      <p>More critically, Google Search’s official favicon specification explicitly warns developers that search favicons must be square and sized in <strong>multiples of 48 pixels</strong> (<code>48×48</code>, <code>96×96</code>, <code>144×144</code>, or clean SVG)—noting that sites serving only tiny 16×16 icons routinely trigger generic gray globe placeholders next to search titles. Using fixpdf’s <a href="/tool/favicon-generator">Favicon Generator &amp; HTML Package</a> compiles every required standard size together cleanly inside your browser without uploading private pre-launch brand marks.</p>
 
       <h2>2. Complete Favicon Size Matrix &amp; Where Each File Appears</h2>
       <p>Upload one crisp square logo master (ideally 512 × 512 px PNG or sharp SVG) into <a href="/tool/favicon-generator">Favicon Generator</a> and inspect what each exported asset handles across desktop and mobile environments:</p>
@@ -106,7 +106,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       </div>
 
       <h2>3. Essential HTML Head Tags &amp; Web Manifest Wiring</h2>
-      <p>Generating pixel files solves only half the setup—browsers and search bots rely on explicit <code>&lt;link&gt;</code> declarations inside your HTML <code>&lt;head&gt;</code> element plus a valid <code>site.webmanifest</code> JSON file. fixpdf1 outputs the exact copy-paste HTML block alongside your downloaded ZIP icon archive so you never mistype <code>sizes</code> or MIME types:</p>
+      <p>Generating pixel files solves only half the setup—browsers and search bots rely on explicit <code>&lt;link&gt;</code> declarations inside your HTML <code>&lt;head&gt;</code> element plus a valid <code>site.webmanifest</code> JSON file. fixpdf outputs the exact copy-paste HTML block alongside your downloaded ZIP icon archive so you never mistype <code>sizes</code> or MIME types:</p>
       <ul>
         <li><code>&lt;link rel="icon" href="/favicon.ico" sizes="any"&gt;</code> — Guarantees backward compatibility with desktop clients and automated feed parsers looking at the domain root.</li>
         <li><code>&lt;link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"&gt;</code> — Explicitly signals Google’s search indexer to pick up a crisp 48px multiple bitmap.</li>
@@ -176,8 +176,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
         answer: 'Google Search specifies square icons in multiples of 48px (such as 48×48, 96×96, or 144×144 px) or crisp SVG icons reachable at crawlable URLs without robots.txt blocks.'
       },
       {
-        question: 'Can I copy the exact HTML head snippet directly from fixpdf1?',
-        answer: 'Yes. fixpdf1 generates both the downloadable ZIP bundle of resized PNG/ICO icons and a ready-to-paste HTML <link> + manifest code block.'
+        question: 'Can I copy the exact HTML head snippet directly from fixpdf?',
+        answer: 'Yes. fixpdf generates both the downloadable ZIP bundle of resized PNG/ICO icons and a ready-to-paste HTML <link> + manifest code block.'
       },
       {
         question: 'What image size should I upload to generate the cleanest favicons?',
@@ -195,7 +195,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     id: 'post-svg-optimizer-security-sanitizer-xss',
     slug: 'svg-optimizer-security-sanitizer-remove-xss-script-bloat-guide',
     title: 'SVG Optimizer & Security Sanitizer: Stripping Figma Metadata, Unused Paths & Dangerous XSS Scripts Safely',
-    metaTitle: 'SVG Optimizer & XSS Sanitizer Guide: Clean Vector Code | fixpdf1',
+    metaTitle: 'SVG Optimizer & XSS Sanitizer Guide: Clean Vector Code | fixpdf',
     metaDescription:
       'Minify bloated Illustrator and Figma SVG exports by removing comments, XML namespaces, and invisible groups—while sanitizing unsafe <script> and event handlers before hosting user uploads.',
     category: 'privacy-security',
@@ -203,9 +203,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'svg optimizer and security sanitizer',
     secondaryKeywords: [
@@ -223,7 +223,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     keyTakeaways: [
       'SVGs downloaded from vector marketplaces or exported raw from Illustrator/Inkscape often carry 40%–75% dead XML weight—proprietary namespaces, hidden artboard layers, XML comments, and high-precision floating coordinates.',
       'Even more critically, raw SVG is executable XML: untrusted .svg uploads can embed <script>, <foreignObject>, or inline onload/onerror handlers capable of Stored XSS attacks if served inline on your domain.',
-      'fixpdf1’s SVG Optimizer & Sanitizer strips active script nodes, inline event attributes, javascript: href URIs, and bloated metadata locally inside DOM memory.',
+      'fixpdf’s SVG Optimizer & Sanitizer strips active script nodes, inline event attributes, javascript: href URIs, and bloated metadata locally inside DOM memory.',
       'For environments forbidding SVGs entirely (such as email signatures or OpenGraph social cards), pair with SVG to PNG Converter.'
     ],
     inContentImages: [
@@ -237,7 +237,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     content: `
       <h2>1. Why SVG Files Need Both Performance Minification &amp; Security Sanitization</h2>
       <p>Unlike passive raster bitmaps such as PNG, WebP, or JPEG, an <code>.svg</code> file is not merely a compressed grid of pixel colors—it is plain-text W3C XML parsed straight into your browser’s DOM engine. Whenever UI designers export vector logos from Figma, Sketch, Inkscape, or Adobe Illustrator—or developers grab third-party icons from community packs—the exported XML almost always hides two real engineering liabilities: <strong>massive non-visual byte bloat</strong> and <strong>potential active script execution risks</strong>.</p>
-      <p>Running files through fixpdf1’s <a href="/tool/svg-optimizer">SVG Optimizer &amp; Security Sanitizer</a> inspects, scrubs, and minifies SVG XML locally in milliseconds inside your browser memory, reporting exact byte savings and stripped security vectors transparently before download.</p>
+      <p>Running files through fixpdf’s <a href="/tool/svg-optimizer">SVG Optimizer &amp; Security Sanitizer</a> inspects, scrubs, and minifies SVG XML locally in milliseconds inside your browser memory, reporting exact byte savings and stripped security vectors transparently before download.</p>
 
       <h2>2. What Bloat Design Editors Quietly Embed Inside Raw SVGs</h2>
       <p>An unoptimized 18 KB icon exported straight from a desktop illustration suite routinely compresses down cleanly to 3 KB without shifting a single rendered curve by discarding non-visual authoring clutter:</p>
@@ -281,12 +281,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <p>Sanitizing third-party vector downloads inside <a href="/tool/svg-optimizer">SVG Optimizer &amp; Security Sanitizer</a> strips executable XML vectors cleanly before icons enter React JSX templates or CMS media folders. And whenever your workflow accepts unknown external files for profile badges, email newsletters, or OpenGraph cards where vector XML adds zero value, eliminate active markup completely by rasterizing to flat RGBA pixels inside <a href="/tool/svg-to-png">SVG to PNG Converter</a> (read our <a href="/blog/svg-to-png-converter-email-signatures-opengraph-guide">SVG to PNG email &amp; OpenGraph guide</a>).</p>
 
       <h2>4. Preserving Clean viewBox Scaling Across Responsive UI Components</h2>
-      <p>Over-aggressive naive minifiers occasionally strip away the essential root <code>viewBox="0 0 W H"</code> attribute alongside editor tags, causing inline SVG icons inside Flexbox headers to collapse to zero width or fail responsive CSS resizing. fixpdf1 preserves geometric <code>viewBox</code> coordinates cleanly while trimming dead XML whitespace, hidden Figma generator comments, and proprietary editor namespaces.</p>
+      <p>Over-aggressive naive minifiers occasionally strip away the essential root <code>viewBox="0 0 W H"</code> attribute alongside editor tags, causing inline SVG icons inside Flexbox headers to collapse to zero width or fail responsive CSS resizing. fixpdf preserves geometric <code>viewBox</code> coordinates cleanly while trimming dead XML whitespace, hidden Figma generator comments, and proprietary editor namespaces.</p>
 
       <h2>5. Practical Verification Steps Before Committing Cleaned Vectors</h2>
       <p>Before deploying newly sanitized icons onto production React components or shared design libraries, follow a quick 30-second verification routine:</p>
       <ul>
-        <li><strong>Inspect Original vs. Sanitized Preview Side by Side:</strong> fixpdf1 shows exact byte reduction percentages alongside live SVG rendering inside a clean sandboxed container so you spot instantly if an empty hidden layer got pruned cleanly without altering strokes.</li>
+        <li><strong>Inspect Original vs. Sanitized Preview Side by Side:</strong> fixpdf shows exact byte reduction percentages alongside live SVG rendering inside a clean sandboxed container so you spot instantly if an empty hidden layer got pruned cleanly without altering strokes.</li>
         <li><strong>Watch Out for Embedded Bitmap &lt;image&gt; Hrefs:</strong> Some misleading "SVG exports" from legacy print tools simply embed a giant 2 MB PNG image encoded in Base64 inside an SVG wrapper! Opening the source preview in <a href="/tool/svg-optimizer">SVG Optimizer</a> exposes bloated bitmap wrappers immediately so you can extract cleaner graphics or switch to <a href="/tool/svg-to-webp">SVG to WebP</a>.</li>
         <li><strong>Convert Monochrome UI Icons to CurrentColor Safely:</strong> When styling clean vector icons inside dark/light user interfaces, clean XML markup makes replacing hardcoded hex fills cleanly with CSS <code>currentColor</code> effortless inside your codebase.</li>
       </ul>
@@ -359,7 +359,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     id: 'post-image-to-base64-data-uri-performance',
     slug: 'image-to-base64-data-uri-when-to-inline-vs-avoid-performance-guide',
     title: 'Image to Base64 Data URI Guide: When Inlining Assets Eliminates Requests—and When It Hurts Core Web Vitals',
-    metaTitle: 'Image to Base64 Data URI Guide: Speed vs Overhead | fixpdf1',
+    metaTitle: 'Image to Base64 Data URI Guide: Speed vs Overhead | fixpdf',
     metaDescription:
       'Convert PNG, SVG, WebP, or JPG icons into copy-paste Base64 strings, CSS url(...) backgrounds, and HTML <img> Data URIs—plus clear rules on the 33% size overhead vs LCP performance.',
     category: 'seo-performance',
@@ -367,9 +367,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     readTime: '9 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'image to base64 data uri converter',
     secondaryKeywords: [
@@ -388,7 +388,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       'Base64 turns binary image bytes into ASCII text (RFC 4648) so small icons embed cleanly directly inside CSS stylesheets, JSON configs, or single-file HTML emails/reports.',
       'Mathematically, Base64 encoding expands raw binary file weight by roughly ~33% (4 ASCII characters per 3 binary bytes) and bypasses independent browser image caching across pages.',
       'Rule of thumb: inline tiny UI icons or placeholder thumbnails under 4 KB–10 KB; keep hero banners external in WebP or AVIF so Google Core Web Vitals (LCP) stay fast.',
-      'fixpdf1 outputs ready-to-paste raw Base64, full data:image/... Data URI strings, HTML <img> snippets, and CSS background-image blocks locally.'
+      'fixpdf outputs ready-to-paste raw Base64, full data:image/... Data URI strings, HTML <img> snippets, and CSS background-image blocks locally.'
     ],
     inContentImages: [
       {
@@ -400,7 +400,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     ],
     content: `
       <h2>1. How Base64 Data URIs Eliminate Extra Network Roundtrips</h2>
-      <p>Normally, rendering any web graphic forces the browser to download HTML, discover an external <code>&lt;img src="/assets/badge.png"&gt;</code> URL, negotiate TLS/HTTP requests, and wait for network latency before painting pixels. Converting a compact graphic inside fixpdf1’s <a href="/tool/image-to-base64">Image-to-Base64 &amp; Data URI Converter</a> encodes raw binary bytes into a portable ASCII <code>data:image/png;base64,...</code> string so images paint instantaneously inside single files with zero extra HTTP fetches.</p>
+      <p>Normally, rendering any web graphic forces the browser to download HTML, discover an external <code>&lt;img src="/assets/badge.png"&gt;</code> URL, negotiate TLS/HTTP requests, and wait for network latency before painting pixels. Converting a compact graphic inside fixpdf’s <a href="/tool/image-to-base64">Image-to-Base64 &amp; Data URI Converter</a> encodes raw binary bytes into a portable ASCII <code>data:image/png;base64,...</code> string so images paint instantaneously inside single files with zero extra HTTP fetches.</p>
       <p>Data URIs excel in specific engineering workflows: portable single-file HTML invoice generators, offline automated test reports, inline CSS checkbox ticks or custom cursors, API JSON webhooks requiring embedded thumbnail text strings, and tiny blur-up placeholders painted immediately while heavy gallery photos lazy-load underneath.</p>
 
       <h2>2. Understanding the 33% Encoding Expansion &amp; Core Web Vitals Limits</h2>
@@ -519,7 +519,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     id: 'post-compress-pdf-reduce-file-size-without-blurring',
     slug: 'compress-pdf-reduce-file-size-without-blurring-text-guide',
     title: 'How to Compress Oversized PDFs Under Email & Portal Caps Without Turning Text Blurry',
-    metaTitle: 'PDF Compressor Guide: Reduce PDF Size Safely in Browser | fixpdf1',
+    metaTitle: 'PDF Compressor Guide: Reduce PDF Size Safely in Browser | fixpdf',
     metaDescription:
       'Shrink oversized PDFs locally in your browser using lossless object stream optimization or controlled DPI/JPEG downsampling—plus how to check whether a PDF contains heavy unoptimized scans.',
     category: 'pdf-workflows',
@@ -527,9 +527,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'compress pdf locally without blurring text',
     secondaryKeywords: [
@@ -561,7 +561,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     content: `
       <h2>1. Why Two 10-Page PDFs Can Vary From 120 KB to 45 MB</h2>
       <p>Few workflow interruptions feel more frustrating than seeing <em>"File exceeds 5 MB upload ceiling"</em> minutes before submitting a job application, visa dossier, landlord lease packet, or RFP proposal. Yet blind one-click PDF compressors frequently ruin documents—either reducing file weight by barely 2% on heavy flatbed scans, or converting crisp searchable fonts into unreadable low-resolution blurry pictures.</p>
-      <p>Inside fixpdf1’s <a href="/tool/pdf-compress">PDF Compressor</a>, two explicit local-first compression engines let you match the compression strategy precisely to what sits inside your PDF—without transmitting sensitive contracts or personal statements across external cloud buckets.</p>
+      <p>Inside fixpdf’s <a href="/tool/pdf-compress">PDF Compressor</a>, two explicit local-first compression engines let you match the compression strategy precisely to what sits inside your PDF—without transmitting sensitive contracts or personal statements across external cloud buckets.</p>
 
       <h2>2. Lossless Structural Compaction vs. Compact Image Downsampling</h2>
       <p>Every oversized PDF stems from one of two structural causes: accumulated incremental save history inside vector exports, or uncompressed multi-megapixel bitmap scans baked inside pages. Compare how both modes inside <a href="/tool/pdf-compress">PDF Compressor</a> handle these files:</p>
@@ -596,7 +596,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <p>Here is the quick diagnostic test before compressing: open your source PDF and try dragging your cursor across a line of text. If individual words highlight cleanly, start with <strong>Lossless Stream Cleanup</strong>—especially if you also clean metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>. If clicking anywhere highlights the entire page as one solid bitmap photograph (typical of office copier scans), switch straight to <strong>Compact Balanced</strong> so heavy 600 DPI raster layers downsample neatly down to crisp readable screen resolution.</p>
 
       <h2>3. Instant Zero-Quality-Loss Tricks Before Re-Encoding Pages</h2>
-      <p>Before sacrificing a single pixel of scan sharpness on an oversized 35-page binder where recipients only care about pages 1–10, drop blank separator leaves and legal boilerplate appendices first inside fixpdf1’s <a href="/tool/pdf-organizer">PDF Organizer</a> or <a href="/tool/delete-pdf-pages">Delete PDF Pages</a>. Cutting unneeded sheets slashes file size proportionally with zero visual degradation.</p>
+      <p>Before sacrificing a single pixel of scan sharpness on an oversized 35-page binder where recipients only care about pages 1–10, drop blank separator leaves and legal boilerplate appendices first inside fixpdf’s <a href="/tool/pdf-organizer">PDF Organizer</a> or <a href="/tool/delete-pdf-pages">Delete PDF Pages</a>. Cutting unneeded sheets slashes file size proportionally with zero visual degradation.</p>
       <p>Similarly, archiving multi-slide lecture handouts or colorful receipts prints and emails dramatically smaller after removing unneeded color channels inside <a href="/tool/pdf-grayscale">Monochrome Black &amp; White PDF</a>—or packing two slides per sheet using <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout Combiner</a>.</p>
 
       <h2>4. How Common Document Creators Accidentally Inflate PDF Size</h2>
@@ -618,7 +618,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       </ul>
 
       <h2>7. Keeping Compressed Financial, Legal &amp; Identity Packets Private</h2>
-      <p>Mortgage packets, signed leases, tax filings, and medical records hit portal byte caps constantly—and represent the exact confidential records that should never pass through ad-supported conversion farms. fixpdf1 rebuilds and compresses PDFs completely inside your browser tab memory and reports real original-vs-compressed percentages transparently before you save cleanly to disk. Need to combine multiple compact attachments into one clean submission afterward? Join documents seamlessly in <a href="/tool/merge-pdf">Merge PDF</a> or inspect complete optimization tradeoffs in our <a href="/blog/merge-and-split-pdf-files-online-guide">Merge &amp; Split PDF workflow guide</a>.</p>
+      <p>Mortgage packets, signed leases, tax filings, and medical records hit portal byte caps constantly—and represent the exact confidential records that should never pass through ad-supported conversion farms. fixpdf rebuilds and compresses PDFs completely inside your browser tab memory and reports real original-vs-compressed percentages transparently before you save cleanly to disk. Need to combine multiple compact attachments into one clean submission afterward? Join documents seamlessly in <a href="/tool/merge-pdf">Merge PDF</a> or inspect complete optimization tradeoffs in our <a href="/blog/merge-and-split-pdf-files-online-guide">Merge &amp; Split PDF workflow guide</a>.</p>
     `,
     internalLinks: [
       {
@@ -679,7 +679,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     id: 'post-avif-to-png-compatibility-lossless',
     slug: 'avif-to-png-avif-compatibility-lossless-conversion-browser-guide',
     title: 'AVIF to PNG Conversion Guide: Opening Next-Gen .avif Web Images in Photoshop, PowerPoint & Legacy Apps',
-    metaTitle: 'AVIF to PNG Converter Guide: Alpha Transparency & Apps | fixpdf1',
+    metaTitle: 'AVIF to PNG Converter Guide: Alpha Transparency & Apps | fixpdf',
     metaDescription:
       'Convert modern .avif web downloads into universally supported lossless PNGs locally in your browser—preserving 8-bit alpha transparency for Figma, older Photoshop builds, Word, and printing.',
     category: 'format-guides',
@@ -687,9 +687,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     readTime: '9 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'avif to png converter without uploading',
     secondaryKeywords: [
@@ -707,7 +707,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     keyTakeaways: [
       'Websites increasingly serve .avif images powered by AV1 video compression because they cut byte weight by 40%–50% vs JPEG while supporting HDR and alpha transparency.',
       'Despite 95%+ browser rendering support, older desktop graphic editors, PowerPoint templates, Word documents, Slack stickers, and ecommerce uploaders frequently reject .avif files.',
-      'Converting AVIF to PNG inside fixpdf1 leverages your browser’s built-in AV1 decoder and exports crisp 32-bit RGBA PNG pixels with full transparency intact.',
+      'Converting AVIF to PNG inside fixpdf leverages your browser’s built-in AV1 decoder and exports crisp 32-bit RGBA PNG pixels with full transparency intact.',
       'For solid camera photographs without transparent edges where small download size matters more than alpha masking, choose companion AVIF to JPG instead.'
     ],
     inContentImages: [
@@ -721,10 +721,10 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     content: `
       <h2>1. Why Saved Web Pictures Increasingly Arrive as .AVIF Instead of PNG or JPG</h2>
       <p>Built by the Alliance for Open Media (AOMedia) out of royalty-free AV1 intra-frame keyframes, the <strong>AV1 Image File Format (<code>.avif</code>)</strong> delivers dramatic storage savings across the modern web—frequently trimming 45% to 55% off equivalent JPEG payloads and outperforming WebP on smooth sky gradients, skin tones, and transparent product cutouts simultaneously.</p>
-      <p>Yet desktop software compatibility still lags significantly behind Chrome, Firefox, and Safari rendering engines. Saving an illustration or badge straight from an online storefront frequently drops an <code>asset.avif</code> file into your Downloads folder that older Adobe Creative Suite versions, Microsoft PowerPoint templates, Word documents, printing kiosks, and legacy CMS upload fields refuse to recognize. Launching fixpdf1’s <a href="/tool/avif-to-png">AVIF to PNG Converter</a> bridges that desktop workflow gap cleanly inside local browser RAM.</p>
+      <p>Yet desktop software compatibility still lags significantly behind Chrome, Firefox, and Safari rendering engines. Saving an illustration or badge straight from an online storefront frequently drops an <code>asset.avif</code> file into your Downloads folder that older Adobe Creative Suite versions, Microsoft PowerPoint templates, Word documents, printing kiosks, and legacy CMS upload fields refuse to recognize. Launching fixpdf’s <a href="/tool/avif-to-png">AVIF to PNG Converter</a> bridges that desktop workflow gap cleanly inside local browser RAM.</p>
 
       <h2>2. AVIF to PNG vs. AVIF to JPG: Choosing the Right Output Format</h2>
-      <p>Because your active browser already includes a native hardware-accelerated AV1 decoder, fixpdf1 renders every pixel inside HTML5 Canvas without sending a single byte over external servers—letting you pick either lossless RGBA transparency or compact white-canvas JPEG:</p>
+      <p>Because your active browser already includes a native hardware-accelerated AV1 decoder, fixpdf renders every pixel inside HTML5 Canvas without sending a single byte over external servers—letting you pick either lossless RGBA transparency or compact white-canvas JPEG:</p>
 
       <div class="overflow-x-auto my-6">
         <table class="w-full text-left text-xs font-mono border border-slate-700 rounded-xl">
@@ -760,17 +760,17 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
       <p>Keep exported PNGs strictly for active design edits, transparent keynote layers, and legacy desktop software compatibility—not raw unoptimized multi-megabyte web uploads. Whenever you need smaller traditional compatibility on flat photography without alpha cutouts, run <a href="/tool/avif-to-jpg">AVIF to JPG Converter</a> instead.</p>
 
       <h2>4. Batch Unblocking Downloaded Web Graphics &amp; Checking File Signatures</h2>
-      <p>Occasionally a server sends a next-generation AVIF or WebP byte stream disguised under a misleading <code>.jpg</code> or <code>.png</code> extension—causing desktop graphic suites to throw vague <em>"Could not complete your request because an unknown or invalid JPEG marker was found"</em> errors even though the file previewed fine inside Chrome. Dropping any suspicious download into fixpdf1’s <a href="/tool/smart-assistant">Smart File Assistant</a> inspects actual binary header magic bytes locally in milliseconds rather than trusting filename suffixes blindly, routing you straight to <a href="/tool/avif-to-png">AVIF to PNG</a>, <a href="/tool/avif-to-jpg">AVIF to JPG</a>, or <a href="/tool/webp-to-jpg">WebP to JPG</a> automatically.</p>
+      <p>Occasionally a server sends a next-generation AVIF or WebP byte stream disguised under a misleading <code>.jpg</code> or <code>.png</code> extension—causing desktop graphic suites to throw vague <em>"Could not complete your request because an unknown or invalid JPEG marker was found"</em> errors even though the file previewed fine inside Chrome. Dropping any suspicious download into fixpdf’s <a href="/tool/smart-assistant">Smart File Assistant</a> inspects actual binary header magic bytes locally in milliseconds rather than trusting filename suffixes blindly, routing you straight to <a href="/tool/avif-to-png">AVIF to PNG</a>, <a href="/tool/avif-to-jpg">AVIF to JPG</a>, or <a href="/tool/webp-to-jpg">WebP to JPG</a> automatically.</p>
 
       <h2>5. Preserving Color Fidelity &amp; Transparent Stickers for Print &amp; Slides</h2>
       <p>Presenters building Keynote or PowerPoint pitch decks frequently grab transparent brand badges or UI illustrations straight from SaaS landing pages—only to discover PowerPoint refuses to import raw <code>.avif</code> files cleanly. Converting them locally via <a href="/tool/avif-to-png">AVIF to PNG</a> retains soft drop shadows, rounded corners, and crisp icon contours without solid white boxes obstructing colored slide templates. If you later need to resize those exported badges or assemble multi-slide print handouts, pair effortlessly with <a href="/tool/image-resize">Image Resizer</a>, <a href="/tool/image-watermark-overlay">Watermark Overlay</a>, or <a href="/tool/image-to-pdf">Images to PDF</a>.</p>
 
       <h2>6. Browser Decoding Advantages Over Unpatched Desktop Image Viewers</h2>
-      <p>Interestingly, modern web browsers adopted AV1 image decoding years ahead of many conservative enterprise desktop suites. Older Windows Photo Viewer builds require manual store codec add-ons just to preview <code>.avif</code> thumbnails, while corporate PowerPoint, Microsoft Word, legacy Photoshop editions, and older CMS upload validators reject <code>image/avif</code> streams out of hand. Rather than installing unfamiliar OS codec packs or handing unreleased product mockups to remote conversion servers, fixpdf1 uses your browser’s battle-tested AV1 engine inside sandboxed memory to paint 8-bit sRGB Canvas pixels and re-encode standard 32-bit PNG or compact JPEG outputs in seconds.</p>
+      <p>Interestingly, modern web browsers adopted AV1 image decoding years ahead of many conservative enterprise desktop suites. Older Windows Photo Viewer builds require manual store codec add-ons just to preview <code>.avif</code> thumbnails, while corporate PowerPoint, Microsoft Word, legacy Photoshop editions, and older CMS upload validators reject <code>image/avif</code> streams out of hand. Rather than installing unfamiliar OS codec packs or handing unreleased product mockups to remote conversion servers, fixpdf uses your browser’s battle-tested AV1 engine inside sandboxed memory to paint 8-bit sRGB Canvas pixels and re-encode standard 32-bit PNG or compact JPEG outputs in seconds.</p>
       <p>Keep one color-profile detail in mind on specialized HDR assets: 10-bit wide-gamut HDR AVIF frames tone-map cleanly into standard 8-bit sRGB PNG outputs across browser Canvas pipelines, giving consistent predictable colors across printers, PowerPoint projectors, and Windows laptops without washed-out gamma shifts.</p>
 
       <h2>7. Re-Optimizing Edited Assets Back Into Next-Gen Web Formats</h2>
-      <p>Finished modifying an exported PNG icon or hero illustration inside desktop software and ready to redeploy fast pages onto your own storefront or blog? Strip camera headers via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>, convert edited PNG masters straight back to next-gen Core Web Vitals speeds using <a href="/tool/png-to-avif">PNG to AVIF</a>, <a href="/tool/jpg-to-avif">JPG to AVIF</a>, or <a href="/tool/png-to-webp">PNG to WebP</a> (benchmark tradeoffs in our <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">AVIF vs WebP vs PNG guide</a>), or batch-process entire launch folders cleanly inside fixpdf1’s <a href="/tool/optimization-studio">Image Optimization Studio</a>—all inside local browser RAM with zero external server uploads.</p>
+      <p>Finished modifying an exported PNG icon or hero illustration inside desktop software and ready to redeploy fast pages onto your own storefront or blog? Strip camera headers via <a href="/tool/remove-image-metadata">EXIF Metadata Remover</a>, convert edited PNG masters straight back to next-gen Core Web Vitals speeds using <a href="/tool/png-to-avif">PNG to AVIF</a>, <a href="/tool/jpg-to-avif">JPG to AVIF</a>, or <a href="/tool/png-to-webp">PNG to WebP</a> (benchmark tradeoffs in our <a href="/blog/avif-vs-webp-vs-png-2026-benchmark">AVIF vs WebP vs PNG guide</a>), or batch-process entire launch folders cleanly inside fixpdf’s <a href="/tool/optimization-studio">Image Optimization Studio</a>—all inside local browser RAM with zero external server uploads.</p>
     `,
     internalLinks: [
       {
@@ -809,7 +809,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_2B: BlogPost[] = [
     faq: [
       {
         question: 'Does converting AVIF to PNG keep transparent cutouts intact?',
-        answer: 'Yes. fixpdf1 decodes AVIF images onto a transparent HTML5 Canvas and serializes 32-bit RGBA PNG output so transparent backgrounds remain completely clean.'
+        answer: 'Yes. fixpdf decodes AVIF images onto a transparent HTML5 Canvas and serializes 32-bit RGBA PNG output so transparent backgrounds remain completely clean.'
       },
       {
         question: 'Why did my 60 KB .avif photo turn into a 900 KB .png file?',

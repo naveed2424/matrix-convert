@@ -22,6 +22,7 @@ import {
 import { getLocalizedToolCategory, hasBlogDictionary } from '../data/blogI18n';
 import { TOOL_CATEGORIES, TOOLS_DATA } from '../data/toolsData';
 import { searchTools } from '../utils/toolSearch';
+import { FixPdfLogo } from './FixPdfLogo';
 
 interface NavbarProps {
   currentLang: string;
@@ -164,15 +165,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 h-16">
-        {/* Left Zone: Clean Wordmark Brand */}
+        {/* Left Zone: Custom fixpdf Logo & Wordmark */}
         <button
           onClick={onNavigateHome}
-          className="flex items-center gap-2.5 text-left font-bold text-lg tracking-tight text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          aria-label="fixpdf home"
+          className="flex items-center text-left hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <span className="w-8 h-8 rounded-lg bg-blue-600 text-white font-mono text-xs font-extrabold flex items-center justify-center shadow-xs notranslate" translate="no">
-            F1
-          </span>
-          <span className="notranslate" translate="no">fixpdf1</span>
+          <FixPdfLogo size="md" />
         </button>
 
         {/* Center Zone: Single-Row Navigation */}
@@ -374,7 +373,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 role="combobox"
                 aria-expanded={searchFocused && headerQuery.trim().length > 0}
                 aria-controls="navbar-tool-search-results"
-                aria-label="Search all fixpdf1 tools"
+                aria-label="Search all fixpdf tools"
                 value={headerQuery}
                 onFocus={() => setSearchFocused(true)}
                 onChange={(e) => {

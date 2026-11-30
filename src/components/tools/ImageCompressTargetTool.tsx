@@ -203,7 +203,7 @@ export const ImageCompressTargetTool: React.FC<ImageCompressTargetToolProps> = (
     const url = URL.createObjectURL(zipBlob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mimage-${effectiveTargetKb}kb-batch-${Date.now()}.zip`;
+    a.download = `fixpdf-${effectiveTargetKb}kb-batch-${Date.now()}.zip`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

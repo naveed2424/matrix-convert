@@ -10,8 +10,57 @@ import { defineConfig, type Plugin } from 'vite';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const nodeRequire = createRequire(import.meta.url);
 
-async function buildDynamicSitemapInNode(rootDir: string, baseUrl?: string): Promise<string> {
+function createAssetPathMap(rootDir: string): Map<string, string> {
+  const map = new Map<string, string>();
+  const distDir = path.resolve(rootDir, 'dist');
+  const manifestPath = path.join(distDir, '.vite', 'manifest.json');
+
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, { file?: string }>;
+      for (const [srcKey, entry] of Object.entries(manifest)) {
+        if (entry?.file) {
+          map.set(srcKey.replace(/\\/g, '/'), `/${entry.file.replace(/^\/+/, '')}`);
+        }
+      }
+    } catch {
+      // ignore malformed manifest and fall back to dist/assets scan
+    }
+  }
+
+  const distAssetsDir = path.join(distDir, 'assets');
+  if (fs.existsSync(distAssetsDir)) {
+    const builtFiles = fs.readdirSync(distAssetsDir);
+    const byBasename = new Map<string, string>();
+    for (const file of builtFiles) {
+      const ext = path.extname(file);
+      const rawBase = path.basename(file, ext);
+      // Strip trailing Vite content hash segment `-xxxxxxxx` when present
+      const stripped = rawBase.replace(/-[A-Za-z0-9_-]{6,16}$/, '');
+      byBasename.set(`${stripped}${ext}`.toLowerCase(), `/assets/${file}`);
+      byBasename.set(file.toLowerCase(), `/assets/${file}`);
+    }
+    const srcImagesDir = path.resolve(rootDir, 'src/assets/images');
+    if (fs.existsSync(srcImagesDir)) {
+      for (const imgFile of fs.readdirSync(srcImagesDir)) {
+        const relKey = `src/assets/images/${imgFile}`;
+        if (!map.has(relKey)) {
+          const matched = byBasename.get(imgFile.toLowerCase());
+          if (matched) {
+            map.set(relKey, matched);
+          }
+        }
+      }
+    }
+  }
+
+  return map;
+}
+
+async function buildMultiLocaleSitemapsInNode(rootDir: string, baseUrl?: string) {
   const entryPath = path.resolve(rootDir, 'src/utils/sitemapGenerator.ts');
+  const assetPathMap = createAssetPathMap(rootDir);
+
   const bundled = await esbuild({
     entryPoints: [entryPath],
     bundle: true,
@@ -21,11 +70,18 @@ async function buildDynamicSitemapInNode(rootDir: string, baseUrl?: string): Pro
     logLevel: 'silent',
     plugins: [
       {
-        name: 'stub-static-assets',
+        name: 'resolve-static-assets',
         setup(pluginBuild) {
           pluginBuild.onLoad(
             { filter: /\.(jpg|jpeg|png|webp|gif|svg|css|woff2?|ttf|eot)$/i },
-            () => ({ contents: 'module.exports = "";', loader: 'js' })
+            (args) => {
+              if (/\.(css|woff2?|ttf|eot)$/i.test(args.path)) {
+                return { contents: 'module.exports = "";', loader: 'js' };
+              }
+              const rel = path.relative(rootDir, args.path).replace(/\\/g, '/');
+              const resolved = assetPathMap.get(rel) || `/${rel}`;
+              return { contents: `module.exports = ${JSON.stringify(resolved)};`, loader: 'js' };
+            }
           );
         }
       }
@@ -37,8 +93,26 @@ async function buildDynamicSitemapInNode(rootDir: string, baseUrl?: string): Pro
   const fn = new Function('exports', 'require', 'module', compiledCode);
   fn(mod.exports, nodeRequire, mod);
 
-  const result = mod.exports.generateDynamicSitemap(baseUrl ? { baseUrl } : {});
-  return result.xml as string;
+  return mod.exports.generateMultiLocaleSitemaps(baseUrl ? { baseUrl } : {});
+}
+
+function writeMultiLocaleSitemapsToDir(targetDir: string, bundle: any) {
+  const perLocaleDir = path.join(targetDir, 'sitemaps');
+  fs.mkdirSync(perLocaleDir, { recursive: true });
+  for (const existing of fs.readdirSync(perLocaleDir)) {
+    if (existing.startsWith('sitemap-') && existing.endsWith('.xml')) {
+      fs.unlinkSync(path.join(perLocaleDir, existing));
+    }
+  }
+  fs.writeFileSync(path.join(targetDir, 'sitemap.xml'), bundle.indexXml, 'utf8');
+  for (const item of bundle.locales) {
+    fs.writeFileSync(path.join(targetDir, item.filename), item.xml, 'utf8');
+  }
+}
+
+function matchLocaleSitemapPath(pathname: string): string | null {
+  const m = /^\/sitemaps\/sitemap-([a-z]{2,8})\.xml$/i.exec(pathname);
+  return m ? m[1].toLowerCase() : null;
 }
 
 function mimageDynamicSitemapPlugin(): Plugin {
@@ -48,20 +122,32 @@ function mimageDynamicSitemapPlugin(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = req.url || '/';
         const pathname = rawUrl.split('?')[0];
-        if ((req.method !== 'GET' && req.method !== 'HEAD') || pathname !== '/sitemap.xml') {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          return next();
+        }
+        const localeCode = matchLocaleSitemapPath(pathname);
+        if (pathname !== '/sitemap.xml' && !localeCode) {
           return next();
         }
         try {
           const parsedUrl = new URL(rawUrl, 'http://localhost');
           const customBase = parsedUrl.searchParams.get('baseUrl') || undefined;
           const mod = await server.ssrLoadModule('/src/utils/sitemapGenerator.ts');
-          const generated = mod.generateDynamicSitemap(
-            customBase ? { baseUrl: customBase } : {}
-          );
+          let xmlPayload: string | undefined;
+          if (pathname === '/sitemap.xml') {
+            xmlPayload = mod.generateMultiLocaleSitemaps(customBase ? { baseUrl: customBase } : {}).indexXml;
+          } else if (localeCode) {
+            const generated = mod.generateDynamicSitemap({
+              ...(customBase ? { baseUrl: customBase } : {}),
+              locale: localeCode
+            });
+            xmlPayload = generated.xml;
+          }
+          if (!xmlPayload) return next();
           res.statusCode = 200;
           res.setHeader('Content-Type', 'application/xml; charset=utf-8');
           res.setHeader('Cache-Control', 'no-store');
-          res.end(req.method === 'HEAD' ? undefined : generated.xml);
+          res.end(req.method === 'HEAD' ? undefined : xmlPayload);
         } catch (err) {
           next(err);
         }
@@ -71,16 +157,25 @@ function mimageDynamicSitemapPlugin(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = req.url || '/';
         const pathname = rawUrl.split('?')[0];
-        if ((req.method !== 'GET' && req.method !== 'HEAD') || pathname !== '/sitemap.xml') {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          return next();
+        }
+        const localeCode = matchLocaleSitemapPath(pathname);
+        if (pathname !== '/sitemap.xml' && !localeCode) {
           return next();
         }
         try {
           const parsedUrl = new URL(rawUrl, 'http://localhost');
           const customBase = parsedUrl.searchParams.get('baseUrl') || undefined;
-          const xml = await buildDynamicSitemapInNode(__dirname, customBase);
+          const bundle = await buildMultiLocaleSitemapsInNode(__dirname, customBase);
+          const xmlPayload =
+            pathname === '/sitemap.xml'
+              ? bundle.indexXml
+              : bundle.locales.find((l: any) => l.locale.code === localeCode)?.xml;
+          if (!xmlPayload) return next();
           res.statusCode = 200;
           res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-          res.end(req.method === 'HEAD' ? undefined : xml);
+          res.end(req.method === 'HEAD' ? undefined : xmlPayload);
         } catch (err) {
           next(err);
         }
@@ -88,13 +183,12 @@ function mimageDynamicSitemapPlugin(): Plugin {
     },
     async closeBundle() {
       try {
-        const xml = await buildDynamicSitemapInNode(__dirname);
-        const publicTarget = path.resolve(__dirname, 'public/sitemap.xml');
+        const bundle = await buildMultiLocaleSitemapsInNode(__dirname);
+        const publicDir = path.resolve(__dirname, 'public');
         const distDir = path.resolve(__dirname, 'dist');
-        const distTarget = path.resolve(distDir, 'sitemap.xml');
-        fs.writeFileSync(publicTarget, xml, 'utf8');
+        writeMultiLocaleSitemapsToDir(publicDir, bundle);
         if (fs.existsSync(distDir)) {
-          fs.writeFileSync(distTarget, xml, 'utf8');
+          writeMultiLocaleSitemapsToDir(distDir, bundle);
         }
       } catch (err) {
         console.warn('[mimage-dynamic-sitemap] Build-time generation skipped:', err);
@@ -115,6 +209,7 @@ export default defineConfig(() => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
+      manifest: true,
       chunkSizeWarningLimit: 2000,
     },
     server: {

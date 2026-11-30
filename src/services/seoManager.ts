@@ -1,5 +1,5 @@
 /**
- * Dynamic SEO, OpenGraph, Hreflang, Canonical URL & Schema.org Structured Data Manager for fixpdf1
+ * Dynamic SEO, OpenGraph, Hreflang, Canonical URL & Schema.org Structured Data Manager for fixpdf
  */
 import { SUPPORTED_LANGUAGES } from '../data/languages';
 
@@ -20,7 +20,7 @@ export interface PageSeoMetadata {
 }
 
 const SITE_ORIGIN = 'https://fixpdf.org';
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-fixpdf1.png`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-fixpdf.png`;
 
 function setMetaTag(selector: string, attrName: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector(selector) as HTMLMetaElement | null;
@@ -33,7 +33,7 @@ function setMetaTag(selector: string, attrName: 'name' | 'property', key: string
 }
 
 function syncHreflangLinks(baseCanonicalUrl: string, noindex?: boolean) {
-  document.querySelectorAll('link[data-mimage-hreflang="true"]').forEach((node) => node.remove());
+  document.querySelectorAll('link[data-fixpdf-hreflang="true"]').forEach((node) => node.remove());
   if (noindex) return;
 
   const appendAlternate = (hreflang: string, href: string) => {
@@ -41,7 +41,7 @@ function syncHreflangLinks(baseCanonicalUrl: string, noindex?: boolean) {
     link.setAttribute('rel', 'alternate');
     link.setAttribute('hreflang', hreflang);
     link.setAttribute('href', href);
-    link.setAttribute('data-mimage-hreflang', 'true');
+    link.setAttribute('data-fixpdf-hreflang', 'true');
     document.head.appendChild(link);
   };
 
@@ -53,7 +53,7 @@ function syncHreflangLinks(baseCanonicalUrl: string, noindex?: boolean) {
 }
 
 export function updatePageSeo(meta: PageSeoMetadata) {
-  const fullTitle = meta.title.includes('fixpdf1') ? meta.title : `${meta.title} | fixpdf1`;
+  const fullTitle = meta.title.toLowerCase().includes('fixpdf') ? meta.title : `${meta.title} | fixpdf`;
   const cleanPath = meta.canonicalPath.startsWith('/') ? meta.canonicalPath : `/${meta.canonicalPath}`;
   const baseCanonicalUrl = `${SITE_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`;
 
@@ -103,7 +103,7 @@ export function updatePageSeo(meta: PageSeoMetadata) {
   syncHreflangLinks(baseCanonicalUrl, meta.noindex);
 
   // Inject dynamic BreadcrumbList / WebApplication / FAQPage JSON-LD without fake ratings
-  const scriptId = 'mimage-route-jsonld';
+  const scriptId = 'fixpdf-route-jsonld';
   let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
   const graph: any[] = [];
 
@@ -137,7 +137,7 @@ export function updatePageSeo(meta: PageSeoMetadata) {
       },
       publisher: {
         '@type': 'Organization',
-        name: 'fixpdf1',
+        name: 'fixpdf',
         url: `${SITE_ORIGIN}/`
       }
     });

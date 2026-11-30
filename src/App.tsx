@@ -24,14 +24,8 @@ import { Footer } from './components/Footer';
 import { TOOLS_DATA, TOOL_CATEGORIES } from './data/toolsData';
 import { PRE_SEEDED_BLOG_POSTS } from './data/blogData';
 import { ToolDefinition } from './types';
-import { PdfSignTool } from './components/tools/PdfSignTool';
-import { PdfCropTool } from './components/tools/PdfCropTool';
-import { PdfMergeTool } from './components/tools/PdfMergeTool';
-import { PdfSplitTool } from './components/tools/PdfSplitTool';
-import { PdfDeletePagesTool } from './components/tools/PdfDeletePagesTool';
-import { PdfRotateTool } from './components/tools/PdfRotateTool';
-import { PdfWatermarkTool } from './components/tools/PdfWatermarkTool';
-import { PdfToTextTool } from './components/tools/PdfToTextTool';
+import { getToolClosestMedia, resolveAbsoluteMediaUrl } from './utils/toolMediaMapper';
+import { getEnrichedToolSpecs } from './data/toolContentEnrichment';
 import {
   initAutoTranslate,
   applySiteLanguage,
@@ -164,25 +158,31 @@ export default function App() {
         trackReferralIntent(intentMatch);
         window.history.replaceState({}, '', intentMatch.targetPath);
         const found = intentMatch.matchedTool;
+        const canonicalToolPath = DIRECT_TOOL_PATHS.has(found.slug)
+          ? `/${found.slug}`
+          : `/tool/${found.slug}`;
+        const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
         setActiveTool(found);
         setActiveView('tool');
         setActivePostSlug(null);
         updatePageSeo({
-          title: `${found.name} | Mimage`,
+          title: `${found.name} | fixpdf`,
           description: found.shortDescription,
-          canonicalPath: intentMatch.targetPath,
+          canonicalPath: canonicalToolPath,
+          ogImage: toolOgImage,
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: found.categoryName, url: `/category/${found.category}` },
-            { name: found.name, url: intentMatch.targetPath }
+            { name: found.name, url: canonicalToolPath }
           ],
           softwareApp: {
             name: found.name,
             description: found.shortDescription,
             category: found.categoryName
-          }
+          },
+          faqs: getEnrichedToolSpecs(found).faq
         });
-        trackPageView(intentMatch.targetPath);
+        trackPageView(canonicalToolPath);
         return;
       }
 
@@ -194,10 +194,11 @@ export default function App() {
         setActiveView('blog-post');
         setActiveTool(null);
         updatePageSeo({
-          title: `${post.metaTitle || post.title} | Mimage`,
+          title: `${post.metaTitle || post.title} | fixpdf`,
           description: post.metaDescription,
           canonicalPath: `/blog/${post.slug}`,
           type: 'article',
+          ogImage: resolveAbsoluteMediaUrl(post.heroImage?.url),
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Guides', url: '/blog' },
@@ -217,7 +218,7 @@ export default function App() {
       setActiveTool(null);
       setActivePostSlug(null);
       updatePageSeo({
-        title: 'Mimage — Free Online File & Image Tools | Private, Fast, No Sign-Up',
+        title: 'fixpdf — Free Online File & Image Tools | Private, Fast, No Sign-Up',
         description:
           'Free browser-local image compression, resizing, format conversion, EXIF metadata removal, PDF tools, OCR extraction, and website image auditing.',
         canonicalPath: pathname
@@ -238,8 +239,8 @@ export default function App() {
         setActiveView('home');
         setActiveTool(null);
         updatePageSeo({
-          title: `${cat.name} | Mimage Free Online File Tools`,
-          description: `Browse ${cat.count} browser-local ${cat.name.toLowerCase()} on Mimage. Private, fast, no sign-up required.`,
+          title: `${cat.name} | fixpdf Free Online File Tools`,
+          description: `Browse ${cat.count} browser-local ${cat.name.toLowerCase()} on fixpdf. Private, fast, no sign-up required.`,
           canonicalPath: pathname
         });
         trackPageView(pathname);
@@ -252,49 +253,59 @@ export default function App() {
     if (segments.length === 1 && DIRECT_TOOL_PATHS.has(segments[0])) {
       const found = TOOLS_DATA.find((t) => t.slug === segments[0] || t.id === segments[0]);
       if (found) {
+        const canonicalToolPath = `/${found.slug}`;
+        const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
         setActiveTool(found);
         setActiveView('tool');
         updatePageSeo({
-          title: `${found.name} | Mimage`,
+          title: `${found.name} | fixpdf`,
           description: found.shortDescription,
-          canonicalPath: `/${found.slug}`,
+          canonicalPath: canonicalToolPath,
+          ogImage: toolOgImage,
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: found.categoryName, url: `/category/${found.category}` },
-            { name: found.name, url: `/${found.slug}` }
+            { name: found.name, url: canonicalToolPath }
           ],
           softwareApp: {
             name: found.name,
             description: found.shortDescription,
             category: found.categoryName
-          }
+          },
+          faqs: getEnrichedToolSpecs(found).faq
         });
         trackPageView(pathname);
         return;
       }
     }
 
-    // Standard /tool/:slug route
+    // Standard /tool/:slug route (normalizes canonicalPath if tool also has a direct root path)
     if (segments[0] === 'tool' && segments[1]) {
       const slug = segments[1];
       const found = TOOLS_DATA.find((t) => t.slug === slug || t.id === slug);
       if (found) {
+        const canonicalToolPath = DIRECT_TOOL_PATHS.has(found.slug)
+          ? `/${found.slug}`
+          : `/tool/${found.slug}`;
+        const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
         setActiveTool(found);
         setActiveView('tool');
         updatePageSeo({
-          title: `${found.name} | Mimage`,
+          title: `${found.name} | fixpdf`,
           description: found.shortDescription,
-          canonicalPath: `/tool/${found.slug}`,
+          canonicalPath: canonicalToolPath,
+          ogImage: toolOgImage,
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: found.categoryName, url: `/category/${found.category}` },
-            { name: found.name, url: `/tool/${found.slug}` }
+            { name: found.name, url: canonicalToolPath }
           ],
           softwareApp: {
             name: found.name,
             description: found.shortDescription,
             category: found.categoryName
-          }
+          },
+          faqs: getEnrichedToolSpecs(found).faq
         });
         trackPageView(pathname);
         return;
@@ -307,7 +318,7 @@ export default function App() {
       setActiveTool(null);
       setActivePostSlug(null);
       updatePageSeo({
-        title: 'Guides & Educational Articles | Mimage',
+        title: 'Guides & Educational Articles | fixpdf',
         description: 'Practical guides on image optimization, PDF workflows, format comparisons, and browser privacy.',
         canonicalPath: '/blog'
       });
@@ -323,10 +334,11 @@ export default function App() {
         setActiveView('blog-post');
         setActiveTool(null);
         updatePageSeo({
-          title: `${post.metaTitle || post.title} | Mimage`,
+          title: `${post.metaTitle || post.title} | fixpdf`,
           description: post.metaDescription,
           canonicalPath: `/blog/${post.slug}`,
           type: 'article',
+          ogImage: resolveAbsoluteMediaUrl(post.heroImage?.url),
           breadcrumbs: [
             { name: 'Home', url: '/' },
             { name: 'Guides', url: '/blog' },
@@ -343,8 +355,8 @@ export default function App() {
       setActiveView('methodology');
       setActiveTool(null);
       updatePageSeo({
-        title: 'Testing Methodology, Browser Diagnostics & Feedback | Mimage',
-        description: 'Live browser capability probes, verification methodology, and feedback submission for Mimage.',
+        title: 'Testing Methodology, Browser Diagnostics & Feedback | fixpdf',
+        description: 'Live browser capability probes, verification methodology, and feedback submission for fixpdf.',
         canonicalPath: pathname
       });
       trackPageView(pathname);
@@ -371,22 +383,22 @@ export default function App() {
       setActiveView('company-page');
       setActiveTool(null);
       const titles: Record<CompanyPageType, string> = {
-        about: 'About Mimage & Editorial Standards | Mimage',
-        portfolio: 'Naveed Afzal — Founder & Developer Portfolio | Mimage',
-        terms: 'Terms of Service | Mimage',
-        disclaimer: 'Disclaimer & AdSense Disclosures | Mimage',
-        privacy: 'Privacy Policy — GDPR, CCPA & AdSense | Mimage',
-        'privacy-center': 'Privacy Center — Local vs Network Processing | Mimage',
-        cookies: 'Cookie Policy & Advertising Controls | Mimage',
-        contact: 'Contact & Support | Mimage',
-        sitemap: 'HTML Sitemap Directory | Mimage'
+        about: 'About fixpdf & Editorial Standards | fixpdf',
+        portfolio: 'Naveed Afzal — Founder & Developer Portfolio | fixpdf',
+        terms: 'Terms of Service | fixpdf',
+        disclaimer: 'Disclaimer & AdSense Disclosures | fixpdf',
+        privacy: 'Privacy Policy — GDPR, CCPA & AdSense | fixpdf',
+        'privacy-center': 'Privacy Center — Local vs Network Processing | fixpdf',
+        cookies: 'Cookie Policy & Advertising Controls | fixpdf',
+        contact: 'Contact & Support | fixpdf',
+        sitemap: 'HTML Sitemap Directory | fixpdf'
       };
       updatePageSeo({
         title: titles[resolvedCompany],
         description:
           resolvedCompany === 'portfolio'
-            ? 'Founder portfolio of Naveed Afzal, creator and lead writer at Mimage — browser-local WebAssembly PDF, Canvas image optimization, and web security tools.'
-            : 'Transparency, privacy policy, cookie preferences, terms, and support information for Mimage (fixpdf.org).',
+            ? 'Founder portfolio of Naveed Afzal, creator and lead writer at fixpdf — browser-local WebAssembly PDF, Canvas image optimization, and web security tools.'
+            : 'Transparency, privacy policy, cookie preferences, terms, and support information for fixpdf (fixpdf.org).',
         canonicalPath: `/${resolvedCompany}`
       });
       trackPageView(pathname);
@@ -398,8 +410,8 @@ export default function App() {
     setActiveTool(null);
     setActivePostSlug(null);
     updatePageSeo({
-      title: 'Page Not Found | Mimage',
-      description: 'The requested page could not be found on Mimage.',
+      title: 'Page Not Found | fixpdf',
+      description: 'The requested page could not be found on fixpdf.',
       canonicalPath: '/',
       noindex: true
     });
@@ -504,48 +516,18 @@ export default function App() {
 
         <main className="flex-1">
           {activeView === 'tool' && activeTool && (
-            <>
-              {activeTool.id === 'pdf-sign' ||
-              activeTool.id === 'pdf-crop' ||
-              activeTool.id === 'pdf-merge' ||
-              activeTool.id === 'pdf-split' ||
-              activeTool.id === 'pdf-delete-pages' ||
-              activeTool.id === 'pdf-rotate' ||
-              activeTool.id === 'pdf-watermark' ||
-              activeTool.id === 'pdf-to-text' ? (
-                <div data-adsense-exclude="true">
-                  {activeTool.id === 'pdf-sign' ? (
-                    <PdfSignTool onBack={handleBackToAllTools} />
-                  ) : activeTool.id === 'pdf-crop' ? (
-                    <PdfCropTool onBack={handleBackToAllTools} />
-                  ) : activeTool.id === 'pdf-merge' ? (
-                    <PdfMergeTool onBack={handleBackToAllTools} />
-                  ) : activeTool.id === 'pdf-split' ? (
-                    <PdfSplitTool onBack={handleBackToAllTools} />
-                  ) : activeTool.id === 'pdf-delete-pages' ? (
-                    <PdfDeletePagesTool onBack={handleBackToAllTools} />
-                  ) : activeTool.id === 'pdf-rotate' ? (
-                    <PdfRotateTool onBack={handleBackToAllTools} />
-                  ) : activeTool.id === 'pdf-watermark' ? (
-                    <PdfWatermarkTool onBack={handleBackToAllTools} />
-                  ) : (
-                    <PdfToTextTool onBack={handleBackToAllTools} />
-                  )}
-                </div>
-              ) : (
-                <DedicatedToolPage
-                  tool={activeTool}
-                  allTools={TOOLS_DATA}
-                  currentLang={currentLang}
-                  onBack={handleBackToAllTools}
-                  onSelectTool={handleSelectTool}
-                  onSelectToolSlug={handleSelectToolBySlug}
-                  onSelectBlogPost={(slug) => navigateTo(`/blog/${slug}`)}
-                  initialFiles={droppedFiles}
-                  onConsumeInitialFiles={() => setDroppedFiles([])}
-                />
-              )}
-            </>
+            <DedicatedToolPage
+              key={activeTool.id}
+              tool={activeTool}
+              allTools={TOOLS_DATA}
+              currentLang={currentLang}
+              onBack={handleBackToAllTools}
+              onSelectTool={handleSelectTool}
+              onSelectToolSlug={handleSelectToolBySlug}
+              onSelectBlogPost={(slug) => navigateTo(`/blog/${slug}`)}
+              initialFiles={droppedFiles}
+              onConsumeInitialFiles={() => setDroppedFiles([])}
+            />
           )}
 
           {activeView === 'blog' && (
@@ -598,14 +580,14 @@ export default function App() {
               <div className="text-4xl font-extrabold text-blue-600 dark:text-sky-400 font-mono">404</div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                The page or tool link you opened does not exist on Mimage. Return to the full directory to launch any utility.
+                The page or tool link you opened does not exist on fixpdf. Return to the full directory to launch any utility.
               </p>
               <button
                 onClick={handleBackToAllTools}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Return to Mimage Home</span>
+                <span>Return to fixpdf Home</span>
               </button>
             </div>
           )}

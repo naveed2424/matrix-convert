@@ -47,7 +47,7 @@ export const SmartAssistantTool: React.FC<SmartAssistantToolProps> = ({ onSelect
       <div className="rounded-xl border border-blue-200 dark:border-sky-500/30 bg-blue-50/70 dark:bg-sky-950/20 p-4 flex items-start gap-3">
         <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" />
         <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-          <strong className="text-slate-900 dark:text-white">How Smart File Assistant works:</strong> fixpdf1 reads the binary header signature (magic bytes) directly in your browser rather than trusting file extensions. Nothing is uploaded, and only actions compatible with the detected signature are recommended.
+          <strong className="text-slate-900 dark:text-white">How Smart File Assistant works:</strong> fixpdf reads the binary header signature (magic bytes) directly in your browser rather than trusting file extensions. Nothing is uploaded, and only actions compatible with the detected signature are recommended.
         </div>
       </div>
 
@@ -161,7 +161,7 @@ export const SmartAssistantTool: React.FC<SmartAssistantToolProps> = ({ onSelect
             </h4>
             {inspection.suggestions.length === 0 ? (
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                No compatible browser conversion tools match this binary signature. fixpdf1 refuses to guess unsupported formats.
+                No compatible browser conversion tools match this binary signature. fixpdf refuses to guess unsupported formats.
               </p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

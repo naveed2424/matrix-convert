@@ -5,12 +5,12 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --mimage-bg: #050807;
-    --mimage-surface: #071318;
-    --mimage-border: rgba(56, 189, 248, 0.22);
-    --mimage-text: #e0e6e3;
-    --mimage-muted: #94a3b8;
-    --mimage-accent: #00ff66;
+    --fixpdf-bg: #050807;
+    --fixpdf-surface: #071318;
+    --fixpdf-border: rgba(56, 189, 248, 0.22);
+    --fixpdf-text: #e0e6e3;
+    --fixpdf-muted: #94a3b8;
+    --fixpdf-accent: #00ff66;
     color-scheme: dark;
   }
 

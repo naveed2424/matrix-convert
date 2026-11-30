@@ -76,7 +76,7 @@ export function makeDocumentBadgeSvgUrl(badgeLabel: string, title: string, subti
     <text x="83" y="51" font-family="monospace" font-size="15" font-weight="bold" fill="#34d399" text-anchor="middle">${esc(badgeLabel)}</text>
     <text x="28" y="135" font-family="sans-serif" font-size="22" font-weight="bold" fill="#f8fafc">${esc(shortTitle)}</text>
     <text x="28" y="172" font-family="monospace" font-size="14" fill="#94a3b8">${esc(shortSub)}</text>
-    <text x="28" y="232" font-family="monospace" font-size="12" fill="#38bdf8">fixpdf1 Worker Engine · 100% Client-Side</text>
+    <text x="28" y="232" font-family="monospace" font-size="12" fill="#38bdf8">fixpdf Worker Engine · 100% Client-Side</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -267,7 +267,7 @@ export async function processRasterInWorker(
       const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 ${targetWidth} ${targetHeight}" width="${targetWidth}" height="${targetHeight}">
-  <!-- Converted by fixpdf1 Worker Engine -->
+  <!-- Converted by fixpdf Worker Engine -->
   <image href="${pngDataUri}" width="${targetWidth}" height="${targetHeight}" />
 </svg>`;
       return {
@@ -382,7 +382,7 @@ export async function vectorizeToSvgInWorker(
     const outH = bitmap.height;
     const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${gridW} ${gridH}" width="${outW}" height="${outH}" shape-rendering="crispEdges">
-  <!-- Quantized Vector Trace by fixpdf1 Worker Engine (${colorPaths.size} palette paths) -->
+  <!-- Quantized Vector Trace by fixpdf Worker Engine (${colorPaths.size} palette paths) -->
 ${pathsMarkup}
 </svg>
 `;
@@ -1430,11 +1430,11 @@ export async function processPdfLibInWorker(
   if (toolId === 'pdf-metadata-editor') {
     const pdfDoc = await PDFDocument.load(buffer);
     pdfDoc.setTitle(baseName);
-    pdfDoc.setAuthor('fixpdf1 Local Engine');
+    pdfDoc.setAuthor('fixpdf Local Engine');
     pdfDoc.setSubject('Cleaned Document');
     pdfDoc.setKeywords(['pdf', 'cleaned', 'local']);
-    pdfDoc.setProducer('fixpdf1 Client-Side Architecture');
-    pdfDoc.setCreator('fixpdf1 (https://fixpdf.org/)');
+    pdfDoc.setProducer('fixpdf Client-Side Architecture');
+    pdfDoc.setCreator('fixpdf (https://fixpdf.org/)');
     pdfDoc.setModificationDate(new Date());
     const out = await pdfDoc.save();
     const ab = out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) as ArrayBuffer;

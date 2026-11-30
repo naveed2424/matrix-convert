@@ -275,7 +275,7 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     // Production safety guardrail: collapse auto-placed slots accidentally marked on noindex/404 screens
     if (isNoindexRoute) {
       document.querySelectorAll<HTMLElement>('.google-auto-placed').forEach((node) => {
-        node.setAttribute('data-mimage-hidden-noindex', 'true');
+        node.setAttribute('data-fixpdf-hidden-noindex', 'true');
         node.hidden = true;
       });
     }

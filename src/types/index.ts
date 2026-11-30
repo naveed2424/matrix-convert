@@ -1,4 +1,4 @@
-export type MimageCategoryId =
+export type FixPdfCategoryId =
   | 'image-tools'
   | 'pdf-tools'
   | 'file-converters'
@@ -8,7 +8,7 @@ export type MimageCategoryId =
   | 'developer-tools';
 
 // Keep legacy union aliases compatible if referenced
-export type ToolCategory = MimageCategoryId | string;
+export type ToolCategory = FixPdfCategoryId | string;
 
 export interface SeoKeywordSet {
   shortTail: string[];
@@ -41,7 +41,7 @@ export interface ToolDefinition {
   id: string;
   name: string;
   slug: string;
-  category: MimageCategoryId;
+  category: FixPdfCategoryId;
   categoryName: string;
   legacyCategories?: string[];
   fromFormat: string;

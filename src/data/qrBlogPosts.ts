@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * 6 Comprehensive QR Code Editorial Guides
- * Authored under the fixpdf1 Master Editorial Framework (E-E-A-T, GEO/AEO, ISO/IEC 18004 accuracy,
+ * Authored under the fixpdf Master Editorial Framework (E-E-A-T, GEO/AEO, ISO/IEC 18004 accuracy,
  * verified internal tool links, and strict honest browser-local disclosures).
  */
 
@@ -18,16 +18,16 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
     id: 'post-qr-standards-versions-error-correction',
     slug: 'qr-code-standards-versions-error-correction-quiet-zone',
     title: 'QR Code Standards Explained: Version 1–40 Matrix Anatomy, Error Correction Levels (L/M/Q/H), and Optimal Quiet Zones',
-    metaTitle: 'QR Code Standards: Versions, Error Correction & Quiet Zones | fixpdf1',
+    metaTitle: 'QR Code Standards: Versions, Error Correction & Quiet Zones | fixpdf',
     metaDescription: 'Understand ISO/IEC 18004 QR code anatomy, Version 1 to 40 module capacity, Reed-Solomon L/M/Q/H error recovery, and why the 4-module quiet zone prevents scan failures.',
     category: 'format-guides',
     publishedDate: '2026-11-19',
     readTime: '12 min read (2,240 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf. Focuses on deterministic browser-local file tools, web standards compliance, and technical documentation.'
     },
     primaryKeyword: 'QR code standards and error correction',
     secondaryKeywords: [
@@ -145,13 +145,13 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
         </table>
       </div>
 
-      <p>Notice the encoding efficiency lesson in that table: uppercase URLs without trailing junk require significantly fewer modules than bloated query strings. If you are encoding a web link via the <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf1 QR Code Generator</a>, keeping the destination URL concise keeps your matrix in the agile Version 2–4 range, which scans rapidly even on older smartphone sensors.</p>
+      <p>Notice the encoding efficiency lesson in that table: uppercase URLs without trailing junk require significantly fewer modules than bloated query strings. If you are encoding a web link via the <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf QR Code Generator</a>, keeping the destination URL concise keeps your matrix in the agile Version 2–4 range, which scans rapidly even on older smartphone sensors.</p>
 
       <h2>4. Reed-Solomon Error Correction Levels: Choosing L, M, Q, or H</h2>
       <p>Physical codes face scratches, coffee drips, folded receipts, and glare. ISO/IEC 18004 solves this mathematically via <strong>Reed-Solomon forward error correction</strong>, appending redundant parity codewords across interleaved data blocks so a decoder reconstructs damaged regions without re-scanning.</p>
       <ul>
         <li><strong>Level L (~7% recovery):</strong> Lowest parity overhead. Best strictly for pristine digital screens (tickets, slide decks) holding long strings that must stay visually uncrowded.</li>
-        <li><strong>Level M (~15% recovery):</strong> The balanced industry baseline used by fixpdf1’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>. Absorbs light surface scuffs and JPEG compression without inflating symbol density unnecessarily.</li>
+        <li><strong>Level M (~15% recovery):</strong> The balanced industry baseline used by fixpdf’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>. Absorbs light surface scuffs and JPEG compression without inflating symbol density unnecessarily.</li>
         <li><strong>Level Q (~25% recovery):</strong> Suited for warehouse stickers, outdoor signage, and high-wear laminate cards.</li>
         <li><strong>Level H (~30% recovery):</strong> Required if you intentionally overlay a small opaque graphic badge over the center (never exceed ~15–20% total module area even at Level H, and test physically before printing).</li>
       </ul>
@@ -164,13 +164,13 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       <ol>
         <li>Keep payload strings tight (trim unnecessary <code>utm_</code> tracking clutter if physical print area is under 2.5 cm).</li>
         <li>Verify that the Quiet Zone margin equals at least 4 module widths and never gets cropped inside a card frame.</li>
-        <li>Export vector SVG via <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf1 QR Code Generator</a> when sending artwork to a print shop, and optionally strip redundant SVG attributes in the <a href="/tool/svg-optimizer" class="text-sky-400 underline font-semibold">SVG Optimizer</a>.</li>
+        <li>Export vector SVG via <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf QR Code Generator</a> when sending artwork to a print shop, and optionally strip redundant SVG attributes in the <a href="/tool/svg-optimizer" class="text-sky-400 underline font-semibold">SVG Optimizer</a>.</li>
         <li>Test the final rendered code on both an iOS native Camera app and an Android Lens scanner at the expected real-world distance.</li>
       </ol>
     `,
     internalLinks: [
       {
-        anchor: 'Open fixpdf1 QR Code Generator (Level M, 512px PNG & Vector SVG)',
+        anchor: 'Open fixpdf QR Code Generator (Level M, 512px PNG & Vector SVG)',
         url: '/tool/qr-code-generator',
         description: 'Synthesize URL, Wi-Fi, vCard 3.0, and plain-text QR matrices locally with custom colors.'
       },
@@ -208,8 +208,8 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
         answer: 'QR matrix capacity scales by Version (1 through 40). Longer strings force the encoder to step up to a higher version with more modules per side (from 21×21 up to 177×177) to store every character plus Reed-Solomon error correction bytes.'
       },
       {
-        question: 'What error correction level does the fixpdf1 QR Code Generator use?',
-        answer: 'fixpdf1 configures Level M (approx. 15% error recovery) as the optimal balance between matrix compactness for fast camera focus and durability against minor smudges or print grain.'
+        question: 'What error correction level does the fixpdf QR Code Generator use?',
+        answer: 'fixpdf configures Level M (approx. 15% error recovery) as the optimal balance between matrix compactness for fast camera focus and durability against minor smudges or print grain.'
       },
       {
         question: 'Can I trim off the white border around a QR code to make it fit cleanly in a layout?',
@@ -231,16 +231,16 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
     id: 'post-static-vs-dynamic-redirect-qr',
     slug: 'static-direct-qr-codes-vs-tracked-redirect-generators',
     title: 'Static Direct QR Codes vs. Tracked Redirect Generators: Avoiding Subscription Lock-In, Link Rot, and Analytics Surveillance',
-    metaTitle: 'Static Direct QR Codes vs Tracked Generators | fixpdf1',
+    metaTitle: 'Static Direct QR Codes vs Tracked Generators | fixpdf',
     metaDescription: 'Learn why third-party "free" dynamic QR generators often expire or inject paywalls after print runs, and when static direct client-side QR codes protect reliability and privacy.',
     category: 'privacy-security',
     publishedDate: '2026-11-18',
     readTime: '11 min read (2,100 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1, writing on zero-trust browser architectures, link integrity, and privacy-preserving web workflows.'
+      bio: 'Administrator and creator of fixpdf, writing on zero-trust browser architectures, link integrity, and privacy-preserving web workflows.'
     },
     primaryKeyword: 'static vs dynamic QR codes',
     secondaryKeywords: [
@@ -259,7 +259,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       'Many SaaS "free QR" platforms quietly generate dynamic shortlinks routed through their own redirect domain, expiring or prompting a subscription paywall once a trial ends.',
       'A static direct QR code encodes your exact HTTPS URL, Wi-Fi string, or vCard payload inside the black-and-white squares themselves—making it permanent for as long as your destination URL stays online.',
       'Redirect-based QR codes log every user IP address, device user-agent, scan timestamp, and approximate location on third-party servers before forwarding the browser.',
-      'fixpdf1 generates 100% static QR codes directly in your browser memory—so your sensitive Wi-Fi passwords, internal URLs, and contact details are never uploaded to generate the matrix.'
+      'fixpdf generates 100% static QR codes directly in your browser memory—so your sensitive Wi-Fi passwords, internal URLs, and contact details are never uploaded to generate the matrix.'
     ],
     inContentImages: [
       {
@@ -301,7 +301,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
           <thead class="bg-sky-950/40 text-sky-300 font-mono">
             <tr>
               <th class="p-3 border-b border-sky-400/30">Attribute</th>
-              <th class="p-3 border-b border-sky-400/30">Static Direct QR Code (fixpdf1)</th>
+              <th class="p-3 border-b border-sky-400/30">Static Direct QR Code (fixpdf)</th>
               <th class="p-3 border-b border-sky-400/30">SaaS Redirect ("Dynamic") QR</th>
             </tr>
           </thead>
@@ -342,19 +342,19 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
         <li>Direct phone numbers, personal emails, and home office addresses inside <strong>vCard contact cards</strong>.</li>
         <li>Internal staging URLs, local network endpoints, or document identifiers.</li>
       </ul>
-      <p>Sending a corporate Wi-Fi password to a remote API just to draw black squares on a canvas violates basic operational hygiene. Inside fixpdf1’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>, encoding runs locally in JavaScript/Canvas memory inside your own tab—meaning your Wi-Fi keys and personal contact fields never leave your computer. Read our <a href="/privacy-center" class="text-sky-400 underline font-semibold">Privacy Center</a> to inspect exactly which fixpdf1 tools operate locally vs. over the network.</p>
+      <p>Sending a corporate Wi-Fi password to a remote API just to draw black squares on a canvas violates basic operational hygiene. Inside fixpdf’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>, encoding runs locally in JavaScript/Canvas memory inside your own tab—meaning your Wi-Fi keys and personal contact fields never leave your computer. Read our <a href="/privacy-center" class="text-sky-400 underline font-semibold">Privacy Center</a> to inspect exactly which fixpdf tools operate locally vs. over the network.</p>
 
       <h2>4. The Pro Pattern: Editability Without Middleman Lock-In</h2>
       <p>What if you want the flexibility to update where a printed packaging QR code points six months from now, <em>without</em> paying a monthly QR vendor or exposing visitors to third-party trackers? Use <strong>self-hosted static redirects</strong>:</p>
       <ol>
         <li>Create a short, clean path on your own domain, such as <code>https://yourdomain.com/go/setup</code>.</li>
-        <li>Encode that exact URL as a permanent <strong>static QR code</strong> in the <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf1 QR Code Generator</a>.</li>
+        <li>Encode that exact URL as a permanent <strong>static QR code</strong> in the <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf QR Code Generator</a>.</li>
         <li>Configure an HTTP 301/302 redirect rule on your own web server, Netlify <code>_redirects</code> file, or Cloudflare Page Rule pointing <code>/go/setup</code> to any current page, PDF manual, or seasonal offer.</li>
       </ol>
       <p>You keep full ownership of the domain, zero recurring QR fees, zero third-party branding pages, and simple first-party analytics if you need aggregate visit counts.</p>
 
       <h2>5. Honest Limitation Disclosure</h2>
-      <p>Because fixpdf1 does not require accounts or store redirect tables on a backend server, fixpdf1 generates <strong>static QR codes only</strong>. Once you print or publish a static URL QR code, the encoded text inside the geometric pattern cannot be altered remotely unless the URL itself points to a redirect route on a domain you control. For permanent Wi-Fi signs, vCards, books, and self-hosted links, static encoding is a decisive reliability advantage.</p>
+      <p>Because fixpdf does not require accounts or store redirect tables on a backend server, fixpdf generates <strong>static QR codes only</strong>. Once you print or publish a static URL QR code, the encoded text inside the geometric pattern cannot be altered remotely unless the URL itself points to a redirect route on a domain you control. For permanent Wi-Fi signs, vCards, books, and self-hosted links, static encoding is a decisive reliability advantage.</p>
     `,
     internalLinks: [
       {
@@ -363,7 +363,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
         description: 'Generate non-expiring PNG and SVG QR codes locally with zero account sign-up.'
       },
       {
-        anchor: 'Inspect fixpdf1 Privacy Center Disclosures',
+        anchor: 'Inspect fixpdf Privacy Center Disclosures',
         url: '/privacy-center',
         description: 'Verify which tools process 100% locally in RAM versus optional network requests.'
       },
@@ -392,12 +392,12 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Do QR codes created with fixpdf1 ever expire or have scan limits?',
-        answer: 'No. fixpdf1 embeds your exact URL, Wi-Fi credentials, vCard fields, or text directly into the QR modules without any middleman redirect server. Scans remain unlimited forever as long as your destination webpage stays live.'
+        question: 'Do QR codes created with fixpdf ever expire or have scan limits?',
+        answer: 'No. fixpdf embeds your exact URL, Wi-Fi credentials, vCard fields, or text directly into the QR modules without any middleman redirect server. Scans remain unlimited forever as long as your destination webpage stays live.'
       },
       {
-        question: 'Can fixpdf1 track how many people scanned my QR code?',
-        answer: 'No. Because fixpdf1 generates static direct QR codes with zero backend database or tracking redirect, fixpdf1 cannot and does not collect scan counts or scanner IP addresses. Use your own website analytics on the destination URL if you want aggregate traffic visibility.'
+        question: 'Can fixpdf track how many people scanned my QR code?',
+        answer: 'No. Because fixpdf generates static direct QR codes with zero backend database or tracking redirect, fixpdf cannot and does not collect scan counts or scanner IP addresses. Use your own website analytics on the destination URL if you want aggregate traffic visibility.'
       },
       {
         question: 'Is a static QR code smaller and faster to scan than a long tracked redirect?',
@@ -408,7 +408,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
         answer: 'Always. Wi-Fi and vCard QR payloads use structured text prefixes (WIFI: and BEGIN:VCARD) interpreted offline by the phone OS. Turning them into web redirects breaks offline usage.'
       }
     ],
-    ctaText: 'Generate Non-Expiring Static QR Codes Locally on fixpdf1',
+    ctaText: 'Generate Non-Expiring Static QR Codes Locally on fixpdf',
     ctaLink: '/tool/qr-code-generator'
   },
 
@@ -419,16 +419,16 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
     id: 'post-svg-vs-png-qr-print-contrast',
     slug: 'svg-vector-vs-png-qr-codes-print-contrast-guide',
     title: 'SVG Vector vs. 512px PNG QR Codes for Print: Contrast Ratios, Distance-to-Size Formulas, and Color Inversion Pitfalls',
-    metaTitle: 'SVG vs PNG QR Codes for Print & Contrast Guide | fixpdf1',
+    metaTitle: 'SVG vs PNG QR Codes for Print & Contrast Guide | fixpdf',
     metaDescription: 'Choose between vector SVG and raster PNG when printing QR codes. Includes the 10:1 scanning distance formula, WCAG contrast thresholds, and color inversion rules.',
     category: 'graphic-design',
     publishedDate: '2026-11-17',
     readTime: '12 min read (2,200 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and creator of fixpdf1, focusing on digital typography, scalable vector graphics (SVG), and print-to-web asset pipelines.'
+      bio: 'Administrator and creator of fixpdf, focusing on digital typography, scalable vector graphics (SVG), and print-to-web asset pipelines.'
     },
     primaryKeyword: 'SVG vs PNG QR code for print',
     secondaryKeywords: [
@@ -479,7 +479,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       <h2>1. Why Format Choice Determines Whether Your Printed QR Code Scans</h2>
       <p>Nothing wastes a print budget faster than exporting a tiny pixelated screenshot of a QR code, dragging its corners out inside InDesign or Canva, and saving it as a lossy JPEG. JPEG compression introduces ringing artifacts along high-contrast sharp edges, blurring black square corners into muddy gray halos. Even at 512 pixels, scaling a bitmap image non-proportionally creates soft edges that struggle under reflective shop lighting.</p>
 
-      <p>That is why fixpdf1’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a> provides one-click exports in <strong>both 512px crisp PNG and resolution-independent Vector SVG</strong>.</p>
+      <p>That is why fixpdf’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a> provides one-click exports in <strong>both 512px crisp PNG and resolution-independent Vector SVG</strong>.</p>
 
       <h2>2. SVG Vector vs. PNG Raster: Side-by-Side Print &amp; Web Matrix</h2>
       <div class="overflow-x-auto my-6">
@@ -515,7 +515,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
         </table>
       </div>
 
-      <p>Need to clean redundant metadata from an exported vector before handing it to your front-end repo or packaging printer? Pass the downloaded file through fixpdf1’s <a href="/tool/svg-optimizer" class="text-sky-400 underline font-semibold">SVG Optimizer</a>, or convert vector artwork into a custom exact pixel dimension via <a href="/tool/svg-to-png" class="text-sky-400 underline font-semibold">SVG to PNG Converter</a>.</p>
+      <p>Need to clean redundant metadata from an exported vector before handing it to your front-end repo or packaging printer? Pass the downloaded file through fixpdf’s <a href="/tool/svg-optimizer" class="text-sky-400 underline font-semibold">SVG Optimizer</a>, or convert vector artwork into a custom exact pixel dimension via <a href="/tool/svg-to-png" class="text-sky-400 underline font-semibold">SVG to PNG Converter</a>.</p>
 
       <h2>3. The 10:1 Scan Distance Formula &amp; Minimum Print Dimensions</h2>
       <p>Camera sensors require each individual QR module to span enough camera pixels to distinguish dark from light blocks. A reliable rule of thumb used across signage and packaging workflows is the <strong>10:1 Distance-to-Size Ratio</strong>:</p>
@@ -532,7 +532,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>4. Contrast Ratios, Custom Brand Colors, and the Inversion Trap</h2>
-      <p>fixpdf1’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a> includes separate <strong>Foreground</strong> and <strong>Background</strong> color pickers so codes harmonize with brand colorways. Follow three hard rules whenever customizing colors:</p>
+      <p>fixpdf’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a> includes separate <strong>Foreground</strong> and <strong>Background</strong> color pickers so codes harmonize with brand colorways. Follow three hard rules whenever customizing colors:</p>
       <ol>
         <li><strong>Keep Foreground Darker Than Background:</strong> Dark navy (<code>#0f172a</code>), deep emerald (<code>#064e3b</code>), or pure black on crisp white (<code>#ffffff</code>) or off-white cream delivers high luminance separation.</li>
         <li><strong>Avoid Light-on-Dark Inversion in Print:</strong> While newer iOS/Android cameras handle white modules on black ink in ideal lighting, many budget Android readers, embedded kiosk scanners, and Point-of-Sale optical engines expect dark modules on a light background and fail completely on inverted artwork.</li>
@@ -587,14 +587,14 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       },
       {
         question: 'What happens if I upscale a 512px PNG QR code for a wide banner?',
-        answer: 'Upscaling a bitmap PNG creates jagged staircase edges or bilinear blur, lowering scan speed at a distance. Use fixpdf1’s SVG export option instead, which scales infinitely cleanly.'
+        answer: 'Upscaling a bitmap PNG creates jagged staircase edges or bilinear blur, lowering scan speed at a distance. Use fixpdf’s SVG export option instead, which scales infinitely cleanly.'
       },
       {
         question: 'Why does glossy lamination hurt QR scanning?',
         answer: 'Glossy coatings reflect ceiling lights as bright white specular spots right over QR modules, washing out contrast. Matte paper or uncoated cardstock significantly improves first-try scanning.'
       }
     ],
-    ctaText: 'Export Vector SVG & High-Contrast PNG QR Codes on fixpdf1',
+    ctaText: 'Export Vector SVG & High-Contrast PNG QR Codes on fixpdf',
     ctaLink: '/tool/qr-code-generator'
   },
 
@@ -605,16 +605,16 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
     id: 'post-wifi-vcard-qr-syntax-guide',
     slug: 'wifi-and-vcard-qr-codes-offline-syntax-guide',
     title: 'Wi-Fi & vCard 3.0 QR Codes Without Cloud Servers: Exact Payload Syntax, Special Character Escaping, and Offline Guest Access',
-    metaTitle: 'Wi-Fi & vCard 3.0 QR Code Syntax & Offline Guide | fixpdf1',
+    metaTitle: 'Wi-Fi & vCard 3.0 QR Code Syntax & Offline Guide | fixpdf',
     metaDescription: 'Learn the exact WIFI: and BEGIN:VCARD 3.0 payload structure behind instant phone join and contact import QR codes, including escaping semicolons and private offline creation.',
     category: 'ai-tools',
     publishedDate: '2026-11-16',
     readTime: '10 min read (1,950 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and software developer at fixpdf1 focused on structured data formats, client-side encoding tools, and zero-upload utility design.'
+      bio: 'Administrator and software developer at fixpdf focused on structured data formats, client-side encoding tools, and zero-upload utility design.'
     },
     primaryKeyword: 'Wi-Fi and vCard QR code syntax',
     secondaryKeywords: [
@@ -633,7 +633,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       'Structured text schemas let modern iOS and Android cameras trigger native OS actions—joining a Wi-Fi SSID or adding an Address Book card—with zero cloud dependency.',
       'Wi-Fi QR strings follow the semicolon-delimited convention WIFI:T:<Security>;S:<SSID>;P:<Password>;; supporting WPA/WPA2/WPA3, WEP, and nopass open networks.',
       'Reserved delimiters such as semicolons (;), colons (:), commas (,), and backslashes (\\) inside network names or passphrases must be backslash-escaped on strict decoders.',
-      'fixpdf1’s QR Code Generator builds both Wi-Fi and vCard 3.0 matrices 100% locally inside your browser—essential when encoding private office wireless keys or personal phone numbers.'
+      'fixpdf’s QR Code Generator builds both Wi-Fi and vCard 3.0 matrices 100% locally inside your browser—essential when encoding private office wireless keys or personal phone numbers.'
     ],
     inContentImages: [
       {
@@ -665,7 +665,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       <h2>1. Beyond URLs: Native OS Offline QR Actions</h2>
       <p>Although clickable web links make up most public QR codes, smartphones also decode structured plain-text schemas built directly into the camera pipeline. Because the entire command lives inside the matrix itself, neither the creator nor the scanner needs an active internet connection for the OS to parse the instruction.</p>
 
-      <p>The two highest-utility offline schemas for offices, cafes, Airbnb hosts, and professionals are <strong>Wi-Fi Network Provisioning (<code>WIFI:</code>)</strong> and <strong>vCard 3.0 Contact Cards (<code>BEGIN:VCARD</code>)</strong>—both supported as dedicated tabs inside fixpdf1’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>.</p>
+      <p>The two highest-utility offline schemas for offices, cafes, Airbnb hosts, and professionals are <strong>Wi-Fi Network Provisioning (<code>WIFI:</code>)</strong> and <strong>vCard 3.0 Contact Cards (<code>BEGIN:VCARD</code>)</strong>—both supported as dedicated tabs inside fixpdf’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>.</p>
 
       <h2>2. Exact Wi-Fi QR Code Payload Specification</h2>
       <p>Originally popularized by ZXing and now natively handled by Apple iOS Camera (iOS 11+) and Android Camera/System Settings (Android 10+), a Wi-Fi configuration string follows this single-line format:</p>
@@ -675,7 +675,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       </div>
 
       <ul>
-        <li><strong><code>T:</code> (Authentication Type):</strong> Accepts <code>WPA</code> (covering WPA, WPA2, and WPA3 Personal), <code>WEP</code> (legacy hardware only), or <code>nopass</code> (for open unencrypted captive portals—note that fixpdf1 automatically leaves the <code>P:</code> password empty when <code>nopass</code> is selected).</li>
+        <li><strong><code>T:</code> (Authentication Type):</strong> Accepts <code>WPA</code> (covering WPA, WPA2, and WPA3 Personal), <code>WEP</code> (legacy hardware only), or <code>nopass</code> (for open unencrypted captive portals—note that fixpdf automatically leaves the <code>P:</code> password empty when <code>nopass</code> is selected).</li>
         <li><strong><code>S:</code> (Network SSID):</strong> Exact case-sensitive Wi-Fi broadcast name.</li>
         <li><strong><code>P:</code> (Passphrase):</strong> Pre-shared key (ignored if security is <code>nopass</code>).</li>
         <li><strong>Double Semicolon Terminator (<code>;;</code>):</strong> Marks the end of key-value pairs cleanly across parsers.</li>
@@ -690,7 +690,7 @@ export const SIX_QR_CODE_BLOG_POSTS: BlogPost[] = [
       <div class="my-5 p-4 rounded-xl border border-sky-400/30 bg-sky-950/20 font-mono text-xs text-sky-200 whitespace-pre overflow-x-auto">BEGIN:VCARD
 VERSION:3.0
 FN:Naveed Afzal
-ORG:fixpdf1
+ORG:fixpdf
 TEL:+1 555 0100
 EMAIL:Afzal460@gmail.com
 END:VCARD</div>
@@ -703,12 +703,12 @@ END:VCARD</div>
       <ol>
         <li><strong>Always Create a Dedicated Guest VLAN/SSID:</strong> Never encode your primary internal office or smart-home admin Wi-Fi credentials on public desk signs.</li>
         <li><strong>Prefer WPA2/WPA3 Personal Over WEP/Open:</strong> Open networks expose local traffic on the air; guest WPA2/WPA3 isolates clients while keeping guest QR login one tap away.</li>
-        <li><strong>Generate Locally in Browser Memory:</strong> Never paste internal Wi-Fi passphrases into cloud QR sites that save history logs. fixpdf1 renders your Wi-Fi and vCard QR PNG/SVG locally in RAM with zero server transmission.</li>
+        <li><strong>Generate Locally in Browser Memory:</strong> Never paste internal Wi-Fi passphrases into cloud QR sites that save history logs. fixpdf renders your Wi-Fi and vCard QR PNG/SVG locally in RAM with zero server transmission.</li>
       </ol>
     `,
     internalLinks: [
       {
-        anchor: 'Open fixpdf1 Wi-Fi & vCard QR Generator',
+        anchor: 'Open fixpdf Wi-Fi & vCard QR Generator',
         url: '/tool/qr-code-generator',
         description: 'Switch between Website URL, Wi-Fi Login, vCard 3.0, and Plain Text tabs locally.'
       },
@@ -718,9 +718,9 @@ END:VCARD</div>
         description: 'See how compact payload characters keep printed QR symbols easy to scan.'
       },
       {
-        anchor: 'Inspect fixpdf1 Client-Side Privacy Architecture',
+        anchor: 'Inspect fixpdf Client-Side Privacy Architecture',
         url: '/privacy-center',
-        description: 'Verify why sensitive Wi-Fi passwords never touch external fixpdf1 servers.'
+        description: 'Verify why sensitive Wi-Fi passwords never touch external fixpdf servers.'
       }
     ],
     externalSources: [
@@ -747,15 +747,15 @@ END:VCARD</div>
       },
       {
         question: 'Which security option should I pick for a modern home or cafe router?',
-        answer: 'Select WPA / WPA2 / WPA3 in fixpdf1’s QR Code Generator. Inside the standard WIFI: specification, T:WPA covers WPA, WPA2-PSK, and WPA3 personal routers.'
+        answer: 'Select WPA / WPA2 / WPA3 in fixpdf’s QR Code Generator. Inside the standard WIFI: specification, T:WPA covers WPA, WPA2-PSK, and WPA3 personal routers.'
       },
       {
         question: 'Why did my vCard QR code get too dense on a tiny business card?',
         answer: 'Long street addresses, job descriptions, and URLs push vCard payloads into higher QR Versions (more tiny squares). Trim to Full Name, Company, Phone, and Email and print via Vector SVG at 2 cm or wider.'
       },
       {
-        question: 'Does fixpdf1 save my Wi-Fi password or contact card info when I generate a code?',
-        answer: 'No. All QR matrix generation in fixpdf1 executes locally inside your browser tab with zero server persistence or account storage.'
+        question: 'Does fixpdf save my Wi-Fi password or contact card info when I generate a code?',
+        answer: 'No. All QR matrix generation in fixpdf executes locally inside your browser tab with zero server persistence or account storage.'
       }
     ],
     ctaText: 'Build Private Wi-Fi & vCard QR Codes In-Browser Now',
@@ -769,16 +769,16 @@ END:VCARD</div>
     id: 'post-qr-landing-pages-packaging-seo',
     slug: 'optimizing-qr-code-landing-pages-print-packaging-seo',
     title: 'Optimizing QR Code Destinations for Packaging, Restaurants, and Local SEO: Redirect Elimination, Core Web Vitals, and Image Audits',
-    metaTitle: 'Optimizing QR Code Landing Pages & Mobile UX | fixpdf1',
+    metaTitle: 'Optimizing QR Code Landing Pages & Mobile UX | fixpdf',
     metaDescription: 'Turn QR scans from printed packaging, menus, and local storefronts into fast mobile experiences by removing redirect chains, shrinking heavy images, and auditing page weight.',
     category: 'seo-performance',
     publishedDate: '2026-11-15',
     readTime: '11 min read (2,050 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and writer at fixpdf1 focusing on mobile Core Web Vitals, lightweight HTML landing pages, and technical SEO audits.'
+      bio: 'Administrator and writer at fixpdf focusing on mobile Core Web Vitals, lightweight HTML landing pages, and technical SEO audits.'
     },
     primaryKeyword: 'optimize QR code landing pages',
     secondaryKeywords: [
@@ -797,7 +797,7 @@ END:VCARD</div>
       'Shoppers scanning a QR code on retail packaging or indoor restaurant tables often stand on throttled 1-bar cellular signal—making page weight and redirect latency decisive.',
       'Pointing a QR code to a 14 MB uncompressed print PDF menu forces mobile users to download massive files; converting heavy menu assets into lightweight responsive pages or compressed PDFs dramatically speeds loading.',
       'Eliminate multi-hop link shortener chains (shortener -> tracker -> HTTP -> HTTPS -> www) by encoding canonical HTTPS destination URLs directly.',
-      'Run every public QR destination URL through fixpdf1’s Website Image Audit and Image Optimization Studio before locking print runs.'
+      'Run every public QR destination URL through fixpdf’s Website Image Audit and Image Optimization Studio before locking print runs.'
     ],
     inContentImages: [
       {
@@ -871,16 +871,16 @@ END:VCARD</div>
         </table>
       </div>
 
-      <p>If business constraints truly require linking a QR code to a PDF manual or catalog, first run that document through fixpdf1’s <a href="/tool/pdf-compress" class="text-sky-400 underline font-semibold">PDF Compressor</a>—or extract clean mobile preview frames via <a href="/tool/pdf-to-png" class="text-sky-400 underline font-semibold">PDF to PNG / JPG</a> so visitors see key info instantly on screen.</p>
+      <p>If business constraints truly require linking a QR code to a PDF manual or catalog, first run that document through fixpdf’s <a href="/tool/pdf-compress" class="text-sky-400 underline font-semibold">PDF Compressor</a>—or extract clean mobile preview frames via <a href="/tool/pdf-to-png" class="text-sky-400 underline font-semibold">PDF to PNG / JPG</a> so visitors see key info instantly on screen.</p>
 
       <h2>3. Canonical HTTPS Links &amp; Local SEO Discovery</h2>
       <p>For brick-and-mortar businesses, QR destinations double as local landing pages indexed by Google Search. Always encode the exact canonical URL including <code>https://</code> and final trailing-slash convention (for instance, <code>https://yoursite.com/menu</code> rather than <code>http://www.yoursite.com/menu/</code>). Skipping intermediate HTTP-to-HTTPS and non-www redirects eliminates unnecessary roundtrips while reinforcing a clean canonical URL structure.</p>
 
       <h2>4. Pre-Print 4-Step Website &amp; QR Readiness Workflow</h2>
       <ol>
-        <li><strong>Audit Destination Images First:</strong> Paste your live landing page URL into fixpdf1’s <a href="/tool/website-image-audit" class="text-sky-400 underline font-semibold">Website Image Audit</a> to flag oversized images, legacy formats, and missing ALT attributes before printing packaging.</li>
+        <li><strong>Audit Destination Images First:</strong> Paste your live landing page URL into fixpdf’s <a href="/tool/website-image-audit" class="text-sky-400 underline font-semibold">Website Image Audit</a> to flag oversized images, legacy formats, and missing ALT attributes before printing packaging.</li>
         <li><strong>Convert &amp; Resize Visual Assets:</strong> Drag bloated photos into the <a href="/tool/optimization-studio" class="text-sky-400 underline font-semibold">Image Optimization Studio</a> or <a href="/tool/compress-image-to-100kb" class="text-sky-400 underline font-semibold">Exact Target Compressor</a> to keep above-the-fold images fast under 100–200 KB in WebP/AVIF.</li>
-        <li><strong>Encode Canonical URL Locally:</strong> Paste your final verified HTTPS URL into <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf1 QR Code Generator</a> and download the Vector SVG for print.</li>
+        <li><strong>Encode Canonical URL Locally:</strong> Paste your final verified HTTPS URL into <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">fixpdf QR Code Generator</a> and download the Vector SVG for print.</li>
         <li><strong>Test on Throttled Mobile Signal:</strong> Switch a test phone off Wi-Fi inside your venue and verify both scan focus time and webpage paint speed end to end.</li>
       </ol>
     `,
@@ -941,7 +941,7 @@ END:VCARD</div>
         answer: 'Encoding the full canonical https:// URL removes an extra unencrypted http:// to https:// redirect roundtrip and ensures mobile scanners recognize the payload as a secure web link immediately.'
       }
     ],
-    ctaText: 'Audit Your QR Destination & Generate Vector QR Artwork on fixpdf1',
+    ctaText: 'Audit Your QR Destination & Generate Vector QR Artwork on fixpdf',
     ctaLink: '/tool/website-image-audit'
   },
 
@@ -952,16 +952,16 @@ END:VCARD</div>
     id: 'post-qr-security-quishing-defense',
     slug: 'qr-code-security-quishing-defense-payload-inspection',
     title: 'QR Code Security & Phishing ("Quishing") Defense: Inspecting Decoded Payloads Safely and Sanitizing SVG Assets',
-    metaTitle: 'QR Code Security & Quishing Defense Guide | fixpdf1',
+    metaTitle: 'QR Code Security & Quishing Defense Guide | fixpdf',
     metaDescription: 'Protect teams and visitors from malicious QR sticker tampering (quishing), obfuscated redirects, and unsafe SVG script injections with strict payload verification habits.',
     category: 'privacy-security',
     publishedDate: '2026-11-14',
     readTime: '11 min read (2,080 words)',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator and writer at fixpdf1 focusing on phishing defense, browser-sandboxed file inspection, and safe vector asset handling.'
+      bio: 'Administrator and writer at fixpdf focusing on phishing defense, browser-sandboxed file inspection, and safe vector asset handling.'
     },
     primaryKeyword: 'QR code security and quishing defense',
     secondaryKeywords: [
@@ -1055,13 +1055,13 @@ END:VCARD</div>
       </div>
 
       <h2>3. Why Branded Static Domains Help Legitimate Users Verify Safety</h2>
-      <p>Organizations publishing QR codes owe scanners transparency. Whenever you generate a QR code for customers with fixpdf1’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>, encode your unmistakable official domain directly (for example, <code>https://docs.yourcompany.com/setup</code>) and print that readable domain line right underneath the symbol. When a customer’s phone banner shows the exact domain printed on the card, trust is reinforced visually without blind clicking.</p>
+      <p>Organizations publishing QR codes owe scanners transparency. Whenever you generate a QR code for customers with fixpdf’s <a href="/tool/qr-code-generator" class="text-sky-400 underline font-semibold">QR Code Generator</a>, encode your unmistakable official domain directly (for example, <code>https://docs.yourcompany.com/setup</code>) and print that readable domain line right underneath the symbol. When a customer’s phone banner shows the exact domain printed on the card, trust is reinforced visually without blind clicking.</p>
 
       <h2>4. SVG File Security: Keeping Vector QR Exports Clean</h2>
       <p>Unlike bitmap formats such as PNG or JPG, <strong>SVG is an XML document format</strong> capable of containing executable JavaScript tags (<code>&lt;script&gt;</code>) or inline DOM event handlers (such as <code>onload=</code>) if sourced from untrusted third-party editors or compromised CMS uploads. When integrating external vector QR graphics into your web app or design system:</p>
       <ul>
         <li>Never serve untrusted user-uploaded SVG files inline or from the same origin without strict XML sanitization.</li>
-        <li>Inspect and minify clean vector geometry using fixpdf1’s <a href="/tool/svg-optimizer" class="text-sky-400 underline font-semibold">SVG Optimizer</a>, or rasterize unverified vector inputs into flat PNG bitmaps via <a href="/tool/svg-to-png" class="text-sky-400 underline font-semibold">SVG to PNG</a> before embedding across user profiles or CMS blocks.</li>
+        <li>Inspect and minify clean vector geometry using fixpdf’s <a href="/tool/svg-optimizer" class="text-sky-400 underline font-semibold">SVG Optimizer</a>, or rasterize unverified vector inputs into flat PNG bitmaps via <a href="/tool/svg-to-png" class="text-sky-400 underline font-semibold">SVG to PNG</a> before embedding across user profiles or CMS blocks.</li>
       </ul>
 
       <h2>5. Six Habits for Safer Daily QR Scanning &amp; Publishing</h2>
@@ -1071,7 +1071,7 @@ END:VCARD</div>
         <li><strong>Verify HTTPS &amp; Exact Domain Spelling:</strong> Confirm the root domain right before the first single <code>/</code> matches the real brand.</li>
         <li><strong>Beware of QR Login Prompts in Emails:</strong> Be especially skeptical of unsolicited PDF invoices or "2FA reset" emails containing only a QR image.</li>
         <li><strong>Print Human-Readable Short Paths Beside Codes:</strong> Give cautious visitors the exact <code>yourdomain.com/path</code> string to type manually if they prefer.</li>
-        <li><strong>Generate Internally Without Leak-Prone Clouds:</strong> Use browser-local generators like fixpdf1 so internal links, test URLs, and staff vCards stay off external SaaS databases.</li>
+        <li><strong>Generate Internally Without Leak-Prone Clouds:</strong> Use browser-local generators like fixpdf so internal links, test URLs, and staff vCards stay off external SaaS databases.</li>
       </ol>
     `,
     internalLinks: [
@@ -1127,11 +1127,11 @@ END:VCARD</div>
         answer: 'Integrate the QR code behind glass/acrylic frames rather than exposed surfaces, embed it directly inside printed artwork with subtle background borders, inspect public signage regularly, and print the official domain name right beneath the code.'
       },
       {
-        question: 'Why does fixpdf1 recommend flattening untrusted SVGs to PNG?',
+        question: 'Why does fixpdf recommend flattening untrusted SVGs to PNG?',
         answer: 'SVG files are XML text documents that can hide embedded scripts if created by unknown third parties. Converting an untrusted SVG to a standard PNG bitmap renders pure pixel color data with zero executable markup.'
       }
     ],
-    ctaText: 'Create Transparent Direct-Domain QR Codes Privately on fixpdf1',
+    ctaText: 'Create Transparent Direct-Domain QR Codes Privately on fixpdf',
     ctaLink: '/tool/qr-code-generator'
   }
 ];

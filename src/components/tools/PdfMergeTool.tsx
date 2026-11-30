@@ -15,9 +15,10 @@ import { mergePdfDocuments } from '../../services/pdfAdvancedEngine';
 
 interface PdfMergeToolProps {
   onBack: () => void;
+  embedded?: boolean;
 }
 
-export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack }) => {
+export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack, embedded = false }) => {
   const [files, setFiles] = useState<File[]>([]);
   const [isMerging, setIsMerging] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -74,30 +75,34 @@ export const PdfMergeTool: React.FC<PdfMergeToolProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <button
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          <span>Back to All Tools</span>
-        </button>
-        <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-          <span>Browser-Local PDF Merger</span>
-        </span>
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
-        <div className="text-center max-w-xl mx-auto mb-8">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
-            Merge PDF Files
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Combine multiple PDF files in any order inside your browser with zero uploads.
-          </p>
+    <div className={embedded ? '' : 'max-w-4xl mx-auto px-4 sm:px-6 py-8'}>
+      {!embedded && (
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>Back to All Tools</span>
+          </button>
+          <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Browser-Local PDF Merger</span>
+          </span>
         </div>
+      )}
+
+      <div className={embedded ? '' : 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm'}>
+        {!embedded && (
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+              Merge PDF Files
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Combine multiple PDF files in any order inside your browser with zero uploads.
+            </p>
+          </div>
+        )}
 
         {errorMsg && (
           <div className="mb-4 p-3.5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">

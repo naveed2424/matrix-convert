@@ -36,6 +36,7 @@ export const SitemapGeneratorPanel: React.FC<SitemapGeneratorPanelProps> = ({ on
   const [includeCategories, setIncludeCategories] = useState<boolean>(true);
   const [includeLastMod, setIncludeLastMod] = useState<boolean>(true);
   const [includeHreflang, setIncludeHreflang] = useState<boolean>(true);
+  const [includeImages, setIncludeImages] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<'entries' | 'xml'>('entries');
   const [sectionFilter, setSectionFilter] = useState<'all' | SitemapSection>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -49,9 +50,10 @@ export const SitemapGeneratorPanel: React.FC<SitemapGeneratorPanelProps> = ({ on
         baseUrl: baseUrlInput,
         includeCategories,
         includeLastMod,
-        includeHreflang
+        includeHreflang,
+        includeImages
       }),
-    [baseUrlInput, includeCategories, includeLastMod, includeHreflang]
+    [baseUrlInput, includeCategories, includeLastMod, includeHreflang, includeImages]
   );
 
   const activeLocaleBundle = useMemo(() => {
@@ -207,7 +209,9 @@ export const SitemapGeneratorPanel: React.FC<SitemapGeneratorPanelProps> = ({ on
           <div className="text-xl font-extrabold font-mono text-white tabular-nums">
             {englishStats?.toolCount ?? 0}
           </div>
-          <div className="text-[11px] font-mono text-slate-400 mt-0.5">Tools / Locale</div>
+          <div className="text-[11px] font-mono text-slate-400 mt-0.5">
+            Tools / Locale ({englishStats?.imageCount ?? 0} image tags)
+          </div>
         </div>
         <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/70">
           <div className="text-xl font-extrabold font-mono text-white tabular-nums">
@@ -307,6 +311,15 @@ export const SitemapGeneratorPanel: React.FC<SitemapGeneratorPanelProps> = ({ on
               className="accent-emerald-500 w-4 h-4"
             />
             <span>Include hreflang links</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={includeImages}
+              onChange={(e) => setIncludeImages(e.target.checked)}
+              className="accent-emerald-500 w-4 h-4"
+            />
+            <span>Include &lt;image:image&gt;</span>
           </label>
         </div>
       </div>

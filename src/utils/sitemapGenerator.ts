@@ -1,6 +1,7 @@
 import { TOOLS_DATA, TOOL_CATEGORIES } from '../data/toolsData';
 import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
 import { SUPPORTED_LANGUAGES, Language } from '../data/languages';
+import { getToolClosestMedia, resolveAbsoluteMediaUrl } from './toolMediaMapper';
 
 export const DEFAULT_SITE_URL = 'https://fixpdf.org';
 
@@ -22,6 +23,12 @@ export const DIRECT_TOOL_SLUGS = new Set([
 
 export type SitemapSection = 'core' | 'category' | 'tool' | 'blog' | 'company';
 
+export interface SitemapImageMeta {
+  loc: string;
+  title: string;
+  caption?: string;
+}
+
 export interface SitemapEntry {
   path: string;
   loc: string;
@@ -30,6 +37,7 @@ export interface SitemapEntry {
   changefreq: 'daily' | 'weekly' | 'monthly';
   priority: string;
   lastmod?: string;
+  image?: SitemapImageMeta;
 }
 
 export interface SitemapOptions {
@@ -38,6 +46,7 @@ export interface SitemapOptions {
   includeCategories?: boolean;
   includeLastMod?: boolean;
   includeHreflang?: boolean;
+  includeImages?: boolean;
   defaultLastMod?: string;
 }
 
@@ -48,6 +57,7 @@ export interface SitemapStats {
   toolCount: number;
   blogCount: number;
   companyCount: number;
+  imageCount: number;
   byteSize: number;
 }
 
@@ -128,8 +138,13 @@ export function buildLocalizedUrl(baseUrl: string, cleanPath: string, localeCode
  * Collect canonical base entries from TOOLS_DATA, TOOL_CATEGORIES, PRE_SEEDED_BLOG_POSTS,
  * and static core/company routes without duplicating paths.
  */
-function collectBaseSitemapPaths(options: { includeCategories: boolean; fallbackDate: string }) {
-  const { includeCategories, fallbackDate } = options;
+function collectBaseSitemapPaths(options: {
+  baseUrl: string;
+  includeCategories: boolean;
+  includeImages: boolean;
+  fallbackDate: string;
+}) {
+  const { baseUrl, includeCategories, includeImages, fallbackDate } = options;
   const rawEntries: Array<Omit<SitemapEntry, 'loc'>> = [];
   const seenPaths = new Set<string>();
 
@@ -148,7 +163,7 @@ function collectBaseSitemapPaths(options: { includeCategories: boolean; fallback
   pushPath({
     path: '/',
     section: 'core',
-    label: 'Mimage Home',
+    label: 'fixpdf Home',
     changefreq: 'daily',
     priority: '1.0',
     lastmod: fallbackDate
@@ -170,7 +185,7 @@ function collectBaseSitemapPaths(options: { includeCategories: boolean; fallback
     lastmod: fallbackDate
   });
 
-  // 2. Dynamically crawled Tools (honors direct canonical slugs + /tool/:slug)
+  // 2. Dynamically crawled Tools (honors direct canonical slugs + /tool/:slug + closest tool image)
   for (const tool of TOOLS_DATA) {
     const isDirect = DIRECT_TOOL_SLUGS.has(tool.slug);
     const toolPath = isDirect ? `/${tool.slug}` : `/tool/${tool.slug}`;
@@ -182,13 +197,25 @@ function collectBaseSitemapPaths(options: { includeCategories: boolean; fallback
       ? '0.90'
       : '0.85';
 
+    const media = includeImages ? getToolClosestMedia(tool) : null;
+    const absImageUrl = media ? resolveAbsoluteMediaUrl(media.imageUrl, baseUrl) : undefined;
+
     pushPath({
       path: toolPath,
       section: 'tool',
       label: tool.name,
       changefreq: 'weekly',
       priority,
-      lastmod: fallbackDate
+      lastmod: fallbackDate,
+      ...(absImageUrl && media
+        ? {
+            image: {
+              loc: absImageUrl,
+              title: tool.name,
+              caption: media.caption || media.alt
+            }
+          }
+        : {})
     });
   }
 
@@ -207,25 +234,65 @@ function collectBaseSitemapPaths(options: { includeCategories: boolean; fallback
     }
   }
 
-  // 4. Dynamically crawled Blog Posts (/blog/:slug)
+  // 4. Dynamically crawled Blog Posts (/blog/:slug) with hero image
   for (const post of PRE_SEEDED_BLOG_POSTS) {
     const postDate = parseDateToIso(post.publishedDate) || fallbackDate;
+    const absHeroUrl = includeImages ? resolveAbsoluteMediaUrl(post.heroImage?.url, baseUrl) : undefined;
     pushPath({
       path: `/blog/${post.slug}`,
       section: 'blog',
       label: post.title,
       changefreq: 'monthly',
       priority: '0.85',
-      lastmod: postDate
+      lastmod: postDate,
+      ...(absHeroUrl
+        ? {
+            image: {
+              loc: absHeroUrl,
+              title: post.title,
+              caption: post.heroImage.caption || post.heroImage.alt || post.title
+            }
+          }
+        : {})
     });
   }
 
   // 5. Company, E-E-A-T & Legal Pages
-  const companyRoutes: Array<{ path: string; label: string; priority: string }> = [
-    { path: '/portfolio', label: 'Founder Portfolio (Naveed Afzal)', priority: '0.80' },
+  const founderPhotoUrl = includeImages
+    ? resolveAbsoluteMediaUrl('/assets/aistudio/naveed_office_7ddf5c42.png', baseUrl)
+    : undefined;
+
+  const companyRoutes: Array<{ path: string; label: string; priority: string; image?: SitemapImageMeta }> = [
+    {
+      path: '/portfolio',
+      label: 'Founder Portfolio (Naveed Afzal)',
+      priority: '0.80',
+      ...(founderPhotoUrl
+        ? {
+            image: {
+              loc: founderPhotoUrl,
+              title: 'Naveed Afzal — Founder & Lead Software Engineer',
+              caption: 'Naveed Afzal in studio workspace building browser-local PDF and image tools'
+            }
+          }
+        : {})
+    },
     { path: '/privacy-center', label: 'Privacy Center', priority: '0.80' },
     { path: '/methodology', label: 'Diagnostics & Methodology', priority: '0.75' },
-    { path: '/about', label: 'About Mimage', priority: '0.70' },
+    {
+      path: '/about',
+      label: 'About fixpdf',
+      priority: '0.70',
+      ...(founderPhotoUrl
+        ? {
+            image: {
+              loc: founderPhotoUrl,
+              title: 'About fixpdf & Founder Naveed Afzal',
+              caption: 'Naveed Afzal studio portrait at fixpdf workstation'
+            }
+          }
+        : {})
+    },
     { path: '/privacy', label: 'Privacy Policy', priority: '0.70' },
     { path: '/terms', label: 'Terms of Service', priority: '0.70' },
     { path: '/cookies', label: 'Cookie Policy', priority: '0.70' },
@@ -241,7 +308,8 @@ function collectBaseSitemapPaths(options: { includeCategories: boolean; fallback
       label: page.label,
       changefreq: 'monthly',
       priority: page.priority,
-      lastmod: fallbackDate
+      lastmod: fallbackDate,
+      ...(page.image ? { image: page.image } : {})
     });
   }
 
@@ -257,15 +325,24 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   const includeCategories = options.includeCategories !== false;
   const includeLastMod = options.includeLastMod !== false;
   const includeHreflang = options.includeHreflang !== false;
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-29';
+  const includeImages = options.includeImages !== false;
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-30';
 
-  const baseEntries = collectBaseSitemapPaths({ includeCategories, fallbackDate });
+  const baseEntries = collectBaseSitemapPaths({
+    baseUrl,
+    includeCategories,
+    includeImages,
+    fallbackDate
+  });
   const entries: SitemapEntry[] = baseEntries.map((entry) => ({
     ...entry,
     loc: buildLocalizedUrl(baseUrl, entry.path, locale)
   }));
 
+  const hasAnyImage = includeImages && entries.some((e) => Boolean(e.image?.loc));
   const xhtmlNs = includeHreflang ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : '';
+  const imageNs = hasAnyImage ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : '';
+
   const urlBlocks = entries
     .map((entry) => {
       const lastmodTag =
@@ -281,11 +358,21 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
               )}" />`
           ).join('')
         : '';
-      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${alternateTags}${lastmodTag}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
+      const imageTag =
+        includeImages && entry.image?.loc
+          ? `\n    <image:image>\n      <image:loc>${escapeXml(entry.image.loc)}</image:loc>\n      <image:title>${escapeXml(
+              entry.image.title
+            )}</image:title>${
+              entry.image.caption
+                ? `\n      <image:caption>${escapeXml(entry.image.caption)}</image:caption>`
+                : ''
+            }\n    </image:image>`
+          : '';
+      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${alternateTags}${imageTag}${lastmodTag}\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
     })
     .join('\n');
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtmlNs}>\n${urlBlocks}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtmlNs}${imageNs}>\n${urlBlocks}\n</urlset>\n`;
 
   const stats: SitemapStats = {
     totalUrls: entries.length,
@@ -294,6 +381,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
     toolCount: entries.filter((e) => e.section === 'tool').length,
     blogCount: entries.filter((e) => e.section === 'blog').length,
     companyCount: entries.filter((e) => e.section === 'company').length,
+    imageCount: entries.filter((e) => Boolean(e.image?.loc)).length,
     byteSize: new TextEncoder().encode(xml).length
   };
 
@@ -306,7 +394,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
  */
 export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'locale'> = {}): MultiLocaleSitemapBundle {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-29';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-30';
   const includeLastMod = options.includeLastMod !== false;
 
   const locales: LocaleSitemapBundle[] = SUPPORTED_LANGUAGES.map((lang) => {

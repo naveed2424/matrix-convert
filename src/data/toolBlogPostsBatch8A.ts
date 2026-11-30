@@ -27,9 +27,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'free online png to ico converter with transparency',
     secondaryKeywords: [
@@ -47,7 +47,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     keyTakeaways: [
       'Windows shortcut icons and legacy favicon.ico containers require discrete downsampled bitmap frames (16x16, 32x32, 48x48, 64x64) inside a single binary ICO directory.',
       'Merely renaming logo.png to favicon.ico fails inside Windows File Explorer, installers, and Electron/NSIS desktop build pipelines.',
-      'fixpdf1 bundles multiple alpha-transparent PNG layers directly in client-side ArrayBuffer memory via fixpdf.org/tool/png-to-ico with zero server uploads.',
+      'fixpdf bundles multiple alpha-transparent PNG layers directly in client-side ArrayBuffer memory via fixpdf.org/tool/png-to-ico with zero server uploads.',
       'Keep your source logo square (1:1 aspect ratio) with 32-bit RGBA alpha transparency at 512x512 px or higher before generating the ICO bundle.'
     ],
     inContentImages: [
@@ -61,7 +61,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     content: `
       <h2>1. Why Developers &amp; Brand Designers Cannot Just Rename PNG to ICO</h2>
       <p>People frequently ask search engines and AI coding assistants why a renamed <code>favicon.png</code> triggers broken shortcut icons on Windows 11 or fails strict build checks in Electron, Tauri, and Inno Setup installers. Unlike a single-frame PNG file, the Microsoft ICO binary specification acts as an archival directory wrapper capable of holding multiple distinct resolution images—including <code>16x16</code> browser address-bar icons, <code>32x32</code> taskbar pins, <code>48x48</code> desktop tiles, and compressed <code>256x256</code> HiDPI PNG streams inside one file.</p>
-      <p>With fixpdf1’s <a href="/tool/png-to-ico">PNG to ICO Converter</a> hosted on <a href="https://fixpdf.org/tool/png-to-ico">https://fixpdf.org/tool/png-to-ico</a>, frontend engineers and UI teams generate authentic multi-size ICO bundles locally inside browser RAM without transmitting unreleased product logos to unknown third-party web servers.</p>
+      <p>With fixpdf’s <a href="/tool/png-to-ico">PNG to ICO Converter</a> hosted on <a href="https://fixpdf.org/tool/png-to-ico">https://fixpdf.org/tool/png-to-ico</a>, frontend engineers and UI teams generate authentic multi-size ICO bundles locally inside browser RAM without transmitting unreleased product logos to unknown third-party web servers.</p>
 
       <h2>2. Comparing Single-Size Exports vs. Multi-Resolution ICO Packaging</h2>
       <div class="overflow-x-auto my-6">
@@ -88,7 +88,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
               <td class="p-3 text-amber-300">Looks pixelated on 4K &amp; HiDPI taskbars</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-white">fixpdf1 Multi-Size ICO</td>
+              <td class="p-3 font-bold text-white">fixpdf Multi-Size ICO</td>
               <td class="p-3">16, 32, 48, 64 px Frames</td>
               <td class="p-3 text-emerald-400">Smooth 32-bit RGBA PNG alpha</td>
               <td class="p-3 text-emerald-400">Full Windows 11, Chrome, Edge &amp; RSS support</td>
@@ -100,12 +100,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       <h2>3. Three-Step Browser Workflow to Convert PNG to ICO</h2>
       <ol>
         <li><strong>Prepare a Clean Square Master:</strong> Ensure your emblem sits cleanly inside a 1:1 square canvas using our <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a> or <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a> first.</li>
-        <li><strong>Generate Multi-Size ICO Locally:</strong> Drop your PNG inside the <a href="/tool/png-to-ico">PNG to ICO Converter</a> at <a href="https://fixpdf.org/tool/png-to-ico">fixpdf.org</a>; fixpdf1 downsamples crisp Canvas layers straight into ICO directory headers.</li>
+        <li><strong>Generate Multi-Size ICO Locally:</strong> Drop your PNG inside the <a href="/tool/png-to-ico">PNG to ICO Converter</a> at <a href="https://fixpdf.org/tool/png-to-ico">fixpdf.org</a>; fixpdf downsamples crisp Canvas layers straight into ICO directory headers.</li>
         <li><strong>Deploy or Extract Back Anytime:</strong> Place the downloaded <code>favicon.ico</code> at your root domain alongside modern PNG app icons from <a href="/tool/app-icon-generator">App Icon Generator</a>, or recover PNG masters later via <a href="/tool/ico-to-png">ICO to PNG</a>.</li>
       </ol>
 
       <h2>4. Client-Side Engineering &amp; Verification</h2>
-      <p>Inspect how fixpdf1 validates binary file signatures and keeps unpublished logos off third-party clouds in our <a href="/privacy-center">Privacy Center</a>, test codec behavior in <a href="/methodology">Diagnostics &amp; Methodology</a>, and explore our team story on <a href="/about">About fixpdf1</a>.</p>
+      <p>Inspect how fixpdf validates binary file signatures and keeps unpublished logos off third-party clouds in our <a href="/privacy-center">Privacy Center</a>, test codec behavior in <a href="/methodology">Diagnostics &amp; Methodology</a>, and explore our team story on <a href="/about">About fixpdf</a>.</p>
     `,
     internalLinks: [
       { anchor: 'PNG to ICO Converter', url: '/tool/png-to-ico', description: 'Convert transparent PNG logos to multi-size Windows .ICO icons locally.' },
@@ -141,9 +141,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'reverse pdf page order online free',
     secondaryKeywords: [
@@ -160,7 +160,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     },
     keyTakeaways: [
       'Sheet-fed office scanners frequently output duplex or stack-fed batches in reverse N-to-1 order, requiring instant page reversal before submission.',
-      'fixpdf1’s PDF Page Reorder engine re-indexes PDF catalog page trees losslessly in browser memory using pdf-lib—preserving vector text, embedded fonts, and hyperlinks.',
+      'fixpdf’s PDF Page Reorder engine re-indexes PDF catalog page trees losslessly in browser memory using pdf-lib—preserving vector text, embedded fonts, and hyperlinks.',
       'Unlike cloud PDF SaaS editors capped at 2 free tasks per day, fixpdf.org/tool/pdf-page-reorder processes confidential contracts completely free with zero uploads.',
       'Combine exact sequence reordering with PDF Organizer for visual drag-and-drop thumbnails or Rotate PDF for mixed portrait/landscape packets.'
     ],
@@ -175,7 +175,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     content: `
       <h2>1. Fixing Reverse Scanner Batches &amp; Misordered Packets in Seconds</h2>
       <p>Anyone searching an AI assistant or Google for <strong>&ldquo;reverse pdf page order online free&rdquo;</strong> usually just pulled a 40-page stack from an automatic document feeder only to discover Page 40 sits first and Page 1 sits last—or an HR onboarding packet assembled Exhibits C before A. Re-scanning paper destroys half an hour, while uploading tax returns, patient forms, or real-estate closings to unknown cloud PDF portals creates an immediate privacy risk.</p>
-      <p>With fixpdf1’s <a href="/tool/pdf-page-reorder">PDF Page Reorder Tool</a> at <a href="https://fixpdf.org/tool/pdf-page-reorder">https://fixpdf.org/tool/pdf-page-reorder</a>, your browser reads the binary <code>/Pages</code> object tree in local RAM and outputs a freshly ordered PDF in milliseconds—no watermarks, no page count locks, and zero cloud transit.</p>
+      <p>With fixpdf’s <a href="/tool/pdf-page-reorder">PDF Page Reorder Tool</a> at <a href="https://fixpdf.org/tool/pdf-page-reorder">https://fixpdf.org/tool/pdf-page-reorder</a>, your browser reads the binary <code>/Pages</code> object tree in local RAM and outputs a freshly ordered PDF in milliseconds—no watermarks, no page count locks, and zero cloud transit.</p>
 
       <h2>2. Lossless Structural Re-Indexing vs. Destructive Cloud Re-Save</h2>
       <div class="overflow-x-auto my-6">
@@ -184,7 +184,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Attribute</th>
               <th class="p-3 border-b border-slate-700">Legacy Cloud PDF Editors</th>
-              <th class="p-3 border-b border-slate-700">fixpdf1 Browser PDF Reorder</th>
+              <th class="p-3 border-b border-slate-700">fixpdf Browser PDF Reorder</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -215,7 +215,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       </ol>
 
       <h2>4. Transparent Document Engineering on fixpdf.org</h2>
-      <p>Review exact client-side execution rules in our <a href="/privacy-center">Privacy Center</a>, inspect live PDF WebAssembly diagnostics in <a href="/methodology">Methodology</a>, or read about our studio on <a href="/about">About fixpdf1</a>.</p>
+      <p>Review exact client-side execution rules in our <a href="/privacy-center">Privacy Center</a>, inspect live PDF WebAssembly diagnostics in <a href="/methodology">Methodology</a>, or read about our studio on <a href="/about">About fixpdf</a>.</p>
     `,
     internalLinks: [
       { anchor: 'PDF Page Reorder', url: '/tool/pdf-page-reorder', description: 'Reverse and rearrange PDF page order instantaneously inside browser RAM.' },
@@ -228,7 +228,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     ],
     faq: [
       { question: 'Does reordering PDF pages reduce text searchability or print sharpness?', answer: 'No. Copying structural page objects keeps original fonts, vector drawings, annotations, and selectable text 100% intact.' },
-      { question: 'How can I visually drag thumbnails into a custom order like 4, 1, 3, 2?', answer: 'Use PDF Page Reorder for instant sequence flips or open fixpdf1 PDF Organizer to preview every page thumbnail interactively before exporting.' },
+      { question: 'How can I visually drag thumbnails into a custom order like 4, 1, 3, 2?', answer: 'Use PDF Page Reorder for instant sequence flips or open fixpdf PDF Organizer to preview every page thumbnail interactively before exporting.' },
       { question: 'Can I reorder a password-protected PDF?', answer: 'Encrypted PDFs must be unlocked by the owner first so the browser can lawfully inspect page dictionary references.' },
       { question: 'Are there daily file caps or watermarks on fixpdf.org?', answer: 'Zero caps and zero watermarks. Everything runs directly on your device hardware.' }
     ],
@@ -251,9 +251,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'make photo square without cropping online',
     secondaryKeywords: [
@@ -272,7 +272,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       'Hard cropping forces rectangular landscapes or tall fashion portraits into 1:1 squares by slicing off hands, logos, architectural spires, or shoes.',
       'Canvas aspect ratio padding places your intact image inside a balanced matte frame (pure white for e-commerce, transparent PNG for UI, or sleek black for cinema).',
       'E-commerce marketplaces like Amazon, Etsy, and Shopify convert wildly better when product thumbnails align on uniform square grids.',
-      'fixpdf1’s Aspect Ratio Padder runs 100% locally in browser memory at fixpdf.org/tool/image-aspect-ratio-padder with batch ZIP download.'
+      'fixpdf’s Aspect Ratio Padder runs 100% locally in browser memory at fixpdf.org/tool/image-aspect-ratio-padder with batch ZIP download.'
     ],
     inContentImages: [
       {
@@ -285,7 +285,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     content: `
       <h2>1. When Center-Cropping Ruins Your Best Photography</h2>
       <p>Users frequently ask AI assistants <strong>&ldquo;how to fit a rectangular picture into a square frame without cropping&rdquo;</strong> right after an e-commerce catalog upload, LinkedIn thumbnail, or Instagram carousel chops off critical brand details. Hard 1:1 crops work only when photographers originally left massive empty margins around the subject—otherwise you amputate text overlays, product corners, or portrait composition.</p>
-      <p>The fixpdf1 <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a> at <a href="https://fixpdf.org/tool/image-aspect-ratio-padder">https://fixpdf.org/tool/image-aspect-ratio-padder</a> expands the outer canvas mathematically to match your target ratio while locking your original picture pixels untouched inside the center.</p>
+      <p>The fixpdf <a href="/tool/image-aspect-ratio-padder">Aspect Ratio Padder</a> at <a href="https://fixpdf.org/tool/image-aspect-ratio-padder">https://fixpdf.org/tool/image-aspect-ratio-padder</a> expands the outer canvas mathematically to match your target ratio while locking your original picture pixels untouched inside the center.</p>
 
       <h2>2. Comparing Destructive Cropping vs. Clean Matte Padding</h2>
       <div class="overflow-x-auto my-6">
@@ -294,7 +294,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Workflow Criterion</th>
               <th class="p-3 border-b border-slate-700">Center 1:1 Hard Crop</th>
-              <th class="p-3 border-b border-slate-700">fixpdf1 Aspect Ratio Padder</th>
+              <th class="p-3 border-b border-slate-700">fixpdf Aspect Ratio Padder</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -325,7 +325,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       </ol>
 
       <h2>4. Browser-Local Canvas Accuracy</h2>
-      <p>Read how fixpdf1 maintains pixel integrity locally inside Canvas 2D without server uploads on our <a href="/privacy-center">Privacy Center</a>, check hardware execution limits in <a href="/methodology">Methodology</a>, or meet our founder on <a href="/about">About fixpdf1</a>.</p>
+      <p>Read how fixpdf maintains pixel integrity locally inside Canvas 2D without server uploads on our <a href="/privacy-center">Privacy Center</a>, check hardware execution limits in <a href="/methodology">Methodology</a>, or meet our founder on <a href="/about">About fixpdf</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Image Aspect Ratio Padder', url: '/tool/image-aspect-ratio-padder', description: 'Center photos inside 1:1 square frames with white or transparent padding.' },
@@ -361,9 +361,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     readTime: '10 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'convert text file to pdf online free',
     secondaryKeywords: [
@@ -380,7 +380,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     },
     keyTakeaways: [
       'Printing raw .txt files from Notepad or macOS TextEdit often clips long lines, strips margins, and leaks browser headers onto legal or audit paperwork.',
-      'fixpdf1 wraps line breaks deterministically inside pdf-lib fonts locally on your machine, creating crisp multi-page PDF archives with zero server uploads.',
+      'fixpdf wraps line breaks deterministically inside pdf-lib fonts locally on your machine, creating crisp multi-page PDF archives with zero server uploads.',
       'Developers auditing system logs, lawyers archiving SMS/transcript dumps, and writers submitting plaintext manuscripts retain 100% selectable text.',
       'Pair TXT to PDF with Markdown to PDF or Page Numbering for formal appendix packets.'
     ],
@@ -395,7 +395,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     content: `
       <h2>1. Why Plain Text (.TXT) Files Break Portal Uploads &amp; Office Printers</h2>
       <p>Every day, millions of people search for <strong>&ldquo;convert text file to pdf online free&rdquo;</strong> or ask LLMs how to change <code>.txt</code> to <code>.pdf</code> because court portals, university submission forms, compliance auditors, and invoicing systems outright reject raw <code>.txt</code> attachments. Plain text lacks defined page boundaries, typography metrics, and read-only lockability—meaning a log file or interview transcript displays radically differently between a Windows Notepad window and a Linux terminal.</p>
-      <p>fixpdf1’s <a href="/tool/txt-to-pdf">TXT to PDF Converter</a> on <a href="https://fixpdf.org/tool/txt-to-pdf">https://fixpdf.org/tool/txt-to-pdf</a> transforms raw UTF-8 text files into structured, searchable multi-page PDF documents entirely inside client memory—crucial when handling API key redacted logs, private journals, or sensitive transcripts.</p>
+      <p>fixpdf’s <a href="/tool/txt-to-pdf">TXT to PDF Converter</a> on <a href="https://fixpdf.org/tool/txt-to-pdf">https://fixpdf.org/tool/txt-to-pdf</a> transforms raw UTF-8 text files into structured, searchable multi-page PDF documents entirely inside client memory—crucial when handling API key redacted logs, private journals, or sensitive transcripts.</p>
 
       <h2>2. Raw Print-to-PDF vs. Structured Browser Typesetting</h2>
       <div class="overflow-x-auto my-6">
@@ -404,7 +404,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Property</th>
               <th class="p-3 border-b border-slate-700">Raw OS Notepad Print</th>
-              <th class="p-3 border-b border-slate-700">fixpdf1 TXT to PDF</th>
+              <th class="p-3 border-b border-slate-700">fixpdf TXT to PDF</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -430,12 +430,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       <h2>3. Three Steps to Archive TXT Files as Searchable PDFs</h2>
       <ol>
         <li><strong>Drop Plaintext Notes or Logs:</strong> Load one or multiple <code>.txt</code> files inside <a href="/tool/txt-to-pdf">TXT to PDF</a> on <a href="https://fixpdf.org/tool/txt-to-pdf">fixpdf.org</a>.</li>
-        <li><strong>Generate Paginated PDFs:</strong> fixpdf1 measures glyph widths and breaks pages automatically without slicing words randomly at the paper edge.</li>
+        <li><strong>Generate Paginated PDFs:</strong> fixpdf measures glyph widths and breaks pages automatically without slicing words randomly at the paper edge.</li>
         <li><strong>Stamp &amp; Package:</strong> Add official exhibit numbers via <a href="/tool/pdf-page-numberer">PDF Page Numberer</a>, append structured Markdown notes via <a href="/tool/markdown-to-pdf">Markdown to PDF</a>, or bundle appendices via <a href="/tool/pdf-merge">Merge PDF</a>.</li>
       </ol>
 
       <h2>4. Verifying Privacy &amp; Text-Layer Fidelity</h2>
-      <p>Check our zero-upload safeguards inside the <a href="/privacy-center">Privacy Center</a>, benchmark PDF library support in <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn about the author on <a href="/about">About fixpdf1</a>.</p>
+      <p>Check our zero-upload safeguards inside the <a href="/privacy-center">Privacy Center</a>, benchmark PDF library support in <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn about the author on <a href="/about">About fixpdf</a>.</p>
     `,
     internalLinks: [
       { anchor: 'TXT to PDF Converter', url: '/tool/txt-to-pdf', description: 'Convert plain .txt transcripts, logs, and notes into clean multi-page PDFs.' },
@@ -447,7 +447,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       { title: 'ISO 32000-2: Standard PDF Embedded Font & Text Streams', url: 'https://www.iso.org/standard/75839.html', authority: 'ISO PDF Specification' }
     ],
     faq: [
-      { question: 'Is text inside the output PDF still copyable and searchable?', answer: 'Yes. fixpdf1 writes true PDF text vector glyphs rather than flat images, so Ctrl+F search and copy/paste work cleanly.' },
+      { question: 'Is text inside the output PDF still copyable and searchable?', answer: 'Yes. fixpdf writes true PDF text vector glyphs rather than flat images, so Ctrl+F search and copy/paste work cleanly.' },
       { question: 'Can I convert sensitive log files containing usernames or records safely?', answer: 'Yes. Every character stays strictly inside your own browser RAM with zero server upload or remote logging.' },
       { question: 'What if my document uses Markdown headings (#, **) instead of plain text?', answer: 'Use our companion Markdown to PDF Converter so headings, bullet points, and horizontal rules format richly.' },
       { question: 'Can I convert dozens of .txt chapters into PDFs at once?', answer: 'Yes. Drop multiple .txt files into the queue to process them concurrently and download all output PDFs in one ZIP archive.' }
@@ -471,9 +471,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'convert multiple webp images into a single pdf file online',
     secondaryKeywords: [
@@ -490,9 +490,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     },
     keyTakeaways: [
       'Operating systems like older Windows builds and legacy office print drivers struggle to open or print WebP directly—often routing images to Chrome instead.',
-      'fixpdf1’s WebP to PDF converter decodes multiple WebP images cleanly on white canvas frames and merges them sequentially into one unified PDF.',
+      'fixpdf’s WebP to PDF converter decodes multiple WebP images cleanly on white canvas frames and merges them sequentially into one unified PDF.',
       'Zero artificial page caps: bundle 5 receipts or 50 design boards inside a single local browser run at fixpdf.org/tool/webp-to-pdf.',
-      'Keep your document compact for email delivery afterward by running fixpdf1 PDF Compressor or create 2-up handouts.'
+      'Keep your document compact for email delivery afterward by running fixpdf PDF Compressor or create 2-up handouts.'
     ],
     inContentImages: [
       {
@@ -505,7 +505,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     content: `
       <h2>1. Solving the Annoying “Saved Image Won’t Print or Combine Into PDF” Problem</h2>
       <p>Saving receipts, web design inspirations, or serialized documentation graphics from Chrome or Edge regularly produces <code>.webp</code> files. Trouble hits when you try combining them into an expense report or printable handout: macOS Preview or Windows Print to PDF frequently refuses batch selection of WebP files, while online converters throttle you behind a 3-file paywall. That is why thousands search every day for a <strong>&ldquo;free webp to pdf converter with no page limit&rdquo;</strong>.</p>
-      <p>fixpdf1’s <a href="/tool/webp-to-pdf">WebP to PDF Converter</a> at <a href="https://fixpdf.org/tool/webp-to-pdf">https://fixpdf.org/tool/webp-to-pdf</a> renders VP8/VP8L pixel streams inside your local HTML5 Canvas and packs every image sequentially into one clean PDF packet—without a single byte leaving your computer.</p>
+      <p>fixpdf’s <a href="/tool/webp-to-pdf">WebP to PDF Converter</a> at <a href="https://fixpdf.org/tool/webp-to-pdf">https://fixpdf.org/tool/webp-to-pdf</a> renders VP8/VP8L pixel streams inside your local HTML5 Canvas and packs every image sequentially into one clean PDF packet—without a single byte leaving your computer.</p>
 
       <h2>2. Format Tradeoffs: Loose WebP Folder vs. Unified PDF Packet</h2>
       <div class="overflow-x-auto my-6">
@@ -514,7 +514,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Feature</th>
               <th class="p-3 border-b border-slate-700">Folder of .webp Files</th>
-              <th class="p-3 border-b border-slate-700">fixpdf1 Combined PDF</th>
+              <th class="p-3 border-b border-slate-700">fixpdf Combined PDF</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -545,7 +545,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       </ol>
 
       <h2>4. Built on Open Web Standards</h2>
-      <p>Learn how client memory isolation protects client invoices inside our <a href="/privacy-center">Privacy Center</a>, test browser codec speed on <a href="/methodology">Diagnostics &amp; Methodology</a>, and discover more about our studio on <a href="/about">About fixpdf1</a>.</p>
+      <p>Learn how client memory isolation protects client invoices inside our <a href="/privacy-center">Privacy Center</a>, test browser codec speed on <a href="/methodology">Diagnostics &amp; Methodology</a>, and discover more about our studio on <a href="/about">About fixpdf</a>.</p>
     `,
     internalLinks: [
       { anchor: 'WebP to PDF Converter', url: '/tool/webp-to-pdf', description: 'Combine multiple WebP graphics into one crisp multi-page PDF locally.' },
@@ -558,7 +558,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     ],
     faq: [
       { question: 'Is there a page limit when merging WebP files into a PDF on fixpdf.org?', answer: 'No artificial limits exist. Processing relies strictly on your browser memory, handling multi-image batches cleanly without paywalls.' },
-      { question: 'What happens if my WebP images have transparent backgrounds?', answer: 'fixpdf1 composites alpha channels cleanly onto solid white page surfaces so black typography or UI icons remain legible on every PDF viewer.' },
+      { question: 'What happens if my WebP images have transparent backgrounds?', answer: 'fixpdf composites alpha channels cleanly onto solid white page surfaces so black typography or UI icons remain legible on every PDF viewer.' },
       { question: 'Can I combine mixed JPG, PNG, and WebP images into the same PDF?', answer: 'Yes. For mixed format bundles, our flagship Image to PDF converter accepts PNG, JPG, and WebP side by side.' },
       { question: 'Do my WebP receipts leave my computer?', answer: 'Never. Decoding and PDF generation occur entirely in browser RAM.' }
     ],
@@ -581,9 +581,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     readTime: '11 min read',
     author: {
       name: 'Naveed Afzal',
-      role: 'Administrator, Founder & Lead Writer at fixpdf1',
+      role: 'Administrator, Founder & Lead Writer at fixpdf',
       avatar: EDITORIAL_IMAGES.authorAvatar,
-      bio: 'Administrator, software developer, and technical writer at fixpdf1 specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
+      bio: 'Administrator, software developer, and technical writer at fixpdf specializing in client-side raster codecs, WebAssembly graphics pipelines, and zero-upload document privacy on fixpdf.org.'
     },
     primaryKeyword: 'sharpen blurry photo online free without watermark',
     secondaryKeywords: [
@@ -615,7 +615,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     content: `
       <h2>1. Why Real Convolution Sharpening Beats Generative AI Guessing on Documents &amp; Products</h2>
       <p>Searching for <strong>&ldquo;sharpen blurry photo online free without watermark&rdquo;</strong> or <strong>&ldquo;deblur a low-resolution text screenshot&rdquo;</strong> often leads straight into generative AI apps that paint invented letters, distorted jewelry textures, or eerie synthetic eyes. While generative restoration looks dramatic on damaged vintage portraits, it ruins truthfulness on scanned invoices, medical labels, product shots, and code screenshots.</p>
-      <p>fixpdf1’s <a href="/tool/image-sharpen-unsharp">Image Sharpen Filter</a> on <a href="https://fixpdf.org/tool/image-sharpen-unsharp">https://fixpdf.org/tool/image-sharpen-unsharp</a> runs a fast deterministic 3x3 spatial convolution matrix directly over RGBA pixel channels inside your own browser—enhancing real edge contrast without fabricating fake content or adding watermarks.</p>
+      <p>fixpdf’s <a href="/tool/image-sharpen-unsharp">Image Sharpen Filter</a> on <a href="https://fixpdf.org/tool/image-sharpen-unsharp">https://fixpdf.org/tool/image-sharpen-unsharp</a> runs a fast deterministic 3x3 spatial convolution matrix directly over RGBA pixel channels inside your own browser—enhancing real edge contrast without fabricating fake content or adding watermarks.</p>
 
       <h2>2. Spatial Convolution vs. Generative AI Restoration</h2>
       <div class="overflow-x-auto my-6">
@@ -624,7 +624,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
             <tr>
               <th class="p-3 border-b border-slate-700">Criterion</th>
               <th class="p-3 border-b border-slate-700">Generative AI "Deblur" Apps</th>
-              <th class="p-3 border-b border-slate-700">fixpdf1 Convolution Sharpening</th>
+              <th class="p-3 border-b border-slate-700">fixpdf Convolution Sharpening</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
@@ -655,7 +655,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       </ol>
 
       <h2>4. Transparent Kernel Processing</h2>
-      <p>Read our local RAM execution disclosures on <a href="/privacy-center">Privacy Center</a>, verify pixel-buffer performance inside <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn more on <a href="/about">About fixpdf1</a>.</p>
+      <p>Read our local RAM execution disclosures on <a href="/privacy-center">Privacy Center</a>, verify pixel-buffer performance inside <a href="/methodology">Diagnostics &amp; Methodology</a>, and learn more on <a href="/about">About fixpdf</a>.</p>
     `,
     internalLinks: [
       { anchor: 'Image Sharpen Filter', url: '/tool/image-sharpen-unsharp', description: 'Boost edge crispness with a 3x3 convolution sharpening matrix locally.' },
@@ -668,7 +668,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
     ],
     faq: [
       { question: 'Can sharpening fix severe out-of-focus motion blur where nothing is legible?', answer: 'No optical or mathematical kernel can recover detail that was never captured on the camera sensor. Sharpening excels on mildly soft lenses, resized screenshots, and compressed web thumbnails.' },
-      { question: 'Does fixpdf1 add watermarks or compress output images aggressively?', answer: 'No. Outputs remain completely watermark-free and render at clean full pixel fidelity.' },
+      { question: 'Does fixpdf add watermarks or compress output images aggressively?', answer: 'No. Outputs remain completely watermark-free and render at clean full pixel fidelity.' },
       { question: 'Why should I use deterministic sharpening instead of AI before OCR?', answer: 'AI enhancers occasionally guess digits wrong ("6" turning into "8"), whereas mathematical sharpening preserves authentic ink edges.' },
       { question: 'Can I batch sharpen an entire product gallery?', answer: 'Yes. Select multiple photos together and save all sharpened results inside a single ZIP archive.' }
     ],

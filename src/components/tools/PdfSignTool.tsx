@@ -19,9 +19,10 @@ import { stampPdfSignature, renderPdfThumbnails } from '../../services/pdfAdvanc
 
 interface PdfSignToolProps {
   onBack: () => void;
+  embedded?: boolean;
 }
 
-export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack }) => {
+export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack, embedded = false }) => {
   const [file, setFile] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [pages, setPages] = useState<{ pageNumber: number; dataUrl: string; width: number; height: number }[]>([]);
@@ -282,35 +283,44 @@ export const PdfSignTool: React.FC<PdfSignToolProps> = ({ onBack }) => {
   const activePageData = pages.find((p) => p.pageNumber === currentPage);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8" onMouseMove={handleMouseMoveOnPage} onMouseUp={handleMouseUp}>
-      {/* Header Breadcrumb */}
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <button
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          <span>Back to All Tools</span>
-        </button>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 border border-sky-400/30 text-sky-300">
-          <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-          <span>100% Client-Side Private E-Signature</span>
-        </span>
-      </div>
+    <div
+      className={embedded ? '' : 'max-w-6xl mx-auto px-4 sm:px-6 py-8'}
+      onMouseMove={handleMouseMoveOnPage}
+      onMouseUp={handleMouseUp}
+    >
+      {!embedded && (
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-sm font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>Back to All Tools</span>
+          </button>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 border border-sky-400/30 text-sky-300">
+            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
+            <span>100% Client-Side Private E-Signature</span>
+          </span>
+        </div>
+      )}
 
       {/* Main Card */}
-      <div className="rounded-2xl border border-slate-200 dark:border-sky-400/30 bg-white dark:bg-[#06141c]/95 backdrop-blur-xl p-6 sm:p-8 shadow-sm dark:shadow-2xl">
-        <div className="text-center max-w-2xl mx-auto mb-6">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center justify-center gap-2">
-            <span>Fill & Sign PDF</span>
-            <span className="text-xs font-mono font-normal uppercase px-2 py-0.5 rounded bg-blue-50 dark:bg-sky-500/20 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-sky-400/30">
-              Visual Placement
-            </span>
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Place a typed, drawn, or uploaded signature image directly onto any PDF page locally in your browser.
-          </p>
-          <div className="mt-3 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-200 text-left">
+      <div className={embedded ? '' : 'rounded-2xl border border-slate-200 dark:border-sky-400/30 bg-white dark:bg-[#06141c]/95 backdrop-blur-xl p-6 sm:p-8 shadow-sm dark:shadow-2xl'}>
+        <div className={embedded ? 'mb-5' : 'text-center max-w-2xl mx-auto mb-6'}>
+          {!embedded && (
+            <>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center justify-center gap-2">
+                <span>Fill & Sign PDF</span>
+                <span className="text-xs font-mono font-normal uppercase px-2 py-0.5 rounded bg-blue-50 dark:bg-sky-500/20 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-sky-400/30">
+                  Visual Placement
+                </span>
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                Place a typed, drawn, or uploaded signature image directly onto any PDF page locally in your browser.
+              </p>
+            </>
+          )}
+          <div className={`${embedded ? '' : 'mt-3 '}rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-200 text-left`}>
             <strong>Important legal notice:</strong> Drawing or placing a signature embeds a visual graphic stamp into the PDF locally—it is <strong>not</strong> a cryptographic certificate and is not a legal guarantee of an electronic signature&apos;s legal validity in all jurisdictions.
           </div>
           {errorMsg && (

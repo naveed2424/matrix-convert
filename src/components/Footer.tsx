@@ -9,6 +9,7 @@ import { TOOLS_DATA } from '../data/toolsData';
 import { ToolDefinition } from '../types';
 import { ShieldCheck, ExternalLink } from 'lucide-react';
 import { CompanyPageType } from './CompanyPages';
+import { FixPdfLogo } from './FixPdfLogo';
 
 interface FooterProps {
   onSelectTool: (tool: ToolDefinition) => void;
@@ -38,12 +39,7 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
         {/* Col 1: Brand */}
         <div className="col-span-2 lg:col-span-1 space-y-3">
-          <div className="flex items-center gap-2 font-bold text-base text-slate-900 dark:text-white notranslate" translate="no">
-            <span className="w-7 h-7 rounded-lg bg-blue-600 text-white font-mono text-[11px] font-extrabold flex items-center justify-center">
-              F1
-            </span>
-            <span>fixpdf1</span>
-          </div>
+          <FixPdfLogo size="sm" />
           <p className={`text-xs text-slate-500 dark:text-slate-400 leading-relaxed ${hasNavDict ? 'notranslate' : ''}`} translate={hasNavDict ? 'no' : 'yes'}>
             {navT.footerTagline}
           </p>
@@ -157,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={() => onNavigateCompanyPage('about')}
                 className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer text-left"
               >
-                About fixpdf1
+                About fixpdf
               </button>
             </li>
             <li>
@@ -245,7 +241,7 @@ export const Footer: React.FC<FooterProps> = ({
       {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
         <div>
-          © {new Date().getFullYear()} fixpdf1 (fixpdf.org). Free Online File &amp; Image Tools.
+          © {new Date().getFullYear()} fixpdf (fixpdf.org). Free Online File &amp; Image Tools.
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <button
