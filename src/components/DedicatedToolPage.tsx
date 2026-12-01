@@ -240,24 +240,30 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
     let cancelled = false;
     import('../data/blogData').then(({ PRE_SEEDED_BLOG_POSTS }) => {
       if (cancelled) return;
+      const isDirectCtaMatch = (p: BlogPost) =>
+        p.ctaLink === `/tool/${tool.slug}` ||
+        p.ctaLink === `/${tool.slug}` ||
+        p.ctaLink === `/tool/${tool.id}`;
+
+      const directCtaPosts = PRE_SEEDED_BLOG_POSTS.filter(isDirectCtaMatch);
       const explicitBlogPosts = deepGuide.relatedBlogSlugs
         .map((s) => PRE_SEEDED_BLOG_POSTS.find((p) => p.slug === s))
         .filter((p): p is NonNullable<typeof p> => Boolean(p));
-      const autoMatchedBlogPosts = PRE_SEEDED_BLOG_POSTS.filter(
-        (p) =>
-          p.ctaLink === `/tool/${tool.slug}` ||
-          p.ctaLink === `/${tool.slug}` ||
-          p.ctaLink === `/tool/${tool.id}` ||
-          p.internalLinks.some(
-            (l) => l.url === `/tool/${tool.slug}` || l.url === `/${tool.slug}` || l.url === `/tool/${tool.id}`
-          )
+      const internalLinkMatches = PRE_SEEDED_BLOG_POSTS.filter((p) =>
+        p.internalLinks.some(
+          (l) => l.url === `/tool/${tool.slug}` || l.url === `/${tool.slug}` || l.url === `/tool/${tool.id}`
+        )
       );
-      setLinkedBlogPosts(
-        [
-          ...explicitBlogPosts,
-          ...autoMatchedBlogPosts.filter((p) => !explicitBlogPosts.some((e) => e.slug === p.slug))
-        ].slice(0, 3)
-      );
+
+      const seen = new Set<string>();
+      const ordered: BlogPost[] = [];
+      for (const candidate of [...directCtaPosts, ...explicitBlogPosts, ...internalLinkMatches]) {
+        if (!seen.has(candidate.slug)) {
+          seen.add(candidate.slug);
+          ordered.push(candidate);
+        }
+      }
+      setLinkedBlogPosts(ordered.slice(0, 3));
     });
     return () => {
       cancelled = true;
@@ -1422,6 +1428,37 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         </section>
       )}
 
+      {/* Which Problems This Tool Solves */}
+      <section className="mb-10">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0" />
+          <span>Which Problems {localized.name} Solves</span>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {enrichedSpecs.problemsSolved.map((item, idx) => (
+            <div
+              key={idx}
+              className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-amber-500 font-bold">
+                  Problem 0{idx + 1}
+                </div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                  {item.problem}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <strong className="text-slate-700 dark:text-slate-300">Cause:</strong> {item.whyItHappens}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
+                <strong className="text-emerald-800 dark:text-emerald-200">fixpdf Solution:</strong> {item.solution}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Who Can Use */}
       <section className="mb-10">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
@@ -1614,55 +1651,82 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
             <div className="text-xs text-slate-400 font-mono">
               <strong className="text-emerald-400">Verification Note:</strong> {deepGuide.reviewerNote}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {deepGuide.longTailKeywords.map((kw, i) => (
-                <span
-                  key={i}
-                  className="text-[11px] font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-md"
-                >
-                  {kw}
-                </span>
-              ))}
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                Related Long-Tail Search Topics
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {enrichedSpecs.longTailKeywords.map((kw, i) => (
+                  <span
+                    key={i}
+                    className="text-[11px] font-mono text-slate-300 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-md"
+                  >
+                    {kw}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
         </section>
       )}
 
-      {/* Recommended E-E-A-T Blog Guides (bidirectional internal link bridge) */}
+      {/* Dedicated Tool Blog Post & Recommended Guides (bidirectional internal link bridge) */}
       {linkedBlogPosts.length > 0 && (
         <section className="mb-10 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" />
-            <span>Recommended Engineering &amp; Privacy Guides on fixpdf Blog</span>
+            <span>Dedicated Blog Post &amp; Engineering Guides for {localized.name}</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {linkedBlogPosts.map((bp) => (
-              <button
-                key={bp.slug}
-                type="button"
-                onClick={() => {
-                  if (onSelectBlogPost) {
-                    onSelectBlogPost(bp.slug);
-                  } else {
-                    window.history.pushState({}, '', `/blog/${bp.slug}`);
-                    window.dispatchEvent(new PopStateEvent('popstate'));
-                  }
-                }}
-                className="text-left p-4 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-emerald-500/50 transition-colors cursor-pointer group flex flex-col justify-between gap-2"
-              >
-                <div>
-                  <div className="text-[11px] font-mono text-emerald-400 mb-1 tabular-nums">{bp.readTime}</div>
-                  <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
-                    {bp.title}
+            {linkedBlogPosts.map((bp) => {
+              const isPrimaryMatch =
+                bp.ctaLink === `/tool/${tool.slug}` ||
+                bp.ctaLink === `/${tool.slug}` ||
+                bp.ctaLink === `/tool/${tool.id}`;
+              return (
+                <button
+                  key={bp.slug}
+                  type="button"
+                  onClick={() => {
+                    if (onSelectBlogPost) {
+                      onSelectBlogPost(bp.slug);
+                    } else {
+                      window.history.pushState({}, '', `/blog/${bp.slug}`);
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }
+                  }}
+                  className={`text-left p-4 rounded-xl border ${
+                    isPrimaryMatch
+                      ? 'border-emerald-500/50 bg-slate-950/95'
+                      : 'border-slate-800 bg-slate-950/80'
+                  } hover:border-emerald-400 transition-colors cursor-pointer group flex flex-col justify-between gap-2.5`}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-mono text-emerald-400 tabular-nums">{bp.readTime}</span>
+                      {isPrimaryMatch && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">
+                          Dedicated Guide
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2">
+                      {bp.title}
+                    </div>
+                    {bp.metaDescription && (
+                      <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                        {bp.metaDescription}
+                      </p>
+                    )}
                   </div>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-sky-400">
-                  <span>Read full guide</span>
-                  <ArrowRight className="w-3 h-3" />
-                </span>
-              </button>
-            ))}
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-sky-400">
+                    <span>{isPrimaryMatch ? 'Read dedicated blog post' : 'Read full guide'}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
