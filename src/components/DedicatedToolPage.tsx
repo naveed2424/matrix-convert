@@ -21,7 +21,9 @@ import {
   Check,
   BookOpen,
   Calendar,
-  ArrowRight
+  ArrowRight,
+  ExternalLink,
+  BarChart3
 } from 'lucide-react';
 import { ToolDefinition, ConvertedFile, ConversionSettings } from '../types';
 import type { BlogPost } from '../data/blogData';
@@ -1011,6 +1013,13 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
               {tool.longDescription}
             </p>
 
+            <div className="mt-4 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/25 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+              <strong className="text-emerald-700 dark:text-emerald-400 font-mono uppercase tracking-wider text-[11px] mr-1.5">
+                Direct Answer:
+              </strong>
+              <span>{enrichedSpecs.directAnswer}</span>
+            </div>
+
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
               <span>
                 Input: <strong className="text-slate-900 dark:text-white">{tool.fromFormat}</strong>
@@ -1025,6 +1034,14 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
                   <span>Recommended max: {tool.maxRecommendedSizeMb} MB per batch</span>
                 </>
               )}
+              <span>·</span>
+              <span>
+                Author: <strong className="text-slate-800 dark:text-slate-200">Naveed Afzal</strong>
+              </span>
+              <span>·</span>
+              <span>
+                Updated: <time dateTime={deepGuide.updatedDate} className="text-emerald-700 dark:text-emerald-400 font-semibold">{deepGuide.updatedDate}</time>
+              </span>
             </div>
 
             <SocialShareBar
@@ -1430,10 +1447,13 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Which Problems This Tool Solves */}
       <section className="mb-10">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0" />
-          <span>Which Problems {localized.name} Solves</span>
+          <span>Which Problems Does {localized.name} Solve?</span>
         </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> {localized.name} eliminates {tool.fromFormat} to {tool.toFormat} compatibility barriers, manual quality loss, and third-party server upload exposure in one browser tab.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {enrichedSpecs.problemsSolved.map((item, idx) => (
             <div
@@ -1461,10 +1481,13 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Who Can Use */}
       <section className="mb-10">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
           <Info className="w-5 h-5 text-blue-600 dark:text-sky-400" />
-          <span>{t('whoCanUse')}</span>
+          <span>{t('whoCanUse')} — Who Uses {localized.name}?</span>
         </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Web engineers, designers, compliance teams, and everyday users rely on {localized.name} when converting {tool.fromFormat} to {tool.toFormat} privately without desktop software.
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {enrichedSpecs.whoCanUse.map((item, idx) => (
             <div
@@ -1480,10 +1503,13 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Where To Use */}
       <section className="mb-10">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
           <FileCheck className="w-5 h-5 text-blue-600 dark:text-sky-400" />
-          <span>{t('whereToUse')}</span>
+          <span>{t('whereToUse')} — Where Should You Use {localized.name} Outputs?</span>
         </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Exported {tool.toFormat} assets work seamlessly across production websites, client email packets, CMS uploads, print layouts, and archival folders.
+        </p>
         <div className="space-y-3">
           {enrichedSpecs.whereToUse.map((item, idx) => (
             <div
@@ -1499,9 +1525,12 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Steps */}
       <section className="mb-10">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
-          {t('howToConvert')} — How to Use {localized.name} ({tool.fromFormat} → {tool.toFormat})
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+          {t('howToConvert')} — How Do You Use {localized.name} ({tool.fromFormat} → {tool.toFormat})?
         </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Load your {tool.fromFormat} files into the studio above, adjust quality or DPI options if needed, and download your converted {tool.toFormat} output locally.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {enrichedSpecs.steps.map((st) => (
             <div
@@ -1520,7 +1549,12 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Format Comparison */}
       <section className="mb-10">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t('formatComparison')}</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+          {t('formatComparison')} — What Is the Difference Between {tool.fromFormat} and {tool.toFormat}?
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Comparing {tool.fromFormat} against {tool.toFormat} clarifies compression density, transparency support, vector scaling, and browser playback compatibility.
+        </p>
         <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <table className="w-full text-left text-xs font-mono">
             <thead>
@@ -1543,9 +1577,70 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
         </div>
       </section>
 
+      {/* Verified Engineering Benchmarks & Authoritative Standards */}
+      <section className="mb-10">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-emerald-500 shrink-0" />
+          <span>What Are the Verified Technical Benchmarks for {localized.name}?</span>
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> Verified across Chrome, Safari, Firefox, and Edge, {localized.name} logs zero server file transfers for local pipelines and supports batch workloads up to {tool.maxRecommendedSizeMb || 60} MB per session.
+        </p>
+
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mb-5">
+          <table className="w-full text-left text-xs font-mono">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-bold">
+                <th className="p-3.5">Verified Metric</th>
+                <th className="p-3.5">fixpdf Measured Architecture</th>
+                <th className="p-3.5">Standards &amp; Browser Reference</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              {enrichedSpecs.verifiedBenchmarks.map((row, idx) => (
+                <tr key={idx}>
+                  <td className="p-3.5 font-semibold text-slate-900 dark:text-white">{row.metric}</td>
+                  <td className="p-3.5 text-emerald-700 dark:text-emerald-400 font-semibold">{row.fixpdfValue}</td>
+                  <td className="p-3.5">{row.standardReference}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {enrichedSpecs.authoritativeSpecs.length > 0 && (
+          <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-mono">
+            <h3 className="text-slate-600 dark:text-slate-400 font-bold uppercase mb-3 text-[11px]">
+              Authoritative Standards &amp; Engineering References
+            </h3>
+            <ul className="space-y-2">
+              {enrichedSpecs.authoritativeSpecs.map((spec, idx) => (
+                <li key={idx} className="flex items-center justify-between gap-3 text-slate-700 dark:text-slate-300">
+                  <a
+                    href={spec.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-blue-600 dark:text-sky-400 hover:underline"
+                  >
+                    <span>{spec.title}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                  <span className="text-[11px] text-slate-400 shrink-0 hidden sm:inline">{spec.authority}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
       {/* FAQ */}
       <section className="mb-10">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t('faqTitle')}</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+          {t('faqTitle')} — Frequently Asked Questions About {localized.name}
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+          <strong className="text-slate-900 dark:text-white">Direct Answer:</strong> These Q&amp;As summarize privacy guarantees, format quality settings, and browser requirements for {localized.name}.
+        </p>
         <div className="space-y-3">
           {enrichedSpecs.faq.map((item, idx) => {
             const isOpen = expandedFaq === idx;

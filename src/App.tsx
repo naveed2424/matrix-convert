@@ -81,16 +81,19 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
     softwareApp: {
       name: found.name,
       description: found.shortDescription,
-      category: found.categoryName
+      category: found.categoryName,
+      dateModified: '2026-12-02'
     }
   });
 
-  const [{ getToolClosestMedia, resolveAbsoluteMediaUrl }, { getEnrichedToolSpecs }] =
+  const [{ getToolClosestMedia, resolveAbsoluteMediaUrl }, { getEnrichedToolSpecs, getToolDeepGuide }] =
     await Promise.all([
       import('./utils/toolMediaMapper'),
       import('./data/toolContentEnrichment')
     ]);
 
+  const specs = getEnrichedToolSpecs(found);
+  const deepGuide = getToolDeepGuide(found);
   const toolOgImage = resolveAbsoluteMediaUrl(getToolClosestMedia(found).imageUrl);
   updatePageSeo({
     title: `${found.name} | fixpdf`,
@@ -105,9 +108,22 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
     softwareApp: {
       name: found.name,
       description: found.shortDescription,
-      category: found.categoryName
+      category: found.categoryName,
+      dateModified: '2026-12-02'
     },
-    faqs: getEnrichedToolSpecs(found).faq
+    article: {
+      headline: deepGuide.editorialTitle,
+      description: deepGuide.llmSummary,
+      datePublished: deepGuide.publishedDate,
+      dateModified: '2026-12-02',
+      keywords: specs.longTailKeywords
+    },
+    howTo: {
+      name: `How to Use ${found.name} (${found.fromFormat} to ${found.toFormat})`,
+      description: found.shortDescription,
+      steps: specs.steps
+    },
+    faqs: specs.faq
   });
 }
 
@@ -296,8 +312,38 @@ export default function App() {
       updatePageSeo({
         title: 'fixpdf — Free Online File & Image Tools | Private, Fast, No Sign-Up',
         description:
-          'Free browser-local image compression, resizing, format conversion, EXIF metadata removal, PDF tools, OCR extraction, and website image auditing.',
-        canonicalPath: pathname
+          'fixpdf (fixpdf.org) is a free browser-local workspace offering 108 PDF, image compression, format conversion, EXIF removal, OCR extraction, and developer tools.',
+        canonicalPath: pathname,
+        article: {
+          headline: 'fixpdf: 108 Free Browser-Local PDF & Image Utilities and Benchmarks',
+          description:
+            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 121 technical guides.',
+          datePublished: '2026-10-01',
+          dateModified: '2026-12-02',
+          keywords: [
+            'free online pdf and image tools without uploading files',
+            'client side webassembly file converter',
+            'compress image to 100kb without watermark',
+            'remove exif metadata from photos locally'
+          ]
+        },
+        faqs: [
+          {
+            question: 'Does fixpdf upload my PDF or image files to external servers?',
+            answer:
+              'No. All core PDF, image compression, format conversion, EXIF removal, QR generation, and developer tools run 100% locally inside your browser using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and Web Workers.'
+          },
+          {
+            question: 'How many free browser tools and guides are on fixpdf.org?',
+            answer:
+              'fixpdf provides 108 individual browser-local file tools paired with 121 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
+          },
+          {
+            question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',
+            answer:
+              'In fixpdf internal benchmarks, converting BMP screenshots to lossless PNG cuts size up to 85%, while converting PNG or JPG hero images to WebP or AVIF reduces image payloads by 35% to 85%.'
+          }
+        ]
       });
       syncDiscoveryItemListSchema(TOOLS_DATA, cachedBlogPosts || []);
       trackPageView(pathname);

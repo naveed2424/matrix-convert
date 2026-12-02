@@ -15,6 +15,19 @@ export interface PageSeoMetadata {
     name: string;
     description: string;
     category?: string;
+    dateModified?: string;
+  };
+  article?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified: string;
+    keywords?: string[];
+  };
+  howTo?: {
+    name: string;
+    description: string;
+    steps: { step: number; title: string; description: string }[];
   };
   faqs?: { question: string; answer: string }[];
 }
@@ -102,7 +115,7 @@ export function updatePageSeo(meta: PageSeoMetadata) {
 
   syncHreflangLinks(baseCanonicalUrl, meta.noindex);
 
-  // Inject dynamic BreadcrumbList / WebApplication / FAQPage JSON-LD without fake ratings
+  // Inject dynamic BreadcrumbList / WebApplication / Article / HowTo / FAQPage JSON-LD
   const scriptId = 'fixpdf-route-jsonld';
   let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
   const graph: any[] = [];
@@ -127,9 +140,15 @@ export function updatePageSeo(meta: PageSeoMetadata) {
       applicationCategory: meta.softwareApp.category || 'UtilitiesApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires HTML5 Canvas and JavaScript enabled.',
+      dateModified: meta.softwareApp.dateModified || '2026-12-02',
       url: canonicalUrl,
       image: socialImage,
       description: meta.softwareApp.description,
+      author: {
+        '@type': 'Person',
+        name: 'Naveed Afzal',
+        url: `${SITE_ORIGIN}/portfolio`
+      },
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -143,9 +162,57 @@ export function updatePageSeo(meta: PageSeoMetadata) {
     });
   }
 
+  if (meta.article) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: meta.article.headline,
+      description: meta.article.description,
+      datePublished: meta.article.datePublished,
+      dateModified: meta.article.dateModified,
+      mainEntityOfPage: canonicalUrl,
+      image: [socialImage],
+      author: {
+        '@type': 'Person',
+        name: 'Naveed Afzal',
+        jobTitle: 'Founder & Lead Writer at fixpdf',
+        url: `${SITE_ORIGIN}/portfolio`
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'fixpdf',
+        url: `${SITE_ORIGIN}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_ORIGIN}/favicon.svg`
+        }
+      },
+      ...(meta.article.keywords && meta.article.keywords.length > 0
+        ? { keywords: meta.article.keywords.join(', ') }
+        : {})
+    });
+  }
+
+  if (meta.howTo && meta.howTo.steps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${canonicalUrl}#howto`,
+      name: meta.howTo.name,
+      description: meta.howTo.description,
+      step: meta.howTo.steps.map((st) => ({
+        '@type': 'HowToStep',
+        position: st.step,
+        name: st.title,
+        text: st.description
+      }))
+    });
+  }
+
   if (meta.faqs && meta.faqs.length > 0) {
     graph.push({
       '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      url: canonicalUrl,
       mainEntity: meta.faqs.map((item) => ({
         '@type': 'Question',
         name: item.question,

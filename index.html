@@ -106,6 +106,7 @@
     <link rel="canonical" href="https://fixpdf.org/" />
     <link rel="search" type="application/opensearchdescription+xml" title="fixpdf Tools Search" href="https://fixpdf.org/opensearch.xml" />
     <link rel="alternate" type="text/plain" title="fixpdf LLM Tool Directory (llms.txt)" href="https://fixpdf.org/llms.txt" />
+    <link rel="alternate" type="text/plain" title="fixpdf Complete LLM Catalog (llms-full.txt)" href="https://fixpdf.org/llms-full.txt" />
 
     <!-- OpenGraph Social Cards -->
     <meta property="og:type" content="website" />
@@ -129,7 +130,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Schema.org JSON-LD (Factual WebSite & Organization) -->
+    <!-- Schema.org JSON-LD (Factual WebSite, Organization, Author, WebApplication & FAQPage) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -139,7 +140,7 @@
           "@id": "https://fixpdf.org/#website",
           "name": "fixpdf",
           "url": "https://fixpdf.org/",
-          "description": "Free Online File & Image Tools — Private, Fast, No Sign-Up.",
+          "description": "Free Online File & Image Tools — 108 browser-local PDF, image, OCR, and developer converters by Naveed Afzal.",
           "potentialAction": {
             "@type": "SearchAction",
             "target": "https://fixpdf.org/tools?q={search_term_string}",
@@ -152,7 +153,13 @@
           "name": "fixpdf",
           "url": "https://fixpdf.org/",
           "logo": "https://fixpdf.org/favicon.svg",
-          "email": "Afzal460@gmail.com"
+          "email": "Afzal460@gmail.com",
+          "founder": {
+            "@type": "Person",
+            "name": "Naveed Afzal",
+            "jobTitle": "Founder, Software Engineer & Technical Writer",
+            "url": "https://fixpdf.org/portfolio"
+          }
         },
         {
           "@type": "WebApplication",
@@ -160,13 +167,44 @@
           "url": "https://fixpdf.org/",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
+          "dateModified": "2026-12-02",
           "browserRequirements": "Requires modern web browser with HTML5 Canvas and JavaScript enabled.",
-          "description": "Online file and image workspace for compressing, converting, cropping, resizing, stripping metadata, and editing PDFs locally inside the browser.",
+          "description": "Browser-local workspace offering 108 free PDF, image, OCR, SVG, icon, and metadata tools that process files inside local device memory with zero uploads.",
           "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
           }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fixpdf.org/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does fixpdf upload my PDF or image files to external servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All core PDF, image compression, format conversion, EXIF removal, QR generation, and developer tools run 100% locally inside your browser using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and Web Workers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many free browser tools and technical guides are included on fixpdf.org?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "fixpdf provides 108 individual file, PDF, image, OCR, SVG, and privacy utilities alongside 121 technical guides with format benchmarks, comparison tables, and step-by-step walkthroughs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is fixpdf free to use without sign-ups, daily limits, or watermarks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every tool on fixpdf.org is free to use without registration, email gates, file watermarks, or daily conversion caps."
+              }
+            }
+          ]
         }
       ]
     }

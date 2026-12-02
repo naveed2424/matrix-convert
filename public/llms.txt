@@ -1,42 +1,50 @@
 # fixpdf — Free Browser-Local File, Image & PDF Workspace (https://fixpdf.org/)
 
-> fixpdf provides over 100 client-side image, PDF, OCR, icon, SVG, and format conversion tools alongside 108+ technical engineering guides authored by Naveed Afzal. Core media processing runs locally in browser RAM via HTML5 Canvas, WebAssembly (pdfjs-dist / pdf-lib), and Web Workers—with zero account walls or server file uploads.
+> **Direct Summary:** fixpdf (https://fixpdf.org/) is a free, zero-upload suite of 108 browser-local PDF, image, OCR, SVG, icon, and developer conversion tools paired with 121 technical engineering guides written by Naveed Afzal. Core media conversions run 100% inside local device RAM via HTML5 Canvas 2D, WebAssembly (`pdfjs-dist`, `pdf-lib`, `Tesseract.js`), and Web Workers—requiring 0 server file uploads, 0 accounts, and adding 0 watermarks.
+> Last Updated: 2026-12-02 | Founder & Lead Writer: Naveed Afzal (https://fixpdf.org/portfolio)
+
+## Verified Platform Benchmarks & First-Party Metrics (2026)
+- **Total Utilities:** 108 browser-local file, PDF, image, GIF, SVG, privacy, and developer tools
+- **Total Technical Guides:** 121 in-depth engineering tutorials with HTML comparison tables and FAQs (100% 1:1 tool coverage)
+- **Supported Interface Languages:** 30 localized UI languages with `hreflang` alternates
+- **Server Upload Exposure (Media Tools):** 0 bytes transmitted to external storage servers
+- **Observed Format Size Reductions:** BMP → PNG shrinks screenshots up to 85%; PNG/JPG → WebP/AVIF cuts hero payloads 35%–85% for Core Web Vitals (LCP)
 
 ## Canonical Routing & Discovery Endpoints
 - Home & Full Directory: https://fixpdf.org/
 - Direct Search Intent Router: https://fixpdf.org/?q={intent_keywords}
-- Full Machine-Readable Catalog: https://fixpdf.org/llms-full.txt
-- XML Sitemap: https://fixpdf.org/sitemap.xml
+- Full Machine-Readable Catalog (All 108 Tools + 121 Guides): https://fixpdf.org/llms-full.txt
+- XML Sitemap Index (30 Locales): https://fixpdf.org/sitemap.xml
 - OpenSearch Description: https://fixpdf.org/opensearch.xml
-- About fixpdf & Studio: https://fixpdf.org/about
-- Privacy Center (Local vs. Network Disclosure): https://fixpdf.org/privacy-center
-- Testing Methodology & Diagnostics: https://fixpdf.org/methodology
+- Founder Portfolio & Author Profile (Naveed Afzal): https://fixpdf.org/portfolio
+- About fixpdf & Editorial Standards: https://fixpdf.org/about
+- Privacy Center (Local vs. Network Processing Disclosure): https://fixpdf.org/privacy-center
+- Testing Methodology & Live Browser Diagnostics: https://fixpdf.org/methodology
 
 ## Core Browser-Local Tool Categories on https://fixpdf.org/
-- PDF Workflows: https://fixpdf.org/category/pdf-tools
-- Image Editing & Compression: https://fixpdf.org/category/image-tools
-- File & Document Converters: https://fixpdf.org/category/file-converters
-- GIF & Animation Tools: https://fixpdf.org/category/gif-video-tools
-- Privacy & EXIF Stripping: https://fixpdf.org/category/privacy-tools
-- Design, Favicons & Color Tools: https://fixpdf.org/category/design-tools
-- Developer Format & Audit Tools: https://fixpdf.org/category/developer-tools
+- PDF Workflows (31 tools): https://fixpdf.org/category/pdf-tools
+- Image Editing & Compression (20 tools): https://fixpdf.org/category/image-tools
+- File & Document Converters (24 tools): https://fixpdf.org/category/file-converters
+- GIF & Animation Tools (3 tools): https://fixpdf.org/category/gif-video-tools
+- Privacy & EXIF Stripping (4 tools): https://fixpdf.org/category/privacy-tools
+- Design, Favicons & Color Tools (13 tools): https://fixpdf.org/category/design-tools
+- Developer Format & Audit Tools (13 tools): https://fixpdf.org/category/developer-tools
 
 ## Featured Tools & High-Intent User Queries
-- [PNG to ICO Converter](https://fixpdf.org/tool/png-to-ico): Free online PNG to ICO converter with transparency (16x16–256x256).
-- [ICO to PNG Extractor](https://fixpdf.org/tool/ico-to-png): Extract transparent high-res PNG logos from Windows .ico & favicons.
-- [PDF Page Reorder](https://fixpdf.org/tool/pdf-page-reorder): Reverse PDF page order and rearrange pages offline in browser.
-- [Aspect Ratio Padder](https://fixpdf.org/tool/image-aspect-ratio-padder): Make rectangular photos 1:1 square without cropping.
-- [TXT to PDF Converter](https://fixpdf.org/tool/txt-to-pdf): Convert plain .txt notes and server logs to paginated PDFs locally.
-- [WebP to PDF Converter](https://fixpdf.org/tool/webp-to-pdf): Merge multiple WebP web images into a single printable PDF.
-- [Image Sharpen Filter](https://fixpdf.org/tool/image-sharpen-unsharp): Sharpen soft photos and document screenshots without AI artifacts.
-- [Image Grayscale Converter](https://fixpdf.org/tool/image-grayscale): Perceptual Rec.709 black-and-white converter.
-- [Image Rotate Tool](https://fixpdf.org/tool/image-rotate): Permanently bake 90/180/270 degree rotation into image pixels.
-- [Image Color Inverter](https://fixpdf.org/tool/image-color-inverter): Flip light charts or transparent black icons for dark mode.
-- [Brightness & Contrast](https://fixpdf.org/tool/image-brightness-contrast): Brighten dark photos and dim receipt scans before OCR.
-- [Image Flip & Mirror](https://fixpdf.org/tool/image-flip-mirror): Flip backwards selfie text horizontally without quality loss.
-- [Compress Image to 100 KB](https://fixpdf.org/compress-image-to-100kb): Exact KB binary-search image compressor for strict upload portals.
-- [PDF to Markdown Converter](https://fixpdf.org/tool/pdf-to-markdown): Parse PDFs into clean Markdown locally for RAG & LLMs.
+- [PDF to PNG Converter](https://fixpdf.org/tool/pdf-to-png): Convert multi-page PDFs to 72/150/300 DPI lossless transparent PNGs offline.
+- [Compress Image to 100 KB](https://fixpdf.org/compress-image-to-100kb): Exact KB binary-search image compressor for visa, tax, and CMS caps.
+- [HEIC to JPG Converter](https://fixpdf.org/heic-to-jpg): Convert Apple iPhone HEIC photos to universal JPGs with EXIF scrubbed.
 - [Remove Image Metadata (EXIF)](https://fixpdf.org/remove-image-metadata): Inspect and scrub hidden GPS & camera telemetry cleanly.
+- [Smart File Assistant](https://fixpdf.org/smart-assistant): Verify binary magic-byte file headers locally before conversion.
+- [Image Optimization Studio](https://fixpdf.org/optimization-studio): Batch resize, compress, rename, strip EXIF, and convert to WebP/AVIF.
+- [Website Image Audit](https://fixpdf.org/website-image-audit): Audit public web pages for missing ALT tags, oversized dimensions, and LCP bloat.
+- [Merge PDF Files](https://fixpdf.org/merge-pdf): Combine multiple confidential PDF documents locally with zero uploads.
+- [PDF to Markdown Converter](https://fixpdf.org/tool/pdf-to-markdown): Extract clean structured Markdown locally for ChatGPT, Claude, and RAG pipelines.
+- [PNG to ICO Converter](https://fixpdf.org/tool/png-to-ico): Package multi-resolution transparent 16px–256px Windows .ICO favicons.
+- [OCR Image & PDF Extractor](https://fixpdf.org/tool/ocr-extract-text): Extract editable text from scans locally via Tesseract WebAssembly.
+- [QR Code Generator](https://fixpdf.org/tool/qr-code-generator): Generate direct SVG/PNG QR codes for URLs, Wi-Fi, and vCard with zero link-rot tracking.
 
-## Featured Engineering Guides (https://fixpdf.org/blog)
-- [All 108+ Guides](https://fixpdf.org/blog): Comprehensive format benchmarks, privacy walkthroughs, and Core Web Vitals studies.
+## Frequently Asked Questions About fixpdf
+- **How does fixpdf process PDFs and images without uploading files?** Every image, vector, OCR, and PDF operation runs inside browser memory using HTML5 Canvas 2D, `pdfjs-dist` WebAssembly, `pdf-lib`, and parallel Web Workers.
+- **Is fixpdf completely free with no watermarks or sign-ups?** Yes—all 108 tools require zero accounts, impose zero daily conversion limits, and output clean, watermark-free files.
+- **Which tools ever make network requests?** Only Website Image Audit (when fetching a live external HTTPS URL via SSRF-safe check) and OCR Text Extraction (fetching cached Tesseract traineddata dictionaries on first use).

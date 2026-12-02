@@ -93,10 +93,14 @@ async function buildMultiLocaleSitemapsInNode(rootDir: string, baseUrl?: string)
   const fn = new Function('exports', 'require', 'module', compiledCode);
   fn(mod.exports, nodeRequire, mod);
 
-  return mod.exports.generateMultiLocaleSitemaps(baseUrl ? { baseUrl } : {});
+  return {
+    bundle: mod.exports.generateMultiLocaleSitemaps(baseUrl ? { baseUrl } : {}),
+    llmsFullTxt: mod.exports.generateLlmsFullTxt(baseUrl)
+  };
 }
 
-function writeMultiLocaleSitemapsToDir(targetDir: string, bundle: any) {
+function writeMultiLocaleSitemapsToDir(targetDir: string, generated: any) {
+  const { bundle, llmsFullTxt } = generated;
   const perLocaleDir = path.join(targetDir, 'sitemaps');
   fs.mkdirSync(perLocaleDir, { recursive: true });
   for (const existing of fs.readdirSync(perLocaleDir)) {
@@ -105,6 +109,9 @@ function writeMultiLocaleSitemapsToDir(targetDir: string, bundle: any) {
     }
   }
   fs.writeFileSync(path.join(targetDir, 'sitemap.xml'), bundle.indexXml, 'utf8');
+  if (llmsFullTxt) {
+    fs.writeFileSync(path.join(targetDir, 'llms-full.txt'), llmsFullTxt, 'utf8');
+  }
   for (const item of bundle.locales) {
     fs.writeFileSync(path.join(targetDir, item.filename), item.xml, 'utf8');
   }
@@ -126,13 +133,21 @@ function fixpdfDynamicSitemapPlugin(): Plugin {
           return next();
         }
         const localeCode = matchLocaleSitemapPath(pathname);
-        if (pathname !== '/sitemap.xml' && !localeCode) {
+        if (pathname !== '/sitemap.xml' && pathname !== '/llms-full.txt' && !localeCode) {
           return next();
         }
         try {
           const parsedUrl = new URL(rawUrl, 'http://localhost');
           const customBase = parsedUrl.searchParams.get('baseUrl') || undefined;
           const mod = await server.ssrLoadModule('/src/utils/sitemapGenerator.ts');
+          if (pathname === '/llms-full.txt') {
+            const txtPayload = mod.generateLlmsFullTxt(customBase);
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(req.method === 'HEAD' ? undefined : txtPayload);
+            return;
+          }
           let xmlPayload: string | undefined;
           if (pathname === '/sitemap.xml') {
             xmlPayload = mod.generateMultiLocaleSitemaps(customBase ? { baseUrl: customBase } : {}).indexXml;
@@ -161,13 +176,19 @@ function fixpdfDynamicSitemapPlugin(): Plugin {
           return next();
         }
         const localeCode = matchLocaleSitemapPath(pathname);
-        if (pathname !== '/sitemap.xml' && !localeCode) {
+        if (pathname !== '/sitemap.xml' && pathname !== '/llms-full.txt' && !localeCode) {
           return next();
         }
         try {
           const parsedUrl = new URL(rawUrl, 'http://localhost');
           const customBase = parsedUrl.searchParams.get('baseUrl') || undefined;
-          const bundle = await buildMultiLocaleSitemapsInNode(__dirname, customBase);
+          const { bundle, llmsFullTxt } = await buildMultiLocaleSitemapsInNode(__dirname, customBase);
+          if (pathname === '/llms-full.txt') {
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end(req.method === 'HEAD' ? undefined : llmsFullTxt);
+            return;
+          }
           const xmlPayload =
             pathname === '/sitemap.xml'
               ? bundle.indexXml
@@ -183,12 +204,12 @@ function fixpdfDynamicSitemapPlugin(): Plugin {
     },
     async closeBundle() {
       try {
-        const bundle = await buildMultiLocaleSitemapsInNode(__dirname);
+        const generated = await buildMultiLocaleSitemapsInNode(__dirname);
         const publicDir = path.resolve(__dirname, 'public');
         const distDir = path.resolve(__dirname, 'dist');
-        writeMultiLocaleSitemapsToDir(publicDir, bundle);
+        writeMultiLocaleSitemapsToDir(publicDir, generated);
         if (fs.existsSync(distDir)) {
-          writeMultiLocaleSitemapsToDir(distDir, bundle);
+          writeMultiLocaleSitemapsToDir(distDir, generated);
         }
       } catch (err) {
         console.warn('[fixpdf-dynamic-sitemap] Build-time generation skipped:', err);

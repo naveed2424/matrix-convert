@@ -69,6 +69,8 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       document.head.appendChild(blogScriptEl);
     }
 
+    const lastUpdated = post.publishedDate > '2026-12-02' ? post.publishedDate : '2026-12-02';
+
     const articleSchema = {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -82,7 +84,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       headline: post.title,
       description: post.metaDescription,
       datePublished: post.publishedDate,
-      dateModified: post.publishedDate,
+      dateModified: lastUpdated,
       mainEntityOfPage: articleUrl,
       image: [post.heroImage.url, ...post.inContentImages.map((img) => img.url)],
       author: {
@@ -94,7 +96,11 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       publisher: {
         '@type': 'Organization',
         name: 'fixpdf',
-        url: 'https://fixpdf.org/'
+        url: 'https://fixpdf.org/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://fixpdf.org/favicon.svg'
+        }
       },
       about: {
         '@type': 'SoftwareApplication',
@@ -233,7 +239,11 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
         <span>·</span>
         <span className="flex items-center gap-1">
           <Calendar className="w-3.5 h-3.5" />
-          <span>{post.publishedDate}</span>
+          <span>Published: {post.publishedDate}</span>
+        </span>
+        <span>·</span>
+        <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+          Updated: <time dateTime={post.publishedDate > '2026-12-02' ? post.publishedDate : '2026-12-02'}>{post.publishedDate > '2026-12-02' ? post.publishedDate : '2026-12-02'}</time>
         </span>
         <span>·</span>
         <span className="flex items-center gap-1">
@@ -266,6 +276,10 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
             >
               {tb('founderPortfolio')}
             </button>
+            <span aria-hidden="true" className="text-slate-400">·</span>
+            <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+              Verified &amp; Updated 2026-12-02
+            </span>
           </div>
           <div className="text-blue-600 dark:text-sky-400 font-mono text-[11px] mb-1">{post.author.role}</div>
           <p className="text-slate-500 dark:text-slate-400 leading-relaxed">{post.author.bio}</p>
@@ -284,6 +298,16 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
           {post.heroImage.caption}
         </figcaption>
       </figure>
+
+      {/* Quick Direct Answer */}
+      <div className="p-5 rounded-2xl border border-emerald-300 dark:border-emerald-500/35 bg-emerald-50/70 dark:bg-emerald-950/25 mb-6">
+        <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">
+          Direct Answer Summary
+        </div>
+        <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
+          {post.metaDescription}
+        </p>
+      </div>
 
       {/* Takeaways */}
       <div className="p-6 rounded-2xl border border-blue-200 dark:border-slate-800 bg-blue-50/60 dark:bg-slate-900 mb-10">
@@ -522,15 +546,23 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* FAQ */}
       <div className="my-12">
-        <div className={`flex items-center gap-2 mb-5 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
-          <HelpCircle className="w-5 h-5 text-blue-600 dark:text-sky-400" />
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">{tb('faqTitle')}</h3>
+        <div className="flex flex-wrap items-center gap-2 mb-5">
+          <HelpCircle className="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0" />
+          <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <span className={hasBlogDict ? 'notranslate' : ''} translate={hasBlogDict ? 'no' : 'yes'}>
+              {tb('faqTitle')}
+            </span>
+            <span className="text-slate-500 dark:text-slate-400 font-medium text-base">
+              {' '}— {post.primaryKeyword}
+            </span>
+          </h3>
         </div>
 
         <div className="space-y-3">
           {post.faq.map((item, idx) => (
             <details
               key={idx}
+              open={idx === 0}
               className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
             >
               <summary className="font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">

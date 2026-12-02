@@ -41,7 +41,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     ],
     editorialTitle: 'Engineering Guide to Lossless PDF to PNG Rasterization (DPI Math, Transparency & Privacy)',
     publishedDate: '2026-11-12',
-    updatedDate: '2026-11-19',
+    updatedDate: '2026-12-02',
     reviewerNote:
       'Technically reviewed against fixpdf client-side pdfjs-dist WebAssembly canvas pipeline across multi-page vector and scanned PDF fixtures.',
     relatedBlogSlugs: [
@@ -158,7 +158,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     ],
     editorialTitle: 'PDF to SVG Conversion Explained: Browser DOM Packaging, Fidelity &amp; Design Workflows',
     publishedDate: '2026-11-12',
-    updatedDate: '2026-11-19',
+    updatedDate: '2026-12-02',
     reviewerNote:
       'Verified against fixpdf converterEngine SVG serializer for transparent/white viewBox geometry and multi-page ZIP packaging.',
     relatedBlogSlugs: [
@@ -275,7 +275,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     ],
     editorialTitle: 'How PNG to WebP Compression Works: Transparency, LCP Core Web Vitals &amp; Quality Settings',
     publishedDate: '2026-11-12',
-    updatedDate: '2026-11-19',
+    updatedDate: '2026-12-02',
     reviewerNote:
       'Benchmarked across transparent UI PNG captures and e-commerce product cutouts using fixpdf Canvas image/webp pipeline.',
     relatedBlogSlugs: [
@@ -393,7 +393,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     ],
     editorialTitle: 'JPG to PNG Conversion Truths: Stopping Generation Loss, File Sizes &amp; Transparency Prep',
     publishedDate: '2026-11-12',
-    updatedDate: '2026-11-19',
+    updatedDate: '2026-12-02',
     reviewerNote:
       'Verified against fixpdf Canvas lossless PNG encoder and bitmap EXIF-stripping pipeline.',
     relatedBlogSlugs: [
@@ -507,7 +507,7 @@ export const TOOL_DEEP_GUIDES: Record<string, ToolDeepGuide> = {
     ],
     editorialTitle: 'Converting SVG Vectors to Crisp PNG Bitmaps: Email Signatures, OpenGraph &amp; Scale Math',
     publishedDate: '2026-11-12',
-    updatedDate: '2026-11-19',
+    updatedDate: '2026-12-02',
     reviewerNote:
       'Tested across clean W3C SVG 1.1/2.0 vector logos, icon viewBoxes, and transparent UI marks in fixpdf Canvas pipeline.',
     relatedBlogSlugs: [

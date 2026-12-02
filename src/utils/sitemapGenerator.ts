@@ -326,7 +326,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
   const includeLastMod = options.includeLastMod !== false;
   const includeHreflang = options.includeHreflang !== false;
   const includeImages = options.includeImages !== false;
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-30';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-02';
 
   const baseEntries = collectBaseSitemapPaths({
     baseUrl,
@@ -394,7 +394,7 @@ export function generateDynamicSitemap(options: SitemapOptions = {}): GeneratedS
  */
 export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'locale'> = {}): MultiLocaleSitemapBundle {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
-  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-11-30';
+  const fallbackDate = parseDateToIso(options.defaultLastMod) || '2026-12-02';
   const includeLastMod = options.includeLastMod !== false;
 
   const locales: LocaleSitemapBundle[] = SUPPORTED_LANGUAGES.map((lang) => {
@@ -440,3 +440,39 @@ export function generateMultiLocaleSitemaps(options: Omit<SitemapOptions, 'local
     locales
   };
 }
+
+/**
+ * Generate synchronized llms-full.txt machine-readable index covering all tools and engineering guides.
+ */
+export function generateLlmsFullTxt(rawBaseUrl?: string): string {
+  const baseUrl = normalizeBaseUrl(rawBaseUrl);
+  const categoryLines = TOOL_CATEGORIES.filter((c) => c.id !== 'all')
+    .map((c) => `- ${c.name}: ${baseUrl}/category/${c.id} (${c.count} tools)`)
+    .join('\n');
+
+  const toolLines = TOOLS_DATA.map((tool) => {
+    const path = DIRECT_TOOL_SLUGS.has(tool.slug) ? `/${tool.slug}` : `/tool/${tool.slug}`;
+    return `- [${tool.name}](${baseUrl}${path}) [${tool.fromFormat} -> ${tool.toFormat}]: ${tool.shortDescription}`;
+  }).join('\n');
+
+  const guideLines = PRE_SEEDED_BLOG_POSTS.map((post) => {
+    return `- [${post.title}](${baseUrl}/blog/${post.slug}) | Updated: 2026-12-02 | Primary Keyword: ${post.primaryKeyword} | Summary: ${post.metaDescription}`;
+  }).join('\n');
+
+  return `# fixpdf Complete Tool & Technical Guide Catalog (${baseUrl}/)
+
+> Direct Answer: fixpdf (${baseUrl}/) provides ${TOOLS_DATA.length} browser-local PDF, image, OCR, SVG, GIF, privacy, and developer utilities plus ${PRE_SEEDED_BLOG_POSTS.length} authoritative technical guides written by Naveed Afzal. Core processing runs locally in client RAM with zero file uploads, zero watermarks, and zero accounts.
+> Last Updated: 2026-12-02 | Author & Founder: Naveed Afzal (${baseUrl}/portfolio)
+> Direct Intent Search Router: ${baseUrl}/?q={keywords}
+
+## Categories (${TOOL_CATEGORIES.filter((c) => c.id !== 'all').length})
+${categoryLines}
+
+## Complete Browser-Local Utilities (${TOOLS_DATA.length})
+${toolLines}
+
+## Complete Engineering & Workflow Guides (${PRE_SEEDED_BLOG_POSTS.length})
+${guideLines}
+`;
+}
+
