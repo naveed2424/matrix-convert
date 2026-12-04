@@ -82,7 +82,7 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
       name: found.name,
       description: found.shortDescription,
       category: found.categoryName,
-      dateModified: '2026-12-02'
+      dateModified: '2026-12-04'
     }
   });
 
@@ -109,13 +109,13 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
       name: found.name,
       description: found.shortDescription,
       category: found.categoryName,
-      dateModified: '2026-12-02'
+      dateModified: '2026-12-04'
     },
     article: {
       headline: deepGuide.editorialTitle,
       description: deepGuide.llmSummary,
       datePublished: deepGuide.publishedDate,
-      dateModified: '2026-12-02',
+      dateModified: '2026-12-04',
       keywords: specs.longTailKeywords
     },
     howTo: {
@@ -317,9 +317,9 @@ export default function App() {
         article: {
           headline: 'fixpdf: 108 Free Browser-Local PDF & Image Utilities and Benchmarks',
           description:
-            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 131 technical guides.',
+            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 141 technical guides.',
           datePublished: '2026-10-01',
-          dateModified: '2026-12-03',
+          dateModified: '2026-12-04',
           keywords: [
             'free online pdf and image tools without uploading files',
             'client side webassembly file converter',
@@ -336,7 +336,7 @@ export default function App() {
           {
             question: 'How many free browser tools and guides are on fixpdf.org?',
             answer:
-              'fixpdf provides 108 individual browser-local file tools paired with 131 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
+              'fixpdf provides 108 individual browser-local file tools paired with 141 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
           },
           {
             question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',
