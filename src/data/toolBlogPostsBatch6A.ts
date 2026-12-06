@@ -108,9 +108,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <h2>4. Connecting GIF Frame Extraction to Multi-Tool Pipelines</h2>
       <p>Extracting a clean still frame is rarely the final creative milestone. Teams running product releases or SEO audits frequently pair <a href="/tool/gif-to-png">GIF to PNG</a> with complementary browser utilities across <strong>fixpdf.org</strong>:</p>
       <ul>
-        <li><strong>Shrink Oversized Source Loops First:</strong> Before capturing release GIF documentation for Notion or Slack, trim excess megabytes using <a href="/tool/gif-compressor">GIF Compressor</a> (covered in our <a href="/blog/gif-compressor-shrink-animated-gif-under-2mb-discord-slack-guide">GIF compression guide</a>) or examine binary streams in our <a href="/blog/gif-to-frames-split-animated-gif-extract-keyframes-guide">animated keyframe deep-dive</a>.</li>
+        <li><strong>Shrink Oversized Source Loops First:</strong> Before capturing release GIF documentation for Notion or Slack, trim excess megabytes using <a href="/tool/gif-compressor">GIF Compressor</a> (covered in our <a href="/blog/gif-compressor-shrink-animated-gif-under-2mb-discord-slack-guide">GIF compression guide</a>) or examine binary streams in our <a href="/blog/how-to-make-an-animated-gif-from-screenshots-without-watermark">animated GIF creation guide</a>.</li>
         <li><strong>Convert Static Captures Into Crisp Vectors or Stickers:</strong> When a GIF contains a simple UI icon or monochrome brand emblem, convert the extracted PNG into crisp scalable geometry via <a href="/tool/png-to-svg">PNG to SVG</a> or round off sharp screenshot edges with <a href="/tool/image-round-corners">Image Round Corners</a>.</li>
-        <li><strong>Assemble Annotated Contact Sheets:</strong> Combine extracted workflow milestones side by side inside <a href="/tool/collage-grid-maker">Collage Grid Maker</a> for release notes or sprint retrospectives.</li>
+        <li><strong>Assemble Annotated Contact Sheets:</strong> Combine extracted workflow milestones side by side inside <a href="/tool/image-collage-grid">Collage Grid Maker</a> for release notes or sprint retrospectives.</li>
       </ul>
 
       <h2>5. Troubleshooting Color Banding &amp; Jagged Transparent Halos</h2>
@@ -132,7 +132,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       },
       {
         anchor: 'Build Visual Feature Grids with Collage Maker',
-        url: '/tool/collage-grid-maker',
+        url: '/tool/image-collage-grid',
         description: 'Arrange extracted UI stills side by side into crisp changelog contact sheets.'
       }
     ],
@@ -272,9 +272,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <h2>4. Connecting Bidirectional Data &amp; Audit Workflows</h2>
       <p>Enterprise integration architects on <strong>fixpdf.org</strong> seamlessly chain structured data converters across browser tabs without installing heavy desktop IDEs:</p>
       <ul>
-        <li><strong>Round-Trip XML Inspection:</strong> Need to decode an incoming partner XML response back into TypeScript interfaces? Run it through <a href="/tool/xml-to-json">XML to JSON</a> (see our <a href="/blog/xml-to-json-converter-parse-soap-feeds-clean-objects-guide">XML to JSON integration guide</a>).</li>
+        <li><strong>Round-Trip XML Inspection:</strong> Need to decode an incoming partner XML response back into TypeScript interfaces? Run it through <a href="/tool/xml-to-json">XML to JSON</a> (see our <a href="/blog/xml-to-json-converter-preserve-attributes-arrays-browser-domparser-guide">XML to JSON integration guide</a>).</li>
         <li><strong>Produce Printable Compliance Archives:</strong> When external auditors request readable sign-off copies of JSON configuration states, render crisp syntax-clean pages with <a href="/tool/json-to-pdf">JSON to PDF Monospace Exporter</a> or parse invoice PDFs back into machine structures via <a href="/tool/pdf-to-json">PDF to JSON</a>.</li>
-        <li><strong>Spreadsheet &amp; CSV Bridges:</strong> Flatten relational records cleanly using <a href="/tool/csv-to-json">CSV to JSON</a> (detailed in our <a href="/blog/csv-to-json-converter-spreadsheet-api-pipeline-guide">CSV-to-JSON pipeline guide</a>) before serializing into enterprise XML manifests.</li>
+        <li><strong>Spreadsheet &amp; CSV Bridges:</strong> Flatten relational records cleanly using <a href="/tool/csv-to-json">CSV to JSON</a> (detailed in our <a href="/blog/csv-to-json-parser-rfc4180-clean-api-fixtures-browser-guide">CSV-to-JSON pipeline guide</a>) before serializing into enterprise XML manifests.</li>
       </ul>
 
       <h2>5. Troubleshooting Common XML Validation Errors</h2>
@@ -437,12 +437,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <p>Before sending large training decks to an office copier or external print shop, power users regularly combine <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout</a> with complementary document cleaners on <strong>fixpdf.org</strong>:</p>
       <ul>
         <li><strong>Slash Color Toner Costs Further:</strong> Run your newly imposed 2-up deck through <a href="/tool/pdf-grayscale">PDF Grayscale Ink-Saver</a> (see our <a href="/blog/pdf-grayscale-converter-black-and-white-print-ink-saver-guide">grayscale toner-saving guide</a>) so slides with saturated blue gradients print cleanly on monochrome copiers without wasting color cartridges.</li>
-        <li><strong>Strip Blank Filler Pages First:</strong> Remove empty trailing scanner sheets before pairing pages side-by-side using <a href="/tool/pdf-remove-blank-pages">Remove Blank PDF Pages</a> (covered in our <a href="/blog/pdf-remove-blank-pages-clean-duplex-scans-automatically-guide">duplex blank-page cleanup guide</a>).</li>
-        <li><strong>Flatten Editable Annotations &amp; Stamp Reference Numbers:</strong> Lock fillable student form inputs via <a href="/tool/pdf-flatten">Flatten PDF Forms</a> or stamp clean legal discovery IDs using <a href="/tool/pdf-bates-numbering">PDF Bates Numbering</a>.</li>
+        <li><strong>Strip Blank Filler Pages First:</strong> Remove empty trailing scanner sheets before pairing pages side-by-side using <a href="/tool/pdf-blank-page-remover">Remove Blank PDF Pages</a> (covered in our <a href="/blog/pdf-blank-page-remover-clean-duplex-scans-contracts-locally-guide">duplex blank-page cleanup guide</a>).</li>
+        <li><strong>Flatten Editable Annotations &amp; Stamp Reference Numbers:</strong> Lock fillable student form inputs via <a href="/tool/pdf-flatten">Flatten PDF Forms</a> or stamp clean legal discovery IDs using <a href="/tool/pdf-page-numberer">PDF Page &amp; Bates Numberer</a>.</li>
       </ul>
 
       <h2>5. Troubleshooting Odd Page Counts &amp; Mixed Orientations</h2>
-      <p>When a source PDF contains an odd number of pages—such as a 15-slide presentation—the final landscape sheet displays Page 15 cleanly positioned in the left slot with a balanced clean white right panel rather than stretching the final slide unnaturally across both columns. If your packet mixes landscape and portrait slides, split or reorder problem pages first inside <a href="/tool/pdf-page-organizer">PDF Page Organizer</a> before running 2-up imposition.</p>
+      <p>When a source PDF contains an odd number of pages—such as a 15-slide presentation—the final landscape sheet displays Page 15 cleanly positioned in the left slot with a balanced clean white right panel rather than stretching the final slide unnaturally across both columns. If your packet mixes landscape and portrait slides, split or reorder problem pages first inside <a href="/tool/pdf-organizer">PDF Page Organizer</a> before running 2-up imposition.</p>
 
       <h2>6. Confidential Campus &amp; Corporate Compliance</h2>
       <p>Exam booklets, HR onboarding packets, and attorney work-product binders must never touch untrusted third-party servers. Verify fixpdf’s strict offline architecture on the <a href="/privacy-center">Privacy Center</a> and <a href="/methodology">Engineering Methodology</a> pages, and bookmark <a href="https://fixpdf.org/tool/pdf-2-up-handout">https://fixpdf.org/tool/pdf-2-up-handout</a> via the shareable backlink card below.</p>
@@ -460,7 +460,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       },
       {
         anchor: 'Strip Empty Duplex Pages Before Printing',
-        url: '/tool/pdf-remove-blank-pages',
+        url: '/tool/pdf-blank-page-remover',
         description: 'Eliminate blank scanner pages automatically so left/right pairs stay aligned.'
       }
     ],
@@ -595,7 +595,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <h2>4. Chaining Document Intelligence Tools Across FixPDF.org</h2>
       <p>Depending on what sits inside your source PDF, teams frequently combine <a href="/tool/pdf-to-json">PDF to JSON</a> with adjacent document converters on <strong>fixpdf.org</strong>:</p>
       <ul>
-        <li><strong>Need Row-Based Financial Tables?</strong> Extract numerical billing statements directly into spreadsheet rows using <a href="/tool/pdf-to-csv">PDF to CSV Table Extractor</a> (covered in our <a href="/blog/pdf-to-csv-extract-financial-tables-clean-spreadsheets-guide">PDF table extraction guide</a>).</li>
+        <li><strong>Need Row-Based Financial Tables?</strong> Extract numerical billing statements directly into spreadsheet rows using <a href="/tool/pdf-to-csv">PDF to CSV Table Extractor</a> (covered in our <a href="/blog/pdf-to-csv-extract-bank-statements-invoices-tables-browser-guide">PDF table extraction guide</a>).</li>
         <li><strong>Publishing Searchable Documentation Online?</strong> Convert manuals into clean semantic web markup via <a href="/tool/pdf-to-html">PDF to HTML5 Converter</a>.</li>
         <li><strong>Archiving &amp; Interchanging Schemas:</strong> Transform extracted JSON into legacy SOAP/XML integrations via <a href="/tool/json-to-xml">JSON to XML</a> or render readable sign-off snapshots with <a href="/tool/json-to-pdf">JSON to PDF</a>.</li>
       </ul>
@@ -754,7 +754,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6A: BlogPost[] = [
       <h2>4. Connecting Round-Trip Publishing &amp; Documentation Workflows</h2>
       <p>Documentation teams on <strong>fixpdf.org</strong> combine HTML, Markdown, and PDF tools effortlessly in both directions:</p>
       <ul>
-        <li><strong>Need Printable Archival Copies Back From Web Markup?</strong> Pair directly with our <a href="/tool/html-to-pdf">HTML to PDF Clean Printer</a> or author portable documentation first in <a href="/tool/markdown-to-html">Markdown to HTML5</a> (detailed in our <a href="/blog/markdown-to-html-converter-github-docs-clean-semantic-code-guide">Markdown to HTML5 guide</a>) and <a href="/tool/markdown-to-pdf">Markdown to PDF</a>.</li>
+        <li><strong>Need Printable Archival Copies Back From Web Markup?</strong> Pair directly with our <a href="/tool/html-to-pdf">HTML to PDF Clean Printer</a> or author portable documentation first in <a href="/tool/markdown-to-html">Markdown to HTML5</a> (detailed in our <a href="/blog/markdown-to-html-converter-gfm-tables-clean-semantic-html5-guide">Markdown to HTML5 guide</a>) and <a href="/tool/markdown-to-pdf">Markdown to PDF</a>.</li>
         <li><strong>Need Structured API Feeds Instead of Web Pages?</strong> Extract page objects cleanly via <a href="/tool/pdf-to-json">PDF to JSON</a> or export financial columns via <a href="/tool/pdf-to-csv">PDF to CSV</a>.</li>
       </ul>
 

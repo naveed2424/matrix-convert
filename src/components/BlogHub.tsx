@@ -10,6 +10,7 @@ interface BlogHubProps {
   posts: BlogPost[];
   currentLang?: string;
   onSelectPost: (slug: string) => void;
+  onSelectTool?: (slug: string) => void;
   onNavigateHome: () => void;
 }
 
@@ -17,11 +18,24 @@ export const BlogHub: React.FC<BlogHubProps> = ({
   posts,
   currentLang = 'en',
   onSelectPost,
+  onSelectTool,
   onNavigateHome
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showFrameworkModal, setShowFrameworkModal] = useState<boolean>(false);
+
+  const openLinkedToolFromCta = (ctaLink?: string) => {
+    if (!ctaLink) return;
+    const slug = ctaLink.replace(/^\/tool\//, '').replace(/^\//, '');
+    if (!slug) return;
+    if (onSelectTool) {
+      onSelectTool(slug);
+    } else {
+      window.history.pushState({}, '', ctaLink);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  };
 
   const normLang = normalizeUiLangCode(currentLang);
   const hasBlogDict = hasBlogDictionary(normLang);
@@ -244,20 +258,31 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <div className="p-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 text-slate-500 font-mono text-[11px]">
                   <Calendar className="w-3 h-3" />
                   <span>{post.publishedDate}</span>
                 </div>
 
-                <button
-                  onClick={() => onSelectPost(post.slug)}
-                  className={`font-mono font-semibold text-blue-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
-                  translate={hasBlogDict ? 'no' : 'yes'}
-                >
-                  <span>{tb('read')}</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
+                <div className="flex items-center gap-3">
+                  {post.ctaLink && (
+                    <button
+                      type="button"
+                      onClick={() => openLinkedToolFromCta(post.ctaLink)}
+                      className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                    >
+                      Open Tool
+                    </button>
+                  )}
+                  <button
+                    onClick={() => onSelectPost(post.slug)}
+                    className={`font-mono font-semibold text-blue-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 cursor-pointer ${hasBlogDict ? 'notranslate' : ''}`}
+                    translate={hasBlogDict ? 'no' : 'yes'}
+                  >
+                    <span>{tb('read')}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
               </div>
             </article>
           );

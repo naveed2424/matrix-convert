@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { TOOLS_DATA, TOOL_CATEGORIES } from '../data/toolsData';
 import { PRE_SEEDED_BLOG_POSTS } from '../data/blogData';
+import { TOOL_PRIMARY_BLOG_MAP } from '../data/toolBlogLinks';
 import { SUPPORTED_LANGUAGES } from '../data/languages';
 import { EDITORIAL_IMAGES } from '../data/editorialAssets';
 import { SitemapGeneratorPanel } from './SitemapGeneratorPanel';
@@ -979,24 +980,79 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               }}
             />
 
-            {/* All Tools HTML Links */}
-            <div className="space-y-3">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center justify-between">
-                <span>All Converter &amp; Utility Pages ({TOOLS_DATA.length})</span>
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                {TOOLS_DATA.map((tool) => (
-                  <button
-                    key={tool.id}
-                    onClick={() => onSelectTool(tool.slug)}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-400 text-left transition-colors cursor-pointer"
-                  >
-                    <div className="text-[10px] font-mono text-blue-600 dark:text-sky-400 font-bold">
-                      {tool.fromFormat} → {tool.toFormat}
+            {/* All Tools HTML Links Grouped by Category with Linked Guides */}
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                  All Converter &amp; Utility Pages Organized by Category ({TOOLS_DATA.length})
+                </h2>
+                <span className="text-xs font-mono text-emerald-500">
+                  7 Categories · Direct Tool + Linked Blog Guide
+                </span>
+              </div>
+
+              <div className="space-y-6">
+                {TOOL_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
+                  const catTools = TOOLS_DATA.filter((tool) => tool.category === cat.id);
+                  return (
+                    <div
+                      key={cat.id}
+                      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 sm:p-5 space-y-3"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                          {cat.name}{' '}
+                          <span className="text-xs font-mono text-emerald-500 font-semibold">
+                            ({catTools.length} tools)
+                          </span>
+                        </h3>
+                        <button
+                          type="button"
+                          onClick={() => onNavigatePath && onNavigatePath(`/category/${cat.id}`)}
+                          className="text-[11px] font-mono text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+                        >
+                          /category/{cat.id} →
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        {catTools.map((tool) => {
+                          const linkedBlog = TOOL_PRIMARY_BLOG_MAP[tool.slug];
+                          return (
+                            <div
+                              key={tool.id}
+                              className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-2"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => onSelectTool(tool.slug)}
+                                className="text-left hover:text-blue-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+                              >
+                                <div className="text-[10px] font-mono text-blue-600 dark:text-sky-400 font-bold">
+                                  {tool.fromFormat} → {tool.toFormat}
+                                </div>
+                                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                                  {tool.name}
+                                </div>
+                              </button>
+
+                              {linkedBlog && onSelectPost && (
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectPost(linkedBlog.slug)}
+                                  className="text-left pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+                                >
+                                  <BookOpen className="w-3 h-3 shrink-0" />
+                                  <span className="truncate">{linkedBlog.title}</span>
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{tool.name}</div>
-                  </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -1006,20 +1062,37 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                 All Educational Guides &amp; Blog Posts ({PRE_SEEDED_BLOG_POSTS.length})
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {PRE_SEEDED_BLOG_POSTS.map((post) => (
-                  <button
-                    key={post.id}
-                    onClick={() => onSelectPost && onSelectPost(post.slug)}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-emerald-500 text-left transition-colors cursor-pointer"
-                  >
-                    <div className="text-[10px] font-mono text-emerald-500 font-semibold mb-0.5">
-                      /blog/{post.slug}
+                {PRE_SEEDED_BLOG_POSTS.map((post) => {
+                  const targetSlug = post.ctaLink ? post.ctaLink.replace(/^\/tool\//, '').replace(/^\//, '') : '';
+                  return (
+                    <div
+                      key={post.id}
+                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col justify-between gap-1.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => onSelectPost && onSelectPost(post.slug)}
+                        className="text-left hover:text-emerald-400 transition-colors cursor-pointer"
+                      >
+                        <div className="text-[10px] font-mono text-emerald-500 font-semibold mb-0.5">
+                          /blog/{post.slug}
+                        </div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
+                          {post.title}
+                        </div>
+                      </button>
+                      {targetSlug && (
+                        <button
+                          type="button"
+                          onClick={() => onSelectTool(targetSlug)}
+                          className="text-left text-[10px] font-mono text-sky-400 hover:underline cursor-pointer"
+                        >
+                          Linked Tool: {post.ctaLink} →
+                        </button>
+                      )}
                     </div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
-                      {post.title}
-                    </div>
-                  </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

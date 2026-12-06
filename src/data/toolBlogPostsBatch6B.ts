@@ -108,7 +108,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <h2>4. Connecting Related Document Pipelines on FixPDF.org</h2>
       <p>Combine HTML rendering seamlessly with fixpdf’s surrounding document toolkit across <strong>fixpdf.org</strong>:</p>
       <ul>
-        <li><strong>Authoring Docs in Markdown?</strong> Skip HTML boilerplate and convert technical documentation straight via <a href="/tool/markdown-to-pdf">Markdown to PDF</a> (see our <a href="/blog/markdown-to-pdf-converter-technical-documentation-guide">Markdown to PDF technical guide</a>) or generate portable markup with <a href="/tool/markdown-to-html">Markdown to HTML5</a>.</li>
+        <li><strong>Authoring Docs in Markdown?</strong> Skip HTML boilerplate and convert technical documentation straight via <a href="/tool/markdown-to-pdf">Markdown to PDF</a> (see our <a href="/blog/markdown-to-pdf-converter-technical-docs-readme-resume-guide">Markdown to PDF technical guide</a>) or generate portable markup with <a href="/tool/markdown-to-html">Markdown to HTML5</a>.</li>
         <li><strong>Extracting &amp; Merging Packets:</strong> Combine generated HTML invoice PDFs with scanned receipts using <a href="/tool/merge-pdf">Merge PDF</a> or flatten annotations cleanly using <a href="/tool/pdf-flatten">Flatten PDF Forms</a>.</li>
         <li><strong>Reverse Web Extraction:</strong> Need to turn an existing static PDF flyer back into editable web code? Use <a href="/tool/pdf-to-html">PDF to HTML5</a>.</li>
       </ul>
@@ -267,9 +267,9 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <h2>4. Connecting Spreadsheet &amp; Financial Workflows Across FixPDF.org</h2>
       <p>Finance and data operations teams pair <a href="/tool/csv-to-pdf">CSV to PDF</a> seamlessly with adjacent converters across <strong>fixpdf.org</strong>:</p>
       <ul>
-        <li><strong>Converting PDF Statements Back Into Rows:</strong> Need to reconcile an incoming vendor invoice PDF back into spreadsheet lines? Extract structured tables cleanly with <a href="/tool/pdf-to-csv">PDF to CSV</a> (see our <a href="/blog/pdf-to-csv-extract-financial-tables-clean-spreadsheets-guide">PDF to CSV extraction guide</a>).</li>
-        <li><strong>API Payload Conversion &amp; Archiving:</strong> Convert tabular CSV datasets directly into REST objects via <a href="/tool/csv-to-json">CSV to JSON</a> (covered in our <a href="/blog/csv-to-json-converter-spreadsheet-api-pipeline-guide">CSV to JSON pipeline guide</a>) or print code payloads using <a href="/tool/json-to-pdf">JSON to PDF</a>.</li>
-        <li><strong>Print Two-Up Audit Binders &amp; Grayscale Proofing:</strong> Pack dense wide tables onto duplex ink-saving sheets using <a href="/tool/pdf-grayscale">PDF Grayscale</a> or stamp formal discovery indices via <a href="/tool/pdf-bates-numbering">PDF Bates Numbering</a>.</li>
+        <li><strong>Converting PDF Statements Back Into Rows:</strong> Need to reconcile an incoming vendor invoice PDF back into spreadsheet lines? Extract structured tables cleanly with <a href="/tool/pdf-to-csv">PDF to CSV</a> (see our <a href="/blog/pdf-to-csv-extract-bank-statements-invoices-tables-browser-guide">PDF to CSV extraction guide</a>).</li>
+        <li><strong>API Payload Conversion &amp; Archiving:</strong> Convert tabular CSV datasets directly into REST objects via <a href="/tool/csv-to-json">CSV to JSON</a> (covered in our <a href="/blog/csv-to-json-parser-rfc4180-clean-api-fixtures-browser-guide">CSV to JSON pipeline guide</a>) or print code payloads using <a href="/tool/json-to-pdf">JSON to PDF</a>.</li>
+        <li><strong>Print Two-Up Audit Binders &amp; Grayscale Proofing:</strong> Pack dense wide tables onto duplex ink-saving sheets using <a href="/tool/pdf-grayscale">PDF Grayscale</a> or stamp formal discovery indices via <a href="/tool/pdf-page-numberer">PDF Page &amp; Bates Numbering</a>.</li>
       </ul>
 
       <h2>5. Troubleshooting Delimiter Mismatches &amp; Wide Tables</h2>
@@ -421,7 +421,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <h2>4. Connecting Compliance &amp; Schema Toolchains on FixPDF.org</h2>
       <p>Security, DevOps, and legal teams connect <a href="/tool/json-to-pdf">JSON to PDF</a> naturally with companion offline utilities on <strong>fixpdf.org</strong>:</p>
       <ul>
-        <li><strong>Add Court &amp; Audit Tracking IDs:</strong> Append sequential Exhibit identifiers (e.g., <code>SOC2-2026-0001</code>) directly onto your exported PDF pages via <a href="/tool/pdf-bates-numbering">PDF Bates Numbering</a> (covered in our <a href="/blog/pdf-bates-numbering-legal-discovery-exhibit-stamping-guide">legal Bates stamping guide</a>).</li>
+        <li><strong>Add Court &amp; Audit Tracking IDs:</strong> Append sequential Exhibit identifiers (e.g., <code>SOC2-2026-0001</code>) directly onto your exported PDF pages via <a href="/tool/pdf-page-numberer">PDF Page &amp; Bates Numbering</a> (covered in our <a href="/blog/pdf-page-numberer-bates-stamping-discovery-exhibits-browser-guide">legal Bates stamping guide</a>).</li>
         <li><strong>Transform Format Schemas Before Printing:</strong> Need XML tag trees instead? Serialize first with <a href="/tool/json-to-xml">JSON to XML</a> or parse static audit PDFs back into JSON with <a href="/tool/pdf-to-json">PDF to JSON</a>.</li>
         <li><strong>Combine Narrative Memos &amp; Appendices:</strong> Author incident writeups in <a href="/tool/markdown-to-pdf">Markdown to PDF</a> and merge them seamlessly with JSON evidence appendices using <a href="/tool/merge-pdf">Merge PDF</a>.</li>
       </ul>
@@ -440,7 +440,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       },
       {
         anchor: 'Stamp Discovery IDs via PDF Bates Numbering',
-        url: '/tool/pdf-bates-numbering',
+        url: '/tool/pdf-page-numberer',
         description: 'Add sequential legal or compliance exhibit identifiers across every PDF page.'
       },
       {
@@ -579,7 +579,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <h2>4. Connecting Motion &amp; Still Asset Pipelines on FixPDF.org</h2>
       <p>Designers and developer advocates pair <a href="/tool/gif-compressor">GIF Compressor</a> across multiple complementary tools on <strong>fixpdf.org</strong>:</p>
       <ul>
-        <li><strong>Need a Crisp Static Poster Thumbnail?</strong> Extract the sharpest individual still frame cleanly via <a href="/tool/gif-to-png">GIF to PNG Frame Extractor</a> (see our <a href="/blog/gif-to-png-frame-extractor-still-frames-alpha-guide">GIF frame extraction guide</a>) or examine frame streams in <a href="/blog/gif-to-frames-split-animated-gif-extract-keyframes-guide">GIF keyframe architecture</a>.</li>
+        <li><strong>Need a Crisp Static Poster Thumbnail?</strong> Extract the sharpest individual still frame cleanly via <a href="/tool/gif-to-png">GIF to PNG Frame Extractor</a> (see our <a href="/blog/gif-to-png-frame-extractor-still-frames-alpha-guide">GIF frame extraction guide</a>) or compress finished animations in <a href="/blog/how-to-compress-a-large-gif-under-8mb-for-discord-or-slack">our GIF size optimization guide</a>.</li>
         <li><strong>Compressing Static Screenshots Alongside Your GIF?</strong> Shrink companion screenshots under strict portal rules using <a href="/tool/compress-image-to-100kb">Compress Image to 100KB</a> or upgrade still assets to <a href="/tool/webp-to-avif">WebP to AVIF</a>.</li>
       </ul>
 
@@ -733,8 +733,8 @@ export const DEDICATED_TOOL_BLOG_POSTS_6B: BlogPost[] = [
       <p>Legal teams, architects, and classroom coordinators combine <a href="/tool/pdf-grayscale">PDF Grayscale</a> seamlessly with companion print tools across <strong>fixpdf.org</strong>:</p>
       <ul>
         <li><strong>Cut Paper &amp; Ink Simultaneously:</strong> First convert color lecture slides into crisp grayscale, then pair pages side-by-side via <a href="/tool/pdf-2-up-handout">PDF 2-Up Handout Maker</a> (see our <a href="/blog/pdf-2-up-handout-maker-print-two-pages-per-sheet-guide">2-up imposition guide</a>)—cutting physical toner and paper costs dramatically.</li>
-        <li><strong>Target Print-Ready DPI &amp; Lock Annotations:</strong> Stamp official exhibit IDs via <a href="/tool/pdf-bates-numbering">PDF Bates Numbering</a>, flatten editable form fields using <a href="/tool/pdf-flatten">Flatten PDF Forms</a>, or remove stray blank scanner pages with <a href="/tool/pdf-remove-blank-pages">Remove Blank Pages</a>.</li>
-        <li><strong>Check Print Resolution DPI Before Binding:</strong> Need high-resolution monochrome plate prints? Verify asset sharpness with <a href="/tool/dpi-print-calculator">DPI Print Size Calculator</a>.</li>
+        <li><strong>Target Print-Ready DPI &amp; Lock Annotations:</strong> Stamp official exhibit IDs via <a href="/tool/pdf-page-numberer">PDF Bates Numbering</a>, flatten editable form fields using <a href="/tool/pdf-flatten">Flatten PDF Forms</a>, or remove stray blank scanner pages with <a href="/tool/pdf-blank-page-remover">Remove Blank Pages</a>.</li>
+        <li><strong>Check Print Resolution DPI Before Binding:</strong> Need high-resolution monochrome plate prints? Verify asset sharpness with <a href="/tool/image-dpi-density-changer">Image DPI Density Changer</a>.</li>
       </ul>
 
       <h2>5. Troubleshooting Low-Contrast Pastel Charts in Grayscale</h2>

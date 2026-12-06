@@ -452,7 +452,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
 
       <h2>3. Where to Use Pure 1-Bit Binary Masks</h2>
       <ul>
-        <li><strong>Handwritten Ink Signatures:</strong> Convert signature photos to binary black/white, run <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a>, and drop directly onto contracts in <a href="/tool/pdf-sign">Sign PDF</a>.</li>
+        <li><strong>Handwritten Ink Signatures:</strong> Convert signature photos to binary black/white, run <a href="/tool/image-transparent-png-maker">Transparent PNG Maker</a>, and drop directly onto contracts in <a href="/tool/fill-and-sign-pdf">Sign PDF</a>.</li>
         <li><strong>CNC Laser &amp; Rubber Stamp Makers:</strong> Generate high-contrast wood-burn masks and rubber stamp plates instantly.</li>
         <li><strong>Screen Printing &amp; Vinyl Plotters:</strong> Prep crisp stencils before running <a href="/tool/jpg-to-svg">JPG to SVG Vectorizer</a>.</li>
       </ul>
@@ -470,7 +470,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
     internalLinks: [
       { anchor: '1-Bit Binary Silhouette & Stencil Maker', url: '/tool/image-threshold-binary', description: 'Convert images to pure black-and-white 1-bit stencils cleanly.' },
       { anchor: 'Transparent PNG Background Maker', url: '/tool/image-transparent-png-maker', description: 'Turn crisp white background stencils into transparent PNG overlays.' },
-      { anchor: 'Sign PDF Online Free', url: '/tool/pdf-sign', description: 'Place clean transparent ink signatures onto legal PDF contracts.' }
+      { anchor: 'Sign PDF Online Free', url: '/tool/fill-and-sign-pdf', description: 'Place clean transparent ink signatures onto legal PDF contracts.' }
     ],
     externalSources: [
       { title: 'IEEE Image Binarization & Global Thresholding Principles', url: 'https://en.wikipedia.org/wiki/Thresholding_(image_processing)', authority: 'Technical Reference' },
@@ -685,7 +685,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
       <ul>
         <li><strong>Dark-Mode Hero Banners &amp; Blog Covers:</strong> Grade bright daytime photos so white headline typography stays effortless to read.</li>
         <li><strong>Podcast, Event &amp; Hackathon Promo Cards:</strong> Match dozens of speaker photos into one unified futuristic style.</li>
-        <li><strong>YouTube Thumbnails &amp; Cyberpunk Posters:</strong> Combine with <a href="/tool/image-matrix-art">Matrix ASCII Art</a> and <a href="/tool/image-to-webp">WebP Optimization</a>.</li>
+        <li><strong>YouTube Thumbnails &amp; Cyberpunk Posters:</strong> Combine with <a href="/tool/image-matrix-art">Matrix ASCII Art</a> and <a href="/tool/jpg-to-webp">WebP Optimization</a>.</li>
       </ul>
 
       <h2>4. How to Apply Duotone Matrix Grading in Three Steps</h2>
@@ -927,12 +927,12 @@ export const DEDICATED_TOOL_BLOG_POSTS_9: BlogPost[] = [
       </ol>
 
       <h2>5. Security &amp; Local Memory Guidance</h2>
-      <p>For 100+ page technical manuals at 300 DPI, split needed chapters first with <a href="/tool/pdf-split">PDF Split</a> so browser memory stays fast and responsive.</p>
+      <p>For 100+ page technical manuals at 300 DPI, split needed chapters first with <a href="/tool/split-pdf">PDF Split</a> so browser memory stays fast and responsive.</p>
     `,
     internalLinks: [
       { anchor: 'PDF to BMP Uncompressed Converter', url: '/tool/pdf-to-bmp', description: 'Render PDF schematics and labels into raw 24-bit BMP files.' },
       { anchor: 'PDF to PNG High-DPI Converter', url: '/tool/pdf-to-png', description: 'Export lossless compressed PNG pages with optional transparency.' },
-      { anchor: 'Split PDF Pages', url: '/tool/pdf-split', description: 'Extract specific page ranges before high-DPI rendering.' }
+      { anchor: 'Split PDF Pages', url: '/tool/split-pdf', description: 'Extract specific page ranges before high-DPI rendering.' }
     ],
     externalSources: [
       { title: 'ISO 32000 Portable Document Format Coordinate Units', url: 'https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf', authority: 'ISO / Adobe' },

@@ -431,7 +431,7 @@ export const DEDICATED_TOOL_BLOG_POSTS_8A: BlogPost[] = [
       <ol>
         <li><strong>Drop Plaintext Notes or Logs:</strong> Load one or multiple <code>.txt</code> files inside <a href="/tool/txt-to-pdf">TXT to PDF</a> on <a href="https://fixpdf.org/tool/txt-to-pdf">fixpdf.org</a>.</li>
         <li><strong>Generate Paginated PDFs:</strong> fixpdf measures glyph widths and breaks pages automatically without slicing words randomly at the paper edge.</li>
-        <li><strong>Stamp &amp; Package:</strong> Add official exhibit numbers via <a href="/tool/pdf-page-numberer">PDF Page Numberer</a>, append structured Markdown notes via <a href="/tool/markdown-to-pdf">Markdown to PDF</a>, or bundle appendices via <a href="/tool/pdf-merge">Merge PDF</a>.</li>
+        <li><strong>Stamp &amp; Package:</strong> Add official exhibit numbers via <a href="/tool/pdf-page-numberer">PDF Page Numberer</a>, append structured Markdown notes via <a href="/tool/markdown-to-pdf">Markdown to PDF</a>, or bundle appendices via <a href="/merge-pdf">Merge PDF</a>.</li>
       </ol>
 
       <h2>4. Verifying Privacy &amp; Text-Layer Fidelity</h2>

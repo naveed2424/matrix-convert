@@ -19,10 +19,13 @@ import {
   Code2,
   Film,
   Search,
-  X
+  X,
+  BookOpen,
+  ArrowRight
 } from 'lucide-react';
 import { ToolDefinition } from '../types';
 import { TOOL_CATEGORIES } from '../data/toolsData';
+import { TOOL_PRIMARY_BLOG_MAP } from '../data/toolBlogLinks';
 import {
   getTranslation,
   getLocalizedTool,
@@ -40,6 +43,7 @@ interface ToolsGridProps {
   onSelectCategory: (catId: string) => void;
   onSelectTool: (tool: ToolDefinition) => void;
   onSelectToolSlug: (slug: string) => void;
+  onSelectBlogPost?: (slug: string) => void;
   currentLang: string;
   searchQuery?: string;
   onSearchChange?: (q: string) => void;
@@ -90,11 +94,12 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
   onSelectCategory,
   onSelectTool,
   onSelectToolSlug,
+  onSelectBlogPost,
   currentLang,
   searchQuery = '',
   onSearchChange
 }) => {
-  const [sortBy, setSortBy] = useState<'recommended' | 'az' | 'category'>('recommended');
+  const [sortBy, setSortBy] = useState<'category' | 'recommended' | 'az'>('category');
   const [localDirectoryQuery, setLocalDirectoryQuery] = useState('');
   const effectiveQuery = onSearchChange ? searchQuery : localDirectoryQuery;
   const setEffectiveQuery = onSearchChange || setLocalDirectoryQuery;
@@ -131,7 +136,11 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
     if (sortBy === 'az') {
       sorted.sort((a, b) => a.name.localeCompare(b.name));
     } else if (sortBy === 'category') {
-      sorted.sort((a, b) => a.categoryName.localeCompare(b.categoryName) || a.name.localeCompare(b.name));
+      sorted.sort((a, b) => {
+        const scoreA = (a.isRecommended ? 3 : 0) + (a.isPopular ? 2 : 0) + (a.isRecentlyAdded ? 1 : 0);
+        const scoreB = (b.isRecommended ? 3 : 0) + (b.isPopular ? 2 : 0) + (b.isRecentlyAdded ? 1 : 0);
+        return a.categoryName.localeCompare(b.categoryName) || scoreB - scoreA || a.name.localeCompare(b.name);
+      });
     } else {
       sorted.sort((a, b) => {
         const scoreA = (a.isRecommended ? 3 : 0) + (a.isPopular ? 2 : 0) + (a.isRecentlyAdded ? 1 : 0);
@@ -141,6 +150,21 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
     }
     return sorted;
   }, [tools, activeCategory, sortBy, effectiveQuery, currentLang]);
+
+  const isGroupedByCategory =
+    activeCategory === 'all' && sortBy === 'category' && !effectiveQuery.trim();
+
+  const groupedCategorySections = useMemo(() => {
+    if (!isGroupedByCategory) return [];
+    const categoryOrder = ['pdf-tools', 'file-converters', 'image-tools', 'design-tools', 'developer-tools', 'privacy-tools', 'gif-video-tools'];
+    return categoryOrder
+      .map((catId) => {
+        const catMeta = TOOL_CATEGORIES.find((c) => c.id === catId);
+        const catTools = displayedTools.filter((tool) => tool.category === catId);
+        return catMeta && catTools.length > 0 ? { ...catMeta, tools: catTools } : null;
+      })
+      .filter((section): section is { id: string; name: string; count: number; tools: ToolDefinition[] } => Boolean(section));
+  }, [isGroupedByCategory, displayedTools]);
 
   const getToolIcon = (tool: ToolDefinition) => {
     if (tool.id === 'qr-code-generator') return <QrCode className="w-5 h-5 text-white" />;
@@ -269,12 +293,12 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
               <select
                 id="tool-sort-select"
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as 'recommended' | 'az' | 'category')}
+                onChange={(e) => setSortBy(e.target.value as 'category' | 'recommended' | 'az')}
                 className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-slate-800 dark:text-slate-200 font-medium focus:outline-none focus:border-blue-500"
               >
+                <option value="category">Grouped by Category (7)</option>
                 <option value="recommended">Recommended First</option>
                 <option value="az">Alphabetical (A–Z)</option>
-                <option value="category">By Category</option>
               </select>
             </div>
           </div>
@@ -303,12 +327,13 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
           })}
         </div>
 
-        {/* Tools Cards Grid or Empty State */}
+        {/* Tools Cards Grid (Grouped by Category or Filtered Flat View) */}
         {displayedTools.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {displayedTools.map((tool) => {
+          (() => {
+            const renderToolCard = (tool: ToolDefinition) => {
               const localized = getLocalizedTool(tool, currentLang);
               const hasNativeToolTranslation = Boolean(TOOL_TRANSLATIONS[normLang]?.[tool.id]);
+              const linkedBlog = TOOL_PRIMARY_BLOG_MAP[tool.slug];
 
               return (
                 <div
@@ -346,7 +371,7 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
                     </h3>
 
                     <p
-                      className={`text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4 ${
+                      className={`text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-3.5 ${
                         hasNativeToolTranslation ? 'notranslate' : ''
                       }`}
                       translate={hasNativeToolTranslation ? 'no' : 'yes'}
@@ -355,24 +380,95 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                      <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
-                        {getLocalizedToolCategory(tool.category, currentLang, tool.categoryName)}
+                  <div>
+                    {linkedBlog && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (onSelectBlogPost) {
+                            onSelectBlogPost(linkedBlog.slug);
+                          } else {
+                            window.history.pushState({}, '', `/blog/${linkedBlog.slug}`);
+                            window.dispatchEvent(new PopStateEvent('popstate'));
+                          }
+                        }}
+                        title={linkedBlog.title}
+                        className="mb-3 w-full text-left px-3 py-2 rounded-xl border border-emerald-500/20 bg-slate-950/60 hover:border-emerald-400/60 hover:bg-emerald-950/30 transition-colors cursor-pointer group/guide flex items-center justify-between gap-2"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <BookOpen className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <span className="text-[11px] text-slate-300 group-hover/guide:text-emerald-300 truncate">
+                            {linkedBlog.title}
+                          </span>
+                        </span>
+                        <span className="text-[10px] font-mono text-emerald-400 shrink-0 whitespace-nowrap tabular-nums">
+                          {linkedBlog.guideCount > 1 ? `${linkedBlog.guideCount} guides` : 'Guide'}
+                        </span>
+                      </button>
+                    )}
+
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <span className={hasCatDict ? 'notranslate' : ''} translate={hasCatDict ? 'no' : 'yes'}>
+                          {getLocalizedToolCategory(tool.category, currentLang, tool.categoryName)}
+                        </span>
+                        {tool.badge ? ` · ${tool.badge}` : ''}
                       </span>
-                      {tool.badge ? ` · ${tool.badge}` : ''}
-                    </span>
-                    <span
-                      className={`text-blue-600 dark:text-sky-400 font-semibold group-hover:translate-x-0.5 transition-transform ${hasUiDict ? 'notranslate' : ''}`}
-                      translate={hasUiDict ? 'no' : 'yes'}
-                    >
-                      {t('openTool')}
-                    </span>
+                      <span
+                        className={`text-blue-600 dark:text-sky-400 font-semibold group-hover:translate-x-0.5 transition-transform ${hasUiDict ? 'notranslate' : ''}`}
+                        translate={hasUiDict ? 'no' : 'yes'}
+                      >
+                        {t('openTool')}
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
-            })}
-          </div>
+            };
+
+            if (isGroupedByCategory && groupedCategorySections.length > 0) {
+              return (
+                <div className="space-y-12">
+                  {groupedCategorySections.map((section) => (
+                    <div key={section.id} id={`category-group-${section.id}`} className="space-y-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                        <div className="flex items-center gap-3">
+                          <h3
+                            className={`text-lg sm:text-xl font-extrabold text-white ${hasCatDict ? 'notranslate' : ''}`}
+                            translate={hasCatDict ? 'no' : 'yes'}
+                          >
+                            {getLocalizedToolCategory(section.id, currentLang, section.name)}
+                          </h3>
+                          <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-lg tabular-nums">
+                            {section.tools.length} tools
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectCategory(section.id)}
+                          className="text-xs font-mono text-sky-400 hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>Filter {section.name}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {section.tools.map(renderToolCard)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              );
+            }
+
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {displayedTools.map(renderToolCard)}
+              </div>
+            );
+          })()
         ) : (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900/60 p-10 text-center space-y-3">
             <p className="text-sm font-semibold text-white">

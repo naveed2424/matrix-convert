@@ -600,7 +600,7 @@ export const DEDICATED_TOOL_BLOG_POSTS: BlogPost[] = [
       </ul>
 
       <h2>4. Preparing Final Documents After Editing</h2>
-      <p>Once you finish editing your converted <code>.rtf</code> file inside Microsoft Word or Google Docs and save a fresh PDF copy, fixpdf lets you finish document hygiene privately as well—strip hidden author metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, add numbered footers via <a href="/tool/pdf-page-numbers">PDF Page Numbers</a>, or consolidate multi-part attachments with <a href="/tool/merge-pdf">Merge PDF</a>.</p>
+      <p>Once you finish editing your converted <code>.rtf</code> file inside Microsoft Word or Google Docs and save a fresh PDF copy, fixpdf lets you finish document hygiene privately as well—strip hidden author metadata tags via <a href="/tool/pdf-metadata-editor">PDF Metadata Editor</a>, add numbered footers via <a href="/tool/pdf-page-numberer">PDF Page Numbers</a>, or consolidate multi-part attachments with <a href="/tool/merge-pdf">Merge PDF</a>.</p>
     `,
     internalLinks: [
       {
