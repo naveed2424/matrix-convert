@@ -104,6 +104,8 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
 
   return (
     <aside
+      data-adsense-exclude="true"
+      role="dialog"
       aria-label="Cookie and Advertising Consent"
       className="fixed bottom-4 inset-x-4 sm:left-auto sm:right-5 sm:max-w-lg z-50 rounded-2xl border border-slate-700 bg-slate-950/95 backdrop-blur-md text-slate-200 shadow-2xl p-5 space-y-4"
     >

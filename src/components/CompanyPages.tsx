@@ -109,7 +109,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
       <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-8">
         {/* PRIVACY CENTER */}
         {pageType === 'privacy-center' && (
-          <div className="space-y-6">
+          <div data-adsense-exclude="true" className="space-y-6">
             <div className="flex items-center gap-3">
               <span className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">
                 <ShieldCheck className="w-6 h-6" />
@@ -637,23 +637,23 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Terms of Service</h1>
-                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Effective: November 2026</p>
+                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Effective: December 2026 · fixpdf (fixpdf.org)</p>
               </div>
             </div>
             <p>
-              By accessing fixpdf (<a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>), you agree to use our utilities lawfully and responsibly.
+              By accessing <strong>fixpdf</strong> (<a href="https://fixpdf.org/" className="text-blue-600 dark:text-sky-400 underline">https://fixpdf.org/</a>), operated by independent developer and technical publisher Naveed Afzal, you agree to use our browser-local utilities, guides, and web audit tools lawfully, safely, and in accordance with these Terms of Service. If you do not accept these terms, please discontinue use of the site.
             </p>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Intellectual Property &amp; Ownership</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Intellectual Property &amp; Full File Ownership</h2>
             <p>
-              You retain 100% ownership of all input and output files processed through fixpdf tools. Because local conversion runs on your own hardware, fixpdf claims zero license or right over your documents or artwork.
+              You retain 100% copyright, trademark, and ownership rights over all input documents, photographs, SVG artwork, and converted output artifacts processed through fixpdf utilities. Because core PDF and image engines execute strictly inside your own device memory using HTML5 Canvas 2D, WebAssembly, and Web Workers, fixpdf never receives copies of your local files and claims zero license, royalty, or storage right over your creative or business documents. All original guides, benchmarks, source software, and interface designs published on fixpdf.org remain the intellectual property of fixpdf.
             </p>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Tool Disclosures &amp; No Legal Guarantee on PDF Signatures</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Tool Disclosures, Accuracy &amp; PDF Signatures</h2>
             <p>
-              Tools are provided &quot;AS IS&quot; without warranty of fitness for a particular regulatory or legal purpose. Placing a drawn or typed signature stamp onto a PDF embeds an image visually—it is not a digital certificate signature and is not a legal guarantee of electronic signature validity.
+              All utilities and technical documentation are provided &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; without implied warranties of uninterrupted uptime or fitness for regulated legal, medical, or financial workflows. Always keep backup copies of irreplaceable original documents before running destructive transformations such as permanent flattening, grayscale conversion, margin cropping, or EXIF scrubbing. Placing a drawn or typed signature stamp inside the Fill &amp; Sign PDF tool embeds a graphical image layer visually onto PDF pages—it is not a cryptographic PKI digital signature certificate and carries no statutory legal certification.
             </p>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">3. Acceptable Use</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">3. Acceptable Use &amp; Security Boundaries</h2>
             <p>
-              Do not use the Website Image Audit tool to scan unauthorized internal hosts, perform denial-of-service floods, or bypass access controls.
+              You agree not to weaponize any fixpdf utility to probe unauthorized internal networks, circumvent access controls, strip third-party copyright notices unlawfully, or automate denial-of-service traffic. Website Image Audit strictly inspects public HTTPS pages while rejecting loopback, link-local metadata endpoints, and RFC1918 private LAN addresses. For legal inquiries, copyright questions, or policy clarifications, reach support directly at <a href="mailto:support@fixpdf.org" className="text-blue-600 dark:text-sky-400 underline">support@fixpdf.org</a> or <a href="mailto:Afzal460@gmail.com" className="text-blue-600 dark:text-sky-400 underline">Afzal460@gmail.com</a>.
             </p>
           </div>
         )}
@@ -667,24 +667,24 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Disclaimer</h1>
-                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Accuracy, Advertising &amp; Professional Advice Notices · Updated November 2026</p>
+                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Accuracy, Advertising &amp; Professional Advice Notices · Updated December 2026</p>
               </div>
             </div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">1. General Information &amp; Technical Accuracy</h2>
             <p>
-              All tools, compression benchmarks, format converters, and educational guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are provided in good faith for general informational and productivity purposes. While every article is technically reviewed prior to publication, browser codec behavior may vary across operating systems and device hardware.
+              All 108 tools, compression benchmarks, format converters, and 163 educational engineering guides published on <strong>fixpdf (https://fixpdf.org/)</strong> are authored and verified in good faith for general productivity, education, and software troubleshooting. Because HTML5 Canvas, AVIF/WebP encoders, and WebAssembly memory limits depend on the visitor&apos;s operating system, browser engine, and hardware RAM, exact output sizes and render speeds may vary slightly between Chrome, Safari, Firefox, and mobile browsers.
             </p>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Exact Measurements</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">2. Estimates vs. Measured Conversion Outputs</h2>
             <p>
-              Website Image Audit distinguishes measured asset sizes (where response headers expose <code>Content-Length</code>) from format conversion estimates. Target KB image compression may adjust quality or optional resolution downscaling, and highly detailed photographs may not reach tiny KB targets without visible quality trade-offs.
+              Website Image Audit clearly separates measured HTTP response sizes (when <code>Content-Length</code> headers are exposed) from codec migration savings estimates. Target-KB image compression employs iterative quality binary search and optional dimension downscaling; high-entropy photographs or strict tiny KB caps may involve visible compression trade-offs. Always inspect generated visual previews before submitting official visa, passport, academic, or print files.
             </p>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">3. No Legal, Financial, or Compliance Advice</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">3. No Legal, Medical, Tax, or Regulatory Counsel</h2>
             <p>
-              Guides covering legal Bates numbering, invoice templates, HIPAA/GDPR privacy workflows, or e-signature placement do not constitute formal legal or regulatory counsel. Visual signatures embedded in PDFs are graphical stamps rather than cryptographic PKI certificates.
+              Guides discussing legal Bates stamping, IRS/tax PDF compression, HIPAA/GDPR EXIF privacy, or signature graphic placement are technical workflow references only and do not constitute formal legal, accounting, or regulatory compliance advice. Visual PDF signatures applied in browser memory embed raster strokes without cryptographic X.509 certificate authority validation.
             </p>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">4. Google AdSense &amp; External Links Disclosure</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">4. Google AdSense &amp; Policy-Protected Screen Gating</h2>
             <p>
-              fixpdf displays Google AdSense advertisements (Publisher ID <code>ca-pub-8358033803354457</code>) to fund free access to all utilities. External standards references (ISO, W3C, IETF, MDN) are cited strictly for educational attribution; fixpdf is not responsible for external third-party website content.
+              fixpdf displays Google AdSense advertisements (Publisher ID <code>ca-pub-8358033803354457</code>) strictly on verified, substantive publisher-content articles, tool documentation pages, and editorial guides so every utility remains free with zero watermarks or paywalls. In strict compliance with Google AdSense Program Policies, ads are programmatically disabled and excluded on 404/error routes, loading transitions, contact forms, privacy-controls panels, interactive dropzone workspaces, modal dialogs, and pure navigation directories such as the HTML sitemap. External standards references (ISO, W3C, IETF, MDN) are cited strictly for educational attribution.
             </p>
           </div>
         )}
@@ -698,7 +698,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Privacy Policy</h1>
-                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Effective: November 2026 · fixpdf (fixpdf.org) GDPR, CCPA &amp; Google AdSense Compliance</p>
+                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Effective: December 2026 · fixpdf (fixpdf.org) GDPR, CCPA &amp; Google AdSense Compliance</p>
               </div>
             </div>
             <p>
@@ -714,6 +714,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
             <ul className="list-disc pl-5 space-y-1.5">
               <li>Third-party vendors, including <strong>Google</strong>, use cookies (such as the DoubleClick / AdSense cookie) to serve ads based on your prior visits to <strong>fixpdf.org</strong> or other websites on the internet.</li>
               <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads tailored to your interests, or non-personalized contextual ads where consent is declined.</li>
+              <li>Ads only render on substantive editorial and tool documentation views—never on 404 screens, loading states, modal dialogs, contact forms, interactive dropzones, or sitemap navigation directories.</li>
               <li>
                 You may opt out of personalized advertising anytime by visiting{' '}
                 <a href="https://adssettings.google.com/" target="_blank" rel="noreferrer" className="text-blue-600 dark:text-sky-400 underline">
@@ -761,11 +762,16 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
               </span>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Cookie Policy</h1>
-                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Local Storage, Analytics &amp; Google AdSense Cookie Controls · Updated November 2026</p>
+                <p className="text-xs font-mono text-blue-600 dark:text-sky-400">Local Storage, Analytics &amp; Google AdSense Cookie Controls · Updated December 2026</p>
               </div>
             </div>
             <p>
-              This Cookie Policy explains how <strong>fixpdf (fixpdf.org)</strong> and our advertising/analytics partners use browser storage and cookies when you visit our web tools.
+              This Cookie Policy explains how <strong>fixpdf (fixpdf.org)</strong> and our third-party advertising and analytics partners use browser local storage and HTTP cookies when you read technical documentation or launch file conversion tools. Because fixpdf operates without user logins or server accounts, we rely primarily on lightweight client-side preferences rather than tracking databases.
+            </p>
+
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Categories of Browser Storage &amp; Cookies Used</h2>
+            <p>
+              We classify all storage keys and cookies into three transparent categories governed by Google Consent Mode v2 signals (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code>):
             </p>
 
             <div className="overflow-x-auto">
@@ -774,28 +780,33 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
                   <tr>
                     <th className="p-3 border-b border-slate-200 dark:border-slate-700">Category</th>
                     <th className="p-3 border-b border-slate-200 dark:border-slate-700">Provider / Key</th>
-                    <th className="p-3 border-b border-slate-200 dark:border-slate-700">Purpose</th>
+                    <th className="p-3 border-b border-slate-200 dark:border-slate-700">Purpose &amp; Retention</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   <tr>
                     <td className="p-3 font-bold">Essential Storage</td>
                     <td className="p-3"><code>fixpdf_consent_v1</code>, language key</td>
-                    <td className="p-3">Remembers your chosen interface language and cookie consent preferences.</td>
+                    <td className="p-3">Remembers your chosen interface language, RTL direction, and consent decision strictly in local browser storage.</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-bold">Analytics</td>
                     <td className="p-3">Google Analytics 4 (<code>_ga</code>)</td>
-                    <td className="p-3">Measures aggregate page traffic and tool popularity without accessing local files.</td>
+                    <td className="p-3">Measures aggregate page views and tool popularity without reading local file payloads. Active only if analytics consent is granted.</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-bold">Advertising</td>
                     <td className="p-3">Google AdSense (<code>ca-pub-8358033803354457</code>)</td>
-                    <td className="p-3">Delivers contextual or personalized ads and measures ad frequency capping.</td>
+                    <td className="p-3">Delivers contextual or personalized ads on eligible content pages, caps ad frequency, and prevents invalid ad clicks.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">2. How to Change Consent or Block Cookies in Your Browser</h2>
+            <p>
+              You can grant, customize, or withdraw advertising and analytics permissions anytime using the fixpdf preference panel below or through standard browser controls in Chrome, Firefox, Safari, or Edge. Disabling advertising cookies switches ad slots to non-personalized contextual serving or suppresses personalization tokens while keeping all 108 PDF and image utilities completely unlocked. Clearing <code>localStorage</code> for <code>fixpdf.org</code> resets your saved preference immediately.
+            </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {onOpenCookieSettings && (
@@ -820,7 +831,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
 
         {/* CONTACT */}
         {pageType === 'contact' && (
-          <div className="space-y-6">
+          <div data-adsense-exclude="true" className="space-y-6">
             <div className="flex items-center gap-3">
               <span className="p-2.5 rounded-xl bg-blue-100 dark:bg-sky-950/60 text-blue-600 dark:text-sky-400">
                 <Mail className="w-6 h-6" />
@@ -942,7 +953,7 @@ export const CompanyPages: React.FC<CompanyPagesProps> = ({
 
         {/* SITEMAP */}
         {pageType === 'sitemap' && (
-          <div className="space-y-8">
+          <div data-adsense-exclude="true" className="space-y-8">
             <div className="flex items-center gap-3">
               <span className="p-2.5 rounded-xl bg-blue-100 dark:bg-sky-950/60 text-blue-600 dark:text-sky-400">
                 <Map className="w-6 h-6" />

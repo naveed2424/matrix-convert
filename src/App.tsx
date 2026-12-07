@@ -82,7 +82,7 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
       name: found.name,
       description: found.shortDescription,
       category: found.categoryName,
-      dateModified: '2026-12-06'
+      dateModified: '2026-12-07'
     }
   });
 
@@ -109,13 +109,13 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
       name: found.name,
       description: found.shortDescription,
       category: found.categoryName,
-      dateModified: '2026-12-06'
+      dateModified: '2026-12-07'
     },
     article: {
       headline: deepGuide.editorialTitle,
       description: deepGuide.llmSummary,
       datePublished: deepGuide.publishedDate,
-      dateModified: '2026-12-06',
+      dateModified: '2026-12-07',
       keywords: specs.longTailKeywords
     },
     howTo: {
@@ -128,10 +128,16 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
 }
 
 const RouteLoadingFallback: React.FC = () => (
-  <div className="max-w-5xl mx-auto px-4 py-20 text-center">
+  <div data-adsense-exclude="true" className="max-w-4xl mx-auto px-4 py-14 space-y-6 text-left">
     <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-emerald-500/30 bg-slate-900/90 text-xs font-mono text-emerald-400">
       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-      <span>Loading workspace...</span>
+      <span>Preparing fixpdf browser workspace...</span>
+    </div>
+    <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
+      <h2 className="text-lg font-bold text-white">fixpdf Browser-Local File &amp; PDF Engineering Suite</h2>
+      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Every core conversion utility on fixpdf.org runs directly inside device RAM using HTML5 Canvas 2D, pdfjs-dist WebAssembly, pdf-lib, and background Web Workers so confidential PDFs, photos, and structured datasets stay private without external storage uploads.
+      </p>
     </div>
   </div>
 );
@@ -317,9 +323,9 @@ export default function App() {
         article: {
           headline: 'fixpdf: 108 Free Browser-Local PDF & Image Utilities and Benchmarks',
           description:
-            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 153 technical guides.',
+            'Browser-local media processing suite built by Naveed Afzal executing conversions inside device RAM with zero uploads, zero watermarks, and 163 technical guides.',
           datePublished: '2026-10-01',
-          dateModified: '2026-12-06',
+          dateModified: '2026-12-07',
           keywords: [
             'free online pdf and image tools without uploading files',
             'client side webassembly file converter',
@@ -336,7 +342,7 @@ export default function App() {
           {
             question: 'How many free browser tools and guides are on fixpdf.org?',
             answer:
-              'fixpdf provides 108 individual browser-local file tools paired with 153 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
+              'fixpdf provides 108 individual browser-local file tools paired with 163 technical guides featuring format benchmarks, comparison tables, and troubleshooting FAQs.'
           },
           {
             question: 'Which formats shrink the fastest for Core Web Vitals on fixpdf?',
@@ -682,7 +688,7 @@ export default function App() {
           </Suspense>
 
           {activeView === 'not-found' && (
-            <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
+            <div data-adsense-exclude="true" className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
               <div className="text-4xl font-extrabold text-blue-600 dark:text-sky-400 font-mono">404</div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
               <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -747,6 +753,8 @@ export default function App() {
 
         <AdSenseAutoAdsHelper
           activeView={activeView}
+          isOverlayModalOpen={showMatrixArtStudio || showAutoDetectModal || Boolean(legalModalType)}
+          isRouteLoading={(activeView === 'blog' && blogPosts.length === 0) || (activeView === 'blog-post' && !activePost)}
           routeKey={
             activeView === 'tool' && activeTool
               ? `/tool/${activeTool.slug}`

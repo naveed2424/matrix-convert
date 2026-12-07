@@ -97,3 +97,17 @@ iframe.goog-te-banner-frame {
   color: transparent !important;
   font-size: 0 !important;
 }
+
+/* Google AdSense Accidental-Click & Navigation Exclusion Guard */
+[data-adsense-exclude="true"] .google-auto-placed,
+[data-adsense-exclude="true"] ins.adsbygoogle,
+header .google-auto-placed,
+nav .google-auto-placed,
+aside .google-auto-placed,
+[role="dialog"] .google-auto-placed {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}

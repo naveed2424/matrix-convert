@@ -15,6 +15,8 @@ export interface AdSenseAutoAdsHelperProps {
   publisherId?: string;
   routeKey: string;
   activeView: string;
+  isOverlayModalOpen?: boolean;
+  isRouteLoading?: boolean;
   scanIntervalMs?: number;
 }
 
@@ -47,6 +49,7 @@ interface PolicyAuditSnapshot {
   scriptTagPresent: boolean;
   scriptInitialized: boolean;
   isNoindexRoute: boolean;
+  isNonPublisherRoute: boolean;
   isEligiblePage: boolean;
   mainWordCount: number;
   viewportAdRatioPct: number;
@@ -59,7 +62,52 @@ const DEFAULT_PUBLISHER_ID = 'ca-pub-8358033803354457';
 const MIN_INTERACTIVE_CLEARANCE_PX = 16;
 const MIN_CONSECUTIVE_AD_GAP_PX = 120;
 const MAX_VIEWPORT_AD_RATIO_PCT = 30;
-const MIN_EDITORIAL_WORDS = 250;
+const MIN_PUBLISHER_WORDS = 300;
+const AD_FREE_ROUTE_KEYS = new Set<string>([
+  '/sitemap',
+  '/contact',
+  '/privacy-center',
+  '/methodology',
+  '/not-found'
+]);
+
+function setPauseAdRequests(paused: boolean) {
+  const win = window as unknown as { adsbygoogle?: unknown[] & { pauseAdRequests?: number } };
+  win.adsbygoogle = win.adsbygoogle || [];
+  win.adsbygoogle.pauseAdRequests = paused ? 1 : 0;
+}
+
+function suppressAutoAdsDom(onlyInsideExcluded: boolean) {
+  const adNodes = document.querySelectorAll<HTMLElement>('.google-auto-placed, ins.adsbygoogle');
+  adNodes.forEach((node) => {
+    if (node.closest('[data-adsense-helper-ui="true"]')) return;
+    const insideExcludedZone = Boolean(
+      node.closest('[data-adsense-exclude="true"], header, nav, aside, [role="dialog"], .tool-dropzone')
+    );
+    if (!onlyInsideExcluded || insideExcludedZone) {
+      node.setAttribute('data-fixpdf-suppressed', 'true');
+      node.hidden = true;
+      node.style.display = 'none';
+      if (!onlyInsideExcluded) {
+        node.remove();
+      }
+    }
+  });
+}
+
+function ensureAdSenseScriptLoaded(publisherId: string) {
+  if (typeof document === 'undefined') return;
+  const existing = document.querySelector<HTMLScriptElement>(
+    'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+  );
+  if (existing) return;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(publisherId)}`;
+  script.crossOrigin = 'anonymous';
+  script.setAttribute('data-fixpdf-adsense', 'true');
+  document.head.appendChild(script);
+}
 
 function rectsOverlapWithMargin(a: RectBox, b: RectBox, margin: number): boolean {
   return !(
@@ -92,6 +140,8 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
   publisherId = DEFAULT_PUBLISHER_ID,
   routeKey,
   activeView,
+  isOverlayModalOpen = false,
+  isRouteLoading = false,
   scanIntervalMs = 3500
 }) => {
   const isDev = import.meta.env.DEV;
@@ -101,6 +151,81 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
   const [simulateZoneMarkers, setSimulateZoneMarkers] = useState<boolean>(false);
   const [audit, setAudit] = useState<PolicyAuditSnapshot | null>(null);
   const lastRouteRef = useRef<string>(routeKey);
+
+  const evaluateEligibility = useCallback(() => {
+    const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const isNoindexRoute =
+      activeView === 'not-found' ||
+      Boolean(robotsMeta?.content.toLowerCase().includes('noindex'));
+
+    const isNonPublisherRoute =
+      isRouteLoading ||
+      isOverlayModalOpen ||
+      activeView === 'not-found' ||
+      activeView === 'methodology' ||
+      AD_FREE_ROUTE_KEYS.has(routeKey);
+
+    const mainEl = document.querySelector('main');
+    const rawText = (mainEl?.textContent || '').replace(/\s+/g, ' ').trim();
+    const mainWordCount = rawText ? rawText.split(' ').length : 0;
+    const isEligiblePage = !isNoindexRoute && !isNonPublisherRoute && mainWordCount >= MIN_PUBLISHER_WORDS;
+
+    return {
+      isNoindexRoute,
+      isNonPublisherRoute,
+      mainEl,
+      mainWordCount,
+      isEligiblePage
+    };
+  }, [activeView, isOverlayModalOpen, isRouteLoading, routeKey]);
+
+  // Production + Dev active AdSense publisher-content enforcement
+  useEffect(() => {
+    const enforcePolicy = () => {
+      const state = evaluateEligibility();
+      if (!state.isEligiblePage) {
+        setPauseAdRequests(true);
+        suppressAutoAdsDom(false);
+        return state;
+      }
+      setPauseAdRequests(false);
+      suppressAutoAdsDom(true);
+      if (!isDev) {
+        ensureAdSenseScriptLoaded(publisherId);
+      }
+      return state;
+    };
+
+    const settleTimer = window.setTimeout(enforcePolicy, 180);
+
+    const observer = new MutationObserver((mutations) => {
+      const state = evaluateEligibility();
+      if (!state.isEligiblePage) {
+        setPauseAdRequests(true);
+        suppressAutoAdsDom(false);
+        return;
+      }
+      const hasAdMutation = mutations.some((m) =>
+        Array.from(m.addedNodes).some((node) => {
+          if (!(node instanceof Element)) return false;
+          return (
+            node.matches('.google-auto-placed, ins.adsbygoogle') ||
+            Boolean(node.querySelector('.google-auto-placed, ins.adsbygoogle'))
+          );
+        })
+      );
+      if (hasAdMutation) {
+        suppressAutoAdsDom(true);
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      window.clearTimeout(settleTimer);
+      observer.disconnect();
+    };
+  }, [evaluateEligibility, isDev, publisherId, routeKey]);
 
   const runPolicyAudit = useCallback(() => {
     const now = new Date().toLocaleTimeString([], {
@@ -121,15 +246,7 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     const scriptInitialized = Array.isArray(adsByGoogleObj) || Boolean(adsByGoogleObj && typeof adsByGoogleObj === 'object');
 
     // 2. Route eligibility & thin content checks
-    const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    const isNoindexRoute =
-      activeView === 'not-found' ||
-      Boolean(robotsMeta?.content.toLowerCase().includes('noindex'));
-
-    const mainEl = document.querySelector('main');
-    const rawText = (mainEl?.textContent || '').replace(/\s+/g, ' ').trim();
-    const mainWordCount = rawText ? rawText.split(' ').length : 0;
-    const isEligiblePage = !isNoindexRoute && mainWordCount > 60;
+    const { isNoindexRoute, isNonPublisherRoute, mainEl, mainWordCount, isEligiblePage } = evaluateEligibility();
 
     // 3. Collect protected interactive controls (Accidental Clicks policy protection)
     const protectedZones: ProtectedZoneBox[] = [];
@@ -175,8 +292,8 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
       const status = inferContainerStatus(el, rect);
       const warnings: string[] = [];
 
-      if (isNoindexRoute) {
-        warnings.push('Ad container injected on noindex / 404 route');
+      if (isNoindexRoute || isNonPublisherRoute) {
+        warnings.push('Ad container injected on excluded/non-publisher route');
       }
       if (rect.width > window.innerWidth + 2) {
         warnings.push(`Overflows viewport width (${rect.width}px > ${window.innerWidth}px)`);
@@ -262,22 +379,11 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     if (!metaTagValid) {
       globalWarnings.push(`Missing or mismatched google-adsense-account meta (${publisherId})`);
     }
-    if (!scriptTagPresent) {
-      globalWarnings.push('Missing AdSense adsbygoogle.js loader script in <head>');
-    }
     if (viewportAdRatioPct > MAX_VIEWPORT_AD_RATIO_PCT) {
       globalWarnings.push(`Viewport ad density (${viewportAdRatioPct}%) exceeds ${MAX_VIEWPORT_AD_RATIO_PCT}% threshold`);
     }
-    if (!isNoindexRoute && activeView === 'blog-post' && mainWordCount < MIN_EDITORIAL_WORDS) {
-      globalWarnings.push(`Low editorial word count (${mainWordCount} words < ${MIN_EDITORIAL_WORDS})`);
-    }
-
-    // Production safety guardrail: collapse auto-placed slots accidentally marked on noindex/404 screens
-    if (isNoindexRoute) {
-      document.querySelectorAll<HTMLElement>('.google-auto-placed').forEach((node) => {
-        node.setAttribute('data-fixpdf-hidden-noindex', 'true');
-        node.hidden = true;
-      });
+    if (isEligiblePage && mainWordCount < MIN_PUBLISHER_WORDS) {
+      globalWarnings.push(`Low editorial word count (${mainWordCount} words < ${MIN_PUBLISHER_WORDS})`);
     }
 
     if (isDev) {
@@ -287,6 +393,7 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
         scriptTagPresent,
         scriptInitialized,
         isNoindexRoute,
+        isNonPublisherRoute,
         isEligiblePage,
         mainWordCount,
         viewportAdRatioPct,
@@ -295,9 +402,9 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
         globalWarnings
       });
     }
-  }, [activeView, isDev, publisherId, simulateZoneMarkers]);
+  }, [evaluateEligibility, isDev, publisherId, simulateZoneMarkers]);
 
-  // Run verification on mount, route transitions, and periodically in development only
+  // Run inspector audit periodically in development only
   useEffect(() => {
     if (!isDev) {
       return;
@@ -308,24 +415,6 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
 
     const initialTimer = window.setTimeout(runPolicyAudit, 250);
     const intervalId = window.setInterval(runPolicyAudit, scanIntervalMs);
-
-    // Observe dynamic DOM injections of Google Auto-Ads containers
-    const observer = new MutationObserver((mutations) => {
-      const hasAdMutation = mutations.some((m) =>
-        Array.from(m.addedNodes).some((node) => {
-          if (!(node instanceof Element)) return false;
-          return (
-            node.matches('.google-auto-placed, ins.adsbygoogle, [data-ad-status]') ||
-            Boolean(node.querySelector('.google-auto-placed, ins.adsbygoogle'))
-          );
-        })
-      );
-      if (hasAdMutation) {
-        runPolicyAudit();
-      }
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
 
     const handleViewportChange = () => {
       if (isDev && (showVisualMarkers || isDrawerOpen)) {
@@ -338,7 +427,6 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     return () => {
       window.clearTimeout(initialTimer);
       window.clearInterval(intervalId);
-      observer.disconnect();
       window.removeEventListener('scroll', handleViewportChange);
       window.removeEventListener('resize', handleViewportChange);
     };

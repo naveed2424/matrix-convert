@@ -70,6 +70,7 @@ export const MatrixArtStudio: React.FC<MatrixArtStudioProps> = ({ isOpen, onClos
 
   return (
     <div
+      data-adsense-exclude="true"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
