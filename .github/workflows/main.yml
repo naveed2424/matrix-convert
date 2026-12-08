@@ -1,4 +1,4 @@
-name: Deploy to Hosting
+ name: Deploy to Hosting
 on:
 push:
 branches:
@@ -18,11 +18,10 @@ run: npm install
 - name: Build project
 run: npm run build
 - name: Deploy via FTP
-uses: SamKirkland/FTP-DeployAction@v4.3.5
+uses: SamKirkland/FTP-Deploy-Action@v4.3.5
 with:
 server: ${{ secrets.FTP_SERVER }}
-username: ${{ secrets.FTP_USERNAME
-}}
+username: ${{ secrets.FTP_USERNAME }}
 password: ${{ secrets.FTP_PASSWORD }}
 local-dir: ./dist/
 server-dir: ./
