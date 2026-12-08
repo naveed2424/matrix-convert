@@ -209,6 +209,41 @@ export const HowToGuidesSection: React.FC<HowToGuidesSectionProps> = ({
         </div>
       </div>
 
+      {/* Publisher Engineering Architecture Overview */}
+      <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 sm:p-8 shadow-xs space-y-5 text-slate-700 dark:text-slate-300">
+        <div className="space-y-2">
+          <div className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">
+            First-Party Architecture &amp; Technical Standards
+          </div>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            How Browser-Local PDF, Image &amp; Document Engineering Works on fixpdf
+          </h2>
+        </div>
+
+        <p className="text-xs sm:text-sm leading-relaxed">
+          Modern web browsers expose hardware-accelerated graphics pipelines and memory-isolated WebAssembly runtimes that make cloud file-upload queues unnecessary for everyday document and media processing. On <strong>fixpdf.org</strong>, engineered by software developer Naveed Afzal, core PDF transformations execute using <strong>pdf-lib</strong> and <strong>pdfjs-dist</strong> directly inside local browser RAM while pixel compression, resizing, crop bounding, and metadata scrubbing rely on HTML5 Canvas 2D and dedicated Web Workers. Keeping binary decoding inside the user&apos;s own sandbox eliminates upload latency on large multi-page PDF packets and removes third-party server storage risks for sensitive tax returns, passports, employment applications, and legal discovery files.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm leading-relaxed">
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              Exact-Byte Compression &amp; Print DPI Precision
+            </h3>
+            <p>
+              Government visa portals, university admissions forms, and job boards frequently reject uploads over strict thresholds such as 100 KB or 200 KB while demanding sharp readable text. Instead of guessing generic slider percentages, fixpdf runs iterative binary-search quality convergence paired with proportional dimension scaling so JPEG and WebP outputs hit exact byte targets reliably. For print and desktop publishing, PDF-to-image tools expose deterministic 72 DPI web, 150 DPI screen, and 300 DPI print rasterization presets.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              Honest Transparency Between Local &amp; Network Tools
+            </h3>
+            <p>
+              Every utility across all seven categories explicitly discloses its execution boundary. Local converters operate completely offline after page load with zero external transfer. Hybrid tools — specifically Tesseract OCR dictionary downloads from jsDelivr CDN and public URL inspection inside Website Image Audit with SSRF protection against localhost and private RFC1918 ranges — document every outbound request clearly before you run a scan.
+            </p>
+          </div>
+        </div>
+      </article>
+
       {/* Platform FAQ matching root FAQPage Schema.org */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 sm:p-8 shadow-xs">
         <div className="flex items-center gap-2 mb-2">

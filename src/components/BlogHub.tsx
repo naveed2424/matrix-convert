@@ -59,7 +59,10 @@ export const BlogHub: React.FC<BlogHubProps> = ({
   const featuredPost = posts[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-sans text-slate-800 dark:text-slate-200">
+    <div
+      data-adsense-exclude="true"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-sans text-slate-800 dark:text-slate-200"
+    >
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
         <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-blue-200 dark:border-slate-800 bg-blue-50 dark:bg-slate-900 text-blue-700 dark:text-sky-400 text-xs font-mono font-semibold ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>

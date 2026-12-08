@@ -68,8 +68,49 @@ const AD_FREE_ROUTE_KEYS = new Set<string>([
   '/contact',
   '/privacy-center',
   '/methodology',
-  '/not-found'
+  '/not-found',
+  '/blog',
+  '/tools',
+  '/search',
+  '/privacy',
+  '/terms',
+  '/cookies',
+  '/disclaimer'
 ]);
+
+function isExcludedRouteKey(routeKey: string): boolean {
+  if (AD_FREE_ROUTE_KEYS.has(routeKey)) return true;
+  if (routeKey.startsWith('/category/')) return true;
+  return false;
+}
+
+function countNonExcludedPublisherWords(mainEl: Element | null): number {
+  if (!mainEl) return 0;
+  let totalWords = 0;
+  const walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (
+        parent.closest(
+          '[data-adsense-exclude="true"], [data-route-loading="true"], header, nav, footer, aside, form, [role="dialog"], .tool-dropzone, script, style, noscript'
+        )
+      ) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  let current: Node | null = walker.nextNode();
+  while (current) {
+    const cleaned = (current.textContent || '').replace(/\s+/g, ' ').trim();
+    if (cleaned) {
+      totalWords += cleaned.split(' ').length;
+    }
+    current = walker.nextNode();
+  }
+  return totalWords;
+}
 
 function setPauseAdRequests(paused: boolean) {
   const win = window as unknown as { adsbygoogle?: unknown[] & { pauseAdRequests?: number } };
@@ -78,17 +119,25 @@ function setPauseAdRequests(paused: boolean) {
 }
 
 function suppressAutoAdsDom(onlyInsideExcluded: boolean) {
-  const adNodes = document.querySelectorAll<HTMLElement>('.google-auto-placed, ins.adsbygoogle');
+  const adNodes = document.querySelectorAll<HTMLElement>(
+    '.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]'
+  );
   adNodes.forEach((node) => {
     if (node.closest('[data-adsense-helper-ui="true"]')) return;
     const insideExcludedZone = Boolean(
-      node.closest('[data-adsense-exclude="true"], header, nav, aside, [role="dialog"], .tool-dropzone')
+      node.closest(
+        '[data-adsense-exclude="true"], [data-route-loading="true"], header, nav, footer, aside, form, [role="dialog"], .tool-dropzone'
+      )
     );
     if (!onlyInsideExcluded || insideExcludedZone) {
       node.setAttribute('data-fixpdf-suppressed', 'true');
       node.hidden = true;
       node.style.display = 'none';
       if (!onlyInsideExcluded) {
+        const outerAd = node.closest('.google-auto-placed, ins.adsbygoogle');
+        if (outerAd && outerAd !== node) {
+          outerAd.remove();
+        }
         node.remove();
       }
     }
@@ -158,16 +207,18 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
       activeView === 'not-found' ||
       Boolean(robotsMeta?.content.toLowerCase().includes('noindex'));
 
+    const hasSuspenseLoadingDom = Boolean(document.querySelector('[data-route-loading="true"]'));
+
     const isNonPublisherRoute =
       isRouteLoading ||
+      hasSuspenseLoadingDom ||
       isOverlayModalOpen ||
       activeView === 'not-found' ||
       activeView === 'methodology' ||
-      AD_FREE_ROUTE_KEYS.has(routeKey);
+      isExcludedRouteKey(routeKey);
 
     const mainEl = document.querySelector('main');
-    const rawText = (mainEl?.textContent || '').replace(/\s+/g, ' ').trim();
-    const mainWordCount = rawText ? rawText.split(' ').length : 0;
+    const mainWordCount = countNonExcludedPublisherWords(mainEl);
     const isEligiblePage = !isNoindexRoute && !isNonPublisherRoute && mainWordCount >= MIN_PUBLISHER_WORDS;
 
     return {
@@ -181,13 +232,21 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
 
   // Production + Dev active AdSense publisher-content enforcement
   useEffect(() => {
+    let wasEligible = false;
+
     const enforcePolicy = () => {
       const state = evaluateEligibility();
+      document.documentElement.setAttribute(
+        'data-adsense-screen',
+        state.isEligiblePage ? 'eligible' : 'excluded'
+      );
       if (!state.isEligiblePage) {
+        wasEligible = false;
         setPauseAdRequests(true);
         suppressAutoAdsDom(false);
         return state;
       }
+      wasEligible = true;
       setPauseAdRequests(false);
       suppressAutoAdsDom(true);
       if (!isDev) {
@@ -197,20 +256,35 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
     };
 
     const settleTimer = window.setTimeout(enforcePolicy, 180);
+    // Secondary check catches lazy Suspense chunks resolving right after initial paint
+    const lazyResolveTimer = window.setTimeout(enforcePolicy, 700);
+    let mutationDebounceTimer: number | null = null;
 
     const observer = new MutationObserver((mutations) => {
       const state = evaluateEligibility();
+      document.documentElement.setAttribute(
+        'data-adsense-screen',
+        state.isEligiblePage ? 'eligible' : 'excluded'
+      );
       if (!state.isEligiblePage) {
+        wasEligible = false;
         setPauseAdRequests(true);
         suppressAutoAdsDom(false);
+        return;
+      }
+      if (!wasEligible) {
+        if (mutationDebounceTimer !== null) {
+          window.clearTimeout(mutationDebounceTimer);
+        }
+        mutationDebounceTimer = window.setTimeout(enforcePolicy, 120);
         return;
       }
       const hasAdMutation = mutations.some((m) =>
         Array.from(m.addedNodes).some((node) => {
           if (!(node instanceof Element)) return false;
           return (
-            node.matches('.google-auto-placed, ins.adsbygoogle') ||
-            Boolean(node.querySelector('.google-auto-placed, ins.adsbygoogle'))
+            node.matches('.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]') ||
+            Boolean(node.querySelector('.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]'))
           );
         })
       );
@@ -223,6 +297,10 @@ export const AdSenseAutoAdsHelper: React.FC<AdSenseAutoAdsHelperProps> = ({
 
     return () => {
       window.clearTimeout(settleTimer);
+      window.clearTimeout(lazyResolveTimer);
+      if (mutationDebounceTimer !== null) {
+        window.clearTimeout(mutationDebounceTimer);
+      }
       observer.disconnect();
     };
   }, [evaluateEligibility, isDev, publisherId, routeKey]);

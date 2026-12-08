@@ -1672,7 +1672,9 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
       </section>
 
       {/* Worldwide Community Reviews */}
-      <ToolReviewsSection tool={tool} />
+      <div data-adsense-exclude="true">
+        <ToolReviewsSection tool={tool} />
+      </div>
 
       {/* Deep E-E-A-T, SEO & LLM Reference Guide */}
       {deepGuide && (
@@ -1768,7 +1770,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Dedicated Tool Blog Post & Recommended Guides (bidirectional internal link bridge) */}
       {linkedBlogPosts.length > 0 && (
-        <section className="mb-10 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
+        <section data-adsense-exclude="true" className="mb-10 p-6 rounded-2xl border border-slate-800 bg-slate-900/70">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" />
             <span>Dedicated Blog Post &amp; Engineering Guides for {localized.name}</span>
@@ -1828,7 +1830,7 @@ export const DedicatedToolPage: React.FC<DedicatedToolPageProps> = ({
 
       {/* Related Tools */}
       {relatedTools.length > 0 && (
-        <section className="pt-6 border-t border-slate-200 dark:border-slate-800">
+        <section data-adsense-exclude="true" className="pt-6 border-t border-slate-200 dark:border-slate-800">
           <h2 className={`text-lg font-bold text-slate-900 dark:text-white mb-4 ${hasUiDict ? 'notranslate' : ''}`} translate={hasUiDict ? 'no' : 'yes'}>{t('relatedTools')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {relatedTools.map((rt) => {

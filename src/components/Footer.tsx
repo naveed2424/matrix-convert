@@ -35,7 +35,10 @@ export const Footer: React.FC<FooterProps> = ({
   const hasNavDict = hasNavDictionary(normLang);
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs">
+    <footer
+      data-adsense-exclude="true"
+      className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 pt-14 pb-12 px-4 sm:px-6 lg:px-8 text-xs"
+    >
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
         {/* Col 1: Brand */}
         <div className="col-span-2 lg:col-span-1 space-y-3">

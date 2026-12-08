@@ -128,7 +128,11 @@ async function applyToolSeoMetadata(found: ToolDefinition, canonicalToolPath: st
 }
 
 const RouteLoadingFallback: React.FC = () => (
-  <div data-adsense-exclude="true" className="max-w-4xl mx-auto px-4 py-14 space-y-6 text-left">
+  <div
+    data-adsense-exclude="true"
+    data-route-loading="true"
+    className="max-w-4xl mx-auto px-4 py-14 space-y-6 text-left"
+  >
     <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-emerald-500/30 bg-slate-900/90 text-xs font-mono text-emerald-400">
       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
       <span>Preparing fixpdf browser workspace...</span>
@@ -176,24 +180,100 @@ const COMPANY_PAGE_PATHS = new Set<CompanyPageType>([
   'sitemap'
 ]);
 
+const COMPANY_ALIASES: Record<string, CompanyPageType> = {
+  'privacy-policy': 'privacy',
+  'terms-of-service': 'terms',
+  'cookie-policy': 'cookies',
+  'about-us': 'about',
+  'contact-us': 'contact'
+};
+
+interface InitialRouteSnapshot {
+  view: AppView;
+  category: string;
+  tool: ToolDefinition | null;
+  postSlug: string | null;
+  companyPage: CompanyPageType;
+  isToolsDirectory: boolean;
+}
+
+function getInitialRouteSnapshot(): InitialRouteSnapshot {
+  if (typeof window === 'undefined') {
+    return { view: 'home', category: 'all', tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+  }
+  const rawHash = window.location.hash || '';
+  const rawPath = rawHash.startsWith('#/') ? rawHash.slice(1) : window.location.pathname;
+  const pathname = (rawPath || '/').replace(/\/+$/, '') || '/';
+  const segments = pathname.split('/').filter(Boolean);
+
+  if (pathname === '/' || pathname === '/tools') {
+    return {
+      view: 'home',
+      category: 'all',
+      tool: null,
+      postSlug: null,
+      companyPage: 'about',
+      isToolsDirectory: pathname === '/tools'
+    };
+  }
+  if (segments[0] === 'category' && segments[1]) {
+    const cat = TOOL_CATEGORIES.find((c) => c.id === segments[1]);
+    if (cat) {
+      return { view: 'home', category: cat.id, tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+    }
+  }
+  if (segments.length === 1 && DIRECT_TOOL_PATHS.has(segments[0])) {
+    const found = TOOLS_DATA.find((t) => t.slug === segments[0] || t.id === segments[0]);
+    if (found) {
+      return { view: 'tool', category: 'all', tool: found, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+    }
+  }
+  if (segments[0] === 'tool' && segments[1]) {
+    const found = TOOLS_DATA.find((t) => t.slug === segments[1] || t.id === segments[1]);
+    if (found) {
+      return { view: 'tool', category: 'all', tool: found, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+    }
+  }
+  if (pathname === '/blog' || pathname === '/articles' || pathname === '/guides') {
+    return { view: 'blog', category: 'all', tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+  }
+  if (segments[0] === 'blog' && segments[1]) {
+    return { view: 'blog-post', category: 'all', tool: null, postSlug: segments[1], companyPage: 'about', isToolsDirectory: false };
+  }
+  if (pathname === '/methodology' || pathname === '/feedback' || pathname === '/diagnostics') {
+    return { view: 'methodology', category: 'all', tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+  }
+  if (segments.length === 1) {
+    const resolvedCompany = COMPANY_PAGE_PATHS.has(segments[0] as CompanyPageType)
+      ? (segments[0] as CompanyPageType)
+      : COMPANY_ALIASES[segments[0]];
+    if (resolvedCompany) {
+      return { view: 'company-page', category: 'all', tool: null, postSlug: null, companyPage: resolvedCompany, isToolsDirectory: false };
+    }
+  }
+  return { view: 'not-found', category: 'all', tool: null, postSlug: null, companyPage: 'about', isToolsDirectory: false };
+}
+
 export default function App() {
+  const [initialRoute] = useState<InitialRouteSnapshot>(() => getInitialRouteSnapshot());
   const [currentLang, setCurrentLang] = useState<string>(() => {
     const saved = getSavedLanguage();
     applyDocumentLanguageMeta(saved);
     return saved;
   });
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [activeCategory, setActiveCategory] = useState<string>(initialRoute.category);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [activeTool, setActiveTool] = useState<ToolDefinition | null>(null);
+  const [activeTool, setActiveTool] = useState<ToolDefinition | null>(initialRoute.tool);
   const [showMatrixArtStudio, setShowMatrixArtStudio] = useState<boolean>(false);
   const [droppedFiles, setDroppedFiles] = useState<File[]>([]);
   const [showAutoDetectModal, setShowAutoDetectModal] = useState<boolean>(false);
   const [legalModalType, setLegalModalType] = useState<LegalPageType | null>(null);
 
-  const [activeView, setActiveView] = useState<AppView>('home');
-  const [activePostSlug, setActivePostSlug] = useState<string | null>(null);
+  const [activeView, setActiveView] = useState<AppView>(initialRoute.view);
+  const [activePostSlug, setActivePostSlug] = useState<string | null>(initialRoute.postSlug);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>(() => cachedBlogPosts || []);
-  const [companyPageType, setCompanyPageType] = useState<CompanyPageType>('about');
+  const [companyPageType, setCompanyPageType] = useState<CompanyPageType>(initialRoute.companyPage);
+  const [isToolsDirectoryRoute, setIsToolsDirectoryRoute] = useState<boolean>(initialRoute.isToolsDirectory);
   const [forceOpenCookies, setForceOpenCookies] = useState<boolean>(false);
 
   // Lock dark Matrix class on document root without client-side theme switching
@@ -244,6 +324,7 @@ export default function App() {
     const segments = pathname.split('/').filter(Boolean);
 
     setLegalModalType(null);
+    setIsToolsDirectoryRoute(pathname === '/tools');
 
     // Home or Tools Directory (with Search Engine & LLM Referral Intent Routing)
     if (pathname === '/' || pathname === '/tools') {
@@ -313,6 +394,7 @@ export default function App() {
       }
 
       setActiveView('home');
+      setActiveCategory('all');
       setActiveTool(null);
       setActivePostSlug(null);
       updatePageSeo({
@@ -463,13 +545,6 @@ export default function App() {
     }
 
     // Company & Legal routes (including standard AdSense reviewer URL aliases)
-    const COMPANY_ALIASES: Record<string, CompanyPageType> = {
-      'privacy-policy': 'privacy',
-      'terms-of-service': 'terms',
-      'cookie-policy': 'cookies',
-      'about-us': 'about',
-      'contact-us': 'contact'
-    };
     const resolvedCompany =
       segments.length === 1
         ? COMPANY_PAGE_PATHS.has(segments[0] as CompanyPageType)
@@ -594,11 +669,12 @@ export default function App() {
           onSelectLang={handleSelectLang}
           onNavigateHome={handleBackToAllTools}
           onNavigateCategory={(catId) => {
-            setActiveCategory(catId);
-            if (activeView !== 'home') {
+            if (catId === 'all') {
+              setActiveCategory('all');
               navigateTo('/');
+            } else {
+              navigateTo(`/category/${catId}`);
             }
-            setTimeout(scrollToTools, 120);
           }}
           onSelectToolBySlug={handleSelectToolBySlug}
           onOpenMatrixArt={() => setShowMatrixArtStudio(true)}
@@ -762,7 +838,15 @@ export default function App() {
                 ? `/blog/${activePostSlug}`
                 : activeView === 'company-page'
                   ? `/${companyPageType}`
-                  : `/${activeView}`
+                  : activeView === 'home'
+                    ? searchQuery.trim()
+                      ? '/search'
+                      : isToolsDirectoryRoute
+                        ? '/tools'
+                        : activeCategory !== 'all'
+                          ? `/category/${activeCategory}`
+                          : '/'
+                    : `/${activeView}`
           }
         />
 

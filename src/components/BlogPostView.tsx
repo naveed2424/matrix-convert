@@ -372,7 +372,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       )}
 
       {/* Recommended fixpdf Tools */}
-      <div className="my-10 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div data-adsense-exclude="true" className="my-10 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <h3 className={`text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-4 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('relatedFixPdfTools')}
         </h3>
@@ -441,7 +441,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       </div>
 
       {/* Cite & Reference (Ready Backlink Snippets) */}
-      <div className="my-10 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-3">
+      <div data-adsense-exclude="true" className="my-10 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs space-y-3">
         <div className={`flex flex-wrap items-center justify-between gap-2 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           <h4 className="text-slate-500 font-mono font-bold uppercase text-[11px]">
             {tb('citeGuide')}
@@ -578,7 +578,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       </div>
 
       {/* CTA */}
-      <div className="my-12 p-8 rounded-2xl border border-blue-200 dark:border-slate-800 bg-blue-50/70 dark:bg-slate-900 text-center space-y-3">
+      <div data-adsense-exclude="true" className="my-12 p-8 rounded-2xl border border-blue-200 dark:border-slate-800 bg-blue-50/70 dark:bg-slate-900 text-center space-y-3">
         <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{post.ctaText}</h3>
         <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('ctaSub')}
@@ -596,7 +596,7 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
       </div>
 
       {/* Related Articles */}
-      <div className="pt-8 border-t border-slate-200 dark:border-slate-800">
+      <div data-adsense-exclude="true" className="pt-8 border-t border-slate-200 dark:border-slate-800">
         <h4 className={`text-base font-bold text-slate-900 dark:text-white mb-5 ${hasBlogDict ? 'notranslate' : ''}`} translate={hasBlogDict ? 'no' : 'yes'}>
           {tb('moreGuides')}
         </h4>
@@ -623,7 +623,12 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({
 
       {/* Share Snippets Modal */}
       {showDistributionModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          data-adsense-exclude="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+        >
           <div className="relative w-full max-w-2xl max-h-[90vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 overflow-y-auto text-slate-800 dark:text-slate-200 shadow-2xl">
             <button
               onClick={() => setShowDistributionModal(false)}

@@ -200,7 +200,11 @@ export const ToolsGrid: React.FC<ToolsGridProps> = ({
   ];
 
   return (
-    <section id="tools-section" className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+    <section
+      id="tools-section"
+      data-adsense-exclude="true"
+      className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12"
+    >
       {/* Everyday Task Shortcuts: "What do you want to do today?" */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
